@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택·상가 소규모 임대인 월세·임대소득 분리과세·종합과세 계산기 (2026)</title>
+<meta name="description" content="소규모 임대인용 무료 계산기. 주택임대 연 수입으로 2,000만 원 이하 분리과세(14%·미등록 필요경비 50%·공제 200만 / 등록임대 60%·400만)와 종합과세를 비교하고, 상가·오피스텔 월세의 부가세 10%·관리비·대출이자 차감 순수익을 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_rental_tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="주택·상가 소규모 임대인 월세·임대소득 분리과세·종합과세 계산기 (2026)">
+<meta property="og:description" content="주택임대 연 수입으로 2,000만 원 이하 분리과세(14%)와 종합과세를 비교하고, 상가·오피스텔 월세의 부가세 10%·관리비·대출이자 차감 순수익을 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_rental_tax.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"주택·상가 소규모 임대인 월세·임대소득 분리과세·종합과세 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_rental_tax.html","description":"소규모 임대인의 주택임대 연 수입으로 2,000만 원 이하 분리과세(14%·미등록 필요경비 50%·공제 200만 / 등록임대 60%·400만)와 종합과세를 비교하고, 상가·오피스텔 월세의 부가세 10%·관리비·대출이자 차감 순수익을 계산하는 무료 계산기.","applicationCategory":"FinanceApplication","applicationSubCategory":"Tax Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["주택임대 2,000만 원 이하 분리과세 14% 계산","미등록(50%·200만) vs 등록임대(60%·400만) 비교","종합과세 추정·유리한 과세 방식 비교","상가·오피스텔 부가세 10%·관리비·대출이자 차감 순수익"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"주택임대소득 분리과세는 언제 선택할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"주택임대 총수입금액 합계가 2,000만 원 이하이면 분리과세(14%)와 종합과세 중 유리한 쪽을 고를 수 있습니다. 2,000만 원을 넘으면 다른 소득과 합산하는 종합과세만 가능합니다. 1주택(기준시가 12억 원 이하) 월세 비과세 등은 별도 요건을 확인하세요."}},{"@type":"Question","name":"필요경비 50%·60%와 공제 200만·400만 원은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"분리과세 때 미등록 임대주택은 총수입금액의 50%, 등록임대주택은 60%를 필요경비로 인정합니다. 분리과세 주택임대소득을 제외한 종합소득금액이 2,000만 원 이하이면 미등록 200만 원, 등록임대 400만 원을 추가로 공제합니다. 소득금액에 14%를 곱한 뒤 지방소득세 10%를 더합니다."}},{"@type":"Question","name":"등록임대주택 요건은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"민간임대주택법에 따른 임대사업자 등록과 세무서 사업자 등록을 모두 하고 임대보증금·임대료 증가율이 5%를 넘지 않아야 합니다. 60% 필요경비율과 400만 원 공제를 적용받은 뒤 10년 이상 임대하지 않으면 차액을 추징할 수 있습니다."}},{"@type":"Question","name":"종합과세는 어떻게 추정하나요?","acceptedAnswer":{"@type":"Answer","text":"주택임대 소득금액(수입 − 필요경비)을 다른 종합소득금액과 합산해 6~45% 누진세율로 계산합니다. 필요경비는 장부 신고 시 실제 경비, 추계 신고 시 단순경비율을 적용하므로 필요경비율을 입력하세요. 본인 기본공제 150만 원만 반영한 어림값이며 세액공제·감면은 제외합니다."}},{"@type":"Question","name":"분리과세와 종합과세 중 어느 쪽이 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"다른 소득이 많아 15% 이상 세율 구간에 있으면 대체로 14% 분리과세가 유리하고, 다른 소득이 적어 6% 구간에 머물면 종합과세가 더 적을 수 있습니다. 이 계산기에서 두 방식의 세액과 차액을 나란히 비교하세요."}},{"@type":"Question","name":"상가·오피스텔 부가세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"상가와 업무용 오피스텔은 과세대상으로 월세+관리비 공급가액의 10%가 매출세액이고 매입세액을 공제합니다. 부가세는 임차인에게 청구해 납부하는 돈이므로 순수익 계산에서는 제외하고 별도로 표시합니다. 주거용 오피스텔과 주택은 부가세 면세입니다."}},{"@type":"Question","name":"간주임대료·세액감면·1주택 비과세는 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기에는 반영하지 않았습니다. 3주택 이상 보유 시 보증금 간주임대료, 소형주택 임대사업자 세액감면(30%·75%), 1주택 기준시가 12억 원 이하 비과세 등은 별도 요건을 확인해 세무서나 세무사와 상담하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 임대수입·월세·대출이자 등은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html" aria-current="page">임대소득 세금</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>주택·상가 소규모 임대인 월세·임대소득 분리과세·종합과세 계산기</h1>
+  <p class="lead">원룸·오피스텔·상가를 직접 관리하는 소규모 임대인용 계산기입니다. <b>주택임대 연 수입</b>으로 2,000만 원 이하 <b>분리과세(14%·미등록 필요경비 50%/공제 200만, 등록임대 60%/공제 400만)</b>와 <b>종합과세</b>를 비교하고, <b>상가·오피스텔 월세</b>의 <b>부가세(10%)·관리비·대출이자</b> 차감 순수익을 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">분리과세 세액 (미등록)</span>
+        <span class="v" id="sumSepU">0원</span>
+        <small id="sumSepUSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">분리과세 세액 (등록임대)</span>
+        <span class="v" id="sumSepR">0원</span>
+        <small id="sumSepRSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">종합과세 추정 세액 (임대소득분)</span>
+        <span class="v" id="sumComp">0원</span>
+        <small id="sumCompSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">상가·오피스텔 월 순수익</span>
+        <span class="v teal" id="sumCommercial">0원</span>
+        <small id="sumCommercialSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 주택임대 -->
+  <section class="card">
+    <h2>1. 주택임대 (주거용 — 부가세 면세)</h2>
+    <div class="row">
+      <div>
+        <label for="housingIncome">연간 주택임대 총수입금액 (월세+관리비, 원)</label>
+        <input id="housingIncome" type="number" inputmode="numeric" value="19560000" min="0" step="100000">
+        <div class="hint">월세 + 관리비(과세대상 간주임대료 포함). 연 2,000만 원 이하이면 분리과세·종합과세 선택 가능.</div>
+      </div>
+      <div>
+        <label for="regType">임대인 유형 (분리과세 적용 기준)</label>
+        <select id="regType">
+          <option value="unregistered" selected>미등록 (일반과세자)</option>
+          <option value="registered">등록임대사업자</option>
+        </select>
+        <div class="hint">등록임대는 민간임대주택법 임대사업자 등록 + 세무서 사업자 등록 + 임대료 증가율 5% 이하 요건.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="otherIncome">다른 종합소득금액 (근로·사업소득금액 등, 원)</label>
+        <input id="otherIncome" type="number" inputmode="numeric" value="0" min="0" step="100000">
+        <div class="hint">분리과세 기본공제(200만·400만 원)는 분리과세 외 종합소득금액이 2,000만 원 이하일 때만 적용됩니다. 종합과세 비교에도 반영.</div>
+      </div>
+      <div>
+        <label for="compRate">종합과세 필요경비율 (%, 추계 시 단순경비율)</label>
+        <input id="compRate" type="number" inputmode="decimal" value="50" min="0" max="100" step="0.1">
+        <div class="hint">장부 신고 시 실제 경비율, 추계 신고 시 단순경비율(주거용 건물 임대업 2025년 귀속 42.6% 참고).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 상가·오피스텔 -->
+  <section class="card">
+    <h2>2. 상가·오피스텔 (과세 — 부가세 10%)</h2>
+    <div class="row">
+      <div>
+        <label for="rent">월 임대료 (부가세 별도, 원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="800000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="mgmt">월 관리비 (부가세 별도, 원)</label>
+        <input id="mgmt" type="number" inputmode="numeric" value="200000" min="0" step="10000">
+        <div class="hint">임차인에게 청구하는 관리비. 부가세 과세분에 포함됩니다.</div>
+      </div>
+      <div>
+        <label for="mgmtCost">월 관리비 지출 (청소·공용전기·수선 등, 원)</label>
+        <input id="mgmtCost" type="number" inputmode="numeric" value="100000" min="0" step="10000">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="loanInterest">월 대출이자 (원)</label>
+        <input id="loanInterest" type="number" inputmode="numeric" value="300000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="otherOpex">월 기타 운영비 (재산세·보험료·수수료 등, 원)</label>
+        <input id="otherOpex" type="number" inputmode="numeric" value="80000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="vatInput">월 매입세액 공제 (세금계산서 매입세액, 원)</label>
+        <input id="vatInput" type="number" inputmode="numeric" value="0" min="0" step="10000">
+      </div>
+    </div>
+    <p class="note">주거용 오피스텔은 주택(부가세 면세), 업무용 오피스텔·상가는 과세(10%)로 구분합니다. 부가세는 임차인에게 청구해 납부하는 돈이라 순수익 계산에서는 제외하고 별도로 표시합니다.</p>
+  </section>
+
+  <!-- 3. 분리과세 비교 -->
+  <section class="card">
+    <h2>3. 주택임대 분리과세 비교 (연간)</h2>
+    <table aria-label="주택임대 분리과세 비교">
+      <thead>
+        <tr><th>항목</th><th>미등록</th><th>등록임대</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>연간 총수입금액</td><td id="s-income-u">—</td><td id="s-income-r">—</td></tr>
+        <tr><td>필요경비율</td><td id="s-exprate-u">—</td><td id="s-exprate-r">—</td></tr>
+        <tr><td>− 필요경비</td><td id="s-exp-u">—</td><td id="s-exp-r">—</td></tr>
+        <tr><td>− 기본공제</td><td id="s-ded-u">—</td><td id="s-ded-r">—</td></tr>
+        <tr><td>과세표준 (소득금액)</td><td id="s-base-u">—</td><td id="s-base-r">—</td></tr>
+        <tr><td>산출세액 (14%)</td><td id="s-tax-u">—</td><td id="s-tax-r">—</td></tr>
+        <tr><td>지방소득세 (10%)</td><td id="s-local-u">—</td><td id="s-local-r">—</td></tr>
+        <tr class="hi"><td>총 세액 (소득세 + 지방소득세)</td><td id="s-total-u">—</td><td id="s-total-r">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="s-note">—</p>
+  </section>
+
+  <!-- 4. 종합과세 추정·비교 -->
+  <section class="card">
+    <h2>4. 종합과세 추정과 유리한 과세 방식</h2>
+    <table aria-label="종합과세 추정과 비교">
+      <tbody>
+        <tr><td>주택임대 소득금액 (수입 − 필요경비 <span id="a-rate">—</span>)</td><td id="a-rental-income">—</td></tr>
+        <tr><td>+ 다른 종합소득금액</td><td id="a-other">—</td></tr>
+        <tr><td>− 본인 기본공제</td><td id="a-personal">—</td></tr>
+        <tr><td>종합 과세표준 (합산)</td><td id="a-taxbase">—</td></tr>
+        <tr><td>산출세액 (누진세율, 합산 기준)</td><td id="a-raw-tax">—</td></tr>
+        <tr><td>− 다른 소득만의 산출세액</td><td id="a-other-raw">—</td></tr>
+        <tr><td>임대소득분 소득세</td><td id="a-rental-tax">—</td></tr>
+        <tr><td>임대소득분 지방소득세 (10%)</td><td id="a-rental-local">—</td></tr>
+        <tr><td>적용 한계세율</td><td id="a-marginal">—</td></tr>
+        <tr class="hi"><td>종합과세 시 임대소득분 총 세액</td><td id="a-comp-total">—</td></tr>
+        <tr><td>현재 유형(<span id="a-current-type">—</span>) 분리과세 총 세액</td><td id="a-sep-current">—</td></tr>
+        <tr class="hi"><td>유리한 과세 방식</td><td id="a-best">—</td></tr>
+        <tr><td>절감액 (유리한 방식 − 다른 방식)</td><td id="a-saving">—</td></tr>
+        <tr><td>등록임대 적용 시 분리과세 절감 (미등록 대비)</td><td id="a-reg-saving">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="a-note">—</p>
+  </section>
+
+  <!-- 5. 상가·오피스텔 순수익 -->
+  <section class="card">
+    <h2>5. 상가·오피스텔 월 순수익 (부가세 별도)</h2>
+    <table aria-label="상가·오피스텔 월 순수익">
+      <tbody>
+        <tr><td>월 임대료 (공급가액)</td><td id="c-rent">—</td></tr>
+        <tr><td>월 관리비 (공급가액)</td><td id="c-mgmt">—</td></tr>
+        <tr><td>월 공급가액 합계</td><td id="c-supply">—</td></tr>
+        <tr><td>부가세 매출세액 (10%)</td><td id="c-vat-out">—</td></tr>
+        <tr><td>− 매입세액 공제</td><td id="c-vat-in">—</td></tr>
+        <tr><td>예상 납부 부가세 (월 · 임차인 청구분)</td><td id="c-vat-pay">—</td></tr>
+        <tr><td>− 월 관리비 지출</td><td id="c-mgmt-cost">—</td></tr>
+        <tr><td>− 월 대출이자</td><td id="c-loan">—</td></tr>
+        <tr><td>− 월 기타 운영비</td><td id="c-opex">—</td></tr>
+        <tr class="hi"><td>월 순수익</td><td id="c-net">—</td></tr>
+        <tr><td>연간 순수익</td><td id="c-annual">—</td></tr>
+        <tr><td>순수익률 (공급가액 대비)</td><td id="c-netrate">—</td></tr>
+        <tr><td>연간 예상 납부 부가세</td><td id="c-vat-annual">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="c-note">—</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>호실별 월세·관리비·미수금과 임대소득을 장부로 자동 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">소규모 임대인·원룸·오피스텔 월세·관리비·미수금·임대소득 정산 장부 — 호실별 청구·수납·미수금, 상가 부가세, 주택임대 분리과세 참고, 월별 현황과 영업이익까지 자동으로 계산되는 엑셀 템플릿입니다. 2026년 12월 19일 크몽 심사 제출 예정 · 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-rental">원룸·오피스텔 월세·관리비·미수금 임대 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>주택임대소득 분리과세는 언제 선택할 수 있나요?</summary>
+    <p>주택임대 <b>총수입금액 합계가 2,000만 원 이하</b>이면 분리과세(14%)와 종합과세 중 유리한 쪽을 고를 수 있습니다. 2,000만 원을 넘으면 다른 소득과 합산하는 종합과세만 가능합니다. 1주택(기준시가 12억 원 이하) 월세 비과세, 3주택 이상 간주임대료 등은 별도 요건을 확인하세요.</p>
+  </details>
+  <details><summary>필요경비 50%·60%와 공제 200만·400만 원은 무엇인가요?</summary>
+    <p>분리과세 때 미등록 임대주택은 총수입금액의 <b>50%</b>, 등록임대주택은 <b>60%</b>를 필요경비로 인정합니다. 분리과세 주택임대소득을 제외한 종합소득금액이 2,000만 원 이하이면 미등록 <b>200만 원</b>, 등록임대 <b>400만 원</b>을 추가로 공제합니다. 그 과세표준에 14%를 곱하고 지방소득세 10%를 더합니다.</p>
+  </details>
+  <details><summary>등록임대주택 요건은 무엇인가요?</summary>
+    <p>민간임대주택법에 따른 임대사업자 등록과 세무서 사업자 등록을 모두 하고, 임대보증금·임대료 증가율이 5%를 넘지 않아야 합니다. 60% 필요경비율과 400만 원 공제를 적용받은 뒤 10년 이상 임대하지 않으면 차액을 추징할 수 있으니 등록 전에 세무서나 세무사와 확인하세요.</p>
+  </details>
+  <details><summary>종합과세는 어떻게 추정하나요?</summary>
+    <p>주택임대 소득금액(수입 − 필요경비)을 다른 종합소득금액과 합산해 6~45% 누진세율로 계산합니다. 필요경비는 장부 신고 시 실제 경비, 추계 신고 시 단순경비율을 적용하므로 필요경비율을 입력하세요(주거용 건물 임대업 2025년 귀속 단순경비율 42.6% 참고). <b>본인 기본공제 150만 원만 반영한 어림값</b>이며 세액공제·감면은 제외합니다.</p>
+  </details>
+  <details><summary>분리과세와 종합과세 중 어느 쪽이 유리한가요?</summary>
+    <p>다른 소득이 많아 15% 이상 세율 구간에 있으면 대체로 14% 분리과세가 유리하고, 다른 소득이 적어 6% 구간에 머물면 종합과세가 더 적을 수 있습니다. 위 표에서 두 방식의 세액과 절감액을 나란히 비교해 보세요.</p>
+  </details>
+  <details><summary>상가·오피스텔 부가세는 어떻게 계산하나요?</summary>
+    <p>상가와 업무용 오피스텔은 과세대상으로 <b>월세 + 관리비 공급가액의 10%</b>가 매출세액이고 매입세액을 공제합니다. 부가세는 임차인에게 청구해 납부하는 돈이므로 순수익 계산에서는 제외하고 별도로 표시합니다. 주거용 오피스텔과 주택은 부가세 면세입니다.</p>
+  </details>
+  <details><summary>간주임대료·세액감면·1주택 비과세는 반영되나요?</summary>
+    <p>이 계산기에는 반영하지 않았습니다. 3주택 이상 보유 시 보증금 간주임대료, 소형주택 임대사업자 세액감면(단기 30%·장기 75% 등), 1주택 기준시가 12억 원 이하 비과세, 소형주택 주택 수 제외(2026년 말까지) 등은 별도 요건을 확인해 세무서나 세무사와 상담하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 임대수입·월세·대출이자 등은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 2026년 세법 기준의 참고용 어림값을 제공합니다. 실제 세액은 임대주택 수·등록 여부·다른 소득·공제·감면에 따라 달라지므로 신고 전 국세청(126) 또는 세무사에게 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 10종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var RENTAL_RULES_2026 = {
+  SEPARATE_LIMIT: 20000000,          // 주택임대 총수입금액 2,000만 원 이하 → 분리과세 선택 가능
+  OTHER_INCOME_LIMIT: 20000000,      // 분리과세 외 종합소득금액 2,000만 원 이하 → 기본공제 적용
+  SEPARATE_RATE: 0.14,               // 분리과세 세율 14%
+  LOCAL_RATE: 0.10,                  // 지방소득세 = 소득세의 10%
+  EXPENSE_UNREGISTERED: 0.50,        // 미등록 필요경비율 50%
+  EXPENSE_REGISTERED: 0.60,          // 등록임대 필요경비율 60%
+  DEDUCTION_UNREGISTERED: 2000000,   // 미등록 기본공제 200만 원
+  DEDUCTION_REGISTERED: 4000000,     // 등록임대 기본공제 400만 원
+  PERSONAL_DEDUCTION: 1500000,       // 종합과세 비교용 본인 기본공제 150만 원
+  VAT_RATE: 0.10                     // 상가·오피스텔 부가세 10%
+};
+var RENTAL_BRACKETS = [
+  [14000000, 0.06, 0],
+  [50000000, 0.15, 1260000],
+  [88000000, 0.24, 5760000],
+  [150000000, 0.35, 15440000],
+  [300000000, 0.38, 19940000],
+  [500000000, 0.40, 25940000],
+  [1000000000, 0.42, 35940000],
+  [Infinity, 0.45, 65940000]
+];
+function rentalRawTax(base) {
+  var b = Math.max(0, Number(base) || 0);
+  for (var i = 0; i < RENTAL_BRACKETS.length; i++) {
+    if (b <= RENTAL_BRACKETS[i][0]) return Math.max(0, b * RENTAL_BRACKETS[i][1] - RENTAL_BRACKETS[i][2]);
+  }
+  return 0;
+}
+function rentalMarginalRate(base) {
+  var b = Math.max(0, Number(base) || 0);
+  for (var i = 0; i < RENTAL_BRACKETS.length; i++) {
+    if (b <= RENTAL_BRACKETS[i][0]) return RENTAL_BRACKETS[i][1];
+  }
+  return 0.45;
+}
+
+/* 주택임대 분리과세(미등록·등록임대 비교) + 종합과세 추정
+   분리과세: 과세표준 = 수입 − 수입×필요경비율 − 기본공제(다른 종합소득금액 2,000만 원 이하일 때)
+             세액 = floor(과세표준×14%) + floor(소득세×10%)
+   종합과세: 임대소득금액 = 수입 − 수입×필요경비율(입력)
+             과세표준 = 다른 종합소득금액 + 임대소득금액 − 본인 기본공제 150만 원
+             임대소득분 세액 = (누진세액(합산) − 누진세액(다른 소득만)) × 1.1
+   분리과세는 수입 ≤ 2,000만 원일 때만 선택 가능, 그 외는 종합과세만 가능 */
+function calcHousingRentalTax(o) {
+  var R = RENTAL_RULES_2026;
+  var income = Math.max(0, Number(o.housingIncome) || 0);
+  var other = Math.max(0, Number(o.otherIncome) || 0);
+  var compRate = o.compExpenseRate == null ? 0.5 : Number(o.compExpenseRate);
+  if (!(compRate >= 0)) compRate = 0;
+  compRate = Math.min(1, compRate);
+  var registered = !!o.registered;
+
+  var eligible = income <= R.SEPARATE_LIMIT;
+  var deductionAllowed = other <= R.OTHER_INCOME_LIMIT;
+
+  var expU = Math.round(income * R.EXPENSE_UNREGISTERED);
+  var dedU = deductionAllowed ? R.DEDUCTION_UNREGISTERED : 0;
+  var baseU = Math.max(0, income - expU - dedU);
+  var taxU = Math.floor(baseU * R.SEPARATE_RATE);
+  var localU = Math.floor(taxU * R.LOCAL_RATE);
+  var totalU = taxU + localU;
+
+  var expR = Math.round(income * R.EXPENSE_REGISTERED);
+  var dedR = deductionAllowed ? R.DEDUCTION_REGISTERED : 0;
+  var baseR = Math.max(0, income - expR - dedR);
+  var taxR = Math.floor(baseR * R.SEPARATE_RATE);
+  var localR = Math.floor(taxR * R.LOCAL_RATE);
+  var totalR = taxR + localR;
+
+  var compExpense = Math.round(income * compRate);
+  var compRentalIncome = income - compExpense;
+  var personal = R.PERSONAL_DEDUCTION;
+  var combinedBase = Math.max(0, other + compRentalIncome - personal);
+  var otherBase = Math.max(0, other - personal);
+  var taxWith = Math.floor(rentalRawTax(combinedBase));
+  var taxWithout = Math.floor(rentalRawTax(otherBase));
+  var compRentalTax = Math.max(0, taxWith - taxWithout);
+  var compRentalLocal = Math.floor(compRentalTax * R.LOCAL_RATE);
+  var compTotal = compRentalTax + compRentalLocal;
+  var marginal = combinedBase > 0 ? rentalMarginalRate(combinedBase) : 0;
+
+  var separateCurrent = registered ? totalR : totalU;
+  var best = '종합과세';
+  var saving = 0;
+  if (eligible) {
+    if (separateCurrent <= compTotal) { best = '분리과세'; saving = compTotal - separateCurrent; }
+    else { best = '종합과세'; saving = separateCurrent - compTotal; }
+  }
+  var regSaving = eligible ? Math.max(0, totalU - totalR) : 0;
+
+  return {
+    income: income, other: other, compRate: compRate, registered: registered,
+    eligible: eligible, deductionAllowed: deductionAllowed,
+    expU: expU, dedU: dedU, baseU: baseU, taxU: taxU, localU: localU, totalU: totalU,
+    expR: expR, dedR: dedR, baseR: baseR, taxR: taxR, localR: localR, totalR: totalR,
+    compExpense: compExpense, compRentalIncome: compRentalIncome, personal: personal,
+    combinedBase: combinedBase, otherBase: otherBase, taxWith: taxWith, taxWithout: taxWithout,
+    compRentalTax: compRentalTax, compRentalLocal: compRentalLocal, compTotal: compTotal,
+    marginal: marginal, separateCurrent: separateCurrent, best: best, saving: saving, regSaving: regSaving
+  };
+}
+
+/* 상가·오피스텔 월 순수익 (금액은 모두 부가세 별도 공급가액 기준)
+   공급가액 = 월세 + 관리비, 부가세 매출세액 = round(공급가액 × 10%)
+   예상 납부 부가세 = max(0, 매출세액 − 매입세액)
+   월 순수익 = 공급가액 − 관리비 지출 − 대출이자 − 기타 운영비 (부가세는 임차인 청구분이라 제외) */
+function calcCommercialRental(o) {
+  var R = RENTAL_RULES_2026;
+  var rent = Math.max(0, Number(o.rent) || 0);
+  var mgmt = Math.max(0, Number(o.mgmt) || 0);
+  var mgmtCost = Math.max(0, Number(o.mgmtCost) || 0);
+  var loanInterest = Math.max(0, Number(o.loanInterest) || 0);
+  var otherOpex = Math.max(0, Number(o.otherOpex) || 0);
+  var vatInput = Math.max(0, Number(o.vatInput) || 0);
+
+  var supply = rent + mgmt;
+  var vatOutput = Math.round(supply * R.VAT_RATE);
+  var vatPayable = Math.max(0, vatOutput - vatInput);
+  var monthlyNet = supply - mgmtCost - loanInterest - otherOpex;
+  var annualNet = monthlyNet * 12;
+  var netRate = supply > 0 ? monthlyNet / supply : 0;
+
+  return {
+    rent: rent, mgmt: mgmt, mgmtCost: mgmtCost, loanInterest: loanInterest,
+    otherOpex: otherOpex, vatInput: vatInput, supply: supply,
+    vatOutput: vatOutput, vatPayable: vatPayable, monthlyNet: monthlyNet,
+    annualNet: annualNet, netRate: netRate,
+    annualSupply: supply * 12, annualVatOutput: vatOutput * 12, annualVatPayable: vatPayable * 12
+  };
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+
+  function readState() {
+    return {
+      housingIncome: num('housingIncome'),
+      registered: $('regType').value === 'registered',
+      otherIncome: num('otherIncome'),
+      compExpenseRate: num('compRate') / 100,
+      rent: num('rent'), mgmt: num('mgmt'), mgmtCost: num('mgmtCost'),
+      loanInterest: num('loanInterest'), otherOpex: num('otherOpex'), vatInput: num('vatInput')
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcHousingRentalTax(o);
+    var c = calcCommercialRental(o);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.income <= 0 && c.supply <= 0) { badge.textContent = '금액을 입력하세요'; badge.className = 'badge'; }
+    else if (!r.eligible) { badge.textContent = '총수입 2,000만 원 초과 — 종합과세 대상'; badge.className = 'badge off'; }
+    else { badge.textContent = '유리한 방식: ' + r.best + ' · 절감 ' + won(r.saving); badge.className = 'badge ok'; }
+
+    $('sumSepU').textContent = won(r.totalU);
+    $('sumSepUSub').textContent = r.eligible ? ('필요경비 50% · 공제 ' + Math.round(r.dedU / 10000) + '만 원')
+                                              : '총수입 2,000만 원 초과로 선택 불가 (참고)';
+    $('sumSepR').textContent = won(r.totalR);
+    $('sumSepRSub').textContent = r.eligible ? ('필요경비 60% · 공제 ' + Math.round(r.dedR / 10000) + '만 원')
+                                              : '총수입 2,000만 원 초과로 선택 불가 (참고)';
+    $('sumComp').textContent = won(r.compTotal);
+    $('sumCompSub').textContent = '한계세율 ' + (r.marginal * 100).toFixed(0) + '% · 다른 소득 ' + won(r.other);
+    $('sumCommercial').textContent = won(c.monthlyNet);
+    $('sumCommercial').className = 'v ' + (c.monthlyNet < 0 ? 'warn' : 'teal');
+    $('sumCommercialSub').textContent = '월 공급가액 ' + won(c.supply) + ' · 순수익률 ' + pct(c.netRate);
+
+    $('sumNote').textContent = '주택임대 연 수입 ' + won(r.income) + ' (' + (r.eligible ? '2,000만 원 이하 → 분리과세·종합과세 선택 가능' : '2,000만 원 초과 → 종합과세만 가능') +
+      ') · 미등록 분리과세 ' + won(r.totalU) + ' · 등록임대 분리과세 ' + won(r.totalR) + ' · 종합과세 추정 ' + won(r.compTotal) +
+      ' → 유리한 방식: ' + r.best + (r.eligible ? ' (절감 ' + won(r.saving) + ')' : '') + '. ' +
+      '상가·오피스텔 월 순수익 ' + won(c.monthlyNet) + ' (월 부가세 예상 납부 ' + won(c.vatPayable) + ' 별도).';
+
+    /* ---------- 분리과세 table ---------- */
+    $('s-income-u').textContent = won(r.income);
+    $('s-income-r').textContent = won(r.income);
+    $('s-exprate-u').textContent = '50%';
+    $('s-exprate-r').textContent = '60%';
+    $('s-exp-u').textContent = '-' + won(r.expU);
+    $('s-exp-r').textContent = '-' + won(r.expR);
+    $('s-ded-u').textContent = '-' + won(r.dedU);
+    $('s-ded-r').textContent = '-' + won(r.dedR);
+    $('s-base-u').textContent = won(r.baseU);
+    $('s-base-r').textContent = won(r.baseR);
+    $('s-tax-u').textContent = won(r.taxU);
+    $('s-tax-r').textContent = won(r.taxR);
+    $('s-local-u').textContent = won(r.localU);
+    $('s-local-r').textContent = won(r.localR);
+    $('s-total-u').textContent = won(r.totalU);
+    $('s-total-r').textContent = won(r.totalR);
+
+    var snote = '분리과세 세액 = (총수입 − 필요경비 − 기본공제) × 14% + 지방소득세 10%. ';
+    if (!r.eligible) snote += '총수입금액이 2,000만 원을 넘어 분리과세를 선택할 수 없습니다(위 금액은 참고용). ';
+    else snote += '총수입금액 2,000만 원 이하로 분리과세와 종합과세 중 선택할 수 있습니다. ';
+    if (!r.deductionAllowed) snote += '다른 종합소득금액이 2,000만 원을 넘어 기본공제 200만·400만 원은 적용되지 않았습니다. ';
+    else snote += '다른 종합소득금액이 2,000만 원 이하로 기본공제(미등록 200만·등록임대 400만 원)를 적용했습니다. ';
+    snote += '등록임대 요건은 민간임대주택법 임대사업자 등록 + 세무서 사업자 등록 + 임대료 증가율 5% 이하이며, 10년 미임대 시 차액이 추징될 수 있습니다. 세액감면은 반영하지 않았습니다.';
+    $('s-note').textContent = snote;
+
+    /* ---------- 종합과세 table ---------- */
+    $('a-rate').textContent = (r.compRate * 100).toFixed(1) + '%';
+    $('a-rental-income').textContent = won(r.compRentalIncome);
+    $('a-other').textContent = won(r.other);
+    $('a-personal').textContent = '-' + won(r.personal);
+    $('a-taxbase').textContent = won(r.combinedBase);
+    $('a-raw-tax').textContent = won(r.taxWith);
+    $('a-other-raw').textContent = '-' + won(r.taxWithout);
+    $('a-rental-tax').textContent = won(r.compRentalTax);
+    $('a-rental-local').textContent = won(r.compRentalLocal);
+    $('a-marginal').textContent = r.marginal > 0 ? (r.marginal * 100).toFixed(0) + '%' : '—';
+    $('a-comp-total').textContent = won(r.compTotal);
+    $('a-current-type').textContent = r.registered ? '등록임대' : '미등록';
+    $('a-sep-current').textContent = won(r.separateCurrent);
+    $('a-best').textContent = r.best;
+    $('a-best').className = 'pos';
+    $('a-saving').textContent = r.eligible ? won(r.saving) : '—';
+    $('a-reg-saving').textContent = r.eligible ? won(r.regSaving) : '—';
+
+    var anote = '종합과세 추정 = (다른 종합소득금액 + 임대소득금액 − 본인 기본공제 150만 원)에 6~45% 누진세율을 적용한 뒤, 다른 소득만의 세액을 빼서 임대소득분만 계산한 어림값입니다(지방소득세 10% 포함). ';
+    if (!r.eligible) anote += '총수입 2,000만 원 초과로 종합과세만 가능합니다. ';
+    else anote += '종합과세가 ' + (r.best === '종합과세' ? '더 유리합니다' : '더 불리합니다') + ' (차액 ' + won(r.saving) + '). ';
+    anote += '장부 신고 시 실제 경비, 추계 신고 시 단순경비율(주거용 건물 임대업 2025년 귀속 42.6% 참고)을 필요경비율에 넣으세요. 세액공제·감면은 제외했습니다.';
+    $('a-note').textContent = anote;
+
+    /* ---------- 상가 table ---------- */
+    $('c-rent').textContent = won(c.rent);
+    $('c-mgmt').textContent = won(c.mgmt);
+    $('c-supply').textContent = won(c.supply);
+    $('c-vat-out').textContent = won(c.vatOutput);
+    $('c-vat-in').textContent = '-' + won(c.vatInput);
+    $('c-vat-pay').textContent = won(c.vatPayable);
+    $('c-mgmt-cost').textContent = '-' + won(c.mgmtCost);
+    $('c-loan').textContent = '-' + won(c.loanInterest);
+    $('c-opex').textContent = '-' + won(c.otherOpex);
+    $('c-net').textContent = won(c.monthlyNet);
+    $('c-net').className = c.monthlyNet < 0 ? 'neg' : 'pos';
+    $('c-annual').textContent = won(c.annualNet);
+    $('c-netrate').textContent = pct(c.netRate);
+    $('c-vat-annual').textContent = won(c.annualVatPayable);
+
+    var cnote = '월 순수익 = 월세 + 관리비 − 관리비 지출 − 대출이자 − 기타 운영비. 부가세(매출세액 ' + won(c.vatOutput) + ' − 매입세액 ' + won(c.vatInput) + ' = 예상 납부 ' + won(c.vatPayable) +
+      ')는 임차인에게 청구해 납부하는 돈이라 순수익에서 제외했습니다. ';
+    if (c.monthlyNet < 0) cnote += '이 조건에서는 월 순수익이 마이너스입니다 — 대출이자·관리비 지출을 점검하세요. ';
+    cnote += '재산세·보험료·공실·간주임대료와 종합소득세는 반영하지 않았습니다.';
+    $('c-note').textContent = cnote;
+  }
+
+  ['housingIncome', 'otherIncome', 'compRate', 'rent', 'mgmt', 'mgmtCost', 'loanInterest', 'otherOpex', 'vatInput'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('regType').addEventListener('change', render);
+
+  render();
+})();
+</script>
+</body>
+</html>
