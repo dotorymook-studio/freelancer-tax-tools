@@ -9,6 +9,7 @@
 | `index.html` | 계산기 포털 (허브) |
 | `calc_33.html` | 3.3% 원천징수 실수령액 계산기 |
 | `calc_vat_income.html` | 부가세·종합소득세·건강보험·국민연금·절세 시뮬레이터 |
+| `calc_weekly_holiday.html` | 주휴수당·4대보험 계산기 |
 
 ## 사용
 
