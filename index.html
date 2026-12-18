@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리랜서 계산소 · 3.3% 원천징수·부가세·종합소득세 무료 계산기</title>
+<meta name="description" content="프리랜서·1인 사업자를 위한 무료 돈 계산기. 3.3% 원천징수 실수령액 계산기와 부가세·종합소득세·건강보험료·국민연금·절세 시뮬레이터를 설치 없이 바로 사용하세요.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/">
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:26px;line-height:1.35;margin:8px 0 6px;letter-spacing:-0.6px}
+  .lead{color:var(--muted);font-size:15px;margin:0 0 18px}
+  h2{font-size:18px;margin:26px 0 10px;letter-spacing:-0.3px}
+  .hero{background:linear-gradient(135deg,#1F3A5F 0%,#2F8F8B 100%);color:#fff;border-radius:16px;padding:24px 22px;margin-bottom:16px}
+  .hero h1{color:#fff;margin-top:0}
+  .hero p{color:rgba(255,255,255,.88);margin:0;font-size:14.5px}
+  .hero .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.85)}
+  .hero .stats b{display:block;font-size:20px;color:#fff;letter-spacing:-0.3px}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .tool{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:inherit;
+        transition:border-color .15s, box-shadow .15s}
+  .tool:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(31,58,95,.08)}
+  .tool .kicker{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.4px}
+  .tool h3{font-size:19px;margin:6px 0 6px;color:var(--navy);letter-spacing:-0.3px}
+  .tool p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .tool .go{display:inline-block;font-size:13.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:9px;padding:8px 12px}
+  .tool.soon{opacity:.72;background:#FBFCFD;border-style:dashed;cursor:default}
+  .tool.soon .go{background:#C5D2DE;color:#4C5B6A}
+  .feat{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .feat span{font-size:12px;color:var(--navy);background:#EEF3F7;border-radius:999px;padding:3px 9px}
+  .banner{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:18px 20px;margin-top:18px}
+  .banner .kicker{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.4px}
+  .banner h3{font-size:19px;margin:4px 0 6px;color:var(--navy);letter-spacing:-0.3px}
+  .banner p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .banner ul{margin:8px 0 14px;padding-left:18px;font-size:13.5px;color:#2B3A49}
+  .banner li{margin:3px 0}
+  .banner a.cta{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:700;font-size:14px}
+  .banner .price{font-size:13px;color:var(--muted);margin-left:10px}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);padding:10px 12px;border-radius:6px;margin-top:14px}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:640px){ .tool-grid{grid-template-columns:1fr} h1{font-size:23px} }
+  @media print{ header, .ad-slot{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./" aria-current="page">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1>프리랜서 돈 계산, 3초면 끝</h1>
+    <p>원천징수·부가세·종합소득세·4대보험·절세까지 — 설치 없이, 로그인 없이, 무료로 계산합니다.</p>
+    <div class="stats">
+      <div><b>2종</b>무료 계산기</div>
+      <div><b>2026</b>세법·보험료 기준</div>
+      <div><b>0원</b>가입·결제 없음</div>
+    </div>
+  </section>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <h2>무료 계산기</h2>
+  <div class="tool-grid">
+    <a class="tool" href="calc_33.html">
+      <div class="kicker">원천징수 · 실수령액</div>
+      <h3>3.3% 원천징수 계산기</h3>
+      <p>지급액을 넣으면 소득세 3%, 지방소득세 0.3%와 실수령액, 부가세 포함 금액, 연간 종합소득세 참고액까지 바로 계산합니다.</p>
+      <span class="go">계산하기 →</span>
+      <div class="feat"><span>실수령액</span><span>역산</span><span>부가세 10%</span><span>연간 세액</span></div>
+    </a>
+    <a class="tool" href="calc_vat_income.html">
+      <div class="kicker">부가세 · 종합소득세 · 4대보험</div>
+      <h3>부가세·종합소득세 시뮬레이터</h3>
+      <p>연 매출과 경비를 넣으면 종합소득세, 부가세(일반·간이 비교), 건강보험료·국민연금, 노란우산·연금저축 절세 효과를 한 번에 보여 줍니다.</p>
+      <span class="go">계산하기 →</span>
+      <div class="feat"><span>일반 vs 간이</span><span>건보료·연금</span><span>절세 시뮬레이션</span><span>5월 정산</span></div>
+    </a>
+    <div class="tool soon" aria-disabled="true">
+      <div class="kicker">준비 중</div>
+      <h3>주휴수당·4대보험 회사부담 계산기</h3>
+      <p>직원을 둔 사업자·알바를 쓰는 프리랜서를 위한 주휴수당, 4대보험 회사부담 계산기.</p>
+      <span class="go">곧 공개</span>
+    </div>
+    <div class="tool soon" aria-disabled="true">
+      <div class="kicker">준비 중</div>
+      <h3>견적서 금액 계산기</h3>
+      <p>부가세 포함·별도 견적 금액과 원천징수를 한 번에 계산하는 도구.</p>
+      <span class="go">곧 공개</span>
+    </div>
+  </div>
+
+  <!-- 크몽 템플릿 연결 배너 (상품 주소 확정 후 href 교체) -->
+  <section class="banner" id="templateBanner">
+    <div class="kicker">장부 정리, 엑셀로 10분에 끝내기</div>
+    <h3>프리랜서 3.3% 원천징수 간편장부 엑셀</h3>
+    <p>계산만으로는 5월이 편해지지 않습니다. 매달 한 줄씩 적으면 원천징수·실수령액·월별 차액·연간 요약이 자동으로 맞춰지는 엑셀 장부를 준비했습니다.</p>
+    <ul>
+      <li>수입·경비를 한 줄 적으면 <b>원천징수 3.3%와 실수령액이 자동 계산</b></li>
+      <li>12개월 매출·경비·차액과 연간 합계, 원천징수 누계를 한 화면에</li>
+      <li>엑셀 2016 이상 / 구글 스프레드시트(무료)에서 바로 열립니다. 매크로 없음</li>
+    </ul>
+    <!-- 크몽 상품 주소 확정 후 href 교체 -->
+    <a class="cta" href="#" data-cta="kmong-ledger">크몽에서 장부 템플릿 보기 →</a>
+    <span class="price">크몽 자료·템플릿 · 9,000원</span>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역" style="margin-top:18px"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <h2>이용 전에 알아 두세요</h2>
+  <details open><summary>계산 결과는 참고용입니다</summary><p>세율·보험료율은 2026년 기준 공개 자료를 바탕으로 했지만, 실제 세액과 보험료는 소득공제·세액공제·감면, 전년도 소득, 재산 점수, 부양가족 등에 따라 달라집니다. 신고 전 국세청(126), 국민건강보험공단(1577-1000), 국민연금공단(1355) 또는 세무사에게 확인하세요.</p></details>
+  <details><summary>개인정보를 수집하지 않습니다</summary><p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 숫자는 서버로 전송되지 않고 저장되지 않습니다.</p></details>
+  <details><summary>모바일에서도 쓸 수 있나요?</summary><p>네. 화면 크기에 맞춰 자동으로 배치되며, 링크를 홈 화면에 추가해 두면 앱처럼 열 수 있습니다.</p></details>
+
+  <p class="note">세금·법률 판단은 국세청(126) 또는 세무 전문가 확인을 권합니다. 이 사이트의 계산기는 계획용 어림값을 제공합니다.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 2종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+</body>
+</html>
