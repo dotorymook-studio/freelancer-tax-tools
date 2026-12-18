@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜버·크리에이터 애드센스·협찬 수익 부가세·종합소득세 계산기 (2026)</title>
+<meta name="description" content="유튜버·크리에이터·블로거용 무료 세금 계산기. 유튜브 애드센스·슈퍼챗·멤버십 등 해외 플랫폼 수입(영세율 0%)과 국내 협찬·외주 수입(과세 10%·3.3% 원천징수)을 구분해 부가세 예상 납부액, 기납부 원천징수, 종합소득세 추정, 세후 실수령 순수익을 계산합니다. 과세·면세사업자 비교, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_creator_tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="유튜버·크리에이터 애드센스·협찬 수익 부가세·종합소득세 계산기 (2026)">
+<meta property="og:description" content="애드센스 등 해외 플랫폼 수입(영세율 0%)과 국내 협찬·외주(과세 10%·3.3% 원천징수)를 구분해 부가세 예상 납부액, 원천징수 기납부, 종합소득세 추정, 세후 실수령 순수익을 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_creator_tax.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"유튜버·크리에이터 애드센스·협찬 수익 부가세·종합소득세 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_creator_tax.html","description":"유튜버·크리에이터의 해외 플랫폼 수입(애드센스·슈퍼챗·멤버십, 영세율 0%)과 국내 협찬·외주 수입(과세 10%·3.3% 원천징수)을 구분해 부가세 예상 납부액, 기납부 원천징수, 종합소득세 추정, 세후 실수령 순수익을 계산하는 무료 계산기.","applicationCategory":"FinanceApplication","applicationSubCategory":"Tax Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["해외 플랫폼 수입(애드센스·슈퍼챗 등) 영세율 0% 구분","국내 협찬·외주 수입 과세 10%·3.3% 원천징수 계산","경비·매입세액 반영 부가세 예상 납부액","종합소득세 누진세율 추정·원천징수 기납부 정산","과세사업자(921505) vs 면세사업자(940306) 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"애드센스 수입은 부가세를 내나요?","acceptedAnswer":{"@type":"Answer","text":"유튜브 애드센스(YouTube·블로그), 슈퍼챗·멤버십 같은 해외 플랫폼 수입은 과세사업자 기준 영세율 0% 매출입니다. 부가세는 0%지만 부가세 신고서에 영세율 매출로 적고 외화입금증명서를 첨부합니다. 국내 광고주에게 받는 협찬·외주·제휴·강의·굿즈 수입은 과세 10% 매출입니다."}},{"@type":"Question","name":"국내 협찬·외주 수입의 부가세 10%는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"공급가액(부가세 별도 금액)의 10%가 매출세액입니다. 세금계산서를 발행하면 거래처가 부가세를 포함해 입금하고, 그 부가세를 대신 받아 두었다가 신고·납부하는 돈입니다. 이 계산기에서는 예상 납부 부가세 = 매출세액 − 매입세액으로 계산합니다."}},{"@type":"Question","name":"3.3% 원천징수는 어떻게 처리되나요?","acceptedAnswer":{"@type":"Answer","text":"국내 거래처가 외주·강의 등 사업소득을 지급하며 3.3%(소득세 3% + 지방소득세 0.3%)를 원천징수해 입금한 경우, 그 금액은 이미 낸 세금(기납부세액)입니다. 5월 종합소득세 신고 때 결정세액에서 차감하므로, 이 계산기에서는 ‘원천징수 기납부’와 ‘종합소득세 예상 추가 납부(환급)’에 반영합니다. 부가세 10%는 원천징수와 별도로 계산됩니다."}},{"@type":"Question","name":"과세사업자(921505)와 면세사업자(940306)의 차이는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"과세사업자 921505 미디어 콘텐츠 창작업은 세금계산서 발행과 부가세 신고(1월·7월), 매입세액 공제가 있고, 면세사업자 940306 1인 미디어 콘텐츠 창작자는 부가세 신고 없이 2월 10일 사업장현황신고를 하며 세금계산서 대신 계산서를 발행하고 매입세액 공제를 받지 못합니다. 어느 쪽이든 5월 종합소득세 신고 대상입니다. 등록 전 세무서·세무사와 확인하세요."}},{"@type":"Question","name":"경비와 매입세액 공제는 어떻게 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"경비 합계는 소득금액(총수입 − 경비)에서 차감합니다. 매입세액은 과세사업자의 경우 세금계산서·신용카드·현금영수증 등 적격증빙이 있는 경비 금액의 10/110으로 계산해 부가세 매출세액에서 뺍니다(경비 금액은 부가세 포함 지출액 기준). 3만 원을 초과하는 지출은 적격증빙이 있어야 경비로 인정되고, 100만 원 이하 소액자산은 즉시 경비, 100만 원 초과 장비·컴퓨터는 감가상각 검토가 필요합니다."}},{"@type":"Question","name":"종합소득세는 어떻게 추정하나요?","acceptedAnswer":{"@type":"Answer","text":"소득금액 = 총수입금액 − 경비, 과세표준 = 소득금액 − 기본공제 150만 원 − 표준세액공제 7만 원으로 계산한 뒤 6~45% 누진세율을 적용하고 지방소득세 10%를 더합니다. 여기서 원천징수 기납부세액을 빼면 예상 추가 납부(또는 환급) 금액입니다. 다른 소득(근로·금융·임대 등)과 연금저축·노란우산 등 세액공제·감면은 반영하지 않은 참고용 추정입니다."}},{"@type":"Question","name":"애드센스 달러 수입은 어떻게 원화로 환산하나요?","acceptedAnswer":{"@type":"Answer","text":"입금일 환율이나 기간 평균 환율을 넣어 USD 금액 × 환율로 원화 환산합니다(원 단위 반올림). 원화 금액만 알면 환율 칸에 1을 넣고 금액 칸에 원화 금액을 넣어도 됩니다. 애드센스는 외화입금증명서를 첨부해 영세율로 신고하고, 미국 세금정보(W-8BEN)를 제출하면 미국 시청자 수익의 미국 원천징수가 조약 세율(0~15%)로 낮아집니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 애드센스 달러 수입·협찬 수입·경비 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  .tips{margin:0;padding-left:18px;font-size:13.5px;color:#2B3A49}
+  .tips li{margin:5px 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html" aria-current="page">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>유튜버·크리에이터 애드센스·협찬 수익 부가세·종합소득세 계산기</h1>
+  <p class="lead">유튜버·인플루언서·블로거·크리에이터용 세금 계산기입니다. <b>해외 플랫폼 수입</b>(유튜브 애드센스·슈퍼챗·멤버십 — <b>영세율 0%</b>)과 <b>국내 협찬·외주 수입</b>(<b>과세 10%</b> 세금계산서 · <b>3.3% 원천징수</b>)을 나눠 <b>부가세 예상 납부액</b>, <b>기납부 원천징수</b>, <b>종합소득세 추정</b>, <b>세후 실수령 순수익</b>을 계산합니다. 경비와 매입세액도 반영합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">부가세 예상 납부액</span>
+        <span class="v" id="sumVat">0원</span>
+        <small id="sumVatSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">종합소득세 결정세액 (추정)</span>
+        <span class="v" id="sumIncomeTax">0원</span>
+        <small id="sumIncomeTaxSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">원천징수 기납부세액 (3.3%)</span>
+        <span class="v" id="sumWithholding">0원</span>
+        <small id="sumWithholdingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">세후 실수령 순수익</span>
+        <span class="v teal" id="sumNet">0원</span>
+        <small id="sumNetSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 사업자 유형·수입 -->
+  <section class="card">
+    <h2>1. 사업자 유형과 수입</h2>
+    <div class="row">
+      <div>
+        <label for="bizType">사업자 유형</label>
+        <select id="bizType">
+          <option value="taxable" selected>과세사업자 (921505 미디어 콘텐츠 창작업)</option>
+          <option value="exempt">면세사업자 (940306 1인 미디어 콘텐츠 창작자)</option>
+        </select>
+        <div class="hint">과세사업자: 부가세 신고(1·7월)·세금계산서 발행·매입세액 공제. 면세사업자: 부가세 신고 없음·2월 10일 사업장현황신고.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="platformUsd">해외 플랫폼 수입 — 애드센스·슈퍼챗·멤버십 (USD)</label>
+        <input id="platformUsd" type="number" inputmode="decimal" value="11542.56" min="0" step="0.01">
+        <div class="hint">유튜브 애드센스·블로그 애드센스·슈퍼챗·멤버십 합계. 과세사업자 기준 <b>영세율 0%</b> 매출입니다.</div>
+      </div>
+      <div>
+        <label for="fxRate">환율 (원/달러)</label>
+        <input id="fxRate" type="number" inputmode="numeric" value="1380" min="0" step="1">
+        <div class="quick" aria-label="환율 빠른 선택">
+          <button type="button" data-fx="1350">1,350</button>
+          <button type="button" data-fx="1380">1,380</button>
+          <button type="button" data-fx="1400">1,400</button>
+          <button type="button" data-fx="1450">1,450</button>
+        </div>
+        <div class="hint">원화만 알면 환율에 1, 금액에 원화 금액을 넣어도 됩니다.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="domesticBilled">국내 협찬·제휴·굿즈 수입 — 세금계산서 발행 (원, 부가세 별도)</label>
+        <input id="domesticBilled" type="number" inputmode="numeric" value="20864000" min="0" step="10000">
+        <div class="hint">국내 광고주·거래처에서 <b>과세 10%</b>로 받는 수입(공급가액). 부가세는 거래처가 별도로 입금합니다.</div>
+      </div>
+      <div>
+        <label for="domesticWithheld">국내 외주·강의 수입 — 3.3% 원천징수 (원, 부가세 별도)</label>
+        <input id="domesticWithheld" type="number" inputmode="numeric" value="1750000" min="0" step="10000">
+        <div class="hint">사업소득으로 <b>3.3% 원천징수</b>된 뒤 입금된 수입(공급가액). 원천징수세액은 종합소득세에서 기납부로 차감합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 경비·매입세액 -->
+  <section class="card">
+    <h2>2. 경비와 매입세액</h2>
+    <div class="row">
+      <div>
+        <label for="expenses">연간 경비 합계 (원, 부가세 포함 지출액)</label>
+        <input id="expenses" type="number" inputmode="numeric" value="8544000" min="0" step="10000">
+        <div class="hint">장비·컴퓨터, 편집·제작 외주비, 소프트웨어 구독, 촬영 소품, 장소 임차료, 통신·인터넷, 교육·도서, 세무·수수료 등.</div>
+      </div>
+      <div>
+        <label for="qualifiedExpenses">그중 적격증빙 경비 (세금계산서·카드·현금영수증, 원)</label>
+        <input id="qualifiedExpenses" type="number" inputmode="numeric" value="7884052" min="0" step="10000">
+        <div class="hint">과세사업자만 매입세액 = 이 금액 × 10/110 을 부가세에서 뺍니다. 면세사업자는 매입세액 공제가 없습니다.</div>
+      </div>
+    </div>
+    <p class="note">증빙이 없는 경비(간이영수증·기타)는 소득금액에서 빼는 경비에는 들어가지만 매입세액 공제는 되지 않습니다. 3만 원을 초과하는 지출은 세금계산서·카드·현금영수증 같은 적격증빙이 있어야 경비로 인정됩니다.</p>
+  </section>
+
+  <!-- 3. 계산표 -->
+  <section class="card">
+    <h2>3. 부가세·종합소득세 계산표 (연간)</h2>
+    <table aria-label="부가세·종합소득세 계산표">
+      <tbody>
+        <tr><td>해외 플랫폼 수입 (영세율 0%)</td><td id="r-platform">—</td></tr>
+        <tr><td>국내 과세 수입 — 세금계산서 발행</td><td id="r-billed">—</td></tr>
+        <tr><td>국내 과세 수입 — 3.3% 원천징수</td><td id="r-withheld">—</td></tr>
+        <tr class="hi"><td>총 수입금액 (공급가액)</td><td id="r-total">—</td></tr>
+        <tr><td>부가세 매출세액 (국내 과세 수입 × 10%)</td><td id="r-vat-out">—</td></tr>
+        <tr><td>− 매입세액 (적격증빙 경비 × 10/110)</td><td id="r-vat-in">—</td></tr>
+        <tr class="hi"><td>부가세 예상 납부액 (매출세액 − 매입세액)</td><td id="r-vat-pay">—</td></tr>
+        <tr><td>− 경비 합계</td><td id="r-exp">—</td></tr>
+        <tr><td>＝ 소득금액 (사업소득)</td><td id="r-income">—</td></tr>
+        <tr><td>− 기본공제 (본인 1인)</td><td id="r-basic">—</td></tr>
+        <tr><td>− 표준세액공제</td><td id="r-standard">—</td></tr>
+        <tr><td>과세표준 (추정)</td><td id="r-base">—</td></tr>
+        <tr><td>산출세액 (누진세율 6~45% · 적용 한계세율 <span id="r-marginal">—</span>)</td><td id="r-tax">—</td></tr>
+        <tr><td>지방소득세 (산출세액 × 10%)</td><td id="r-local">—</td></tr>
+        <tr><td>결정세액 (산출세액 + 지방소득세)</td><td id="r-determined">—</td></tr>
+        <tr><td>− 원천징수 기납부세액 (3.3%)</td><td id="r-withhold-paid">—</td></tr>
+        <tr class="hi"><td>종합소득세 예상 추가 납부(환급)</td><td id="r-additional">—</td></tr>
+        <tr class="hi"><td>세후 실수령 순수익 (부가세·종합소득세 반영)</td><td id="r-net">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="r-note">—</p>
+  </section>
+
+  <!-- 4. 사업자 유형 비교 -->
+  <section class="card">
+    <h2>4. 과세사업자 vs 면세사업자 비교</h2>
+    <table aria-label="과세사업자와 면세사업자 비교">
+      <thead>
+        <tr><th>구분</th><th>과세사업자 (921505)</th><th>면세사업자 (940306)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>부가세 매출세액</td><td id="cmp-vat-out-t">—</td><td id="cmp-vat-out-e">—</td></tr>
+        <tr><td>− 매입세액</td><td id="cmp-vat-in-t">—</td><td id="cmp-vat-in-e">—</td></tr>
+        <tr><td>부가세 납부액 (환급 시 −)</td><td id="cmp-vat-t">—</td><td id="cmp-vat-e">—</td></tr>
+        <tr><td>종합소득세 결정세액</td><td id="cmp-tax-t">—</td><td id="cmp-tax-e">—</td></tr>
+        <tr class="hi"><td>정부에 내는 세금 합계 (부가세 + 종합소득세)</td><td id="cmp-total-t">—</td><td id="cmp-total-e">—</td></tr>
+        <tr class="hi"><td>세후 실수령 순수익</td><td id="cmp-net-t">—</td><td id="cmp-net-e">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="cmp-note">—</p>
+  </section>
+
+  <!-- 5. 절세 참고 -->
+  <section class="card">
+    <h2>5. 크리에이터 절세 참고 (2026)</h2>
+    <ul class="tips">
+      <li><b>노란우산공제</b> — 사업소득금액 4,000만 원 이하 연 600만 원까지 소득공제(4,000~6,000만 원 500만 원, 6,000만~1억 원 400만 원).</li>
+      <li><b>연금저축·IRP</b> — 연금저축 600만 원 + IRP 합산 900만 원까지 세액공제(종합소득금액 4,500만 원 이하 15%, 초과 12%, 지방소득세 별도).</li>
+      <li><b>장비·컴퓨터</b> — 100만 원 이하 소액자산은 즉시 경비 처리 가능. 100만 원 초과 장비는 감가상각 대상이니 세무사와 내용연수를 확인하세요.</li>
+      <li><b>해외 애드센스</b> — 외화입금증명서를 첨부해 영세율로 신고. 미국 세금정보(W-8BEN)를 제출하면 미국 시청자 수익의 미국 원천징수가 조약 세율(0~15%)로 낮아집니다.</li>
+    </ul>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>애드센스 달러 수입·협찬·외주·경비·세금을 장부 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">유튜버·인플루언서·블로거 애드센스·협찬·외주 수익·경비·세금 장부 — 달러 수입 원화 환산, 영세율/과세 구분, 부가세 1·2기, 종합소득세 추정과 원천징수 정산, 미수금·연체일수까지 자동으로 계산되는 엑셀 템플릿입니다. 크몽 심사 제출 완료(2026-12-19 · #948380) · 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-creator">크리에이터 수익·세금 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>애드센스 수입은 부가세를 내나요?</summary>
+    <p>유튜브 애드센스(YouTube·블로그), 슈퍼챗·멤버십 같은 <b>해외 플랫폼 수입은 과세사업자 기준 영세율 0% 매출</b>입니다. 부가세는 0%지만 부가세 신고서에 영세율 매출로 적고 <b>외화입금증명서</b>를 첨부합니다. 국내 광고주에게 받는 협찬·외주·제휴·강의·굿즈 수입은 <b>과세 10%</b> 매출입니다.</p>
+  </details>
+  <details><summary>국내 협찬·외주 수입의 부가세 10%는 어떻게 계산되나요?</summary>
+    <p>공급가액(부가세 별도 금액)의 <b>10%</b>가 매출세액입니다. 세금계산서를 발행하면 거래처가 부가세를 포함해 입금하고, 그 부가세는 대신 받아 두었다가 신고·납부하는 돈입니다. 이 계산기에서는 <b>예상 납부 부가세 = 매출세액 − 매입세액</b>으로 계산합니다.</p>
+  </details>
+  <details><summary>3.3% 원천징수는 어떻게 처리되나요?</summary>
+    <p>국내 거래처가 외주·강의 등 사업소득을 지급하며 <b>3.3%(소득세 3% + 지방소득세 0.3%)</b>를 원천징수해 입금한 경우, 그 금액은 이미 낸 세금(기납부세액)입니다. 5월 종합소득세 신고 때 결정세액에서 차감하므로 이 계산기의 <b>‘원천징수 기납부’</b>와 <b>‘종합소득세 예상 추가 납부(환급)’</b>에 반영합니다. 부가세 10%는 원천징수와 별도로 계산됩니다.</p>
+  </details>
+  <details><summary>과세사업자(921505)와 면세사업자(940306)의 차이는 무엇인가요?</summary>
+    <p><b>과세사업자 921505 미디어 콘텐츠 창작업</b>은 세금계산서를 발행하고 부가세 신고(1월·7월)와 매입세액 공제를 받습니다. <b>면세사업자 940306 1인 미디어 콘텐츠 창작자</b>는 부가세 신고 없이 2월 10일 사업장현황신고를 하며, 세금계산서 대신 계산서를 발행하고 매입세액 공제를 받지 못합니다. 어느 쪽이든 5월 종합소득세 신고 대상입니다. 등록 전 세무서·세무사와 확인하세요.</p>
+  </details>
+  <details><summary>경비와 매입세액 공제는 어떻게 반영되나요?</summary>
+    <p>경비 합계는 소득금액(총수입 − 경비)에서 차감합니다. 매입세액은 과세사업자의 경우 <b>세금계산서·신용카드·현금영수증 등 적격증빙이 있는 경비 금액의 10/110</b>으로 계산해 부가세 매출세액에서 뺍니다(경비 금액은 부가세 포함 지출액 기준). 3만 원을 초과하는 지출은 적격증빙이 있어야 경비로 인정되고, 100만 원 이하 소액자산은 즉시 경비, 100만 원 초과 장비·컴퓨터는 감가상각 검토가 필요합니다.</p>
+  </details>
+  <details><summary>종합소득세는 어떻게 추정하나요?</summary>
+    <p>소득금액 = 총수입금액 − 경비, 과세표준 = 소득금액 − 기본공제 150만 원 − 표준세액공제 7만 원으로 계산한 뒤 <b>6~45% 누진세율</b>을 적용하고 <b>지방소득세 10%</b>를 더합니다. 여기서 원천징수 기납부세액을 빼면 예상 추가 납부(또는 환급) 금액입니다. 다른 소득(근로·금융·임대 등)과 연금저축·노란우산 등 세액공제·감면은 반영하지 않은 참고용 추정입니다.</p>
+  </details>
+  <details><summary>애드센스 달러 수입은 어떻게 원화로 환산하나요?</summary>
+    <p>입금일 환율이나 기간 평균 환율을 넣어 <b>USD 금액 × 환율</b>로 원화 환산합니다(원 단위 반올림). 원화 금액만 알면 환율 칸에 1을 넣고 금액 칸에 원화 금액을 넣어도 됩니다. 애드센스는 외화입금증명서를 첨부해 영세율로 신고하고, 미국 세금정보(W-8BEN)를 제출하면 미국 시청자 수익의 미국 원천징수가 조약 세율(0~15%)로 낮아집니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 애드센스 달러 수입·협찬 수입·경비 금액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 2026년 세법 기준의 참고용 어림값을 제공합니다. 실제 세액은 다른 소득·공제·감면·사업자 유형에 따라 달라지므로 신고 전 국세청(126) 또는 세무사에게 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 12종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var CREATOR_RULES_2026 = {
+  VAT_RATE: 0.10,             // 국내 과세 매출(협찬·제휴·외주·강의·굿즈) 부가세율 10%
+  WITHHOLDING_RATE: 0.033,    // 사업소득 원천징수율 3.3% (소득세 3% + 지방소득세 0.3%)
+  BASIC_DEDUCTION: 1500000,   // 기본공제 (본인 1인) 150만 원
+  STANDARD_CREDIT: 70000,     // 표준세액공제 7만 원
+  LOCAL_RATE: 0.10,           // 지방소득세 = 산출세액의 10%
+  INPUT_VAT_RATIO: 10 / 110   // 적격증빙 경비(부가세 포함) 중 매입세액 비율
+};
+var CREATOR_BRACKETS = [
+  [14000000, 0.06, 0],
+  [50000000, 0.15, 1260000],
+  [88000000, 0.24, 5760000],
+  [150000000, 0.35, 15440000],
+  [300000000, 0.38, 19940000],
+  [500000000, 0.40, 25940000],
+  [1000000000, 0.42, 35940000],
+  [Infinity, 0.45, 65940000]
+];
+/* C10 크리에이터 수익·세금 장부 '세금정리' 시트와 같은 방식: ROUND(과세표준 × 세율 − 누진공제, 0) */
+function creatorRawTax(base) {
+  var b = Math.max(0, Number(base) || 0);
+  for (var i = 0; i < CREATOR_BRACKETS.length; i++) {
+    if (b <= CREATOR_BRACKETS[i][0]) return Math.max(0, Math.round(b * CREATOR_BRACKETS[i][1] - CREATOR_BRACKETS[i][2]));
+  }
+  return 0;
+}
+function creatorMarginalRate(base) {
+  var b = Math.max(0, Number(base) || 0);
+  for (var i = 0; i < CREATOR_BRACKETS.length; i++) {
+    if (b <= CREATOR_BRACKETS[i][0]) return CREATOR_BRACKETS[i][1];
+  }
+  return 0.45;
+}
+
+/* 크리에이터 연간 세금 계산 (C10 장부 기준 재현)
+   platformKrw = ROUND(platformUsd × fxRate)
+   국내 공급가액 = domesticBilled(세금계산서 발행) + domesticWithheld(3.3% 원천징수)
+   총 수입금액 = platformKrw + 국내 공급가액
+   부가세 매출세액 = 과세사업자 ? ROUND(국내 공급가액 × 10%) : 0   (플랫폼 수입은 영세율 0%)
+   매입세액 = 과세사업자 ? ROUND(min(qualifiedExpenses, expenses) × 10/110) : 0
+   부가세 예상 납부 = max(0, 매출세액 − 매입세액), 차액이 음수면 환급
+   원천징수 기납부 = ROUND(domesticWithheld × 3.3%)
+   소득금액 = 총 수입금액 − 경비
+   과세표준 = max(0, 소득금액 − 기본공제 150만 − 표준세액공제 7만)
+   산출세액 = 누진세율(6~45%) ROUND, 지방소득세 = ROUND(산출세액 × 10%), 결정세액 = 산출 + 지방
+   추가 납부(환급) = 결정세액 − 원천징수 기납부
+   세후 실수령 순수익 = 총 수입금액 − 경비 + 매입세액 − 결정세액
+     (매출세액은 거래처가 별도 입금해 그대로 납부하므로 상계, 매입세액은 경비에 포함된 부가세 환급분) */
+function calcCreatorTax(o) {
+  var R = CREATOR_RULES_2026;
+  var taxable = o.bizType !== 'exempt';
+  var usd = Math.max(0, Number(o.platformUsd) || 0);
+  var fx = Math.max(0, Number(o.fxRate) || 0);
+  var platformKrw = Math.round(usd * fx);
+  var domesticBilled = Math.max(0, Number(o.domesticBilled) || 0);
+  var domesticWithheld = Math.max(0, Number(o.domesticWithheld) || 0);
+  var expenses = Math.max(0, Number(o.expenses) || 0);
+  var qualified = Math.min(expenses, Math.max(0, Number(o.qualifiedExpenses) || 0));
+
+  var domesticSupply = domesticBilled + domesticWithheld;
+  var totalIncome = platformKrw + domesticSupply;
+  var vatOutput = taxable ? Math.round(domesticSupply * R.VAT_RATE) : 0;
+  var inputVat = taxable ? Math.round(qualified * R.INPUT_VAT_RATIO) : 0;
+  var vatNet = vatOutput - inputVat;
+  var vatPayable = Math.max(0, vatNet);
+  var vatRefund = Math.max(0, -vatNet);
+  var withholding = Math.round(domesticWithheld * R.WITHHOLDING_RATE);
+
+  var incomeAmount = totalIncome - expenses;
+  var taxBase = Math.max(0, incomeAmount - R.BASIC_DEDUCTION - R.STANDARD_CREDIT);
+  var incomeTax = creatorRawTax(taxBase);
+  var localTax = Math.round(incomeTax * R.LOCAL_RATE);
+  var determinedTax = incomeTax + localTax;
+  var additionalTax = determinedTax - withholding;
+  var netReceived = totalIncome - expenses + inputVat - determinedTax;
+  var totalTaxPaid = vatNet + determinedTax;   // 부가세 납부(환급은 −) + 종합소득세
+  var marginal = taxBase > 0 ? creatorMarginalRate(taxBase) : 0;
+  var effectiveRate = totalIncome > 0 ? determinedTax / totalIncome : 0;
+
+  return {
+    taxable: taxable, platformUsd: usd, fxRate: fx, platformKrw: platformKrw,
+    domesticBilled: domesticBilled, domesticWithheld: domesticWithheld, domesticSupply: domesticSupply,
+    totalIncome: totalIncome, expenses: expenses, qualifiedExpenses: qualified,
+    vatOutput: vatOutput, inputVat: inputVat, vatNet: vatNet, vatPayable: vatPayable, vatRefund: vatRefund,
+    withholding: withholding, incomeAmount: incomeAmount, taxBase: taxBase,
+    incomeTax: incomeTax, localTax: localTax, determinedTax: determinedTax,
+    additionalTax: additionalTax, netReceived: netReceived, totalTaxPaid: totalTaxPaid,
+    marginal: marginal, effectiveRate: effectiveRate
+  };
+}
+
+/* 과세사업자(921505) vs 면세사업자(940306) 비교 */
+function calcCreatorCompare(o) {
+  var t = calcCreatorTax({ bizType: 'taxable', platformUsd: o.platformUsd, fxRate: o.fxRate,
+    domesticBilled: o.domesticBilled, domesticWithheld: o.domesticWithheld,
+    expenses: o.expenses, qualifiedExpenses: o.qualifiedExpenses });
+  var e = calcCreatorTax({ bizType: 'exempt', platformUsd: o.platformUsd, fxRate: o.fxRate,
+    domesticBilled: o.domesticBilled, domesticWithheld: o.domesticWithheld,
+    expenses: o.expenses, qualifiedExpenses: o.qualifiedExpenses });
+  var best = t.totalTaxPaid <= e.totalTaxPaid ? '과세사업자' : '면세사업자';
+  var saving = Math.abs(t.totalTaxPaid - e.totalTaxPaid);
+  return { taxable: t, exempt: e, best: best, saving: saving };
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var minus = function (n) { return n > 0 ? '-' + won(n) : '0원'; };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+
+  function readState() {
+    return {
+      bizType: $('bizType').value,
+      platformUsd: num('platformUsd'),
+      fxRate: num('fxRate'),
+      domesticBilled: num('domesticBilled'),
+      domesticWithheld: num('domesticWithheld'),
+      expenses: num('expenses'),
+      qualifiedExpenses: num('qualifiedExpenses')
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcCreatorTax(o);
+    var c = calcCreatorCompare(o);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.totalIncome <= 0) { badge.textContent = '금액을 입력하세요'; badge.className = 'badge'; }
+    else if (!r.taxable) { badge.textContent = '면세사업자 · 부가세 신고 없음'; badge.className = 'badge ok'; }
+    else if (r.vatRefund > 0) { badge.textContent = '과세사업자 · 부가세 환급 예상'; badge.className = 'badge ok'; }
+    else { badge.textContent = '과세사업자 · 부가세 납부 ' + won(r.vatPayable); badge.className = 'badge ok'; }
+
+    $('sumVat').textContent = r.taxable ? won(r.vatPayable) : '0원';
+    $('sumVatSub').textContent = r.taxable
+      ? ('매출세액 ' + won(r.vatOutput) + ' − 매입세액 ' + won(r.inputVat) + (r.vatRefund > 0 ? ' → 환급 ' + won(r.vatRefund) : ''))
+      : '면세사업자 — 부가세 신고 없음 (2월 사업장현황신고)';
+    $('sumIncomeTax').textContent = won(r.determinedTax);
+    $('sumIncomeTaxSub').textContent = '과세표준 ' + won(r.taxBase) + ' · 한계세율 ' + (r.marginal * 100).toFixed(0) + '%';
+    $('sumWithholding').textContent = won(r.withholding);
+    $('sumWithholdingSub').textContent = '3.3% 원천징수 수입 ' + won(r.domesticWithheld) + ' 기준';
+    $('sumNet').textContent = won(r.netReceived);
+    $('sumNet').className = 'v ' + (r.netReceived < 0 ? 'warn' : 'teal');
+    $('sumNetSub').textContent = '총 수입 ' + won(r.totalIncome) + ' − 경비 ' + won(r.expenses) +
+      (r.taxable ? ' + 매입세액 ' + won(r.inputVat) : '') + ' − 종합소득세 ' + won(r.determinedTax);
+
+    $('sumNote').textContent = '총 수입금액 ' + won(r.totalIncome) + ' (해외 플랫폼 영세율 ' + won(r.platformKrw) +
+      ' · 국내 과세 ' + won(r.domesticSupply) + ') · 경비 ' + won(r.expenses) + ' → 소득금액 ' + won(r.incomeAmount) +
+      ' · 과세표준 ' + won(r.taxBase) + ' · 종합소득세 결정세액 ' + won(r.determinedTax) +
+      ' (산출 ' + won(r.incomeTax) + ' + 지방 ' + won(r.localTax) + ') − 원천징수 ' + won(r.withholding) +
+      ' = ' + (r.additionalTax >= 0 ? '추가 납부 ' + won(r.additionalTax) : '환급 예상 ' + won(-r.additionalTax)) +
+      ' · 세후 실수령 순수익 ' + won(r.netReceived) + '.';
+
+    /* ---------- 계산표 ---------- */
+    $('r-platform').textContent = won(r.platformKrw);
+    $('r-billed').textContent = won(r.domesticBilled);
+    $('r-withheld').textContent = won(r.domesticWithheld);
+    $('r-total').textContent = won(r.totalIncome);
+    $('r-vat-out').textContent = r.taxable ? won(r.vatOutput) : '0원 (면세)';
+    $('r-vat-in').textContent = r.taxable ? minus(r.inputVat) : '0원 (면세)';
+    $('r-vat-pay').textContent = r.taxable
+      ? (r.vatRefund > 0 ? '환급 ' + won(r.vatRefund) : won(r.vatPayable))
+      : '부가세 신고 없음';
+    $('r-vat-pay').className = r.taxable && r.vatRefund > 0 ? 'pos' : '';
+    $('r-exp').textContent = minus(r.expenses);
+    $('r-income').textContent = won(r.incomeAmount);
+    $('r-basic').textContent = minus(Math.min(CREATOR_RULES_2026.BASIC_DEDUCTION, Math.max(0, r.incomeAmount)));
+    $('r-standard').textContent = minus(Math.min(CREATOR_RULES_2026.STANDARD_CREDIT, Math.max(0, r.incomeAmount - CREATOR_RULES_2026.BASIC_DEDUCTION)));
+    $('r-base').textContent = won(r.taxBase);
+    $('r-marginal').textContent = r.taxBase > 0 ? (r.marginal * 100).toFixed(0) + '%' : '—';
+    $('r-tax').textContent = won(r.incomeTax);
+    $('r-local').textContent = won(r.localTax);
+    $('r-determined').textContent = won(r.determinedTax);
+    $('r-withhold-paid').textContent = minus(r.withholding);
+    $('r-additional').textContent = r.additionalTax >= 0 ? won(r.additionalTax) : '환급 ' + won(-r.additionalTax);
+    $('r-additional').className = r.additionalTax < 0 ? 'pos' : '';
+    $('r-net').textContent = won(r.netReceived);
+    $('r-net').className = r.netReceived < 0 ? 'neg' : 'pos';
+
+    var rnote = '해외 플랫폼 수입(' + won(r.platformKrw) + ')은 환율 ' + r.fxRate.toLocaleString('ko-KR') +
+      '원 기준 USD ' + r.platformUsd.toLocaleString('ko-KR') + '를 원화로 환산한 금액으로, 과세사업자 기준 영세율 0% 매출입니다(부가세 신고서에 적고 외화입금증명서 첨부). ';
+    if (r.taxable) {
+      rnote += '부가세 예상 납부액 = 매출세액 ' + won(r.vatOutput) + ' − 매입세액 ' + won(r.inputVat) +
+        ' = ' + (r.vatRefund > 0 ? '환급 ' + won(r.vatRefund) : won(r.vatPayable)) + ' (1기 1~6월 · 2기 7~12월 합산 기준, 신고 후 확정). ';
+    } else {
+      rnote += '면세사업자(940306)는 부가세 신고가 없고 매입세액 공제도 없습니다(2월 10일 사업장현황신고). ';
+    }
+    rnote += '종합소득세는 소득금액 ' + won(r.incomeAmount) + ' − 기본공제 150만 원 − 표준세액공제 7만 원 = 과세표준 ' + won(r.taxBase) +
+      '에 6~45% 누진세율을 적용한 추정값이며, 원천징수 기납부 ' + won(r.withholding) + '를 차감했습니다. ' +
+      '다른 소득·세액공제·감면은 반영하지 않았습니다.';
+    $('r-note').textContent = rnote;
+
+    /* ---------- 사업자 유형 비교 ---------- */
+    var t = c.taxable, e = c.exempt;
+    $('cmp-vat-out-t').textContent = won(t.vatOutput);
+    $('cmp-vat-out-e').textContent = won(e.vatOutput);
+    $('cmp-vat-in-t').textContent = minus(t.inputVat);
+    $('cmp-vat-in-e').textContent = minus(e.inputVat);
+    $('cmp-vat-t').textContent = t.vatRefund > 0 ? '환급 ' + won(t.vatRefund) : won(t.vatPayable);
+    $('cmp-vat-e').textContent = '없음';
+    $('cmp-tax-t').textContent = won(t.determinedTax);
+    $('cmp-tax-e').textContent = won(e.determinedTax);
+    $('cmp-total-t').textContent = won(t.totalTaxPaid);
+    $('cmp-total-e').textContent = won(e.totalTaxPaid);
+    $('cmp-net-t').textContent = won(t.netReceived);
+    $('cmp-net-e').textContent = won(e.netReceived);
+
+    var cnote = '두 유형의 소득금액·종합소득세는 같고, 과세사업자는 부가세 매출세액·매입세액이 추가됩니다. ' +
+      (c.saving > 0 ? ('이 조건에서는 정부에 내는 세금 합계가 ' + c.best + ' 쪽이 ' + won(c.saving) + ' 적고, ')
+                     : '이 조건에서는 두 유형의 정부에 내는 세금 합계가 같고, ') + '세후 실수령 순수익은 ' +
+      (t.netReceived >= e.netReceived ? '과세사업자' : '면세사업자') + ' 쪽이 ' + won(Math.abs(t.netReceived - e.netReceived)) + ' 많습니다. ' +
+      '다만 과세사업자만 세금계산서를 발행할 수 있고, 면세사업자는 세금계산서 발행·매입세액 공제가 불가능하므로 거래처 요구와 업종 특성을 함께 보고 세무서·세무사와 정하세요.';
+    $('cmp-note').textContent = cnote;
+  }
+
+  ['platformUsd', 'fxRate', 'domesticBilled', 'domesticWithheld', 'expenses', 'qualifiedExpenses'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('bizType').addEventListener('change', render);
+
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var fx = Number(btn.getAttribute('data-fx')) || 0;
+      $('fxRate').value = fx;
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
