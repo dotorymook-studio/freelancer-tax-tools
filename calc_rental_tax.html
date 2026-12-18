@@ -466,6 +466,7 @@ function calcCommercialRental(o) {
     var v = Math.round(Math.abs(n));
     return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
   };
+  var minus = function (n) { return n > 0 ? minus(n) : '0원'; };
   var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
   var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
 
@@ -513,10 +514,10 @@ function calcCommercialRental(o) {
     $('s-income-r').textContent = won(r.income);
     $('s-exprate-u').textContent = '50%';
     $('s-exprate-r').textContent = '60%';
-    $('s-exp-u').textContent = '-' + won(r.expU);
-    $('s-exp-r').textContent = '-' + won(r.expR);
-    $('s-ded-u').textContent = '-' + won(r.dedU);
-    $('s-ded-r').textContent = '-' + won(r.dedR);
+    $('s-exp-u').textContent = minus(r.expU);
+    $('s-exp-r').textContent = minus(r.expR);
+    $('s-ded-u').textContent = minus(r.dedU);
+    $('s-ded-r').textContent = minus(r.dedR);
     $('s-base-u').textContent = won(r.baseU);
     $('s-base-r').textContent = won(r.baseR);
     $('s-tax-u').textContent = won(r.taxU);
@@ -538,10 +539,10 @@ function calcCommercialRental(o) {
     $('a-rate').textContent = (r.compRate * 100).toFixed(1) + '%';
     $('a-rental-income').textContent = won(r.compRentalIncome);
     $('a-other').textContent = won(r.other);
-    $('a-personal').textContent = '-' + won(r.personal);
+    $('a-personal').textContent = minus(r.personal);
     $('a-taxbase').textContent = won(r.combinedBase);
     $('a-raw-tax').textContent = won(r.taxWith);
-    $('a-other-raw').textContent = '-' + won(r.taxWithout);
+    $('a-other-raw').textContent = minus(r.taxWithout);
     $('a-rental-tax').textContent = won(r.compRentalTax);
     $('a-rental-local').textContent = won(r.compRentalLocal);
     $('a-marginal').textContent = r.marginal > 0 ? (r.marginal * 100).toFixed(0) + '%' : '—';
@@ -564,11 +565,11 @@ function calcCommercialRental(o) {
     $('c-mgmt').textContent = won(c.mgmt);
     $('c-supply').textContent = won(c.supply);
     $('c-vat-out').textContent = won(c.vatOutput);
-    $('c-vat-in').textContent = '-' + won(c.vatInput);
+    $('c-vat-in').textContent = minus(c.vatInput);
     $('c-vat-pay').textContent = won(c.vatPayable);
-    $('c-mgmt-cost').textContent = '-' + won(c.mgmtCost);
-    $('c-loan').textContent = '-' + won(c.loanInterest);
-    $('c-opex').textContent = '-' + won(c.otherOpex);
+    $('c-mgmt-cost').textContent = minus(c.mgmtCost);
+    $('c-loan').textContent = minus(c.loanInterest);
+    $('c-opex').textContent = minus(c.otherOpex);
     $('c-net').textContent = won(c.monthlyNet);
     $('c-net').className = c.monthlyNet < 0 ? 'neg' : 'pos';
     $('c-annual').textContent = won(c.annualNet);
