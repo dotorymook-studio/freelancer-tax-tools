@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리랜서 건강보험료·국민연금 계산기 · 2026 지역가입자 &amp; 3.3% 실질 실수령</title>
+<meta name="description" content="프리랜서·1인사업자 지역가입자 건보료·국민연금·3.3% 원천징수 계산기. 연 매출과 경비, 재산 부과점수를 넣으면 2026년 기준 건강보험료(7.19%)·장기요양(0.9448%)·재산점수(211.5원)·국민연금(9.5%, 기준소득월액 41만~659만 원)·3.3% 원천징수 차감 후 실질 실수령액을 계산합니다. 무료, 설치 없음.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_health_pension.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="프리랜서 건강보험료·국민연금 계산기 · 2026 지역가입자 &amp; 3.3% 실질 실수령">
+<meta property="og:description" content="연 매출·경비·재산점수만 넣으면 2026년 지역가입자 건강보험료·장기요양·국민연금·3.3% 원천징수 후 실질 실수령액을 한 번에 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_health_pension.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:10px}
+  .chk input{width:18px;height:18px;accent-color:var(--teal)}
+  .chk label{margin:0;font-weight:500;color:var(--ink);font-size:14px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+  .pill.good{background:#E6F4F1;color:var(--teal)}
+  .pill.bad{background:#FBEAE8;color:var(--warn)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html" aria-current="page">건보료·국민연금</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>프리랜서 건강보험료·국민연금 &amp; 3.3% 실질 실수령 계산기</h1>
+  <p class="lead">프리랜서·1인사업자 <b>지역가입자</b> 기준입니다. 연 매출과 경비, 재산 부과점수를 넣으면 <b>2026년</b> 건강보험료(7.19%)·장기요양(0.9448%)·재산점수(점당 211.5원)·국민연금(9.5%, 기준소득월액 41만~659만 원)과 <b>3.3% 원천징수</b>를 뺀 실질 실수령액을 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">월 건강보험료 + 장기요양</span>
+        <span class="v" id="sumHealth">0원</span>
+        <small id="sumHealthSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 국민연금</span>
+        <span class="v" id="sumNps">0원</span>
+        <small id="sumNpsSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">연간 3.3% 원천징수</span>
+        <span class="v" id="sumWithhold">0원</span>
+        <small id="sumWithholdSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">연 실수령 (경비·세금·보험료 차감 후)</span>
+        <span class="v teal" id="sumNet">0원</span>
+        <small id="sumNetSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 소득 정보 -->
+  <section class="card">
+    <h2>1. 소득·경비·재산</h2>
+    <div class="row">
+      <div>
+        <label for="revenue">연간 총수입 (3.3% 원천징수 전, 세전)</label>
+        <input id="revenue" type="number" inputmode="numeric" value="60000000" min="0" step="1000000">
+        <div class="hint">1년 동안 프리랜서로 받은 총 지급액(세금 떼기 전).</div>
+      </div>
+      <div>
+        <label for="expense">연간 필요경비 (사업 경비)</label>
+        <input id="expense" type="number" inputmode="numeric" value="18000000" min="0" step="1000000">
+        <div class="hint">장비·소프트웨어·임차료·교통비·외주비 등 매출을 위해 쓴 돈. 건보료 소득분은 ‘매출 − 경비’로 계산합니다.</div>
+        <div class="quick" aria-label="경비율 빠른 적용">
+          <button type="button" data-rate="20">경비율 20%</button>
+          <button type="button" data-rate="30">30%</button>
+          <button type="button" data-rate="40">40%</button>
+          <button type="button" data-rate="50">50%</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="points">재산보험료 부과점수 (건보 고지서, 모르면 0)</label>
+        <input id="points" type="number" inputmode="numeric" value="0" min="0" max="2400" step="1">
+        <div class="hint">고지서의 ‘재산(점수)’ 칸. 재산 과세표준 합산 1억 원 이하면 0점입니다. 점당 211.5원(2026년).</div>
+      </div>
+    </div>
+    <div class="chk"><input type="checkbox" id="withholdOn" checked><label for="withholdOn">수입이 3.3% 원천징수 대상(인적용역 사업소득)입니다</label></div>
+    <div class="chk"><input type="checkbox" id="npsOn" checked><label for="npsOn">국민연금 지역가입자로 납부 중입니다 (납부예외면 체크 해제)</label></div>
+  </section>
+
+  <!-- 2. 3.3% 원천징수 -->
+  <section class="card">
+    <h2>2. 3.3% 원천징수</h2>
+    <table aria-label="3.3% 원천징수 계산">
+      <tbody>
+        <tr><td>연간 총수입</td><td id="w-rev">—</td></tr>
+        <tr><td>소득세 3%</td><td id="w-income">—</td></tr>
+        <tr><td>지방소득세 0.3%</td><td id="w-local">—</td></tr>
+        <tr class="hi"><td>원천징수 합계 (3.3%)</td><td id="w-total">—</td></tr>
+        <tr><td>원천징수 후 수령액</td><td id="w-after">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note">3.3%는 최종 세금이 아니라 <b>미리 떼는 돈</b>입니다. 5월 종합소득세 신고 때 경비·공제를 반영해 다시 계산하고, 많이 냈으면 환급·적게 냈으면 추가 납부합니다. 부가세 과세 사업자(일반·간이)라면 3.3% 원천징수 대상이 아닙니다.</p>
+  </section>
+
+  <!-- 3. 건강보험료 -->
+  <section class="card">
+    <h2>3. 지역가입자 건강보험료 (2026년)</h2>
+    <table aria-label="건강보험료 계산">
+      <tbody>
+        <tr><td>사업소득금액 (총수입 − 필요경비)</td><td id="h-business">—</td></tr>
+        <tr><td>소득월액 (사업소득금액 ÷ 12)</td><td id="h-monthly">—</td></tr>
+        <tr><td>소득분 보험료 (소득월액 × 7.19%, 28만 원 이하는 하한 20,160원)</td><td id="h-incomeprem">—</td></tr>
+        <tr><td>재산분 보험료 (점수 × 211.5원)</td><td id="h-prop">—</td></tr>
+        <tr><td>건강보험료 소계</td><td id="h-health">—</td></tr>
+        <tr><td>장기요양보험료 (건강보험료 × 0.9448 ÷ 7.19)</td><td id="h-ltc">—</td></tr>
+        <tr class="hi"><td>월 합계 (건강보험 + 장기요양)</td><td id="h-total">—</td></tr>
+        <tr><td>연간 합계 (× 12)</td><td id="h-annual">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="h-note">—</p>
+  </section>
+
+  <!-- 4. 국민연금 -->
+  <section class="card">
+    <h2>4. 국민연금 (지역가입자, 2026년 9.5%)</h2>
+    <table aria-label="국민연금 계산">
+      <tbody>
+        <tr><td>기준소득월액 (소득월액 1,000원 미만 절사, 41만~659만 원)</td><td id="n-base">—</td></tr>
+        <tr><td>보험료율</td><td id="n-rate">9.5%</td></tr>
+        <tr class="hi"><td>월 보험료</td><td id="n-monthly">—</td></tr>
+        <tr><td>연간 보험료 (× 12)</td><td id="n-annual">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="n-note">—</p>
+  </section>
+
+  <!-- 5. 실질 실수령 -->
+  <section class="card">
+    <h2>5. 3.3% 실질 실수령 계산</h2>
+    <table aria-label="실질 실수령 계산">
+      <tbody>
+        <tr><td>연간 총수입</td><td id="f-rev">—</td></tr>
+        <tr><td>− 사업 경비 (필요경비)</td><td id="f-expense">—</td></tr>
+        <tr><td>− 3.3% 원천징수</td><td id="f-withhold">—</td></tr>
+        <tr><td>− 건강보험·장기요양 (연간)</td><td id="f-health">—</td></tr>
+        <tr><td>− 국민연금 (연간)</td><td id="f-nps">—</td></tr>
+        <tr class="hi"><td>연 실수령액 (손에 남는 돈)</td><td id="f-net">—</td></tr>
+        <tr><td>월 평균</td><td id="f-monthly">—</td></tr>
+        <tr><td>수입 대비 원천징수·보험료 부담률</td><td id="f-burden">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="f-note">—</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>매달 경비를 몰아서 적어 두면 5월이 쉬워집니다</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">건별 수입·경비·원천징수 3.3%와 실수령액이 자동으로 정리되는 엑셀 장부 템플릿입니다. 5월 종합소득세 준비를 매달 10분으로 끝내세요.</span><br>
+    <!-- 크몽 상품 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-ledger">프리랜서 간편장부 템플릿 보기 →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>2026년 건강보험료·국민연금 요율이 맞나요?</summary>
+    <p>2026년 기준 건강보험료율은 7.19%, 장기요양보험료율은 0.9448%, 지역가입자 재산보험료 부과점수당 금액은 211.5원입니다. 국민연금 보험료율은 2026년부터 9.5%로 올랐고(2025년 9%), 2033년까지 매년 0.5%포인트씩 인상됩니다. 기준소득월액 하한·상한은 2026년 7월~2027년 6월 41만 원·659만 원입니다.</p>
+  </details>
+  <details><summary>건강보험료는 왜 매출이 아니라 ‘소득금액’으로 계산하나요?</summary>
+    <p>지역가입자 건강보험료의 소득분은 사업소득 총수입이 아니라 <b>필요경비를 뺀 소득금액</b>(연간 소득 ÷ 12 = 소득월액)에 7.19%를 곱합니다. 그래서 매출이 아니라 ‘매출 − 경비’를 넣어야 실제에 가깝습니다. 재산분은 고지서의 부과점수에 211.5원을 곱합니다.</p>
+  </details>
+  <details><summary>실제 고지서와 금액이 다른데요?</summary>
+    <p>지역가입자 보험료는 <b>전년도 소득</b>이 반영됩니다(1~10월은 전전년도, 11~12월은 전년도 소득 자료). 세대 전체 구성원의 소득·재산을 합산하고, 경감(노인·장애인·한부모 등)과 주택금융부채 공제, 농어촌 경감 등에 따라 달라집니다. 이 계산기는 계획용 어림값이므로 정확한 금액은 국민건강보험공단(1577-1000)·국민연금공단(1355) 또는 고지서에서 확인하세요.</p>
+  </details>
+  <details><summary>직장가입자의 피부양자로 남을 수 있나요?</summary>
+    <p>피부양자 소득 요건은 연간 종합소득금액 2,000만 원 이하입니다(사업소득이 있으면 연 500만 원 초과 시 탈락). 사업자등록이 있는 1인사업자는 소득이 적어도 피부양자에서 탈락하는 경우가 많고, 재산 요건(과세표준 5억 4,000만 원 등)도 따로 봅니다. 공단(1577-1000)에 확인하세요.</p>
+  </details>
+  <details><summary>3.3%를 떼고 나면 끝인가요?</summary>
+    <p>아니요. 3.3%는 사업소득세 3% + 지방소득세 0.3%로 미리 떼는 돈이고, 다음 해 5월 종합소득세 신고 때 경비·인적공제·노란우산·연금저축 등을 반영해 정산합니다. 소득이 적으면 돌려받고, 많으면 더 냅니다. 위 <a href="calc_vat_income.html">부가세·종합소득세 시뮬레이터</a>에서 5월 정산액을 확인할 수 있습니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 매출·경비·점수는 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">세금·법률 판단은 국세청(126), 국민건강보험공단(1577-1000), 국민연금공단(1355) 또는 세무 전문가 확인을 권합니다. 이 사이트의 계산기는 계획용 어림값을 제공합니다.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 6종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var RULES_2026 = {
+  HEALTH_RATE: 0.0719,          // 2026 건강보험료율
+  LTC_RATE: 0.9448,             // 2026 장기요양보험료율(%)
+  PROP_POINT: 211.5,            // 2026 지역가입자 재산 부과점수당 금액(원)
+  HEALTH_MIN_INCOME_MONTHLY: 280000, // 소득월액 28만원 이하 → 소득분 하한
+  HEALTH_MIN_INCOME_PREM: 20160,     // 소득월액 하한보험료(원)
+  NPS_RATE: 0.095,              // 2026 국민연금 보험료율 9.5%
+  NPS_MIN_BASE: 410000,         // 2026.7~2027.6 기준소득월액 하한
+  NPS_MAX_BASE: 6590000,        // 기준소득월액 상한
+  WITHHOLD_RATE: 0.033,         // 사업소득세 3% + 지방소득세 0.3%
+  INCOME_TAX_RATE: 0.03,
+  LOCAL_TAX_RATE: 0.003
+};
+
+/* 지역가입자 건강보험료 (월): 소득분 = 소득월액 × 7.19% (28만원 이하 하한 20,160원)
+   재산분 = 부과점수 × 211.5원, 장기요양 = 건강보험료 × 0.9448 ÷ 7.19 */
+function calcHealth(business, points) {
+  var b = Math.max(0, Number(business) || 0);
+  var p = Math.max(0, Number(points) || 0);
+  var incomeMonthly = b / 12;
+  var floorApplied = incomeMonthly <= RULES_2026.HEALTH_MIN_INCOME_MONTHLY;
+  var incomePrem = floorApplied ? RULES_2026.HEALTH_MIN_INCOME_PREM : Math.round(incomeMonthly * RULES_2026.HEALTH_RATE);
+  var propPrem = Math.round(p * RULES_2026.PROP_POINT);
+  var health = incomePrem + propPrem;
+  var ltc = Math.round(health * RULES_2026.LTC_RATE / (RULES_2026.HEALTH_RATE * 100));
+  var total = health + ltc;
+  return {
+    incomeMonthly: incomeMonthly, floorApplied: floorApplied, incomePrem: incomePrem,
+    propPrem: propPrem, health: health, ltc: ltc, total: total, annual: total * 12,
+    points: p
+  };
+}
+
+/* 국민연금 지역가입자 (월): 기준소득월액 = 소득월액 1,000원 미만 절사 후 41만~659만원으로 제한, × 9.5% */
+function calcNps(business, npsOn) {
+  var b = Math.max(0, Number(business) || 0);
+  var raw = Math.floor((b / 12) / 1000) * 1000;
+  var base = Math.min(RULES_2026.NPS_MAX_BASE, Math.max(RULES_2026.NPS_MIN_BASE, raw));
+  var monthly = npsOn ? Math.round(base * RULES_2026.NPS_RATE) : 0;
+  return { baseMonthly: base, clamped: raw < RULES_2026.NPS_MIN_BASE ? 'min' : (raw > RULES_2026.NPS_MAX_BASE ? 'max' : 'none'),
+           monthly: monthly, annual: monthly * 12, on: !!npsOn };
+}
+
+/* 3.3% 원천징수 (인적용역 사업소득) */
+function calcWithholding(revenue, withholdOn) {
+  var rev = Math.max(0, Number(revenue) || 0);
+  if (!withholdOn) return { incomeTax: 0, localTax: 0, total: 0, after: rev, on: false };
+  var incomeTax = Math.round(rev * RULES_2026.INCOME_TAX_RATE);
+  var localTax = Math.round(rev * RULES_2026.LOCAL_TAX_RATE);
+  var total = incomeTax + localTax;
+  return { incomeTax: incomeTax, localTax: localTax, total: total, after: rev - total, on: true };
+}
+
+function calcAll(o) {
+  var revenue = Math.max(0, Number(o.revenue) || 0);
+  var expense = Math.max(0, Math.min(revenue, Number(o.expense) || 0));
+  var business = revenue - expense;
+  var health = calcHealth(business, o.points);
+  var nps = calcNps(business, o.npsOn);
+  var wh = calcWithholding(revenue, o.withholdOn);
+  var netAnnual = revenue - expense - wh.total - health.annual - nps.annual;
+  var burden = revenue > 0 ? (wh.total + health.annual + nps.annual) / revenue : 0;
+  return {
+    revenue: revenue, expense: expense, business: business,
+    health: health, nps: nps, wh: wh,
+    netAnnual: netAnnual, monthlyNet: netAnnual / 12,
+    burden: burden, burdenAmount: wh.total + health.annual + nps.annual
+  };
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+
+  function readState() {
+    return {
+      revenue: num('revenue'),
+      expense: num('expense'),
+      points: num('points'),
+      withholdOn: $('withholdOn').checked,
+      npsOn: $('npsOn').checked
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcAll(o);
+    var h = r.health, n = r.nps, w = r.wh;
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (!o.npsOn) { badge.textContent = '지역가입자 · 국민연금 납부예외'; badge.className = 'badge off'; }
+    else if (r.business <= 20000000) { badge.textContent = '지역가입자 · 피부양자 가능성 있음'; badge.className = 'badge'; }
+    else { badge.textContent = '지역가입자 기준 · 2026년'; badge.className = 'badge ok'; }
+    $('sumHealth').textContent = won(h.total);
+    $('sumHealthSub').textContent = '건강보험 ' + won(h.health) + ' + 장기요양 ' + won(h.ltc) + (h.floorApplied ? ' · 소득분 하한 적용' : '');
+    $('sumNps').textContent = o.npsOn ? won(n.monthly) : '0원';
+    $('sumNpsSub').textContent = o.npsOn
+      ? ('기준소득월액 ' + won(n.baseMonthly) + ' × 9.5%' + (n.clamped === 'min' ? ' (하한)' : n.clamped === 'max' ? ' (상한)' : ''))
+      : '납부예외로 선택 (연금 가입기간 산입 안 됨)';
+    $('sumWithhold').textContent = won(w.total);
+    $('sumWithholdSub').textContent = w.on ? ('소득세 3% ' + won(w.incomeTax) + ' + 지방소득세 0.3% ' + won(w.localTax)) : '원천징수 대상 아님으로 선택';
+    $('sumNet').textContent = won(r.netAnnual);
+    $('sumNet').className = 'v ' + (r.netAnnual < 0 ? 'warn' : 'teal');
+    $('sumNetSub').textContent = '월 평균 ' + won(r.monthlyNet) + ' · 수입 대비 부담률 ' + (r.burden * 100).toFixed(1) + '%';
+    $('sumNote').textContent = '수입 ' + won(r.revenue) + ' − 경비 ' + won(r.expense) + ' = 사업소득금액 ' + won(r.business) +
+      ' · 원천징수·건강보험·국민연금 합계 ' + won(r.burdenAmount) + ' (수입의 ' + (r.burden * 100).toFixed(1) + '%). 5월 종합소득세 정산은 별도입니다.';
+
+    /* ---------- 3.3% ---------- */
+    $('w-rev').textContent = won(r.revenue);
+    $('w-income').textContent = '-' + won(w.incomeTax);
+    $('w-local').textContent = '-' + won(w.localTax);
+    $('w-total').textContent = '-' + won(w.total);
+    $('w-after').textContent = won(w.after);
+
+    /* ---------- health ---------- */
+    $('h-business').textContent = won(r.business);
+    $('h-monthly').textContent = won(h.incomeMonthly);
+    $('h-incomeprem').textContent = won(h.incomePrem) + (h.floorApplied ? ' (하한 20,160원)' : ' (소득월액 × 7.19%)');
+    $('h-prop').textContent = won(h.propPrem) + ' (' + h.points.toLocaleString('ko-KR') + '점 × 211.5원)';
+    $('h-health').textContent = won(h.health);
+    $('h-ltc').textContent = won(h.ltc);
+    $('h-total').textContent = won(h.total);
+    $('h-annual').textContent = won(h.annual);
+    var hnote = '2026년 기준 건강보험료율 7.19%, 장기요양보험료율 0.9448%, 재산보험료 부과점수당 211.5원. 소득월액 28만 원 이하면 소득분 하한 20,160원이 적용됩니다. ';
+    hnote += r.business <= 20000000
+      ? '사업소득금액이 연 2,000만 원 이하입니다. 직장가입자 가족의 피부양자 소득 요건(연 2,000만 원) 안에 들 수 있지만, 사업자등록이 있으면 사업소득 500만 원 초과 시 탈락하고 재산 요건도 따로 봅니다. 공단(1577-1000)에 확인하세요.'
+      : '사업소득금액이 연 2,000만 원을 넘어 피부양자 소득 요건을 넘습니다(지역가입자). 실제 보험료는 전년도 소득·세대 재산·경감에 따라 달라집니다.';
+    $('h-note').textContent = hnote;
+
+    /* ---------- nps ---------- */
+    $('n-base').textContent = o.npsOn ? won(n.baseMonthly) + (n.clamped === 'min' ? ' (하한 41만 원)' : n.clamped === 'max' ? ' (상한 659만 원)' : '') : '—';
+    $('n-monthly').textContent = won(n.monthly);
+    $('n-annual').textContent = won(n.annual);
+    $('n-note').textContent = o.npsOn
+      ? '국민연금 지역가입자는 기준소득월액(소득월액 1,000원 미만 절사, 41만~659만 원)의 9.5%를 냅니다(2026년). 2025년 9%에서 올랐고 2033년까지 매년 0.5%p 인상됩니다. 국민연금 보험료는 전액 소득공제 대상입니다.'
+      : '국민연금 납부예외를 선택했습니다. 납부예외 기간은 연금 가입기간에 산입되지 않으니, 소득이 없을 때만 이용하세요.';
+
+    /* ---------- net ---------- */
+    $('f-rev').textContent = won(r.revenue);
+    $('f-expense').textContent = '-' + won(r.expense);
+    $('f-withhold').textContent = '-' + won(w.total);
+    $('f-health').textContent = '-' + won(h.annual);
+    $('f-nps').textContent = '-' + won(n.annual);
+    $('f-net').textContent = won(r.netAnnual);
+    $('f-net').className = r.netAnnual < 0 ? 'neg' : 'pos';
+    $('f-monthly').textContent = won(r.monthlyNet);
+    $('f-burden').textContent = (r.burden * 100).toFixed(1) + '% (' + won(r.burdenAmount) + ')';
+    var fnote = '총수입에서 사업 경비와 3.3% 원천징수, 건강보험·장기요양, 국민연금을 뺀 ‘손에 남는 돈’입니다. ';
+    fnote += '부가세(일반·간이과세)와 5월 종합소득세 정산(추가 납부 또는 환급), 노란우산·연금저축 납입은 반영하지 않았습니다. 연간 소득을 12로 나눈 월 평균은 수입이 고르다고 가정한 값입니다.';
+    $('f-note').textContent = fnote;
+  }
+
+  ['revenue', 'expense', 'points'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  ['withholdOn', 'npsOn'].forEach(function (id) {
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var rate = Number(btn.getAttribute('data-rate')) || 0;
+      $('expense').value = Math.round(num('revenue') * rate / 100);
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
