@@ -241,7 +241,7 @@
         <tr><td>− 근로소득공제 (구간별, 한도 2,000만 원)</td><td id="t-eid">—</td></tr>
         <tr><td>= 근로소득금액</td><td id="t-earned">—</td></tr>
         <tr><td>＋ 근로 외 종합소득금액</td><td id="t-other">—</td></tr>
-        <tr><td>= 종합소득금액</td><td id="t-total">—</td></tr>
+        <tr><td>= 종합소득금액</td><td id="t-income">—</td></tr>
         <tr><td>− 기본공제 (150만 원 × <span id="t-basic-n">1</span>명)</td><td id="t-basic">—</td></tr>
         <tr><td>− 경로우대 추가공제</td><td id="t-senior">—</td></tr>
         <tr><td>− 장애인 추가공제</td><td id="t-disabled">—</td></tr>
@@ -553,7 +553,7 @@ function calcSavings(o) {
     $('t-eid').textContent = '-' + won(r.eid);
     $('t-earned').textContent = won(r.earnedIncome);
     $('t-other').textContent = '+' + won(r.otherIncome);
-    $('t-total').textContent = won(r.totalIncome);
+    $('t-income').textContent = won(r.totalIncome);
     $('t-basic-n').textContent = r.basicCount;
     $('t-basic').textContent = '-' + won(r.basic);
     $('t-senior').textContent = r.senior > 0 ? '-' + won(r.senior) + ' (' + r.seniorCount + '명)' : '0원';
