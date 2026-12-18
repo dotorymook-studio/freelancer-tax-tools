@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무인매장 운영비·투자금 회수(ROI)·손익분기 계산기 (2026)</title>
+<meta name="description" content="무인카페·스터디카페·코인빨래방·아이스크림 매장 사장님용 무료 계산기. 초기 투자금(보증금 제외 회수 대상)·일 평균 판매건수·객단가·사입원가율·키오스크/카드 수수료·로스율·월 고정비(임차·전기·수도·통신·관리비)를 넣으면 월 실매출, 월 영업이익, 투자금 회수 기간(개월)·연간 ROI(%), 손익분기 일매출·일 판매건수를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_unmanned_roi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="무인매장 운영비·투자금 회수(ROI)·손익분기 계산기 (2026)">
+<meta property="og:description" content="초기 투자금(보증금 제외)·일 평균 판매건수·객단가·사입원가율·키오스크/카드 수수료·로스율·월 고정비로 월 실매출, 월 영업이익, 투자금 회수 기간(개월), 연간 ROI(%), 손익분기 일매출·일 판매건수를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_unmanned_roi.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"무인매장 운영비·투자금 회수(ROI)·손익분기 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_unmanned_roi.html","description":"무인카페·스터디카페·코인빨래방·아이스크림 매장의 초기 투자금(보증금 제외 회수 대상)·일 평균 판매건수·객단가·사입원가율·키오스크/카드 수수료·로스율·월 고정비를 넣어 월 실매출, 월 영업이익, 투자금 회수 기간(개월), 연간 ROI(%), 손익분기 일매출·일 판매건수를 계산하는 무료 계산기.","applicationCategory":"BusinessApplication","applicationSubCategory":"Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["초기 투자금(보증금 제외 회수 대상) 입력","일 평균 판매건수·객단가·사입원가율·로스율 계산","키오스크 카드·간편결제(QR)·카드단말·현금 수수료 프리셋","월 고정비(임차·전기·수도·통신·관리비·기타) 계산","월 실매출·월 영업이익·투자금 회수 기간·연간 ROI(%)","손익분기 일매출·일 판매건수·안전여유율","결제수단별·일 판매건수 시나리오 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"투자금 회수 기간과 연간 ROI는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 영업이익 = 월 실매출 − 결제수수료 − 사입원가 − 로스 원가 − 월 고정비입니다. 연간 ROI(%) = 월 영업이익 × 12 ÷ 회수 대상 투자금 × 100, 투자금 회수 기간(개월) = 회수 대상 투자금 ÷ 월 영업이익입니다. 월 영업이익이 0 이하이면 회수하지 못하는 상태로 표시됩니다."}},{"@type":"Question","name":"보증금은 투자금 회수에 왜 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"보증금은 계약이 끝날 때 돌려받는 돈이라 영업이익으로 회수해야 할 투자금이 아닙니다. 그래서 회수 대상 투자금은 인테리어·기기·집기·초기비품처럼 사라지는 투자금만 계산하고 보증금은 따로 보여 줍니다."}},{"@type":"Question","name":"손익분기 일매출·일 판매건수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"변동비율 = 결제수수료율 + 사입원가율 + 로스율, 공헌이익률 = 1 − 변동비율입니다. 손익분기 월매출 = 월 고정비 ÷ 공헌이익률, 손익분기 일매출 = 손익분기 월매출 ÷ 월 영업일수, 손익분기 일 판매건수 = 손익분기 일매출 ÷ 객단가입니다."}},{"@type":"Question","name":"로스율은 무엇을 포함하나요?","acceptedAnswer":{"@type":"Answer","text":"파손·도난·유통기한·기기 고장·환불로 사라진 상품 원가를 매출 대비 비율로 넣습니다. 무인매장 장부의 경고 기준처럼 로스율이 1.5%를 넘으면 점검 신호로 표시합니다."}},{"@type":"Question","name":"결제수수료율 프리셋(키오스크 카드 2.5% 등)은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"키오스크 카드 2.5%, 간편결제(QR) 2.2%, 카드단말 2.0%, 현금·계좌이체 0%는 무인매장 장부와 같은 예시값입니다. 실제 가맹·결제대행 요율은 계약에 따라 다르므로 정산서 요율을 ‘직접 입력’으로 넣으세요."}},{"@type":"Question","name":"사입원가율은 어떻게 정하나요?","acceptedAnswer":{"@type":"Answer","text":"상품별 (1건당 사입원가 ÷ 판매가)를 판매량 기준으로 평균한 비율입니다. 예를 들어 판매가 2,400원·사입원가 550원이면 원가율은 약 23%입니다. 상품 구성이 바뀌면 원가율도 달라집니다."}},{"@type":"Question","name":"스터디카페·코인빨래방·아이스크림 매장에도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 스터디카페는 시간권·정기권의 객단가와 원가율을, 코인빨래방은 세탁·건조 코스 단가와 전기·수도 고정비를, 아이스크림 매장은 컵·콘 객단가와 전기료를 넣어 같은 방식으로 계산합니다. 업종에 따라 결제수수료율·로스율·고정비만 바꾸면 됩니다."}},{"@type":"Question","name":"부가세·세금·감가상각도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"판매가와 원가는 부가세 포함 금액 기준이며, 이 계산기는 수수료·사입원가·로스·고정비만 반영한 참고용 어림값입니다. 부가세·종합소득세·감가상각은 반영하지 않았으니 신고는 세무사 또는 국세청(126)에 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 투자금·매출·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html" aria-current="page">무인매장 ROI</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>무인매장 운영비·투자금 회수(ROI)·손익분기 계산기</h1>
+  <p class="lead">무인카페·스터디카페·코인빨래방·아이스크림 매장 사장님용 계산기입니다. <b>초기 투자금(보증금 제외 회수 대상)</b>, <b>일 평균 판매건수·객단가·사입원가율</b>, <b>키오스크/카드 수수료·로스율</b>, <b>월 고정비(임차·전기·수도·통신·관리비)</b>를 넣으면 <b>월 실매출</b>, <b>월 영업이익</b>, <b>투자금 회수 기간(개월)·연간 ROI(%)</b>, <b>손익분기 일매출·일 판매건수</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">월 실매출</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익</span>
+        <span class="v teal" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">투자금 회수 기간</span>
+        <span class="v" id="sumPayback">0개월</span>
+        <small id="sumPaybackSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">연간 ROI</span>
+        <span class="v" id="sumRoi">0%</span>
+        <small id="sumRoiSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 일매출</span>
+        <span class="v" id="sumBepDay">0원</span>
+        <small id="sumBepDaySub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 일 판매건수</span>
+        <span class="v" id="sumBepQty">0건</span>
+        <small id="sumBepQtySub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 투자금 -->
+  <section class="card">
+    <h2>1. 초기 투자금</h2>
+    <div class="row">
+      <div>
+        <label for="invest">회수 대상 투자금 (인테리어·기기·집기·초기비품·기타, 보증금 제외, 원)</label>
+        <input id="invest" type="number" inputmode="numeric" value="37700000" min="0" step="100000">
+        <div class="hint">영업이익으로 회수해야 하는 투자금. 보증금은 넣지 마세요.</div>
+      </div>
+      <div>
+        <label for="deposit">보증금 (회수 대상 제외, 원)</label>
+        <input id="deposit" type="number" inputmode="numeric" value="10000000" min="0" step="100000">
+        <div class="hint">계약 종료 시 돌려받는 돈이라 회수 계산에서 뺍니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 매출·원가 -->
+  <section class="card">
+    <h2>2. 판매·원가</h2>
+    <div class="row">
+      <div>
+        <label for="dailySales">일 평균 판매건수 (건)</label>
+        <input id="dailySales" type="number" inputmode="decimal" value="90" min="0" step="1">
+      </div>
+      <div>
+        <label for="ticket">객단가 (1건 평균 판매가, 원)</label>
+        <input id="ticket" type="number" inputmode="numeric" value="2400" min="0" step="100">
+      </div>
+      <div>
+        <label for="workDays">월 영업일수 (일)</label>
+        <input id="workDays" type="number" inputmode="numeric" value="30" min="0" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="cogsRate">사입원가율 (%)</label>
+        <input id="cogsRate" type="number" inputmode="decimal" value="23" min="0" max="100" step="0.1">
+        <div class="hint">1건당 사입원가 ÷ 판매가. 상품 구성이 바뀌면 다시 계산하세요.</div>
+      </div>
+      <div>
+        <label for="payMethod">결제수단 (수수료율 프리셋)</label>
+        <select id="payMethod"></select>
+        <div class="hint" id="payMethodNote">—</div>
+      </div>
+      <div>
+        <label for="feeRate">결제수수료율 (%)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="2.5" min="0" max="100" step="0.1">
+        <div class="hint">정산서의 실제 요율을 넣으면 결제수단이 ‘직접 입력’으로 바뀝니다.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="lossRate">로스율 (%, 파손·도난·유통기한·기기고장·환불)</label>
+        <input id="lossRate" type="number" inputmode="decimal" value="0.4" min="0" max="100" step="0.1">
+        <div class="quick" aria-label="로스율 빠른 선택">
+          <button type="button" data-loss="0">0%</button>
+          <button type="button" data-loss="0.5">0.5%</button>
+          <button type="button" data-loss="1">1%</button>
+          <button type="button" data-loss="1.5">1.5%</button>
+          <button type="button" data-loss="2">2%</button>
+        </div>
+        <div class="hint">경고 기준 1.5% (무인매장 장부 설정) — 넘으면 점검 신호로 표시합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 월 고정비 -->
+  <section class="card">
+    <h2>3. 월 고정비</h2>
+    <div class="row">
+      <div>
+        <label for="rent">월 임차료 (원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="1600000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="utilities">월 전기·수도·가스 (원)</label>
+        <input id="utilities" type="number" inputmode="numeric" value="345000" min="0" step="5000">
+      </div>
+      <div>
+        <label for="telecom">월 통신·인터넷 (원)</label>
+        <input id="telecom" type="number" inputmode="numeric" value="55000" min="0" step="1000">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="mgmt">월 관리비 (원)</label>
+        <input id="mgmt" type="number" inputmode="numeric" value="150000" min="0" step="5000">
+      </div>
+      <div>
+        <label for="otherFixed">월 기타 고정비 (청소·소모품·세금·수수료·광고·수리·보험 등, 원)</label>
+        <input id="otherFixed" type="number" inputmode="numeric" value="647500" min="0" step="5000">
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 월 손익·투자 회수 계산표 -->
+  <section class="card">
+    <h2>4. 월 손익·투자 회수 계산표</h2>
+    <table aria-label="월 손익·투자 회수 계산표">
+      <tbody>
+        <tr><td>일 평균 판매건수</td><td id="t-daily">—</td></tr>
+        <tr><td>× 월 영업일수</td><td id="t-workdays">—</td></tr>
+        <tr><td>월 판매건수</td><td id="t-monthlyqty">—</td></tr>
+        <tr class="hi"><td>월 실매출 (월 판매건수 × 객단가)</td><td id="t-revenue">—</td></tr>
+        <tr><td>− 결제수수료 (<span id="t-fee-rate">—</span>)</td><td id="t-fee">—</td></tr>
+        <tr><td>− 사입원가 (<span id="t-cogs-rate">—</span>)</td><td id="t-cogs">—</td></tr>
+        <tr><td>− 로스 원가 (<span id="t-loss-rate">—</span>)</td><td id="t-loss">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="t-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="t-contribution-rate">—</td></tr>
+        <tr><td>− 월 고정비 (임차료 + 전기·수도·가스 + 통신·인터넷 + 관리비 + 기타)</td><td id="t-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익</td><td id="t-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="t-operating-rate">—</td></tr>
+        <tr><td>연간 영업이익 (월 영업이익 × 12)</td><td id="t-annual">—</td></tr>
+        <tr><td>회수 대상 투자금 (보증금 제외)</td><td id="t-invest">—</td></tr>
+        <tr><td>보증금 (회수 대상 제외)</td><td id="t-deposit">—</td></tr>
+        <tr><td>총 투자금 (회수 대상 + 보증금)</td><td id="t-total-invest">—</td></tr>
+        <tr class="hi"><td>연간 ROI (연간 영업이익 ÷ 회수 대상 투자금)</td><td id="t-roi">—</td></tr>
+        <tr class="hi"><td>투자금 회수 기간 (회수 대상 투자금 ÷ 월 영업이익)</td><td id="t-payback">—</td></tr>
+        <tr><td>회수 기간 표기</td><td id="t-payback-text">—</td></tr>
+        <tr><td>손익분기 월매출 (월 고정비 ÷ 공헌이익률)</td><td id="t-bep-month">—</td></tr>
+        <tr class="hi"><td>손익분기 일매출 (÷ 월 영업일수)</td><td id="t-bep-day">—</td></tr>
+        <tr class="hi"><td>손익분기 일 판매건수 (÷ 객단가)</td><td id="t-bep-qty">—</td></tr>
+        <tr><td>안전여유율 (1 − 손익분기 월매출 ÷ 월 실매출)</td><td id="t-safety">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 5. 결제수단별 비교 -->
+  <section class="card">
+    <h2>5. 결제수단별 비교 (같은 조건)</h2>
+    <table aria-label="결제수단별 비교">
+      <thead>
+        <tr><th>결제수단</th><th>수수료율</th><th>월 수수료</th><th>월 영업이익</th><th>투자금 회수 기간</th><th>연간 ROI</th></tr>
+      </thead>
+      <tbody id="payRows"></tbody>
+    </table>
+    <p class="note">결제수단 수수료율 프리셋은 무인매장 장부와 같은 예시값(키오스크 카드 2.5% · 간편결제(QR) 2.2% · 카드단말 2.0% · 현금·계좌이체 0%)입니다. 실제 매출 비중대로 결제수단을 섞어 쓰면 가중평균 요율을 ‘직접 입력’에 넣으세요.</p>
+  </section>
+
+  <!-- 6. 일 판매건수 시나리오 -->
+  <section class="card">
+    <h2>6. 일 판매건수 시나리오</h2>
+    <table aria-label="일 판매건수 시나리오">
+      <thead>
+        <tr><th>구분</th><th>일 판매건수</th><th>월 실매출</th><th>월 영업이익</th><th>영업이익률</th><th>회수 기간</th><th>연간 ROI</th></tr>
+      </thead>
+      <tbody id="scenarioRows"></tbody>
+    </table>
+    <p class="note">일 평균 판매건수만 −20% ~ +20%로 바꾸고 객단가·원가율·수수료율·로스율·고정비·투자금은 위 입력값 그대로 두었습니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>월별 투자회수율·잔여 회수 개월·손익분기까지 엑셀 장부 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">무인매장 운영비·투자회수(ROI) 정산 장부 — 투자내역·상품·일매출·지출·로스를 한 줄씩 적으면 월 영업이익, 누적 회수율, 잔여 회수 개월, 손익분기 일매출까지 자동으로 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-unmanned">무인매장 운영비·투자회수(ROI) 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>투자금 회수 기간과 연간 ROI는 어떻게 계산하나요?</summary>
+    <p><b>월 영업이익 = 월 실매출 − 결제수수료 − 사입원가 − 로스 원가 − 월 고정비</b>입니다. <b>연간 ROI(%) = 월 영업이익 × 12 ÷ 회수 대상 투자금 × 100</b>, <b>투자금 회수 기간(개월) = 회수 대상 투자금 ÷ 월 영업이익</b>입니다. 월 영업이익이 0 이하이면 회수하지 못하는 상태로 표시됩니다.</p>
+  </details>
+  <details><summary>보증금은 투자금 회수에 왜 빠지나요?</summary>
+    <p>보증금은 계약이 끝날 때 돌려받는 돈이라 영업이익으로 회수해야 할 투자금이 아닙니다. 그래서 <b>회수 대상 투자금</b>은 인테리어·기기·집기·초기비품처럼 사라지는 투자금만 계산하고 보증금은 따로 보여 줍니다.</p>
+  </details>
+  <details><summary>손익분기 일매출·일 판매건수는 어떻게 계산하나요?</summary>
+    <p>변동비율 = 결제수수료율 + 사입원가율 + 로스율, 공헌이익률 = 1 − 변동비율입니다. <b>손익분기 월매출 = 월 고정비 ÷ 공헌이익률</b>, <b>손익분기 일매출 = 손익분기 월매출 ÷ 월 영업일수</b>, <b>손익분기 일 판매건수 = 손익분기 일매출 ÷ 객단가</b>입니다.</p>
+  </details>
+  <details><summary>로스율은 무엇을 포함하나요?</summary>
+    <p>파손·도난·유통기한·기기 고장·환불로 사라진 상품 원가를 매출 대비 비율로 넣습니다. 무인매장 장부의 경고 기준처럼 <b>로스율이 1.5%를 넘으면</b> 점검 신호로 표시합니다.</p>
+  </details>
+  <details><summary>결제수수료율 프리셋(키오스크 카드 2.5% 등)은 실제와 같은가요?</summary>
+    <p>키오스크 카드 2.5%, 간편결제(QR) 2.2%, 카드단말 2.0%, 현금·계좌이체 0%는 무인매장 장부와 같은 <b>예시값</b>입니다. 실제 가맹·결제대행 요율은 계약에 따라 다르므로 정산서 요율을 <b>‘직접 입력’</b>으로 넣으세요.</p>
+  </details>
+  <details><summary>사입원가율은 어떻게 정하나요?</summary>
+    <p>상품별 (1건당 사입원가 ÷ 판매가)를 판매량 기준으로 평균한 비율입니다. 예를 들어 판매가 2,400원·사입원가 550원이면 원가율은 약 23%입니다. 상품 구성이 바뀌면 원가율도 달라집니다.</p>
+  </details>
+  <details><summary>스터디카페·코인빨래방·아이스크림 매장에도 쓸 수 있나요?</summary>
+    <p>네. 스터디카페는 시간권·정기권의 객단가와 원가율을, 코인빨래방은 세탁·건조 코스 단가와 전기·수도 고정비를, 아이스크림 매장은 컵·콘 객단가와 전기료를 넣어 같은 방식으로 계산합니다. 업종에 따라 결제수수료율·로스율·고정비만 바꾸면 됩니다.</p>
+  </details>
+  <details><summary>부가세·세금·감가상각도 반영되나요?</summary>
+    <p>판매가와 원가는 부가세 포함 금액 기준이며, 이 계산기는 수수료·사입원가·로스·고정비만 반영한 참고용 어림값입니다. 부가세·종합소득세·감가상각은 반영하지 않았으니 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 투자금·매출·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 무인매장 운영비·투자회수(ROI) 정산 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 실제 수수료·원가율·고정비는 매장과 계약에 따라 다를 수 있으니 정산서 수치로 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 14종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var UNMANNED_RULES = {
+  LOSS_WARN: 0.015      // 로스·도난 경고 기준 1.5% (C15 설정)
+};
+/* 결제수단별 수수료율 프리셋 (C15 설정 시트와 동일한 예시값) */
+var UNMANNED_PAYMENTS = {
+  kiosk:    { name: '키오스크 카드', rate: 0.025, note: '무인 키오스크 카드 결제 — 예시 2.5%, 실제 결제대행 요율로 수정' },
+  qr:       { name: '간편결제(QR)', rate: 0.022, note: '간편결제(QR) — 예시 2.2%, 실제 요율로 수정' },
+  terminal: { name: '카드단말',     rate: 0.02,  note: '카드단말 결제 — 예시 2.0%, 실제 가맹 수수료율로 수정' },
+  cash:     { name: '현금·계좌이체', rate: 0,    note: '현금·계좌이체 — 수수료 없음' }
+};
+
+/* 월 손익·투자 회수·손익분기 계산 (C15 무인매장 운영비·투자회수 장부와 같은 방식)
+   월 판매건수 = 일 평균 판매건수 × 월 영업일수
+   월 실매출 = 월 판매건수 × 객단가
+   결제수수료 = 월 실매출 × 수수료율, 사입원가 = 월 실매출 × 사입원가율, 로스 원가 = 월 실매출 × 로스율
+   월 공헌이익 = 월 실매출 − 결제수수료 − 사입원가 − 로스 원가
+   월 영업이익 = 월 공헌이익 − 월 고정비(임차료 + 전기·수도·가스 + 통신·인터넷 + 관리비 + 기타)
+   연간 영업이익 = 월 영업이익 × 12
+   연간 ROI = 연간 영업이익 ÷ 회수 대상 투자금 (보증금 제외)
+   투자금 회수 기간(개월) = 회수 대상 투자금 ÷ 월 영업이익
+   공헌이익률 = 월 공헌이익 ÷ 월 실매출 (= 1 − 수수료율 − 사입원가율 − 로스율)
+   손익분기 월매출 = 월 고정비 ÷ 공헌이익률
+   손익분기 일매출 = 손익분기 월매출 ÷ 월 영업일수
+   손익분기 일 판매건수 = 손익분기 일매출 ÷ 객단가
+   안전여유율 = 1 − 손익분기 월매출 ÷ 월 실매출 */
+function calcUnmannedRoi(o) {
+  var invest = Math.max(0, Number(o.invest) || 0);
+  var deposit = Math.max(0, Number(o.deposit) || 0);
+  var dailySales = Math.max(0, Number(o.dailySales) || 0);
+  var ticket = Math.max(0, Number(o.ticket) || 0);
+  var cogsRate = Math.max(0, Math.min(1, Number(o.cogsRate) || 0));
+  var feeRate = Math.max(0, Math.min(1, Number(o.feeRate) || 0));
+  var lossRate = Math.max(0, Math.min(1, Number(o.lossRate) || 0));
+  var workDays = Math.max(0, Number(o.workDays) || 0);
+  var rent = Math.max(0, Number(o.rent) || 0);
+  var utilities = Math.max(0, Number(o.utilities) || 0);
+  var telecom = Math.max(0, Number(o.telecom) || 0);
+  var mgmt = Math.max(0, Number(o.mgmt) || 0);
+  var otherFixed = Math.max(0, Number(o.otherFixed) || 0);
+
+  var monthlyQty = dailySales * workDays;
+  var revenue = Math.round(monthlyQty * ticket);
+  var fee = Math.round(revenue * feeRate);
+  var cogs = Math.round(revenue * cogsRate);
+  var loss = Math.round(revenue * lossRate);
+  var contribution = revenue - fee - cogs - loss;
+  var contributionRate = revenue > 0 ? contribution / revenue : 0;
+  var fixedCost = rent + utilities + telecom + mgmt + otherFixed;
+  var operating = contribution - fixedCost;
+  var operatingRate = revenue > 0 ? operating / revenue : 0;
+  var annual = operating * 12;
+  var roi = invest > 0 ? annual / invest : 0;
+  var paybackFeasible = invest > 0 && operating > 0;
+  var paybackMonths = paybackFeasible ? invest / operating : 0;
+  var paybackYears = paybackFeasible ? Math.floor(paybackMonths / 12) : 0;
+  var paybackRest = paybackFeasible ? paybackMonths - paybackYears * 12 : 0;
+  var bepFeasible = contributionRate > 0;
+  var bepMonthly = bepFeasible ? fixedCost / contributionRate : 0;
+  var bepDaily = workDays > 0 ? bepMonthly / workDays : 0;
+  var bepQty = ticket > 0 ? bepDaily / ticket : 0;
+  var safetyRate = revenue > 0 && bepFeasible ? 1 - bepMonthly / revenue : 0;
+  var totalInvest = invest + deposit;
+  var lossWarn = lossRate > UNMANNED_RULES.LOSS_WARN;
+
+  return {
+    invest: invest, deposit: deposit, totalInvest: totalInvest, dailySales: dailySales, ticket: ticket,
+    cogsRate: cogsRate, feeRate: feeRate, lossRate: lossRate, workDays: workDays,
+    rent: rent, utilities: utilities, telecom: telecom, mgmt: mgmt, otherFixed: otherFixed,
+    monthlyQty: monthlyQty, revenue: revenue, fee: fee, cogs: cogs, loss: loss,
+    contribution: contribution, contributionRate: contributionRate, fixedCost: fixedCost,
+    operating: operating, operatingRate: operatingRate, annual: annual, roi: roi,
+    paybackFeasible: paybackFeasible, paybackMonths: paybackMonths, paybackYears: paybackYears,
+    paybackRest: paybackRest, bepFeasible: bepFeasible, bepMonthly: bepMonthly, bepDaily: bepDaily,
+    bepQty: bepQty, safetyRate: safetyRate, lossWarn: lossWarn
+  };
+}
+
+/* 결제수단별 비교: 같은 조건에서 결제수수료율 프리셋만 바꿔 계산 */
+function calcUnmannedPayments(base) {
+  var out = [];
+  for (var key in UNMANNED_PAYMENTS) {
+    if (!UNMANNED_PAYMENTS.hasOwnProperty(key)) continue;
+    var pm = UNMANNED_PAYMENTS[key];
+    var r = calcUnmannedRoi({
+      invest: base.invest, deposit: base.deposit, dailySales: base.dailySales, ticket: base.ticket,
+      cogsRate: base.cogsRate, feeRate: pm.rate, lossRate: base.lossRate, workDays: base.workDays,
+      rent: base.rent, utilities: base.utilities, telecom: base.telecom, mgmt: base.mgmt,
+      otherFixed: base.otherFixed
+    });
+    out.push({ key: key, name: pm.name, rate: pm.rate, fee: r.fee, operating: r.operating,
+      operatingRate: r.operatingRate, paybackFeasible: r.paybackFeasible, paybackMonths: r.paybackMonths,
+      roi: r.roi });
+  }
+  return out;
+}
+
+/* 일 판매건수 시나리오: −20% · −10% · 현재 · +10% · +20% */
+function calcUnmannedScenarios(base) {
+  var factors = [0.8, 0.9, 1.0, 1.1, 1.2];
+  var out = [];
+  for (var i = 0; i < factors.length; i++) {
+    var q = base.dailySales * factors[i];
+    var r = calcUnmannedRoi({
+      invest: base.invest, deposit: base.deposit, dailySales: q, ticket: base.ticket,
+      cogsRate: base.cogsRate, feeRate: base.feeRate, lossRate: base.lossRate, workDays: base.workDays,
+      rent: base.rent, utilities: base.utilities, telecom: base.telecom, mgmt: base.mgmt,
+      otherFixed: base.otherFixed
+    });
+    out.push({ factor: factors[i], dailySales: q, revenue: r.revenue, operating: r.operating,
+      operatingRate: r.operatingRate, paybackFeasible: r.paybackFeasible, paybackMonths: r.paybackMonths,
+      roi: r.roi });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var minus = function (n) { return n > 0 ? '-' + won(n) : '0원'; };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var round1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+  var months = function (m) { return m.toFixed(1) + '개월'; };
+  var PAY_KEYS = [];
+  for (var k in UNMANNED_PAYMENTS) { if (UNMANNED_PAYMENTS.hasOwnProperty(k)) PAY_KEYS.push(k); }
+
+  function fillPayments() {
+    var sel = $('payMethod');
+    PAY_KEYS.forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key; o.textContent = UNMANNED_PAYMENTS[key].name + ' (' + (UNMANNED_PAYMENTS[key].rate * 100).toFixed(1) + '%)';
+      sel.appendChild(o);
+    });
+    var c = document.createElement('option');
+    c.value = 'custom'; c.textContent = '직접 입력 (내 정산서 요율)';
+    sel.appendChild(c);
+  }
+
+  function applyPayment(key) {
+    var pm = UNMANNED_PAYMENTS[key];
+    if (!pm) return;
+    $('feeRate').value = (pm.rate * 100).toFixed(1).replace(/\.0$/, '');
+    $('payMethodNote').textContent = pm.name + ' — ' + pm.note;
+  }
+
+  function matchPayment(rate) {
+    for (var i = 0; i < PAY_KEYS.length; i++) {
+      if (Math.abs(UNMANNED_PAYMENTS[PAY_KEYS[i]].rate - rate) < 1e-9) return PAY_KEYS[i];
+    }
+    return 'custom';
+  }
+
+  function readState() {
+    return {
+      invest: num('invest'), deposit: num('deposit'), dailySales: num('dailySales'), ticket: num('ticket'),
+      cogsRate: num('cogsRate') / 100, feeRate: num('feeRate') / 100, lossRate: num('lossRate') / 100,
+      workDays: num('workDays'), rent: num('rent'), utilities: num('utilities'), telecom: num('telecom'),
+      mgmt: num('mgmt'), otherFixed: num('otherFixed')
+    };
+  }
+
+  function renderPayments(o, selKey) {
+    var list = calcUnmannedPayments(o);
+    var html = '';
+    list.forEach(function (p) {
+      html += '<tr data-key="' + p.key + '"' + (p.key === selKey ? ' class="hi"' : '') + '>' +
+        '<td>' + p.name + '</td>' +
+        '<td>' + (p.rate * 100).toFixed(1) + '%</td>' +
+        '<td>' + won(p.fee) + '</td>' +
+        '<td' + (p.operating < 0 ? ' class="neg"' : '') + '>' + won(p.operating) + '</td>' +
+        '<td>' + (p.paybackFeasible ? months(p.paybackMonths) : '회수 불가') + '</td>' +
+        '<td>' + pct(p.roi) + '</td>' +
+        '</tr>';
+    });
+    $('payRows').innerHTML = html;
+  }
+
+  function renderScenarios(o) {
+    var list = calcUnmannedScenarios(o);
+    var labels = { 0.8: '-20%', 0.9: '-10%', 1: '현재', 1.1: '+10%', 1.2: '+20%' };
+    var html = '';
+    list.forEach(function (s) {
+      var isCur = Math.abs(s.factor - 1) < 1e-9;
+      html += '<tr' + (isCur ? ' class="hi"' : '') + '>' +
+        '<td>' + labels[s.factor] + '</td>' +
+        '<td>' + round1(s.dailySales) + '건</td>' +
+        '<td>' + won(s.revenue) + '</td>' +
+        '<td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + won(s.operating) + '</td>' +
+        '<td>' + pct(s.operatingRate) + '</td>' +
+        '<td>' + (s.paybackFeasible ? months(s.paybackMonths) : '회수 불가') + '</td>' +
+        '<td>' + pct(s.roi) + '</td>' +
+        '</tr>';
+    });
+    $('scenarioRows').innerHTML = html;
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcUnmannedRoi(o);
+    var selKey = matchPayment(o.feeRate);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.revenue <= 0) { badge.textContent = '금액을 입력하세요'; badge.className = 'badge'; }
+    else if (r.operating < 0) { badge.textContent = '적자 — 고정비·객단가 점검'; badge.className = 'badge off'; }
+    else if (r.lossWarn) { badge.textContent = '흑자 · 로스율 경고 (' + pct(r.lossRate) + ')'; badge.className = 'badge off'; }
+    else if (r.paybackFeasible) { badge.textContent = '흑자 · 회수 ' + months(r.paybackMonths); badge.className = 'badge ok'; }
+    else { badge.textContent = '흑자 · 투자금 미입력'; badge.className = 'badge'; }
+
+    $('sumRevenue').textContent = won(r.revenue);
+    $('sumRevenueSub').textContent = '일 ' + round1(r.dailySales) + '건 × ' + round1(r.workDays) + '일 = 월 ' + round1(r.monthlyQty) + '건 · 객단가 ' + won(r.ticket);
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : 'teal');
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 공헌이익 ' + won(r.contribution);
+    $('sumPayback').textContent = r.paybackFeasible ? months(r.paybackMonths) : (r.invest > 0 ? '회수 불가' : '—');
+    $('sumPaybackSub').textContent = r.paybackFeasible
+      ? ('회수 대상 ' + won(r.invest) + ' ÷ 월 영업이익 ' + won(r.operating) + (r.paybackMonths >= 12 ? ' (' + r.paybackYears + '년 ' + r.paybackRest.toFixed(1) + '개월)' : ''))
+      : (r.operating <= 0 ? '월 영업이익이 0 이하 — 고정비·객단가를 점검하세요' : '회수 대상 투자금을 입력하세요');
+    $('sumRoi').textContent = r.invest > 0 ? pct(r.roi) : '—';
+    $('sumRoiSub').textContent = r.invest > 0 ? ('연간 영업이익 ' + won(r.annual) + ' ÷ 회수 대상 투자금 ' + won(r.invest)) : '회수 대상 투자금을 입력하세요';
+    $('sumBepDay').textContent = won(r.bepDaily);
+    $('sumBepDaySub').textContent = r.bepFeasible ? ('손익분기 월매출 ' + won(r.bepMonthly) + ' · 안전여유율 ' + pct(r.safetyRate)) : '공헌이익률이 0 이하 — 손익분기 불가';
+    $('sumBepQty').textContent = r.bepFeasible ? (round1(r.bepQty) + '건') : '—';
+    $('sumBepQtySub').textContent = r.bepFeasible ? ('객단가 ' + won(r.ticket) + ' 기준 · 월 ' + round1(r.bepQty * r.workDays) + '건') : '공헌이익률이 0 이하';
+
+    var note = '월 실매출 ' + won(r.revenue) + ' · 월 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + ') · 연간 ROI ' + (r.invest > 0 ? pct(r.roi) : '—') +
+      ' · 회수 기간 ' + (r.paybackFeasible ? months(r.paybackMonths) : '회수 불가') + '. ';
+    if (r.operating < 0) note += '이 조건에서는 월 영업이익이 마이너스입니다 — 고정비·객단가·원가율을 점검하세요. ';
+    if (r.lossWarn) note += '로스율이 경고 기준(' + (UNMANNED_RULES.LOSS_WARN * 100).toFixed(1) + '%)을 넘었습니다. ';
+    note += '판매가·원가는 부가세 포함 기준, 부가세·소득세·감가상각은 제외했습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 계산표 ---------- */
+    $('t-daily').textContent = round1(r.dailySales) + '건';
+    $('t-workdays').textContent = round1(r.workDays) + '일';
+    $('t-monthlyqty').textContent = round1(r.monthlyQty) + '건';
+    $('t-revenue').textContent = won(r.revenue);
+    $('t-fee-rate').textContent = pct(r.feeRate);
+    $('t-fee').textContent = minus(r.fee);
+    $('t-cogs-rate').textContent = pct(r.cogsRate);
+    $('t-cogs').textContent = minus(r.cogs);
+    $('t-loss-rate').textContent = pct(r.lossRate);
+    $('t-loss').textContent = minus(r.loss);
+    $('t-contribution').textContent = won(r.contribution);
+    $('t-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('t-contribution-rate').textContent = pct(r.contributionRate);
+    $('t-fixed').textContent = minus(r.fixedCost);
+    $('t-operating').textContent = won(r.operating);
+    $('t-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('t-operating-rate').textContent = pct(r.operatingRate);
+    $('t-annual').textContent = won(r.annual);
+    $('t-invest').textContent = won(r.invest);
+    $('t-deposit').textContent = won(r.deposit);
+    $('t-total-invest').textContent = won(r.totalInvest);
+    $('t-roi').textContent = r.invest > 0 ? pct(r.roi) : '—';
+    $('t-payback').textContent = r.paybackFeasible ? months(r.paybackMonths) : '회수 불가';
+    $('t-payback-text').textContent = r.paybackFeasible
+      ? (r.paybackMonths >= 12 ? (r.paybackYears + '년 ' + r.paybackRest.toFixed(1) + '개월') : (r.paybackMonths.toFixed(1) + '개월'))
+      : '—';
+    $('t-bep-month').textContent = r.bepFeasible ? won(r.bepMonthly) : '—';
+    $('t-bep-day').textContent = r.bepFeasible ? won(r.bepDaily) : '—';
+    $('t-bep-qty').textContent = r.bepFeasible ? (round1(r.bepQty) + '건') : '—';
+    $('t-safety').textContent = r.bepFeasible ? pct(r.safetyRate) : '—';
+
+    var tnote = '월 실매출 = 일 ' + round1(r.dailySales) + '건 × ' + round1(r.workDays) + '일 × 객단가 ' + won(r.ticket) + ' = ' + won(r.revenue) + '. ';
+    tnote += '월 공헌이익 = 실매출 ' + won(r.revenue) + ' − 결제수수료 ' + won(r.fee) + ' − 사입원가 ' + won(r.cogs) + ' − 로스 원가 ' + won(r.loss) + ' = ' + won(r.contribution) + ' (공헌이익률 ' + pct(r.contributionRate) + '). ';
+    tnote += '월 영업이익 = 공헌이익 ' + won(r.contribution) + ' − 월 고정비 ' + won(r.fixedCost) + ' = ' + won(r.operating) + '. ';
+    if (r.paybackFeasible) {
+      tnote += '연간 ROI = 연간 영업이익 ' + won(r.annual) + ' ÷ 회수 대상 투자금 ' + won(r.invest) + ' = ' + pct(r.roi) + ', 회수 기간 = ' + won(r.invest) + ' ÷ 월 영업이익 ' + won(r.operating) + ' = ' + months(r.paybackMonths) + '. ';
+    } else if (r.invest > 0) {
+      tnote += '월 영업이익이 0 이하라 투자금을 회수하지 못합니다. ';
+    }
+    tnote += r.bepFeasible
+      ? ('손익분기 월매출 = 월 고정비 ' + won(r.fixedCost) + ' ÷ 공헌이익률 ' + pct(r.contributionRate) + ' = ' + won(r.bepMonthly) + ' → 일매출 ' + won(r.bepDaily) + ' · 일 ' + round1(r.bepQty) + '건. ')
+      : '공헌이익률이 0 이하라 손익분기를 계산할 수 없습니다. ';
+    tnote += '결제수수료율 ' + pct(r.feeRate) + ' · 사입원가율 ' + pct(r.cogsRate) + ' · 로스율 ' + pct(r.lossRate) + ' 기준입니다.';
+    $('t-note').textContent = tnote;
+
+    renderPayments(o, selKey);
+    renderScenarios(o);
+  }
+
+  fillPayments();
+  $('payMethod').value = 'kiosk';
+  applyPayment('kiosk');
+
+  $('payMethod').addEventListener('change', function () {
+    if ($('payMethod').value !== 'custom') applyPayment($('payMethod').value);
+    render();
+  });
+
+  var syncFee = function () {
+    var rate = num('feeRate') / 100;
+    var key = matchPayment(rate);
+    $('payMethod').value = key;
+    var pm = UNMANNED_PAYMENTS[key];
+    $('payMethodNote').textContent = pm ? (pm.name + ' — ' + pm.note) : '직접 입력 요율 — 내 정산서에 찍힌 결제수수료율을 넣으세요.';
+    render();
+  };
+  $('feeRate').addEventListener('input', syncFee);
+  $('feeRate').addEventListener('change', syncFee);
+
+  ['invest', 'deposit', 'dailySales', 'ticket', 'cogsRate', 'lossRate', 'workDays', 'rent', 'utilities', 'telecom', 'mgmt', 'otherFixed'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('lossRate').value = btn.getAttribute('data-loss');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
