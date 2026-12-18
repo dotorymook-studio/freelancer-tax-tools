@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)</title>
+<meta name="description" content="배달의민족·쿠팡이츠·요기요 수수료와 부가세, 가게부담 배달비, 식자재 원가율·포장비를 넣어 주문 한 건의 실수령액과 순수익률을 계산하는 방법. 채널별 실효 수수료율과 손익분기점까지 예시로 정리했습니다.">
+<meta name="keywords" content="배달앱 수수료 계산, 배달매장 순수익 계산, 배민배달 수수료 6.8%, 쿠팡이츠 수수료, 식자재 원가율, 배달 손익분기점">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-margin-fee-foodcost.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)">
+<meta property="og:description" content="배달의민족·쿠팡이츠·요기요 수수료와 부가세, 가게부담 배달비, 식자재 원가율·포장비를 넣어 주문 한 건의 실수령액과 순수익률을 계산하는 방법. 채널별 실효 수수료율과 손익분기점까지 예시로 정리했습니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-margin-fee-foodcost.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)">
+<meta name="twitter:description" content="배달의민족·쿠팡이츠·요기요 수수료와 부가세, 가게부담 배달비, 식자재 원가율·포장비를 넣어 주문 한 건의 실수령액과 순수익률을 계산하는 방법. 채널별 실효 수수료율과 손익분기점까지 예시로 정리했습니다.">
+<meta name="twitter:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<style>*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#1f2933;line-height:1.75;background:#F5F8FA;-webkit-text-size-adjust:100%}
+a{color:#1b5e91;word-break:break-all}
+.gh{background:#1F3A5F;color:#fff}
+.ghw{max-width:800px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbrand{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.gbrand span{font-weight:400;font-size:12.5px;opacity:.75;margin-left:4px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap}
+.gnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);word-break:keep-all}
+.gnav a:hover{background:rgba(255,255,255,.22)}
+.gnav a[aria-current="page"]{background:#fff;color:#1F3A5F;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:22px 16px 48px}
+article{background:#fff;border:1px solid #D8E0E8;border-radius:14px;padding:28px 28px 34px}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 24px;letter-spacing:-.02em;color:#1A2430}
+h2{font-size:1.25rem;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;color:#1A2430}
+h3{font-size:1.05rem;margin:26px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0}
+.checklist{list-style:none;padding-left:2px}
+.checklist .box{display:inline-block;width:1.1em;color:#3b82f6}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid #d7dce1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;font-weight:700}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+blockquote{margin:22px 0;padding:12px 16px;background:#f7f9fb;border-left:4px solid #2F8F8B;color:#374151}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.9rem;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px solid #e5e7eb;margin:28px 0}
+.related{margin-top:42px;padding:18px 20px;background:#F5F8FA;border:1px solid #D8E0E8;border-radius:12px}
+.related h2{margin:0 0 10px;padding:0;border:0;font-size:1.05rem}
+.related ul{margin:6px 0 12px;padding-left:18px}
+.related li{margin:4px 0}
+.related a{font-weight:600}
+.related .all{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:700;color:#2F8F8B;text-decoration:none}
+.gf{max-width:800px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#5A6B7B}
+.gf a{color:#1b5e91}
+.gf p{margin:4px 0}
+@media (max-width:600px){
+  body{line-height:1.7}
+  main{padding:14px 10px 36px}
+  article{padding:20px 14px 28px;border-radius:10px}
+  h1{font-size:1.42rem}
+  h2{font-size:1.15rem}
+  h3{font-size:1.02rem}
+  th,td{white-space:normal}
+  .ghw{padding:10px 12px}
+  .gnav a{font-size:12.5px;padding:5px 8px}
+  .related{padding:14px}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)", "description": "배달의민족·쿠팡이츠·요기요 수수료와 부가세, 가게부담 배달비, 식자재 원가율·포장비를 넣어 주문 한 건의 실수령액과 순수익률을 계산하는 방법. 채널별 실효 수수료율과 손익분기점까지 예시로 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "keywords": "배달앱 수수료 계산, 배달매장 순수익 계산, 배민배달 수수료 6.8%, 쿠팡이츠 수수료, 식자재 원가율, 배달 손익분기점", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-margin-fee-foodcost.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-margin-fee-foodcost.html"}, "author": {"@type": "Organization", "name": "프리랜서 계산소"}, "publisher": {"@type": "Organization", "name": "프리랜서 계산소"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/", "name": "실무 가이드 6편"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "중개이용료에 부가세가 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 중개이용료와 가게부담 배달비는 부가세 별도라서 ×1.1을 반영합니다. 결제수수료도 3% → 3.3%처럼 부가세 포함 실부담률로 계산합니다."}}, {"@type": "Question", "name": "사장님 부담 할인은 어디에 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "할인을 빼고 계산한 실매출에서 중개이용료·결제수수료를 계산합니다. 쿠팡이츠는 할인 전 판매가 기준이라는 안내도 있어 정산서와 차이가 날 수 있으니 실제 수수료를 기준으로 확인하세요."}}, {"@type": "Question", "name": "배민가게배달·픽업은 왜 배달비가 0원인가요?", "acceptedAnswer": {"@type": "Answer", "text": "플랫폼이 배달하지 않고 가게가 직접 배달하거나 포장하는 주문이기 때문입니다. 가게배달의 배달대행비는 '별도 배달비'에 넣으면 순수익에 반영됩니다."}}, {"@type": "Question", "name": "순수익률은 무엇 대비인가요?", "acceptedAnswer": {"@type": "Answer", "text": "주문 순수익 ÷ 실매출(할인 후)입니다. 임차료·인건비·광고비·공과금 같은 고정비는 빠져 있으니, 고정비까지 반영한 월 영업이익·손익분기점은 장부에서 확인하세요."}}, {"@type": "Question", "name": "쿠팡이츠 상생요금제 환급은 어떻게 반영하나요?", "acceptedAnswer": {"@type": "Answer", "text": "환급 전 정산서 기준이면 7.8% 채널을, 환급 후 최종 요율을 알고 있으면 그 요율을 중개이용료율에 직접 입력해 계산하세요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "프리랜서 계산소", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}, {"@type": "ListItem", "position": 2, "name": "실무 가이드", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/"}, {"@type": "ListItem", "position": 3, "name": "배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-margin-fee-foodcost.html"}]}</script>
+</head>
+<body>
+<header class="gh">
+  <div class="ghw">
+    <a class="gbrand" href="./">프리랜서 계산소<span>실무 가이드</span></a>
+    <nav class="gnav" aria-label="가이드 내비게이션">
+      <a href="./">가이드 허브</a>
+      <a href="../">계산기 허브</a>
+      <a href="../calc_delivery_margin.html">배달 순수익 계산기 →</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+<h1>배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)</h1>
+<p>&quot;15,000원 메뉴 주문이 들어왔는데 통장에는 왜 이렇게 적게 들어오지?&quot; 배달앱 정산서를 보면 중개이용료, 결제수수료, 가게부담 배달비가 줄줄이 빠져 있습니다. 여기에 식자재 원가와 포장비까지 빼면 주문 한 건에 실제로 남는 돈은 생각보다 적어요. 이 글에서는 <strong>주문 한 건 기준 순수익</strong>을 계산하는 공식과 2026년 공개 요금 예시, 채널별 비교 방법, 손익분기점까지 정리합니다.</p>
+<h2>주문 한 건 순수익 공식</h2>
+<pre><code>실매출 = 판매가 − 사장님 부담 할인
+중개이용료 = 실매출 × 중개이용료율 × 1.1   (부가세 별도)
+결제수수료 = 실매출 × 결제수수료율          (부가세 포함 실부담률, 3% → 3.3%)
+앱수수료 합계 = 중개이용료 + 결제수수료
+플랫폼 배달비 = 가게부담 배달비 × 1.1        (부가세 별도)
+입금예정액 = 실매출 − 앱수수료 합계 − 플랫폼 배달비
+주문 순수익 = 입금예정액 − 별도 배달비 − 식자재 원가 − 포장비</code></pre>
+<p>여기서 많이 놓치는 부분이 <strong>부가세 ×1.1</strong>입니다. 중개이용료와 가게부담 배달비는 부가세 별도로 고지되기 때문에 실제 빠져나가는 돈은 10% 더 큽니다. 결제수수료도 3%가 아니라 부가세를 포함한 3.3%로 계산해야 실제 정산서와 비슷해집니다.</p>
+<h2>2026년 공개 요금 예시 (채널별)</h2>
+<div class="table-wrap"><table><thead><tr><th>채널</th><th>중개이용료율</th><th>결제수수료율</th><th>가게부담 배달비(건당)</th></tr></thead><tbody><tr><td>배민배달 7.8% (상위 35%·신규)</td><td>7.8%</td><td>3.3%</td><td>3,200원</td></tr><tr><td>배민배달 6.8% (35~80%)</td><td>6.8%</td><td>3.3%</td><td>2,900원</td></tr><tr><td>배민배달 2.0% (하위 20%)</td><td>2.0%</td><td>3.3%</td><td>2,900원</td></tr><tr><td>배민가게배달</td><td>6.8%</td><td>3.3%</td><td>0원 (배달대행비 별도)</td></tr><tr><td>배민픽업</td><td>6.8%</td><td>3.3%</td><td>0원 (포장비 0원 권장)</td></tr><tr><td>쿠팡이츠 7.8% (1구간)</td><td>7.8%</td><td>3.3%</td><td>3,200원</td></tr><tr><td>쿠팡이츠 6.8% (2·3구간)</td><td>6.8%</td><td>3.3%</td><td>2,900원</td></tr><tr><td>요기배달 (최저 4.7%)</td><td>9.7%</td><td>3.3%</td><td>2,900원</td></tr><tr><td>땡겨요</td><td>2.0%</td><td>3.3%</td><td>2,400원</td></tr><tr><td>매장(홀) 카드</td><td>0%</td><td>2.0%</td><td>0원 (포장비 0원)</td></tr><tr><td>전화·자체포장</td><td>0%</td><td>0%</td><td>0원 (포장비 0원)</td></tr></tbody></table></div>
+<ul><li>배민배달·쿠팡이츠의 2.0~7.8% 구간 요금은 매출 구간별 <strong>상생요금제(3년 한시)</strong> 예시입니다.</li><li>쿠팡이츠는 먼저 7.8%로 정산하고 월 마감 후 구간에 따라 차액을 환급합니다. 환급 전 기준으로 계산하려면 7.8%를, 최종 요율을 알면 직접 입력하세요.</li><li>요기요는 기본 9.7%이고 매출 성과에 따라 최저 4.7%까지 적용됩니다.</li><li>가게부담 배달비는 지역·구간별로 1,900~3,400원 수준입니다.</li><li>실제 요율은 계약·구간·지역·프로모션에 따라 다르니 <strong>내 정산서에 찍힌 숫자로 바꿔 계산</strong>하는 게 우선입니다.</li></ul>
+<h2>예시로 계산해 보기 — 15,000원 주문</h2>
+<p>판매가 15,000원, 배민배달 6.8%, 식자재 원가 4,500원(원가율 30%), 포장비 500원인 주문을 계산해 보겠습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody><tr><td>주문금액 (판매가)</td><td>15,000원</td></tr><tr><td>− 사장님 부담 할인</td><td>0원</td></tr><tr><td><strong>실매출</strong></td><td><strong>15,000원</strong></td></tr><tr><td>− 중개이용료 (15,000 × 6.8% × 1.1)</td><td>1,122원</td></tr><tr><td>− 결제수수료 (15,000 × 3.3%)</td><td>495원</td></tr><tr><td>− 플랫폼 배달비 (2,900 × 1.1)</td><td>3,190원</td></tr><tr><td><strong>＝ 입금예정액</strong></td><td><strong>10,193원</strong></td></tr><tr><td>− 별도 배달비</td><td>0원</td></tr><tr><td>− 식자재 원가</td><td>4,500원</td></tr><tr><td>− 포장비</td><td>500원</td></tr><tr><td><strong>＝ 주문 순수익</strong></td><td><strong>5,193원 (34.6%)</strong></td></tr><tr><td>실효 수수료율 ((앱수수료 + 배달비) ÷ 실매출)</td><td>32.0%</td></tr></tbody></table></div>
+<p>같은 주문을 다른 채널로 받으면 순수익이 이렇게 달라집니다.</p>
+<div class="table-wrap"><table><thead><tr><th>채널</th><th>주문당 순수익</th></tr></thead><tbody><tr><td>배민배달 6.8%</td><td>5,193원</td></tr><tr><td>땡겨요 2%</td><td>6,535원</td></tr><tr><td>매장(홀) 카드 2%</td><td>10,200원</td></tr><tr><td>전화·자체포장</td><td>10,500원</td></tr></tbody></table></div>
+<p>가게배달·픽업은 플랫폼 배달비가 없어 보이지만, 직접 배달할 때 드는 배달대행비(별도 배달비)는 따로 넣어야 실제 금액에 가까워집니다. 픽업·매장·전화 주문은 포장비를 0원으로 계산하세요.</p>
+<h2>월 단위로 보면 — 3개월 예시</h2>
+<p>주문 한 건만 보면 &quot;그럴듯한데?&quot; 싶지만, 임차료·인건비·광고비 같은 고정비를 넣으면 달라집니다. 2026년 10~12월 주문 450건(월 150건) 예시입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody><tr><td>주문금액 (450건)</td><td>9,182,000원</td></tr><tr><td>사장님 부담 할인</td><td>203,000원</td></tr><tr><td>실매출 (월평균 2,993,000원 · 객단가 19,953원)</td><td>8,979,000원</td></tr><tr><td>앱수수료</td><td>927,404원</td></tr><tr><td>플랫폼 배달비</td><td>1,113,310원</td></tr><tr><td>입금예정액</td><td>6,938,286원</td></tr><tr><td>식자재원가 (레시피, 실매출의 30.7%)</td><td>2,756,900원</td></tr><tr><td>포장비</td><td>366,700원</td></tr><tr><td>별도 배달비 (배달대행)</td><td>94,500원</td></tr><tr><td>주문 순수익 (순수익률 41.4%)</td><td>3,720,186원</td></tr><tr><td>실제 지출 (식자재 구입·임차료·인건비·광고비 등)</td><td>5,984,000원</td></tr><tr><td><strong>영업이익 (현금 기준, 실매출의 10.6%)</strong></td><td><strong>954,286원</strong></td></tr></tbody></table></div>
+<ul><li>주문 순수익은 레시피 원가 기준이고, 영업이익(현금 기준)은 실제 지출을 차감한 값입니다. 재료를 언제 샀느냐에 따라 두 숫자 차이가 나니 둘 다 봐야 합니다.</li><li>채널별 실효 수수료율(앱수수료+배달비 ÷ 실매출)은 배민배달 26.6%, 쿠팡이츠 26.2%, 요기배달 31.0%, 배민픽업·배민가게배달 10.8%, 매장(홀) 2.0%였습니다. 같은 메뉴라도 어느 앱에서 주문받느냐에 따라 20% 넘게 차이 납니다.</li><li><strong>손익분기점(BEP)</strong>: 월 고정비·운영비 973,000원 ÷ 주문 순수익률 41.4% → 월매출 2,348,422원, 월 118건. 현재 매출 2,993,000원 기준 안전여유율은 21.5%입니다.</li><li>개선 시뮬레이션: 중개이용료율 1%p 인하(+32,923원), 식자재 원가 10% 절감(+91,897원), 포장비 100원 절감(+15,000원), 광고선전비 20% 절감(+22,667원)을 모두 반영하면 월 영업이익이 480,582원(16.1%)까지 올라갑니다.</li></ul>
+<h3>놓치기 쉬운 주의사항</h3>
+<ul><li><strong>사장님 부담 할인</strong>: 배민·요기요는 할인을 뺀 금액이 수수료 기준이지만, 쿠팡이츠 중개이용료는 할인 전 판매가 기준이라는 안내도 있습니다. 실제 정산서와 1~2% 차이가 날 수 있어요.</li><li><strong>배달대행비</strong>: 배민가게배달처럼 직접 배달하는 주문은 &#x27;별도 배달비&#x27;에 배달대행비를 꼭 적어야 실제 입금액을 맞춥니다.</li><li><strong>포장비</strong>: 매장(홀)·픽업·전화 주문은 포장비 0원으로 처리합니다.</li></ul>
+<h3>신고·관리 체크리스트</h3>
+<ul class="checklist"><li><span class="box">☐</span> 채널별 수수료율을 이번 달 정산서 기준으로 확인했다</li><li><span class="box">☐</span> 중개이용료·가게부담 배달비에 부가세 ×1.1을 반영했다</li><li><span class="box">☐</span> 결제수수료를 부가세 포함 3.3%로 계산했다</li><li><span class="box">☐</span> 메뉴별 1인분 식자재 원가와 원가율을 적어 두었다</li><li><span class="box">☐</span> 사장님 부담 할인과 포장비를 주문마다 기록했다</li><li><span class="box">☐</span> 배달대행을 쓰는 주문은 별도 배달비를 적었다</li><li><span class="box">☐</span> 월 고정비·운영비를 넣어 손익분기점을 계산했다</li><li><span class="box">☐</span> 채널별 실효 수수료율을 비교해 어떤 앱이 남는지 확인했다</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 중개이용료에 부가세가 붙나요?</strong> 네. 중개이용료와 가게부담 배달비는 부가세 별도라서 ×1.1을 반영합니다. 결제수수료도 3% → 3.3%처럼 부가세 포함 실부담률로 계산합니다.</p>
+<p><strong>Q. 사장님 부담 할인은 어디에 넣나요?</strong> 할인을 빼고 계산한 실매출에서 중개이용료·결제수수료를 계산합니다. 쿠팡이츠는 할인 전 판매가 기준이라는 안내도 있어 정산서와 차이가 날 수 있으니 실제 수수료를 기준으로 확인하세요.</p>
+<p><strong>Q. 배민가게배달·픽업은 왜 배달비가 0원인가요?</strong> 플랫폼이 배달하지 않고 가게가 직접 배달하거나 포장하는 주문이기 때문입니다. 가게배달의 배달대행비는 &#x27;별도 배달비&#x27;에 넣으면 순수익에 반영됩니다.</p>
+<p><strong>Q. 순수익률은 무엇 대비인가요?</strong> 주문 순수익 ÷ 실매출(할인 후)입니다. 임차료·인건비·광고비·공과금 같은 고정비는 빠져 있으니, 고정비까지 반영한 월 영업이익·손익분기점은 장부에서 확인하세요.</p>
+<p><strong>Q. 쿠팡이츠 상생요금제 환급은 어떻게 반영하나요?</strong> 환급 전 정산서 기준이면 7.8% 채널을, 환급 후 최종 요율을 알고 있으면 그 요율을 중개이용료율에 직접 입력해 계산하세요.</p>
+<h2>무료 계산기로 주문당 순수익·채널 비교해 보기</h2>
+<ul><li><strong>배달앱 수수료·식자재 원가 순수익 계산기 (무료, 설치 없음)</strong> → <a href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_delivery_margin.html" target="_blank" rel="noopener">https://dotorymook-studio.github.io/freelancer-tax-tools/calc_delivery_margin.html</a></li><li>판매가·할인·채널·원가율·포장비를 넣으면 주문당 순수익, 순수익률, 입금예정액, 실효 수수료율과 11개 채널 비교표를 바로 보여 줍니다.</li><li><strong>크몽 엑셀 템플릿 — 배달매장 순수익·원가 정산 장부 (12,000원)</strong>: 매출장부 500행·지출장부 200행, 채널별 수수료율 표(11개), 채널정산·메뉴정산·월별현황·손익분기점(BEP)·개선 시뮬레이션까지 9시트. 크몽에서 &#x27;배달매장 수수료 식자재 원가 순수익 정산 장부&#x27;로 검색하세요. (상품 번호 #948297 · 심사 중)</li></ul>
+<blockquote><p>이 글의 수수료율·배달비는 2026년 공개 요금을 참고한 예시값입니다. 실제 정산액은 각 플랫폼 정산서를 확인하세요. 세무·회계 판단은 세무사 또는 국세청(126)에 확인하시길 권합니다.</p></blockquote>
+<section class="related" aria-label="다른 실무 가이드">
+<h2>다른 실무 가이드</h2>
+<ul>
+<li><a href="./hair-salon-designer-incentive-cost.html">미용실 디자이너 인센티브 정산·재료비 원가 관리법 (계산 예시)</a></li>
+<li><a href="./vat-expected-tax-checklist.html">개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트</a></li>
+</ul>
+<a class="all" href="./">실무 가이드 6편 전체 보기 →</a>
+</section>
+</article>
+</main>
+<footer class="gf">
+  <p>© 2026 프리랜서 계산소 · <a href="../">무료 계산기 16종</a> · <a href="./">실무 가이드 6편</a></p>
+  <p>이 글의 세율·요금은 2026년 기준 참고값이며 계획용 어림값입니다. 실제 세액·정산액은 국세청(126) 또는 세무사·각 플랫폼 정산서로 확인하세요.</p>
+</footer>
+</body>
+</html>
