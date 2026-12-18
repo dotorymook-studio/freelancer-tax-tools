@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트스토어·쿠팡 셀러 광고비 ROAS·반품·순수익 마진 계산기 (2026)</title>
+<meta name="description" content="스마트스토어·쿠팡·자사몰 온라인 셀러용 무료 계산기. 판매가·수량·채널 수수료(스마트스토어 5%·쿠팡 12%·자사몰 2.5% 프리셋)·사입원가·배송·포장비·반품률·광고비를 넣으면 실매출, 광고 ROAS(%), 손익분기 ROAS(%), 공헌이익·마진율(%), 목표 마진 달성 최대 광고비를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_seller_roas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="스마트스토어·쿠팡 셀러 광고비 ROAS·반품·순수익 마진 계산기 (2026)">
+<meta property="og:description" content="판매가·수량·채널 수수료·사입원가·배송·포장비·반품률·광고비를 넣으면 실매출, 광고 ROAS(%), 손익분기 ROAS(%), 공헌이익·마진율(%), 목표 마진 달성 최대 광고비를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_seller_roas.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"스마트스토어·쿠팡 셀러 광고비 ROAS·반품·순수익 마진 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_seller_roas.html","description":"스마트스토어·쿠팡·자사몰 셀러가 판매가·수량·채널 수수료·사입원가·배송·포장비·반품률·광고비를 넣어 실매출, 광고 ROAS(%), 손익분기 ROAS(%), 공헌이익·마진율(%), 목표 마진 달성 최대 광고비를 계산하는 무료 계산기.","applicationCategory":"BusinessApplication","applicationSubCategory":"Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["스마트스토어·쿠팡·자사몰 채널 수수료 프리셋","반품률 반영 실매출·반품 손실 계산","광고 ROAS(%)·손익분기 ROAS(%)·광고비율","공헌이익·마진율(%) 계산","목표 마진 달성 최대 광고비·필요 ROAS","채널별·반품률 시나리오 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"광고 ROAS와 손익분기 ROAS는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"광고 ROAS는 광고매출 ÷ 광고비 × 100으로, 지금 광고가 매출을 얼마나 만들었는지를 보여 줍니다. 손익분기 ROAS는 광고비를 이만큼 지출했을 때 공헌이익이 0이 되는 ROAS로, 실제 ROAS가 손익분기 ROAS보다 낮으면 광고로 적자가 난 상태입니다."}},{"@type":"Question","name":"손익분기 ROAS는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"광고 전 공헌이익 = 실매출 − 채널수수료 − 사입원가 − 배송비 − 포장비 − 반품 손실. 손익분기 ROAS(%) = 광고매출 ÷ 광고 전 공헌이익 × 100입니다. 광고매출을 따로 입력하지 않으면 실매출 전체를 광고 성과로 간주하므로 1 ÷ (광고 전 공헌이익률) × 100과 같습니다."}},{"@type":"Question","name":"채널 수수료율 프리셋은 실제 수수료와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"스마트스토어 5%, 쿠팡 12%, 자사몰 2.5%, 오픈마켓 12%, 기타 5%는 셀러 장부(셀러 광고비 마진 정산 장부)와 같은 예시값입니다. 실제 수수료는 카테고리·판매자 유형·결제수단에 따라 다르므로 정산서에 찍힌 요율을 ‘직접 입력’으로 넣으세요."}},{"@type":"Question","name":"반품률은 어떻게 계산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"반품 수량 = 판매 수량 × 반품률, 실매출 = 판매가 × (판매 수량 − 반품 수량)입니다. 반품 손실은 반품 수량 × 왕복 배송비(편도 배송비 × 2)이고, 반품 상품을 폐기하면 사입단가 + 포장비를 더합니다. 재판매 가능한 반품은 사입원가 손실이 없습니다."}},{"@type":"Question","name":"목표 마진 달성 최대 광고비는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"목표 마진율을 지키면서 쓸 수 있는 광고비 한도입니다. 최대 광고비 = 광고 전 공헌이익 − 실매출 × 목표 마진율. 이 금액을 넘겨 쓰면 목표 마진에 못 미치고, 이 한도에서의 필요 ROAS(%) = 광고매출 ÷ 최대 광고비 × 100입니다."}},{"@type":"Question","name":"배송비와 포장비는 어떤 기준으로 넣나요?","acceptedAnswer":{"@type":"Answer","text":"판매 건당 사장님(판매자)이 부담하는 편도 배송비와 포장비를 넣습니다. 판매된 건에는 편도 배송비·포장비가 1번씩, 반품된 건에는 반품 손실로 왕복 배송비가 계산됩니다."}},{"@type":"Question","name":"부가세·세금·인건비도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"판매가와 원가는 부가세 포함 금액 기준이며, 공헌이익은 채널수수료·사입원가·배송비·포장비·반품 손실·광고비만 뺀 값입니다. 부가세·종합소득세·인건비·감가상각·기타 운영비는 반영하지 않았습니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·원가·광고비 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html" aria-current="page">셀러 ROAS</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>스마트스토어·쿠팡 셀러 광고비 ROAS·반품·순수익 마진 계산기</h1>
+  <p class="lead">스마트스토어·쿠팡·자사몰에서 판매하는 1인 셀러·소규모 스토어용 계산기입니다. <b>판매가·수량·채널 수수료</b>(스마트스토어 5%·쿠팡 12%·자사몰 2.5% 프리셋)<b>·사입원가·배송/포장비·반품률·광고비</b>를 넣으면 <b>실매출</b>, <b>광고 ROAS(%)</b>, <b>손익분기 ROAS(%)</b>, <b>공헌이익·마진율(%)</b>, <b>목표 마진 달성 최대 광고비</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">실매출 (반품 차감 후)</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">광고 ROAS</span>
+        <span class="v" id="sumRoas">0%</span>
+        <small id="sumRoasSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 ROAS</span>
+        <span class="v" id="sumBeRoas">0%</span>
+        <small id="sumBeRoasSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">공헌이익 (마진율)</span>
+        <span class="v teal" id="sumContribution">0원</span>
+        <small id="sumContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">목표 마진 달성 최대 광고비</span>
+        <span class="v" id="sumMaxAd">0원</span>
+        <small id="sumMaxAdSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">반품 손실</span>
+        <span class="v" id="sumReturnLoss">0원</span>
+        <small id="sumReturnLossSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 상품·판매 -->
+  <section class="card">
+    <h2>1. 상품과 판매</h2>
+    <div class="row">
+      <div>
+        <label for="price">판매가 (개당, 원 · 부가세 포함)</label>
+        <input id="price" type="number" inputmode="numeric" value="32000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="quantity">판매 수량 (기간 내 주문 건수)</label>
+        <input id="quantity" type="number" inputmode="numeric" value="100" min="0" step="1">
+        <div class="hint">월이면 월 100건, 분기면 분기 100건처럼 같은 기간으로 맞춰 넣으세요.</div>
+      </div>
+      <div>
+        <label for="cost">사입단가 (개당, 원)</label>
+        <input id="cost" type="number" inputmode="numeric" value="15000" min="0" step="500">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="channel">판매 채널 (수수료율 프리셋)</label>
+        <select id="channel"></select>
+        <div class="hint" id="channelNote">—</div>
+      </div>
+      <div>
+        <label for="feeRate">채널 수수료율 (%)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="5" min="0" max="100" step="0.1">
+        <div class="hint">정산서의 실제 수수료율을 넣으면 채널이 ‘직접 입력’으로 바뀝니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 비용·반품·광고 -->
+  <section class="card">
+    <h2>2. 비용·반품·광고</h2>
+    <div class="row">
+      <div>
+        <label for="shipping">배송비 (판매 건당, 사장님 부담 편도, 원)</label>
+        <input id="shipping" type="number" inputmode="numeric" value="3000" min="0" step="500">
+      </div>
+      <div>
+        <label for="packing">포장비 (판매 건당, 원)</label>
+        <input id="packing" type="number" inputmode="numeric" value="700" min="0" step="100">
+      </div>
+      <div>
+        <label for="returnRate">반품률 (%, 반품+교환 ÷ 전체 주문)</label>
+        <input id="returnRate" type="number" inputmode="decimal" value="5" min="0" max="100" step="0.1">
+        <div class="quick" aria-label="반품률 빠른 선택">
+          <button type="button" data-return="0">0%</button>
+          <button type="button" data-return="3">3%</button>
+          <button type="button" data-return="5">5%</button>
+          <button type="button" data-return="8">8%</button>
+          <button type="button" data-return="10">10%</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="returnHandling">반품 상품 처리</label>
+        <select id="returnHandling">
+          <option value="resell" selected>재판매 가능 (사입원가 손실 없음 · 왕복 배송비만)</option>
+          <option value="dispose">폐기 (사입원가 + 포장비 손실 추가)</option>
+        </select>
+        <div class="hint">반품 손실 = 반품 수량 × (왕복 배송비 2×편도 + 폐기 시 사입단가·포장비)</div>
+      </div>
+      <div>
+        <label for="targetMargin">목표 마진율 (%)</label>
+        <input id="targetMargin" type="number" inputmode="decimal" value="15" min="0" max="100" step="1">
+        <div class="hint">공헌이익 ÷ 실매출 기준. 이 마진을 지키는 최대 광고비를 계산합니다.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="adSpend">광고비 (기간 합계, 원 · 부가세 포함 결제액)</label>
+        <input id="adSpend" type="number" inputmode="numeric" value="500000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="adRevenue">광고매출 (선택 — 광고를 통해 발생한 매출, 원)</label>
+        <input id="adRevenue" type="number" inputmode="numeric" value="0" min="0" step="10000">
+        <div class="hint">비워 두거나 0이면 실매출 전체를 광고 성과로 간주합니다(전체 ROAS).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 손익·ROAS 계산표 -->
+  <section class="card">
+    <h2>3. 손익·ROAS 계산표</h2>
+    <table aria-label="손익·ROAS 계산표">
+      <tbody>
+        <tr><td>총 주문금액 (판매가 × 수량)</td><td id="t-orders">—</td></tr>
+        <tr><td>− 반품 차감 (<span id="t-return-rate">—</span> · <span id="t-return-qty">—</span>)</td><td id="t-return-deduction">—</td></tr>
+        <tr class="hi"><td>실매출 (반품 차감 후)</td><td id="t-revenue">—</td></tr>
+        <tr><td>− 채널수수료 (<span id="t-fee-rate">—</span>)</td><td id="t-fee">—</td></tr>
+        <tr><td>− 사입원가 (사입단가 × 순수량)</td><td id="t-cogs">—</td></tr>
+        <tr><td>− 배송비 (편도 × 순수량)</td><td id="t-shipping">—</td></tr>
+        <tr><td>− 포장비 (건당 × 순수량)</td><td id="t-packing">—</td></tr>
+        <tr><td>− 반품 손실 (왕복 배송비<span id="t-disposal"> + 폐기 원가</span>)</td><td id="t-return-loss">—</td></tr>
+        <tr><td>＝ 광고 전 공헌이익</td><td id="t-before-ad">—</td></tr>
+        <tr><td>− 광고비</td><td id="t-ad">—</td></tr>
+        <tr class="hi"><td>＝ 공헌이익 (순수익 추정)</td><td id="t-contribution">—</td></tr>
+        <tr><td>마진율 (공헌이익 ÷ 실매출)</td><td id="t-margin">—</td></tr>
+        <tr><td>광고비율 (광고비 ÷ 실매출)</td><td id="t-adratio">—</td></tr>
+        <tr class="hi"><td>광고 ROAS (광고매출 ÷ 광고비 × 100)</td><td id="t-roas">—</td></tr>
+        <tr class="hi"><td>손익분기 ROAS (광고매출 ÷ 광고 전 공헌이익 × 100)</td><td id="t-be-roas">—</td></tr>
+        <tr><td>목표 마진 금액 (실매출 × 목표 마진율)</td><td id="t-target-profit">—</td></tr>
+        <tr class="hi"><td>목표 마진 달성 최대 광고비</td><td id="t-max-ad">—</td></tr>
+        <tr><td>목표 마진 달성 필요 ROAS (광고매출 ÷ 최대 광고비 × 100)</td><td id="t-target-roas">—</td></tr>
+        <tr><td>현재 공헌이익 − 목표 마진 금액</td><td id="t-gap">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 4. 채널별 비교 -->
+  <section class="card">
+    <h2>4. 채널별 비교 (같은 상품·같은 조건)</h2>
+    <table aria-label="채널별 비교">
+      <thead>
+        <tr><th>판매 채널</th><th>수수료율</th><th>채널수수료</th><th>공헌이익</th><th>마진율</th><th>손익분기 ROAS</th></tr>
+      </thead>
+      <tbody id="channelRows"></tbody>
+    </table>
+    <p class="note">수수료율 프리셋은 셀러 장부와 같은 예시값(스마트스토어 5% · 쿠팡 12% · 자사몰 2.5% · 오픈마켓 12% · 기타 5%)입니다. 배송비·포장비·반품 조건은 위 입력값을 그대로 적용했습니다.</p>
+  </section>
+
+  <!-- 5. 반품률 시나리오 -->
+  <section class="card">
+    <h2>5. 반품률 시나리오</h2>
+    <table aria-label="반품률 시나리오">
+      <thead>
+        <tr><th>반품률</th><th>반품 수량</th><th>실매출</th><th>반품 손실</th><th>공헌이익</th><th>마진율</th></tr>
+      </thead>
+      <tbody id="scenarioRows"></tbody>
+    </table>
+    <p class="note">반품률만 바꾸고 판매가·수수료·원가·배송·포장·광고비는 위 입력값 그대로 두었습니다. 반품률이 오르면 실매출이 줄고 반품 손실이 늘어 마진율이 빠르게 떨어집니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>SKU별 광고비 ROAS·반품 손실·재고까지 장부 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">스마트스토어·쿠팡 셀러 광고비(ROAS)·반품·재고·마진 순수익 정산 장부 — SKU별 판매·광고·반품·재고를 한 줄씩 적으면 채널수수료·사입원가·반품 손실·재고회전율·ROAS·공헌이익이 자동으로 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-seller-roas">셀러 광고비 ROAS·반품·마진 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>광고 ROAS와 손익분기 ROAS는 어떻게 다른가요?</summary>
+    <p><b>광고 ROAS</b>는 광고매출 ÷ 광고비 × 100으로 지금 광고가 매출을 얼마나 만들었는지를 보여 줍니다. <b>손익분기 ROAS</b>는 광고비를 이만큼 지출했을 때 공헌이익이 0이 되는 ROAS로, 실제 ROAS가 손익분기 ROAS보다 <b>낮으면 광고로 적자</b>가 난 상태입니다.</p>
+  </details>
+  <details><summary>손익분기 ROAS는 어떻게 계산하나요?</summary>
+    <p>광고 전 공헌이익 = 실매출 − 채널수수료 − 사입원가 − 배송비 − 포장비 − 반품 손실. <b>손익분기 ROAS(%) = 광고매출 ÷ 광고 전 공헌이익 × 100</b>입니다. 광고매출을 따로 입력하지 않으면 실매출 전체를 광고 성과로 간주하므로 1 ÷ (광고 전 공헌이익률) × 100과 같습니다.</p>
+  </details>
+  <details><summary>채널 수수료율 프리셋은 실제 수수료와 같은가요?</summary>
+    <p>스마트스토어 5%, 쿠팡 12%, 자사몰 2.5%, 오픈마켓 12%, 기타 5%는 셀러 장부(셀러 광고비 마진 정산 장부)와 같은 <b>예시값</b>입니다. 실제 수수료는 카테고리·판매자 유형·결제수단에 따라 다르므로 <b>정산서에 찍힌 요율을 ‘직접 입력’</b>으로 넣으세요.</p>
+  </details>
+  <details><summary>반품률은 어떻게 계산에 들어가나요?</summary>
+    <p>반품 수량 = 판매 수량 × 반품률, <b>실매출 = 판매가 × (판매 수량 − 반품 수량)</b>입니다. 반품 손실은 반품 수량 × <b>왕복 배송비(편도 배송비 × 2)</b>이고, 반품 상품을 <b>폐기</b>하면 사입단가 + 포장비를 더합니다. 재판매 가능한 반품은 사입원가 손실이 없습니다.</p>
+  </details>
+  <details><summary>목표 마진 달성 최대 광고비는 무엇인가요?</summary>
+    <p>목표 마진율을 지키면서 쓸 수 있는 광고비 한도입니다. <b>최대 광고비 = 광고 전 공헌이익 − 실매출 × 목표 마진율</b>. 이 금액을 넘겨 쓰면 목표 마진에 못 미치고, 이 한도에서의 <b>필요 ROAS(%) = 광고매출 ÷ 최대 광고비 × 100</b>입니다.</p>
+  </details>
+  <details><summary>배송비와 포장비는 어떤 기준으로 넣나요?</summary>
+    <p>판매 건당 <b>사장님(판매자)이 부담하는 편도 배송비와 포장비</b>를 넣습니다. 판매된 건에는 편도 배송비·포장비가 1번씩, 반품된 건에는 반품 손실로 <b>왕복 배송비</b>가 계산됩니다.</p>
+  </details>
+  <details><summary>부가세·세금·인건비도 반영되나요?</summary>
+    <p>판매가와 원가는 <b>부가세 포함 금액 기준</b>이며, 공헌이익은 채널수수료·사입원가·배송비·포장비·반품 손실·광고비만 뺀 값입니다. 부가세·종합소득세·인건비·감가상각·기타 운영비는 반영하지 않았습니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·원가·광고비 금액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 셀러 광고비 마진 정산 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 실제 수수료·반품·광고 성과는 정산서와 다를 수 있으니 정산서 수치로 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 12종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var SELLER_RULES = {
+  TARGET_MARGIN: 0.15,   // 기본 목표 마진율 15%
+  RETURN_WARN: 0.08,     // 반품률 경고 기준 8% (C11 설정)
+  AD_WARN: 0.12          // 광고비율 경고 기준 12% (C11 설정)
+};
+/* 채널별 판매수수료율 프리셋 (C11 설정 시트와 동일한 예시값) */
+var SELLER_CHANNELS = {
+  smartstore: { name: '스마트스토어', rate: 0.05, note: '네이버쇼핑 매출연동 수수료 수준 (예시 5%) — 결제수수료·매출연동 수수료는 정산서 확인' },
+  coupang:    { name: '쿠팡', rate: 0.12, note: '쿠팡 판매수수료 (카테고리·판매자 유형별로 다름 · 예시 12%)' },
+  own:        { name: '자사몰', rate: 0.025, note: '결제대행(PG) 수수료 수준 (예시 2.5%)' },
+  openmarket: { name: '오픈마켓', rate: 0.12, note: '옥션·G마켓·11번가 등 판매수수료 (예시 12%)' },
+  etc:        { name: '기타', rate: 0.05, note: '기타 판매처 (예시 5%)' }
+};
+
+/* 기간 손익 계산 (C11 셀러 광고비·마진 정산 장부와 같은 방식)
+   반품 수량 = 수량 × 반품률, 순수량 = 수량 − 반품 수량
+   실매출 = 판매가 × 순수량 (반품·교환은 환불이라 실매출에서 빠짐)
+   채널수수료 = ROUND(실매출 × 수수료율)
+   사입원가 = 사입단가 × 순수량, 배송비 = 편도 배송비 × 순수량, 포장비 = 포장비 × 순수량
+   반품 손실 = 반품 수량 × (왕복 배송비 2×편도 + (폐기 시) 사입단가 + 포장비)
+   광고 전 공헌이익 = 실매출 − 채널수수료 − 사입원가 − 배송비 − 포장비 − 반품 손실
+   공헌이익 = 광고 전 공헌이익 − 광고비
+   마진율 = 공헌이익 ÷ 실매출, 광고비율 = 광고비 ÷ 실매출
+   광고매출 = adRevenue 입력이 0이면 실매출 전체
+   ROAS(%) = 광고매출 ÷ 광고비 × 100
+   손익분기 ROAS(%) = 광고매출 ÷ 광고 전 공헌이익 × 100
+   목표 마진 달성 최대 광고비 = 광고 전 공헌이익 − 실매출 × 목표 마진율
+   목표 마진 달성 필요 ROAS(%) = 광고매출 ÷ 최대 광고비 × 100 */
+function calcSellerRoas(o) {
+  var price = Math.max(0, Number(o.price) || 0);
+  var qty = Math.max(0, Number(o.quantity) || 0);
+  var feeRate = Math.max(0, Math.min(1, Number(o.feeRate) || 0));
+  var cost = Math.max(0, Number(o.cost) || 0);
+  var shipping = Math.max(0, Number(o.shipping) || 0);
+  var packing = Math.max(0, Number(o.packing) || 0);
+  var returnRate = Math.max(0, Math.min(1, Number(o.returnRate) || 0));
+  var disposal = !!o.disposal;
+  var adSpend = Math.max(0, Number(o.adSpend) || 0);
+  var adRevenueIn = Math.max(0, Number(o.adRevenue) || 0);
+  var targetMargin = o.targetMargin == null ? SELLER_RULES.TARGET_MARGIN : Number(o.targetMargin);
+  if (!(targetMargin >= 0)) targetMargin = 0;
+  targetMargin = Math.min(1, targetMargin);
+
+  var orders = price * qty;
+  var returnedQty = qty * returnRate;
+  var soldQty = qty - returnedQty;
+  var revenue = price * soldQty;
+  var returnDeduction = price * returnedQty;
+  var fee = Math.round(revenue * feeRate);
+  var cogs = cost * soldQty;
+  var shippingCost = shipping * soldQty;
+  var packingCost = packing * soldQty;
+  var returnUnitLoss = shipping * 2 + (disposal ? cost + packing : 0);
+  var returnLoss = returnedQty * returnUnitLoss;
+  var contributionBeforeAd = revenue - fee - cogs - shippingCost - packingCost - returnLoss;
+  var contribution = contributionBeforeAd - adSpend;
+  var marginRate = revenue > 0 ? contribution / revenue : 0;
+  var adRevenue = adRevenueIn > 0 ? adRevenueIn : revenue;
+  var roasPct = adSpend > 0 ? adRevenue / adSpend * 100 : 0;
+  var beRoasPct = contributionBeforeAd > 0 ? adRevenue / contributionBeforeAd * 100 : 0;
+  var adRatio = revenue > 0 ? adSpend / revenue : 0;
+  var targetProfit = revenue * targetMargin;
+  var maxAdSpendRaw = contributionBeforeAd - targetProfit;
+  var maxAdSpend = Math.max(0, maxAdSpendRaw);
+  var targetRoasPct = maxAdSpend > 0 ? adRevenue / maxAdSpend * 100 : 0;
+  var gap = contribution - targetProfit;
+
+  return {
+    price: price, quantity: qty, feeRate: feeRate, cost: cost, shipping: shipping, packing: packing,
+    returnRate: returnRate, disposal: disposal, adSpend: adSpend, adRevenueIn: adRevenueIn,
+    adRevenue: adRevenue, targetMargin: targetMargin,
+    orders: orders, returnedQty: returnedQty, soldQty: soldQty, revenue: revenue,
+    returnDeduction: returnDeduction, fee: fee, cogs: cogs, shippingCost: shippingCost,
+    packingCost: packingCost, returnUnitLoss: returnUnitLoss, returnLoss: returnLoss,
+    contributionBeforeAd: contributionBeforeAd, contribution: contribution, marginRate: marginRate,
+    roasPct: roasPct, beRoasPct: beRoasPct, adRatio: adRatio, targetProfit: targetProfit,
+    maxAdSpendRaw: maxAdSpendRaw, maxAdSpend: maxAdSpend, targetRoasPct: targetRoasPct, gap: gap
+  };
+}
+
+/* 채널별 비교: 같은 조건에서 수수료율 프리셋만 바꿔 계산 */
+function calcSellerChannels(base) {
+  var out = [];
+  for (var key in SELLER_CHANNELS) {
+    if (!SELLER_CHANNELS.hasOwnProperty(key)) continue;
+    var ch = SELLER_CHANNELS[key];
+    var r = calcSellerRoas({
+      price: base.price, quantity: base.quantity, feeRate: ch.rate, cost: base.cost,
+      shipping: base.shipping, packing: base.packing, returnRate: base.returnRate,
+      disposal: base.disposal, adSpend: base.adSpend, adRevenue: base.adRevenue,
+      targetMargin: base.targetMargin
+    });
+    out.push({ key: key, name: ch.name, rate: ch.rate, fee: r.fee, revenue: r.revenue,
+      contribution: r.contribution, marginRate: r.marginRate, beRoasPct: r.beRoasPct,
+      roasPct: r.roasPct });
+  }
+  return out;
+}
+
+/* 반품률 시나리오: 0·3·5·8·10% + 입력 반품률(없으면 추가)을 정렬 */
+function calcSellerReturnScenarios(base) {
+  var rates = [0, 0.03, 0.05, 0.08, 0.10];
+  var cur = Math.max(0, Math.min(1, Number(base.returnRate) || 0));
+  var found = false;
+  for (var i = 0; i < rates.length; i++) {
+    if (Math.abs(rates[i] - cur) < 1e-9) found = true;
+  }
+  if (!found) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var r = calcSellerRoas({
+      price: base.price, quantity: base.quantity, feeRate: base.feeRate, cost: base.cost,
+      shipping: base.shipping, packing: base.packing, returnRate: rates[j],
+      disposal: base.disposal, adSpend: base.adSpend, adRevenue: base.adRevenue,
+      targetMargin: base.targetMargin
+    });
+    out.push({ rate: rates[j], returnedQty: r.returnedQty, revenue: r.revenue,
+      returnLoss: r.returnLoss, contribution: r.contribution, marginRate: r.marginRate,
+      roasPct: r.roasPct });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var minus = function (n) { return n > 0 ? '-' + won(n) : '0원'; };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var roas = function (n) { return Math.round(n).toLocaleString('ko-KR') + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var CHANNEL_KEYS = [];
+  for (var k in SELLER_CHANNELS) { if (SELLER_CHANNELS.hasOwnProperty(k)) CHANNEL_KEYS.push(k); }
+
+  function fillChannels() {
+    var sel = $('channel');
+    CHANNEL_KEYS.forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key; o.textContent = SELLER_CHANNELS[key].name + ' (' + (SELLER_CHANNELS[key].rate * 100).toFixed(1) + '%)';
+      sel.appendChild(o);
+    });
+    var c = document.createElement('option');
+    c.value = 'custom'; c.textContent = '직접 입력 (내 정산서 요율)';
+    sel.appendChild(c);
+    sel.value = 'smartstore';
+  }
+
+  function applyChannel(key) {
+    var ch = SELLER_CHANNELS[key];
+    if (!ch) return;
+    $('feeRate').value = (ch.rate * 100).toFixed(1);
+    $('channelNote').textContent = ch.name + ' — ' + ch.note;
+  }
+
+  function matchChannel(feeRate) {
+    for (var i = 0; i < CHANNEL_KEYS.length; i++) {
+      if (Math.abs(SELLER_CHANNELS[CHANNEL_KEYS[i]].rate - feeRate) < 1e-9) return CHANNEL_KEYS[i];
+    }
+    return 'custom';
+  }
+
+  function readState() {
+    return {
+      price: num('price'), quantity: num('quantity'), feeRate: num('feeRate') / 100,
+      cost: num('cost'), shipping: num('shipping'), packing: num('packing'),
+      returnRate: num('returnRate') / 100, disposal: $('returnHandling').value === 'dispose',
+      adSpend: num('adSpend'), adRevenue: num('adRevenue'), targetMargin: num('targetMargin') / 100
+    };
+  }
+
+  function renderChannels(o, selKey) {
+    var list = calcSellerChannels(o);
+    var html = '';
+    list.forEach(function (c) {
+      html += '<tr data-key="' + c.key + '"' + (c.key === selKey ? ' class="hi"' : '') + '>' +
+        '<td>' + c.name + '</td>' +
+        '<td>' + (c.rate * 100).toFixed(1) + '%</td>' +
+        '<td>' + won(c.fee) + '</td>' +
+        '<td>' + won(c.contribution) + '</td>' +
+        '<td>' + pct(c.marginRate) + '</td>' +
+        '<td>' + (c.beRoasPct > 0 ? roas(c.beRoasPct) : '—') + '</td>' +
+        '</tr>';
+    });
+    $('channelRows').innerHTML = html;
+  }
+
+  function renderScenarios(o) {
+    var list = calcSellerReturnScenarios(o);
+    var html = '';
+    list.forEach(function (s) {
+      var isCur = Math.abs(s.rate - o.returnRate) < 1e-9;
+      html += '<tr' + (isCur ? ' class="hi"' : '') + '>' +
+        '<td>' + (s.rate * 100).toFixed(1) + '%</td>' +
+        '<td>' + s.returnedQty.toFixed(1) + '건</td>' +
+        '<td>' + won(s.revenue) + '</td>' +
+        '<td>' + won(s.returnLoss) + '</td>' +
+        '<td>' + won(s.contribution) + '</td>' +
+        '<td>' + pct(s.marginRate) + '</td>' +
+        '</tr>';
+    });
+    $('scenarioRows').innerHTML = html;
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcSellerRoas(o);
+    var selKey = matchChannel(o.feeRate);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.revenue <= 0) { badge.textContent = '금액을 입력하세요'; badge.className = 'badge'; }
+    else if (r.contribution < 0) { badge.textContent = '적자 — 광고비·원가 점검'; badge.className = 'badge off'; }
+    else if (r.adSpend > 0 && r.roasPct < r.beRoasPct) { badge.textContent = '광고 ROAS가 손익분기 미만 — 적자 구간'; badge.className = 'badge off'; }
+    else if (r.maxAdSpendRaw < 0) { badge.textContent = '흑자 · 목표 마진 미달'; badge.className = 'badge'; }
+    else { badge.textContent = '흑자 · 마진율 ' + pct(r.marginRate) + ' · 목표 달성'; badge.className = 'badge ok'; }
+
+    $('sumRevenue').textContent = won(r.revenue);
+    $('sumRevenueSub').textContent = '판매 ' + r.soldQty.toFixed(1) + '건 · 반품 ' + r.returnedQty.toFixed(1) + '건 차감';
+    $('sumRoas').textContent = r.adSpend > 0 ? roas(r.roasPct) : '—';
+    $('sumRoasSub').textContent = r.adSpend > 0 ? ('광고비 ' + won(r.adSpend) + ' · 광고비율 ' + pct(r.adRatio)) : '광고비를 입력하세요';
+    $('sumBeRoas').textContent = r.beRoasPct > 0 ? roas(r.beRoasPct) : '—';
+    $('sumBeRoasSub').textContent = r.beRoasPct > 0
+      ? (r.adSpend > 0 ? (r.roasPct >= r.beRoasPct ? '현재 ROAS가 손익분기 이상 (흑자)' : '현재 ROAS가 손익분기 미만 (적자)') : '이 ROAS보다 낮으면 광고로 적자')
+      : '광고 전 공헌이익이 0 이하 — 광고 불가';
+    $('sumContribution').textContent = won(r.contribution);
+    $('sumContribution').className = 'v ' + (r.contribution < 0 ? 'warn' : 'teal');
+    $('sumContributionSub').textContent = '마진율 ' + pct(r.marginRate) + ' · 광고 전 공헌이익 ' + won(r.contributionBeforeAd);
+    $('sumMaxAd').textContent = won(r.maxAdSpend);
+    $('sumMaxAdSub').textContent = r.maxAdSpendRaw < 0
+      ? ('목표 마진 ' + pct(r.targetMargin) + ' — 현재 원가·수수료로는 목표 달성 불가 (부족 ' + won(-r.maxAdSpendRaw) + ')')
+      : ('목표 마진 ' + pct(r.targetMargin) + ' · 필요 ROAS ' + (r.targetRoasPct > 0 ? roas(r.targetRoasPct) : '—'));
+    $('sumReturnLoss').textContent = won(r.returnLoss);
+    $('sumReturnLoss').className = 'v ' + (r.returnLoss > 0 ? 'warn' : '');
+    $('sumReturnLossSub').textContent = '반품 ' + r.returnedQty.toFixed(1) + '건 × ' + won(r.returnUnitLoss) + ' (' + (r.disposal ? '폐기' : '재판매 가능') + ')';
+
+    var note = '실매출 ' + won(r.revenue) + ' · 공헌이익 ' + won(r.contribution) + ' (' + pct(r.marginRate) + ') · 광고비 ' + won(r.adSpend) +
+      (r.adSpend > 0 ? ' → ROAS ' + roas(r.roasPct) + ' / 손익분기 ROAS ' + (r.beRoasPct > 0 ? roas(r.beRoasPct) : '—') : '') + '. ';
+    if (r.contribution < 0) note += '이 조건에서는 공헌이익이 마이너스입니다 — 광고비·사입단가·수수료를 점검하세요. ';
+    if (r.returnRate > SELLER_RULES.RETURN_WARN) note += '반품률이 경고 기준(' + (SELLER_RULES.RETURN_WARN * 100).toFixed(0) + '%)을 넘었습니다. ';
+    if (r.adRatio > SELLER_RULES.AD_WARN) note += '광고비율이 경고 기준(' + (SELLER_RULES.AD_WARN * 100).toFixed(0) + '%)을 넘었습니다. ';
+    note += '판매가·원가는 부가세 포함 기준, 세금·인건비·감가상각은 제외했습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 계산표 ---------- */
+    $('t-orders').textContent = won(r.orders);
+    $('t-return-rate').textContent = pct(r.returnRate);
+    $('t-return-qty').textContent = r.returnedQty.toFixed(1) + '건';
+    $('t-return-deduction').textContent = minus(r.returnDeduction);
+    $('t-revenue').textContent = won(r.revenue);
+    $('t-fee-rate').textContent = pct(r.feeRate);
+    $('t-fee').textContent = minus(r.fee);
+    $('t-cogs').textContent = minus(r.cogs);
+    $('t-shipping').textContent = minus(r.shippingCost);
+    $('t-packing').textContent = minus(r.packingCost);
+    $('t-disposal').textContent = r.disposal ? ' + 폐기 사입원가·포장비' : '';
+    $('t-return-loss').textContent = minus(r.returnLoss);
+    $('t-before-ad').textContent = won(r.contributionBeforeAd);
+    $('t-ad').textContent = minus(r.adSpend);
+    $('t-contribution').textContent = won(r.contribution);
+    $('t-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('t-margin').textContent = pct(r.marginRate);
+    $('t-adratio').textContent = pct(r.adRatio);
+    $('t-roas').textContent = r.adSpend > 0 ? roas(r.roasPct) : '—';
+    $('t-be-roas').textContent = r.beRoasPct > 0 ? roas(r.beRoasPct) : '—';
+    $('t-target-profit').textContent = won(r.targetProfit);
+    $('t-max-ad').textContent = won(r.maxAdSpend);
+    $('t-max-ad').className = r.maxAdSpendRaw < 0 ? 'neg' : 'pos';
+    $('t-target-roas').textContent = r.targetRoasPct > 0 ? roas(r.targetRoasPct) : '—';
+    $('t-gap').textContent = won(r.gap);
+    $('t-gap').className = r.gap < 0 ? 'neg' : 'pos';
+
+    var tnote = '광고 전 공헌이익 = 실매출 ' + won(r.revenue) + ' − 채널수수료 ' + won(r.fee) + ' − 사입원가 ' + won(r.cogs) +
+      ' − 배송비 ' + won(r.shippingCost) + ' − 포장비 ' + won(r.packingCost) + ' − 반품 손실 ' + won(r.returnLoss) + ' = ' + won(r.contributionBeforeAd) + '. ';
+    tnote += r.adSpend > 0
+      ? ('광고 ROAS = 광고매출 ' + won(r.adRevenue) + ' ÷ 광고비 ' + won(r.adSpend) + ' × 100 = ' + roas(r.roasPct) + ' (광고매출 ' + (r.adRevenueIn > 0 ? '입력값' : '미입력 → 실매출 전체 기준') + '). ')
+      : '광고비가 0이라 ROAS는 계산하지 않았습니다. ';
+    tnote += r.beRoasPct > 0
+      ? ('손익분기 ROAS = 광고매출 ' + won(r.adRevenue) + ' ÷ 광고 전 공헌이익 ' + won(r.contributionBeforeAd) + ' × 100 = ' + roas(r.beRoasPct) + '. ')
+      : '광고 전 공헌이익이 0 이하라 손익분기 ROAS가 없습니다. ';
+    tnote += r.maxAdSpendRaw < 0
+      ? ('현재 구조로는 실매출의 ' + pct(r.targetMargin) + ' 목표 마진(' + won(r.targetProfit) + ')을 광고 없이도 달성하지 못합니다(부족 ' + won(-r.maxAdSpendRaw) + '). ')
+      : ('목표 마진 ' + pct(r.targetMargin) + ' 기준 최대 광고비 = 광고 전 공헌이익 ' + won(r.contributionBeforeAd) + ' − 목표 마진 금액 ' + won(r.targetProfit) + ' = ' + won(r.maxAdSpend) + '. 이 한도에서의 필요 ROAS는 ' + (r.targetRoasPct > 0 ? roas(r.targetRoasPct) : '—') + '입니다. ');
+    tnote += '수수료율은 ' + pct(r.feeRate) + ' 기준입니다.';
+    $('t-note').textContent = tnote;
+
+    renderChannels(o, selKey);
+    renderScenarios(o);
+  }
+
+  fillChannels();
+  applyChannel($('channel').value);
+
+  $('channel').addEventListener('change', function () {
+    if ($('channel').value !== 'custom') applyChannel($('channel').value);
+    render();
+  });
+
+  ['price', 'quantity', 'cost', 'shipping', 'packing', 'returnRate', 'adSpend', 'adRevenue', 'targetMargin'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('returnHandling').addEventListener('change', render);
+
+  var syncFee = function () {
+    var feeRate = num('feeRate') / 100;
+    var key = matchChannel(feeRate);
+    $('channel').value = key;
+    var ch = SELLER_CHANNELS[key];
+    $('channelNote').textContent = ch ? (ch.name + ' — ' + ch.note) : '직접 입력 요율 — 내 정산서에 찍힌 수수료율을 넣으세요.';
+    render();
+  };
+  $('feeRate').addEventListener('input', syncFee);
+  $('feeRate').addEventListener('change', syncFee);
+
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('returnRate').value = btn.getAttribute('data-return');
+      render();
+    });
+  });
+
+  var chSel = $('channel');
+  chSel.value = 'smartstore';
+  applyChannel('smartstore');
+  render();
+})();
+</script>
+</body>
+</html>
