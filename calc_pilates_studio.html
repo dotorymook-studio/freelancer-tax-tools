@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1인 필라테스·PT 스튜디오 회원권 단가·출석률·강사정산·영업이익 계산기 (2026)</title>
+<meta name="description" content="1인 필라테스·PT·요가 스튜디오 원장님용 무료 계산기. 월 신규·재등록 회원권 매출, 결제수수료, 개인·그룹 수업별 강사료(프리랜서 3.3% 원천징수 구분), 출석률·노쇼·취소율, 월 임차료·고정비, 목표 영업이익률을 넣으면 실입금, 강사료 세전·원천징수·실지급, 월 영업이익, 손익분기 회원권 매출, 잔여 횟수 선수금 부채까지 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pilates_studio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="1인 필라테스·PT 스튜디오 회원권 단가·출석률·강사정산·영업이익 계산기 (2026)">
+<meta property="og:description" content="월 신규·재등록 회원권 매출, 결제수수료, 개인·그룹 수업별 강사료(3.3% 원천징수), 출석률, 월 임차료·고정비, 목표 영업이익률로 실입금, 강사료 실지급, 월 영업이익, 손익분기 회원권 매출, 잔여 횟수 부채 지표를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pilates_studio.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"1인 필라테스·PT 스튜디오 회원권·출석률·강사정산·영업이익 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pilates_studio.html","description":"1인 필라테스·PT·요가 스튜디오의 월 신규·재등록 회원권 매출, 결제수수료, 개인·그룹 수업별 강사료(프리랜서 3.3% 원천징수), 출석률·노쇼·취소율, 월 임차료·고정비, 목표 영업이익률을 넣어 실입금, 강사료 세전·원천징수·실지급, 월 영업이익, 손익분기 회원권 매출, 잔여 횟수 선수금 부채 지표를 계산하는 무료 계산기.","applicationCategory":"BusinessApplication","applicationSubCategory":"Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["월 신규·재등록 회원권 판매 건수와 평균 단가·할인으로 회원권 매출 계산","결제수단별 수수료 프리셋(카드 2.0%·간편결제 2.2%·계좌이체·현금 0%)","개인·그룹 수업별 강사료(시간당 강사료 × 수업 시간 ÷ 60 ÷ 회차 출석 인원)","프리랜서 강사 3.3% 원천징수·실지급 예정액과 대표 직접 진행 0원 구분","출석률·노쇼·취소율·목표 출석률 달성 여부","월 임차료·관리비·광고·기타 고정비와 목표 영업이익률","손익분기 회원권 매출·판매 건수·안전여유율","잔여 횟수 선수금 부채·월 매출 대비 개월 수·잔여 알림 대상"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"영업이익과 손익분기 회원권 매출은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"회원권 결제금액 = (신규 건수 + 재등록 건수) × (평균 정가 − 건당 할인)입니다. 결제수수료 = 결제금액 × 수수료율, 실입금 = 결제금액 − 수수료, 영업이익 = 실입금 − 강사료(세전) − 월 고정비입니다. 강사료를 결제금액 대비 변동비로 보고 공헌이익률 = 1 − 수수료율 − 강사료율로 두면, 손익분기 월 회원권 매출 = 월 고정비 ÷ 공헌이익률입니다. C13 필라테스·PT 회원권 정산 장부와 같은 방식입니다."}},{"@type":"Question","name":"강사료와 3.3% 원천징수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"강사료(1인 배정) = ROUND(시간당 강사료 × 수업 1회 시간 ÷ 60 ÷ 같은 회차 출석 인원)이고, 회차당 강사료 = 1인 배정 × 인원, 월 강사료 = 회차당 강사료 × 월 출석 회차입니다. 프리랜서 강사는 강사료의 3.3%(소득세 3% + 지방소득세 0.3%)를 원천징수한 뒤 실지급하고, 정규·대표 강사는 원천징수하지 않습니다. 대표가 직접 진행하는 수업은 강사료 0원입니다."}},{"@type":"Question","name":"그룹 수업 강사료는 왜 인원으로 나누나요?","acceptedAnswer":{"@type":"Answer","text":"필라테스·요가 같은 그룹 수업은 같은 회차(수업일·강사·수업유형)를 여러 회원이 함께 듣기 때문에, 시간당 강사료 × 수업 시간 ÷ 60을 그 회차 출석 인원이 나눠 부담하도록 계산합니다. 그래서 4명이 듣는 그룹 수업의 회차당 강사료 총액은 1인 배정 × 4명이고, 1:1 PT는 인원이 1명이라 전액이 배정됩니다."}},{"@type":"Question","name":"출석률과 노쇼·취소율은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"출석률 = 출석 연인원 ÷ (출석 연인원 + 노쇼)이고, 노쇼·취소율 = (노쇼 + 취소) ÷ (출석 + 노쇼 + 취소)입니다. 출석 연인원은 개인 수업 월 출석 회차 × 인원 + 그룹 수업 월 출석 회차 × 인원으로 자동 계산합니다. 노쇼·취소율이 10%를 넘으면 경고로 표시합니다(C13 설정 기준)."}},{"@type":"Question","name":"잔여 횟수 부채(선수금) 지표는 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"회원이 회원권을 결제했지만 아직 수업을 받지 않은 잔여 횟수는 ‘돈은 받았지만 수업을 제공해야 하는 의무(선수금 부채)’입니다. 잔여 금액(추정) = 잔여 횟수 × (건당 결제금액 ÷ 회원권 평균 총 횟수)로 계산하고, 이를 월 매출로 나눈 ‘개월’이 향후 몇 달 치 매출을 수업으로 갚아야 하는지를 보여 줍니다. 1.5개월을 넘으면 주의, 1개월을 넘으면 보통으로 표시합니다. 잔여 3회 이하 회원은 재등록 안내 대상입니다."}},{"@type":"Question","name":"개인 수업과 그룹 수업의 강사 고용형태는 어떻게 고르나요?","acceptedAnswer":{"@type":"Answer","text":"각 수업 칸의 고용형태에서 ‘프리랜서(3.3% 원천징수)’, ‘정규·대표(원천징수 없음)’, ‘대표 직접 진행(강사료 0원)’ 중 하나를 고르면 됩니다. 실제로는 한 수업에 프리랜서와 대표가 섞여 있을 수 있으니, 프리랜서가 진행하는 회차만 프리랜서로 넣고 대표가 진행하는 회차는 ‘대표 직접 진행’으로 따로 계산하세요."}},{"@type":"Question","name":"회원권 단가 프리셋(PT 10회권 900,000원 등)은 실제 가격인가요?","acceptedAnswer":{"@type":"Answer","text":"프리셋은 C13 필라테스·PT 회원권 장부의 예시값입니다 — PT 10회권 900,000원, PT 20회권 1,700,000원, 필라테스 10회권 500,000원, 필라테스 20회권 900,000원, 요가 10회권 400,000원, 필라테스 1개월 무제한 240,000원, 듀엣 PT 10회권 600,000원, 체험 1회권 25,000원. 실제 정가는 스튜디오마다 다르니 ‘회원권 평균 정가’에 직접 입력하세요."}},{"@type":"Question","name":"결제수수료율 프리셋은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"카드 2.0%, 간편결제 2.2%, 계좌이체 0%, 현금 0%는 C13 장부의 예시값입니다. 실제 가맹·결제대행 요율은 계약에 따라 다르므로 정산서 요율을 ‘직접 입력’으로 넣으세요. 카드와 간편결제를 섞어 쓰면 매출 비중 가중평균 요율을 넣으면 됩니다."}},{"@type":"Question","name":"부가세·세금도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"회원권 결제금액은 부가세 포함 금액 기준이며, 이 계산기는 결제수수료·강사료·고정비만 반영한 참고용 어림값입니다. 부가세 신고·종합소득세·프리랜서 강사 원천징수 신고는 세무사 또는 국세청(126)에 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 매출·강사료·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html" aria-current="page">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>1인 필라테스·PT 스튜디오 회원권 단가·출석률·강사정산·영업이익 계산기</h1>
+  <p class="lead">1인 필라테스·PT·요가 스튜디오 원장님용 계산기입니다. <b>월 신규·재등록 회원권 매출</b>, <b>결제수수료</b>, <b>개인·그룹 수업별 강사료(프리랜서 3.3% 원천징수 구분)</b>, <b>출석률·노쇼·취소율</b>, <b>월 임차료·고정비</b>, <b>목표 영업이익률</b>을 넣으면 <b>실입금</b>, <b>강사료(세전·원천징수·실지급)</b>, <b>월 영업이익</b>, <b>손익분기 회원권 매출</b>, <b>잔여 횟수 부채(선수금) 지표</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">월 회원권 매출 (결제금액)</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실입금</span>
+        <span class="v" id="sumNet">0원</span>
+        <small id="sumNetSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 강사료 (세전)</span>
+        <span class="v" id="sumInstructor">0원</span>
+        <small id="sumInstructorSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익</span>
+        <span class="v teal" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 회원권 매출</span>
+        <span class="v" id="sumBep">0원</span>
+        <small id="sumBepSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">잔여 횟수 부채 (추정)</span>
+        <span class="v" id="sumResidual">0원</span>
+        <small id="sumResidualSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 회원권 판매 -->
+  <section class="card">
+    <h2>1. 월 회원권 판매 (신규 · 재등록)</h2>
+    <div class="row">
+      <div>
+        <label for="newSales">신규 회원권 판매 건수 (월, 건)</label>
+        <input id="newSales" type="number" inputmode="numeric" value="4" min="0" step="1">
+      </div>
+      <div>
+        <label for="renewalSales">재등록 회원권 판매 건수 (월, 건)</label>
+        <input id="renewalSales" type="number" inputmode="numeric" value="4" min="0" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="passPrice">회원권 평균 정가 (원)</label>
+        <input id="passPrice" type="number" inputmode="numeric" value="500000" min="0" step="10000">
+        <div class="quick" aria-label="회원권 단가 빠른 선택">
+          <button type="button" data-price="900000">PT 10회권 900,000</button>
+          <button type="button" data-price="1700000">PT 20회권 1,700,000</button>
+          <button type="button" data-price="500000">필라테스 10회권 500,000</button>
+          <button type="button" data-price="900000">필라테스 20회권 900,000</button>
+          <button type="button" data-price="400000">요가 10회권 400,000</button>
+          <button type="button" data-price="600000">듀엣 PT 10회권 600,000</button>
+          <button type="button" data-price="240000">필라테스 1개월 무제한 240,000</button>
+          <button type="button" data-price="25000">체험 1회권 25,000</button>
+        </div>
+        <div class="hint">C13 필라테스·PT 회원권 장부의 권종 예시값입니다. 신규·재등록 단가가 다르면 가중평균을 넣으세요.</div>
+      </div>
+      <div>
+        <label for="discount">건당 평균 할인 (원)</label>
+        <input id="discount" type="number" inputmode="numeric" value="0" min="0" step="1000">
+        <div class="hint">결제금액(건당) = 정가 − 할인. 할인이 없으면 0으로 두세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 결제수수료 -->
+  <section class="card">
+    <h2>2. 결제수수료</h2>
+    <div class="row">
+      <div>
+        <label for="payMethod">결제수단 (수수료율 프리셋)</label>
+        <select id="payMethod"></select>
+        <div class="hint" id="payMethodNote">—</div>
+      </div>
+      <div>
+        <label for="feeRate">결제수수료율 (%)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="2" min="0" max="100" step="0.1">
+        <div class="hint">정산서의 실제 요율을 넣으면 결제수단이 ‘직접 입력’으로 바뀝니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 수업 · 강사료 -->
+  <section class="card">
+    <h2>3. 수업 · 강사료 (개인 / 그룹 수업별)</h2>
+    <div class="row">
+      <div>
+        <label for="minutes">수업 1회 시간 (분)</label>
+        <input id="minutes" type="number" inputmode="numeric" value="50" min="0" step="5">
+        <div class="hint">C13 설정의 수업 1회 시간(50분) 예시값입니다.</div>
+      </div>
+    </div>
+
+    <h3>개인 수업 (1:1 PT · 듀엣 PT)</h3>
+    <div class="row">
+      <div>
+        <label for="privateSessions">월 출석 회차 (회)</label>
+        <input id="privateSessions" type="number" inputmode="numeric" value="12" min="0" step="1">
+      </div>
+      <div>
+        <label for="privateAttendees">회차당 평균 출석 인원 (명)</label>
+        <input id="privateAttendees" type="number" inputmode="decimal" value="1" min="0" step="0.1">
+        <div class="hint">1:1 PT는 1명, 듀엣 PT는 2명.</div>
+      </div>
+      <div>
+        <label for="privateRate">시간당 강사료 (원)</label>
+        <input id="privateRate" type="number" inputmode="numeric" value="40000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="privateType">강사 고용형태</label>
+        <select id="privateType"></select>
+        <div class="hint">프리랜서만 3.3% 원천징수합니다.</div>
+      </div>
+    </div>
+
+    <h3>그룹 수업 (필라테스 · 요가)</h3>
+    <div class="row">
+      <div>
+        <label for="groupSessions">월 출석 회차 (회)</label>
+        <input id="groupSessions" type="number" inputmode="numeric" value="18" min="0" step="1">
+      </div>
+      <div>
+        <label for="groupAttendees">회차당 평균 출석 인원 (명)</label>
+        <input id="groupAttendees" type="number" inputmode="decimal" value="4" min="0" step="0.1">
+        <div class="hint">그룹 수업은 이 인원이 강사료를 나눠 부담합니다.</div>
+      </div>
+      <div>
+        <label for="groupRate">시간당 강사료 (원)</label>
+        <input id="groupRate" type="number" inputmode="numeric" value="35000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="groupType">강사 고용형태</label>
+        <select id="groupType"></select>
+        <div class="hint">대표가 직접 진행하면 0원입니다.</div>
+      </div>
+    </div>
+    <p class="note">강사료(1인 배정) = ROUND(시간당 강사료 × 수업 1회 시간 ÷ 60 ÷ 회차당 출석 인원, 0) · 회차당 강사료 = 1인 배정 × 인원 · 월 강사료 = 회차당 강사료 × 월 출석 회차. 노쇼·취소는 강사료 0원(출석만 계산)입니다.</p>
+  </section>
+
+  <!-- 4. 출석률 · 노쇼 -->
+  <section class="card">
+    <h2>4. 출석률 · 노쇼 · 취소</h2>
+    <div class="row">
+      <div>
+        <label for="noShows">월 노쇼 (연인원, 건)</label>
+        <input id="noShows" type="number" inputmode="numeric" value="4" min="0" step="1">
+      </div>
+      <div>
+        <label for="cancels">월 취소 (연인원, 건)</label>
+        <input id="cancels" type="number" inputmode="numeric" value="4" min="0" step="1">
+      </div>
+      <div>
+        <label for="targetAttendance">목표 출석률 (%)</label>
+        <input id="targetAttendance" type="number" inputmode="decimal" value="85" min="0" max="100" step="1">
+        <div class="hint">C13 설정의 목표 출석률(85%) 예시값입니다.</div>
+      </div>
+    </div>
+    <div class="hint">출석 연인원 = 개인 회차 × 인원 + 그룹 회차 × 인원 (위 3번 입력값으로 자동 계산). 출석률 = 출석 ÷ (출석 + 노쇼), 노쇼·취소율 = (노쇼 + 취소) ÷ 전체. 노쇼·취소율이 10%를 넘으면 경고합니다.</div>
+  </section>
+
+  <!-- 5. 월 고정비 -->
+  <section class="card">
+    <h2>5. 월 고정비</h2>
+    <div class="row">
+      <div>
+        <label for="rent">월 임차료 (원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="1500000" min="0" step="50000">
+      </div>
+      <div>
+        <label for="utilities">월 관리비·공과금 (원)</label>
+        <input id="utilities" type="number" inputmode="numeric" value="200000" min="0" step="10000">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="ads">월 광고·홍보 (원)</label>
+        <input id="ads" type="number" inputmode="numeric" value="130000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="otherFixed">월 기타 고정비 (보험·기구·세탁·세금·수리 등, 원)</label>
+        <input id="otherFixed" type="number" inputmode="numeric" value="295000" min="0" step="10000">
+      </div>
+    </div>
+    <div class="hint">강사료는 위 3번에서 자동 계산되므로 고정비에 넣지 마세요.</div>
+  </section>
+
+  <!-- 6. 목표 · 잔여 횟수 -->
+  <section class="card">
+    <h2>6. 목표 영업이익률 · 잔여 횟수(선수금 부채)</h2>
+    <div class="row">
+      <div>
+        <label for="targetMargin">목표 영업이익률 (%)</label>
+        <input id="targetMargin" type="number" inputmode="decimal" value="20" min="0" max="100" step="1">
+        <div class="hint">영업이익 ÷ 회원권 결제금액. C13 설정 예시 20%.</div>
+      </div>
+      <div>
+        <label for="remainingSessions">현재 전체 잔여 횟수 (회)</label>
+        <input id="remainingSessions" type="number" inputmode="numeric" value="70" min="0" step="1">
+        <div class="hint">모든 회원의 미사용 잔여 횟수 합계 (횟수권 기준).</div>
+      </div>
+      <div>
+        <label for="passSessions">회원권 평균 총 횟수 (회)</label>
+        <input id="passSessions" type="number" inputmode="numeric" value="10" min="0" step="1">
+        <div class="hint">예: 10회권 → 10. 1개월 무제한은 횟수 차감이 없습니다.</div>
+      </div>
+      <div>
+        <label for="residualAlertMembers">잔여 3회 이하 회원 수 (명)</label>
+        <input id="residualAlertMembers" type="number" inputmode="numeric" value="1" min="0" step="1">
+        <div class="hint">잔여 알림 기준 3회 이하 — 재등록 안내 대상.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 월 손익 계산표 -->
+  <section class="card">
+    <h2>7. 월 손익 계산표</h2>
+    <table aria-label="월 손익 계산표">
+      <tbody>
+        <tr><td>신규 회원권 판매 (<span id="t-new-count">—</span> × 건당 결제금액)</td><td id="t-new">—</td></tr>
+        <tr><td>재등록 회원권 판매 (<span id="t-renew-count">—</span> × 건당 결제금액)</td><td id="t-renew">—</td></tr>
+        <tr class="hi"><td>월 회원권 결제금액 (신규 + 재등록)</td><td id="t-revenue">—</td></tr>
+        <tr><td>− 결제수수료 (<span id="t-fee-rate">—</span>)</td><td id="t-fee">—</td></tr>
+        <tr class="hi"><td>＝ 월 실입금 (결제금액 − 수수료)</td><td id="t-net">—</td></tr>
+        <tr><td>− 강사료 세전 (개인 + 그룹)</td><td id="t-instructor">—</td></tr>
+        <tr><td>− 그 중 원천징수 3.3% (프리랜서 강사)</td><td id="t-withholding">—</td></tr>
+        <tr class="hi"><td>＝ 강사료 실지급 예정액 (세전 − 원천징수)</td><td id="t-instructor-net">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익 (실입금 − 강사료 세전)</td><td id="t-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="t-contribution-rate">—</td></tr>
+        <tr><td>− 월 고정비 합계 (임차료 + 관리비·공과금 + 광고 + 기타)</td><td id="t-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (공헌이익 − 고정비)</td><td id="t-operating">—</td></tr>
+        <tr><td>영업이익률 (영업이익 ÷ 결제금액)</td><td id="t-operating-rate">—</td></tr>
+        <tr><td>목표 영업이익률</td><td id="t-target-margin">—</td></tr>
+        <tr><td>목표 영업이익률 달성 여부</td><td id="t-target-status">—</td></tr>
+        <tr class="hi"><td>손익분기 월 회원권 매출 (고정비 ÷ 공헌이익률)</td><td id="t-bep-month">—</td></tr>
+        <tr><td>손익분기 월 판매 건수 (÷ 건당 결제금액)</td><td id="t-bep-count">—</td></tr>
+        <tr><td>안전여유율 (1 − 손익분기 매출 ÷ 월 매출)</td><td id="t-safety">—</td></tr>
+        <tr><td>목표 영업이익률 달성에 필요한 월매출</td><td id="t-target-revenue">—</td></tr>
+        <tr><td>건당 평균 결제금액 (정가 − 할인)</td><td id="t-unit-price">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 8. 강사료 정산표 -->
+  <section class="card">
+    <h2>8. 강사료 정산표 (개인·그룹 수업별)</h2>
+    <table aria-label="강사료 정산표">
+      <thead>
+        <tr><th>구분</th><th>월 회차</th><th>인원</th><th>시간당</th><th>1인 배정</th><th>회차당</th><th>월 강사료 (세전)</th><th>고용형태</th><th>원천징수 3.3%</th><th>실지급</th></tr>
+      </thead>
+      <tbody id="instructorRows"></tbody>
+      <tfoot>
+        <tr>
+          <td>합계</td>
+          <td id="instTotalSessions">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td id="instTotalGross">—</td>
+          <td>—</td>
+          <td id="instTotalWithholding">—</td>
+          <td id="instTotalNet">—</td>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="note">프리랜서 강사만 원천징수 3.3%(소득세 3% + 지방소득세 0.3%)를 강사료에서 뗀 뒤 실지급합니다. 정규·대표 강사는 원천징수 없음, ‘대표 직접 진행’은 강사료 0원입니다.</p>
+  </section>
+
+  <!-- 9. 출석률 계산표 -->
+  <section class="card">
+    <h2>9. 출석률 · 노쇼·취소 계산표</h2>
+    <table aria-label="출석률 계산표">
+      <tbody>
+        <tr><td>출석 연인원 (개인 회차 × 인원 + 그룹 회차 × 인원)</td><td id="t-attendance">—</td></tr>
+        <tr><td>월 노쇼 (연인원)</td><td id="t-noshow">—</td></tr>
+        <tr><td>월 취소 (연인원)</td><td id="t-cancel">—</td></tr>
+        <tr class="hi"><td>출석률 (출석 ÷ (출석 + 노쇼))</td><td id="t-attend-rate">—</td></tr>
+        <tr class="hi"><td>노쇼·취소율 ((노쇼 + 취소) ÷ 전체)</td><td id="t-noshow-rate">—</td></tr>
+        <tr><td>목표 출석률</td><td id="t-attend-target">—</td></tr>
+        <tr><td>목표 출석률 달성 여부</td><td id="t-attend-status">—</td></tr>
+        <tr><td>노쇼·취소 경고 (기준 10%)</td><td id="t-noshow-status">—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 10. 잔여 횟수 부채 지표 -->
+  <section class="card">
+    <h2>10. 잔여 횟수 부채(선수금) 주의 지표</h2>
+    <table aria-label="잔여 횟수 부채 지표">
+      <tbody>
+        <tr><td>현재 전체 잔여 횟수</td><td id="t-residual-sessions">—</td></tr>
+        <tr><td>회원권 평균 총 횟수</td><td id="t-pass-sessions">—</td></tr>
+        <tr><td>회당 단가 (건당 결제금액 ÷ 평균 총 횟수)</td><td id="t-per-session">—</td></tr>
+        <tr class="hi"><td>잔여 금액 (추정 · 선수금)</td><td id="t-residual-value">—</td></tr>
+        <tr class="hi"><td>월 매출 대비 잔여 금액 (개월)</td><td id="t-residual-months">—</td></tr>
+        <tr><td>부채 상태 (1.0개월 초과 보통 · 1.5개월 초과 주의)</td><td id="t-residual-status">—</td></tr>
+        <tr><td>잔여 3회 이하 회원 수 (재등록 안내 대상)</td><td id="t-alert-members">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-residual-note">—</p>
+  </section>
+
+  <!-- 11. 결제수단별 비교 -->
+  <section class="card">
+    <h2>11. 결제수단별 비교 (같은 조건)</h2>
+    <table aria-label="결제수단별 비교">
+      <thead>
+        <tr><th>결제수단</th><th>수수료율</th><th>월 수수료</th><th>월 실입금</th><th>월 영업이익</th></tr>
+      </thead>
+      <tbody id="payRows"></tbody>
+    </table>
+    <p class="note">결제수단 수수료율 프리셋은 C13 장부와 같은 예시값(카드 2.0% · 간편결제 2.2% · 계좌이체 0% · 현금 0%)입니다. 실제 매출 비중대로 섞어 쓰면 가중평균 요율을 ‘직접 입력’에 넣으세요.</p>
+  </section>
+
+  <!-- 12. 회원권 판매 시나리오 -->
+  <section class="card">
+    <h2>12. 회원권 판매 시나리오</h2>
+    <table aria-label="회원권 판매 시나리오">
+      <thead>
+        <tr><th>구분</th><th>월 판매 건수</th><th>월 결제금액</th><th>실입금</th><th>강사료 (세전)</th><th>월 영업이익</th><th>영업이익률</th><th>안전여유율</th></tr>
+      </thead>
+      <tbody id="scenarioRows"></tbody>
+    </table>
+    <p class="note">신규·재등록 판매 건수와 개인·그룹 수업 월 출석 회차를 같은 비율로 −20% ~ +20% 바꾸고, 단가·할인·수수료율·고정비는 위 입력값 그대로 두었습니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>회원권 판매·출석 차감·잔여 횟수·강사 정산을 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">1인 필라테스·PT·요가 스튜디오 회원권·잔여횟수·강사정산 장부 — 회원권판매·출석장부·강사정산·지출장부를 한 줄씩 적으면 잔여 횟수·잔여 금액(선수금), 강사별 원천징수 3.3%·실지급 예정액, 월별 영업이익까지 자동으로 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-pilates">필라테스·PT 회원권·강사정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>영업이익과 손익분기 회원권 매출은 어떻게 계산하나요?</summary>
+    <p><b>회원권 결제금액 = (신규 건수 + 재등록 건수) × (평균 정가 − 건당 할인)</b>입니다. 결제수수료 = 결제금액 × 수수료율, 실입금 = 결제금액 − 수수료, 영업이익 = 실입금 − 강사료(세전) − 월 고정비입니다. 강사료를 결제금액 대비 변동비로 보고 공헌이익률 = 1 − 수수료율 − 강사료율로 두면, <b>손익분기 월 회원권 매출 = 월 고정비 ÷ 공헌이익률</b>입니다. C13 필라테스·PT 회원권 정산 장부와 같은 방식입니다.</p>
+  </details>
+  <details><summary>강사료와 3.3% 원천징수는 어떻게 계산하나요?</summary>
+    <p><b>강사료(1인 배정) = ROUND(시간당 강사료 × 수업 1회 시간 ÷ 60 ÷ 같은 회차 출석 인원)</b>이고, 회차당 강사료 = 1인 배정 × 인원, 월 강사료 = 회차당 강사료 × 월 출석 회차입니다. 프리랜서 강사는 강사료의 <b>3.3%(소득세 3% + 지방소득세 0.3%)</b>를 원천징수한 뒤 실지급하고, 정규·대표 강사는 원천징수하지 않습니다. 대표가 직접 진행하는 수업은 강사료 0원입니다.</p>
+  </details>
+  <details><summary>그룹 수업 강사료는 왜 인원으로 나누나요?</summary>
+    <p>필라테스·요가 같은 그룹 수업은 같은 회차(수업일·강사·수업유형)를 여러 회원이 함께 듣기 때문에, 시간당 강사료 × 수업 시간 ÷ 60을 그 회차 출석 인원이 나눠 부담하도록 계산합니다. 그래서 4명이 듣는 그룹 수업의 회차당 강사료 총액은 1인 배정 × 4명이고, 1:1 PT는 인원이 1명이라 전액이 배정됩니다.</p>
+  </details>
+  <details><summary>출석률과 노쇼·취소율은 어떻게 계산하나요?</summary>
+    <p><b>출석률 = 출석 연인원 ÷ (출석 연인원 + 노쇼)</b>이고, <b>노쇼·취소율 = (노쇼 + 취소) ÷ (출석 + 노쇼 + 취소)</b>입니다. 출석 연인원은 개인 수업 월 출석 회차 × 인원 + 그룹 수업 월 출석 회차 × 인원으로 자동 계산합니다. 노쇼·취소율이 10%를 넘으면 경고로 표시합니다(C13 설정 기준).</p>
+  </details>
+  <details><summary>잔여 횟수 부채(선수금) 지표는 무슨 뜻인가요?</summary>
+    <p>회원이 회원권을 결제했지만 아직 수업을 받지 않은 잔여 횟수는 ‘돈은 받았지만 수업을 제공해야 하는 의무(선수금 부채)’입니다. <b>잔여 금액(추정) = 잔여 횟수 × (건당 결제금액 ÷ 회원권 평균 총 횟수)</b>로 계산하고, 이를 월 매출로 나눈 ‘개월’이 향후 몇 달 치 매출을 수업으로 갚아야 하는지를 보여 줍니다. 1.5개월을 넘으면 주의, 1개월을 넘으면 보통으로 표시합니다. 잔여 3회 이하 회원은 재등록 안내 대상입니다.</p>
+  </details>
+  <details><summary>개인 수업과 그룹 수업의 강사 고용형태는 어떻게 고르나요?</summary>
+    <p>각 수업 칸의 고용형태에서 ‘프리랜서(3.3% 원천징수)’, ‘정규·대표(원천징수 없음)’, ‘대표 직접 진행(강사료 0원)’ 중 하나를 고르면 됩니다. 실제로는 한 수업에 프리랜서와 대표가 섞여 있을 수 있으니, 프리랜서가 진행하는 회차만 프리랜서로 넣고 대표가 진행하는 회차는 ‘대표 직접 진행’으로 따로 계산하세요.</p>
+  </details>
+  <details><summary>회원권 단가 프리셋(PT 10회권 900,000원 등)은 실제 가격인가요?</summary>
+    <p>프리셋은 C13 필라테스·PT 회원권 장부의 예시값입니다 — PT 10회권 900,000원, PT 20회권 1,700,000원, 필라테스 10회권 500,000원, 필라테스 20회권 900,000원, 요가 10회권 400,000원, 필라테스 1개월 무제한 240,000원, 듀엣 PT 10회권 600,000원, 체험 1회권 25,000원. 실제 정가는 스튜디오마다 다르니 ‘회원권 평균 정가’에 직접 입력하세요.</p>
+  </details>
+  <details><summary>결제수수료율 프리셋은 실제와 같은가요?</summary>
+    <p>카드 2.0%, 간편결제 2.2%, 계좌이체 0%, 현금 0%는 C13 장부의 <b>예시값</b>입니다. 실제 가맹·결제대행 요율은 계약에 따라 다르므로 정산서 요율을 <b>‘직접 입력’</b>으로 넣으세요. 카드와 간편결제를 섞어 쓰면 매출 비중 가중평균 요율을 넣으면 됩니다.</p>
+  </details>
+  <details><summary>부가세·세금도 반영되나요?</summary>
+    <p>회원권 결제금액은 부가세 포함 금액 기준이며, 이 계산기는 결제수수료·강사료·고정비만 반영한 참고용 어림값입니다. 부가세 신고·종합소득세·프리랜서 강사 원천징수 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 매출·강사료·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 1인 필라테스·PT 회원권·잔여횟수·강사정산 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 실제 수수료·강사료·임대료는 스튜디오와 계약에 따라 다를 수 있으니 실제 금액으로 바꿔 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 16종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var PILATES_RULES = {
+  WITHHOLDING: 0.033,         // 프리랜서 강사 원천징수 3.3% (C13 설정)
+  NOSHOW_WARN: 0.10,          // 노쇼·취소 경고 기준 10% (C13 설정)
+  RESIDUAL_ALERT: 3,          // 잔여 횟수 알림 기준 3회 (C13 설정)
+  DEBT_CAUTION_MONTHS: 1.0,   // 잔여 금액이 월 매출의 1개월치를 넘으면 ‘보통’
+  DEBT_WARN_MONTHS: 1.5       // 잔여 금액이 월 매출의 1.5개월치를 넘으면 ‘주의’
+};
+/* 결제수단별 수수료율 프리셋 (C13 설정 시트와 동일한 예시값) */
+var PILATES_PAYMENTS = {
+  card:   { name: '카드',     rate: 0.020, note: '카드 결제 — 예시 2.0%, 실제 가맹 수수료율로 수정' },
+  simple: { name: '간편결제', rate: 0.022, note: '간편결제(카카오페이·네이버페이 등) — 예시 2.2%, 실제 요율로 수정' },
+  bank:   { name: '계좌이체', rate: 0,     note: '계좌이체 — 수수료 없음' },
+  cash:   { name: '현금',     rate: 0,     note: '현금 — 수수료 없음' }
+};
+/* 강사 고용형태 (C13 강사 시트 기준) */
+var PILATES_INSTRUCTOR_TYPES = {
+  freelance: { name: '프리랜서 (3.3% 원천징수)', withholding: true,  owner: false },
+  regular:   { name: '정규·대표 (원천징수 없음)', withholding: false, owner: false },
+  owner:     { name: '대표 직접 진행 (강사료 0원)', withholding: false, owner: true }
+};
+
+/* 강사료 한 줄 계산 (C13 출석장부·강사정산과 같은 방식)
+   강사료(1인 배정) = ROUND(시간당 강사료 × 수업 1회 시간 ÷ 60 ÷ 같은 회차 출석 인원, 0)
+   회차당 강사료 = 1인 배정 × 인원 · 월 강사료 = 회차당 강사료 × 월 출석 회차
+   프리랜서만 원천징수 3.3% = ROUND(월 강사료 × 3.3%, 0), 실지급 = 월 강사료 − 원천징수
+   대표 직접 진행은 강사료 0원, 노쇼·취소는 계산 대상에서 제외(출석 회차만 입력) */
+function pilatesInstructorLine(sessions, attendees, hourlyRate, type, minutes) {
+  var t = PILATES_INSTRUCTOR_TYPES[type] || PILATES_INSTRUCTOR_TYPES.freelance;
+  var s = Math.max(0, Number(sessions) || 0);
+  var n = Math.max(1, Number(attendees) || 1);
+  var rate = Math.max(0, Number(hourlyRate) || 0);
+  var min = Math.max(0, Number(minutes) || 0);
+  var perAttendee = 0, perSession = 0, gross = 0;
+  if (!t.owner && rate > 0 && min > 0) {
+    perAttendee = Math.round(rate * min / 60 / n);
+    perSession = perAttendee * n;
+    gross = perSession * s;
+  }
+  var withholding = t.withholding ? Math.round(gross * PILATES_RULES.WITHHOLDING) : 0;
+  return { type: type, typeName: t.name, sessions: s, attendees: n, hourlyRate: rate,
+    perAttendee: perAttendee, perSession: perSession, gross: gross,
+    withholding: withholding, net: gross - withholding };
+}
+
+/* 월 손익·출석률·잔여 횟수 부채 계산 (C13 필라테스·PT 회원권 정산 장부와 같은 방식)
+   회원권 결제금액 = (신규 + 재등록) × (정가 − 할인)
+   결제수수료 = ROUND(결제금액 × 수수료율, 0) · 실입금 = 결제금액 − 수수료
+   강사료 = 개인 라인 + 그룹 라인 (세전) · 원천징수 = 프리랜서 라인만 3.3%
+   월 공헌이익 = 실입금 − 강사료(세전) · 월 영업이익 = 공헌이익 − 월 고정비
+   영업이익률 = 영업이익 ÷ 결제금액
+   공헌이익률 = 1 − 수수료율 − 강사료율 · 손익분기 월매출 = 고정비 ÷ 공헌이익률
+   출석률 = 출석 ÷ (출석 + 노쇼) · 노쇼·취소율 = (노쇼 + 취소) ÷ (출석 + 노쇼 + 취소)
+   잔여 금액(추정) = 잔여 횟수 × (건당 결제금액 ÷ 회원권 평균 총 횟수)
+   월 매출 대비 잔여 금액(개월) = 잔여 금액 ÷ 월 결제금액 */
+function calcPilatesStudio(o) {
+  var newCount = Math.max(0, Number(o.newSales) || 0);
+  var renewCount = Math.max(0, Number(o.renewalSales) || 0);
+  var price = Math.max(0, Number(o.passPrice) || 0);
+  var discount = Math.max(0, Math.min(price, Number(o.discount) || 0));
+  var unitPrice = price - discount;
+  var newRevenue = newCount * unitPrice;
+  var renewalRevenue = renewCount * unitPrice;
+  var revenue = newRevenue + renewalRevenue;
+  var salesCount = newCount + renewCount;
+
+  var feeRate = Math.max(0, Math.min(1, Number(o.feeRate) || 0));
+  var fee = Math.round(revenue * feeRate);
+  var netReceived = revenue - fee;
+
+  var minutes = Math.max(0, Number(o.minutes) || 0);
+  var priv = pilatesInstructorLine(o.privateSessions, o.privateAttendees, o.privateRate, o.privateType, minutes);
+  var grp = pilatesInstructorLine(o.groupSessions, o.groupAttendees, o.groupRate, o.groupType, minutes);
+  var instructorGross = priv.gross + grp.gross;
+  var withholding = priv.withholding + grp.withholding;
+  var instructorNet = instructorGross - withholding;
+  var instructorRate = revenue > 0 ? instructorGross / revenue : 0;
+
+  var attendance = priv.sessions * priv.attendees + grp.sessions * grp.attendees;
+  var noShows = Math.max(0, Number(o.noShows) || 0);
+  var cancels = Math.max(0, Number(o.cancels) || 0);
+  var attendanceRate = (attendance + noShows) > 0 ? attendance / (attendance + noShows) : 0;
+  var noShowCancelRate = (attendance + noShows + cancels) > 0 ? (noShows + cancels) / (attendance + noShows + cancels) : 0;
+  var targetAttendance = Math.max(0, Math.min(1, Number(o.targetAttendance) || 0));
+  var attendanceTargetMet = attendance > 0 && attendanceRate >= targetAttendance;
+  var noShowWarn = noShowCancelRate > PILATES_RULES.NOSHOW_WARN;
+
+  var rent = Math.max(0, Number(o.rent) || 0);
+  var utilities = Math.max(0, Number(o.utilities) || 0);
+  var ads = Math.max(0, Number(o.ads) || 0);
+  var otherFixed = Math.max(0, Number(o.otherFixed) || 0);
+  var fixedCost = rent + utilities + ads + otherFixed;
+
+  var contribution = netReceived - instructorGross;
+  var contributionRate = revenue > 0 ? contribution / revenue : 0;
+  var operating = contribution - fixedCost;
+  var operatingRate = revenue > 0 ? operating / revenue : 0;
+  var targetMargin = Math.max(0, Math.min(1, Number(o.targetMargin) || 0));
+  var marginTargetMet = revenue > 0 && operatingRate >= targetMargin;
+  var marginBase = 1 - feeRate - instructorRate;
+  var bepFeasible = revenue > 0 && marginBase > 0;
+  var bepMonthly = bepFeasible ? fixedCost / marginBase : 0;
+  var bepSalesCount = (bepFeasible && unitPrice > 0) ? bepMonthly / unitPrice : 0;
+  var safetyRate = (revenue > 0 && bepFeasible) ? 1 - bepMonthly / revenue : 0;
+  var targetMarginFeasible = revenue > 0 && marginBase > targetMargin;
+  var targetRevenue = targetMarginFeasible ? fixedCost / (marginBase - targetMargin) : 0;
+
+  var remainingSessions = Math.max(0, Number(o.remainingSessions) || 0);
+  var passSessions = Math.max(0, Number(o.passSessions) || 0);
+  var perSessionValue = passSessions > 0 ? unitPrice / passSessions : 0;
+  var residualValue = remainingSessions * perSessionValue;
+  var residualMonths = revenue > 0 ? residualValue / revenue : 0;
+  var residualWarn = residualMonths > PILATES_RULES.DEBT_WARN_MONTHS;
+  var residualCaution = residualMonths > PILATES_RULES.DEBT_CAUTION_MONTHS;
+  var residualStatus = residualWarn ? '주의' : (residualCaution ? '보통' : '양호');
+  var alertMembers = Math.max(0, Number(o.residualAlertMembers) || 0);
+
+  return { newCount: newCount, renewCount: renewCount, salesCount: salesCount, price: price, discount: discount,
+    unitPrice: unitPrice, newRevenue: newRevenue, renewalRevenue: renewalRevenue, revenue: revenue,
+    feeRate: feeRate, fee: fee, netReceived: netReceived, minutes: minutes,
+    privateLine: priv, groupLine: grp, instructorGross: instructorGross, instructorRate: instructorRate,
+    withholding: withholding, instructorNet: instructorNet,
+    attendance: attendance, noShows: noShows, cancels: cancels, attendanceRate: attendanceRate,
+    noShowCancelRate: noShowCancelRate, targetAttendance: targetAttendance,
+    attendanceTargetMet: attendanceTargetMet, noShowWarn: noShowWarn,
+    rent: rent, utilities: utilities, ads: ads, otherFixed: otherFixed, fixedCost: fixedCost,
+    contribution: contribution, contributionRate: contributionRate, operating: operating, operatingRate: operatingRate,
+    targetMargin: targetMargin, marginTargetMet: marginTargetMet,
+    marginBase: marginBase, bepFeasible: bepFeasible, bepMonthly: bepMonthly, bepSalesCount: bepSalesCount,
+    safetyRate: safetyRate, targetMarginFeasible: targetMarginFeasible, targetRevenue: targetRevenue,
+    remainingSessions: remainingSessions, passSessions: passSessions, perSessionValue: perSessionValue,
+    residualValue: residualValue, residualMonths: residualMonths, residualWarn: residualWarn,
+    residualCaution: residualCaution, residualStatus: residualStatus, alertMembers: alertMembers };
+}
+
+/* 결제수단별 비교: 같은 조건에서 결제수수료율 프리셋만 바꿔 계산 */
+function calcPilatesPayments(base) {
+  var out = [];
+  for (var key in PILATES_PAYMENTS) {
+    if (!PILATES_PAYMENTS.hasOwnProperty(key)) continue;
+    var pm = PILATES_PAYMENTS[key];
+    var o2 = {};
+    for (var k in base) { if (base.hasOwnProperty(k)) o2[k] = base[k]; }
+    o2.feeRate = pm.rate;
+    var r = calcPilatesStudio(o2);
+    out.push({ key: key, name: pm.name, rate: pm.rate, fee: r.fee, netReceived: r.netReceived,
+      operating: r.operating, operatingRate: r.operatingRate });
+  }
+  return out;
+}
+
+/* 회원권 판매 건수 시나리오: −20% · −10% · 현재 · +10% · +20%
+   신규·재등록 판매 건수와 개인·그룹 수업 월 출석 회차를 같은 비율로 바꾼다 (단가·할인·수수료율·고정비는 그대로) */
+function calcPilatesScenarios(base) {
+  var factors = [0.8, 0.9, 1.0, 1.1, 1.2];
+  var out = [];
+  for (var i = 0; i < factors.length; i++) {
+    var o2 = {};
+    for (var k in base) { if (base.hasOwnProperty(k)) o2[k] = base[k]; }
+    o2.newSales = base.newSales * factors[i];
+    o2.renewalSales = base.renewalSales * factors[i];
+    o2.privateSessions = base.privateSessions * factors[i];
+    o2.groupSessions = base.groupSessions * factors[i];
+    var r = calcPilatesStudio(o2);
+    out.push({ factor: factors[i], salesCount: r.salesCount, revenue: r.revenue, netReceived: r.netReceived,
+      instructorGross: r.instructorGross, operating: r.operating, operatingRate: r.operatingRate,
+      bepMonthly: r.bepMonthly, safetyRate: r.safetyRate });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var minus = function (n) { return n > 0 ? '-' + won(n) : '0원'; };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var round1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+  var PAY_KEYS = [];
+  for (var k in PILATES_PAYMENTS) { if (PILATES_PAYMENTS.hasOwnProperty(k)) PAY_KEYS.push(k); }
+  var TYPE_KEYS = [];
+  for (var tk in PILATES_INSTRUCTOR_TYPES) { if (PILATES_INSTRUCTOR_TYPES.hasOwnProperty(tk)) TYPE_KEYS.push(tk); }
+
+  function fillSelect(sel, keys) {
+    keys.forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key; o.textContent = PILATES_INSTRUCTOR_TYPES[key].name;
+      sel.appendChild(o);
+    });
+  }
+
+  function fillPayments() {
+    var sel = $('payMethod');
+    PAY_KEYS.forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key; o.textContent = PILATES_PAYMENTS[key].name + ' (' + (PILATES_PAYMENTS[key].rate * 100).toFixed(1) + '%)';
+      sel.appendChild(o);
+    });
+    var c = document.createElement('option');
+    c.value = 'custom'; c.textContent = '직접 입력 (내 정산서 요율)';
+    sel.appendChild(c);
+  }
+
+  function applyPayment(key) {
+    var pm = PILATES_PAYMENTS[key];
+    if (!pm) return;
+    $('feeRate').value = (pm.rate * 100).toFixed(1).replace(/\.0$/, '');
+    $('payMethodNote').textContent = pm.name + ' — ' + pm.note;
+  }
+
+  function matchPayment(rate) {
+    for (var i = 0; i < PAY_KEYS.length; i++) {
+      if (Math.abs(PILATES_PAYMENTS[PAY_KEYS[i]].rate - rate) < 1e-9) return PAY_KEYS[i];
+    }
+    return 'custom';
+  }
+
+  function readState() {
+    return {
+      newSales: num('newSales'), renewalSales: num('renewalSales'), passPrice: num('passPrice'), discount: num('discount'),
+      feeRate: num('feeRate') / 100, minutes: num('minutes'),
+      privateSessions: num('privateSessions'), privateAttendees: num('privateAttendees'), privateRate: num('privateRate'),
+      privateType: $('privateType').value,
+      groupSessions: num('groupSessions'), groupAttendees: num('groupAttendees'), groupRate: num('groupRate'),
+      groupType: $('groupType').value,
+      noShows: num('noShows'), cancels: num('cancels'), targetAttendance: num('targetAttendance') / 100,
+      rent: num('rent'), utilities: num('utilities'), ads: num('ads'), otherFixed: num('otherFixed'),
+      targetMargin: num('targetMargin') / 100,
+      remainingSessions: num('remainingSessions'), passSessions: num('passSessions'),
+      residualAlertMembers: num('residualAlertMembers')
+    };
+  }
+
+  function renderInstructors(r) {
+    var rows = [
+      { label: '개인 수업 (PT·듀엣)', line: r.privateLine },
+      { label: '그룹 수업 (필라테스·요가)', line: r.groupLine }
+    ];
+    var html = '';
+    rows.forEach(function (row) {
+      var l = row.line;
+      html += '<tr><td>' + row.label + '</td>' +
+        '<td>' + round1(l.sessions) + '회</td>' +
+        '<td>' + round1(l.attendees) + '명</td>' +
+        '<td>' + won(l.hourlyRate) + '</td>' +
+        '<td>' + won(l.perAttendee) + '</td>' +
+        '<td>' + won(l.perSession) + '</td>' +
+        '<td>' + won(l.gross) + '</td>' +
+        '<td>' + l.typeName + '</td>' +
+        '<td>' + won(l.withholding) + '</td>' +
+        '<td>' + won(l.net) + '</td></tr>';
+    });
+    $('instructorRows').innerHTML = html;
+    $('instTotalSessions').textContent = round1(r.privateLine.sessions + r.groupLine.sessions) + '회';
+    $('instTotalGross').textContent = won(r.instructorGross);
+    $('instTotalWithholding').textContent = won(r.withholding);
+    $('instTotalNet').textContent = won(r.instructorNet);
+  }
+
+  function renderPayments(o, selKey) {
+    var list = calcPilatesPayments(o);
+    var html = '';
+    list.forEach(function (p) {
+      html += '<tr data-key="' + p.key + '"' + (p.key === selKey ? ' class="hi"' : '') + '>' +
+        '<td>' + p.name + '</td>' +
+        '<td>' + (p.rate * 100).toFixed(1) + '%</td>' +
+        '<td>' + won(p.fee) + '</td>' +
+        '<td>' + won(p.netReceived) + '</td>' +
+        '<td' + (p.operating < 0 ? ' class="neg"' : '') + '>' + won(p.operating) + '</td>' +
+        '</tr>';
+    });
+    $('payRows').innerHTML = html;
+  }
+
+  function renderScenarios(o) {
+    var list = calcPilatesScenarios(o);
+    var labels = { 0.8: '-20%', 0.9: '-10%', 1: '현재', 1.1: '+10%', 1.2: '+20%' };
+    var html = '';
+    list.forEach(function (s) {
+      var isCur = Math.abs(s.factor - 1) < 1e-9;
+      html += '<tr' + (isCur ? ' class="hi"' : '') + '>' +
+        '<td>' + labels[s.factor] + '</td>' +
+        '<td>' + round1(s.salesCount) + '건</td>' +
+        '<td>' + won(s.revenue) + '</td>' +
+        '<td>' + won(s.netReceived) + '</td>' +
+        '<td>' + won(s.instructorGross) + '</td>' +
+        '<td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + won(s.operating) + '</td>' +
+        '<td>' + pct(s.operatingRate) + '</td>' +
+        '<td>' + pct(s.safetyRate) + '</td>' +
+        '</tr>';
+    });
+    $('scenarioRows').innerHTML = html;
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcPilatesStudio(o);
+    var selKey = matchPayment(o.feeRate);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.revenue <= 0) { badge.textContent = '금액을 입력하세요'; badge.className = 'badge'; }
+    else if (r.operating < 0) { badge.textContent = '적자 — 강사료·고정비 점검'; badge.className = 'badge off'; }
+    else if (r.noShowWarn) { badge.textContent = '노쇼·취소 경고 (' + pct(r.noShowCancelRate) + ')'; badge.className = 'badge off'; }
+    else if (r.residualWarn) { badge.textContent = '선수금 부채 주의 (' + r.residualMonths.toFixed(1) + '개월)'; badge.className = 'badge off'; }
+    else if (r.marginTargetMet) { badge.textContent = '목표 영업이익률 달성 · 흑자'; badge.className = 'badge ok'; }
+    else { badge.textContent = '흑자 · 목표 영업이익률 미달'; badge.className = 'badge'; }
+
+    $('sumRevenue').textContent = won(r.revenue);
+    $('sumRevenueSub').textContent = '신규 ' + round1(r.newCount) + '건 · 재등록 ' + round1(r.renewCount) + '건 × 건당 ' + won(r.unitPrice);
+    $('sumNet').textContent = won(r.netReceived);
+    $('sumNetSub').textContent = '결제수수료 ' + won(r.fee) + ' (' + pct(r.feeRate) + ') 차감 후';
+    $('sumInstructor').textContent = won(r.instructorGross);
+    $('sumInstructorSub').textContent = '원천징수 ' + won(r.withholding) + ' · 실지급 ' + won(r.instructorNet);
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : 'teal');
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 목표 ' + pct(r.targetMargin) + ' ' + (r.marginTargetMet ? '달성' : '미달');
+    $('sumBep').textContent = r.bepFeasible ? won(r.bepMonthly) : '—';
+    $('sumBepSub').textContent = r.bepFeasible
+      ? ('월 ' + round1(r.bepSalesCount) + '건 · 안전여유율 ' + pct(r.safetyRate))
+      : '공헌이익률이 0 이하 — 손익분기 불가';
+    $('sumResidual').textContent = won(r.residualValue);
+    $('sumResidual').className = 'v ' + (r.residualWarn ? 'warn' : '');
+    $('sumResidualSub').textContent = '잔여 ' + round1(r.remainingSessions) + '회 × ' + won(r.perSessionValue) + ' · 월 매출의 ' + r.residualMonths.toFixed(2) + '개월 (' + r.residualStatus + ')';
+
+    var note = '월 회원권 매출 ' + won(r.revenue) + ' · 실입금 ' + won(r.netReceived) + ' · 강사료 세전 ' + won(r.instructorGross) +
+      ' (원천징수 ' + won(r.withholding) + ' · 실지급 ' + won(r.instructorNet) + ') · 월 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    if (r.operating < 0) note += '이 조건에서는 월 영업이익이 마이너스입니다 — 강사료·고정비·회원권 단가를 점검하세요. ';
+    if (r.noShowWarn) note += '노쇼·취소율이 경고 기준(' + (PILATES_RULES.NOSHOW_WARN * 100).toFixed(0) + '%)을 넘었습니다. ';
+    if (r.residualWarn) note += '잔여 금액이 월 매출의 ' + PILATES_RULES.DEBT_WARN_MONTHS.toFixed(1) + '개월치를 넘어 선수금 부채 주의 상태입니다. ';
+    note += '결제금액은 부가세 포함 기준, 부가세·소득세·대표 인건비는 제외했습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 월 손익 계산표 ---------- */
+    $('t-new-count').textContent = round1(r.newCount) + '건';
+    $('t-new').textContent = won(r.newRevenue);
+    $('t-renew-count').textContent = round1(r.renewCount) + '건';
+    $('t-renew').textContent = won(r.renewalRevenue);
+    $('t-revenue').textContent = won(r.revenue);
+    $('t-fee-rate').textContent = pct(r.feeRate);
+    $('t-fee').textContent = minus(r.fee);
+    $('t-net').textContent = won(r.netReceived);
+    $('t-instructor').textContent = minus(r.instructorGross);
+    $('t-withholding').textContent = minus(r.withholding);
+    $('t-instructor-net').textContent = won(r.instructorNet);
+    $('t-contribution').textContent = won(r.contribution);
+    $('t-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('t-contribution-rate').textContent = pct(r.contributionRate);
+    $('t-fixed').textContent = minus(r.fixedCost);
+    $('t-operating').textContent = won(r.operating);
+    $('t-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('t-operating-rate').textContent = pct(r.operatingRate);
+    $('t-target-margin').textContent = pct(r.targetMargin);
+    $('t-target-status').textContent = r.revenue > 0 ? (r.marginTargetMet ? '달성' : '미달 — 강사료·임대료·단가 점검') : '—';
+    $('t-bep-month').textContent = r.bepFeasible ? won(r.bepMonthly) : '손익분기 불가';
+    $('t-bep-count').textContent = (r.bepFeasible && r.unitPrice > 0) ? (round1(r.bepSalesCount) + '건') : '—';
+    $('t-safety').textContent = r.bepFeasible ? pct(r.safetyRate) : '—';
+    $('t-target-revenue').textContent = r.targetMarginFeasible ? won(r.targetRevenue) : '달성 불가 (공헌이익률 ≤ 목표)';
+    $('t-unit-price').textContent = won(r.unitPrice);
+
+    var tnote = '월 회원권 결제금액 = (신규 ' + round1(r.newCount) + '건 + 재등록 ' + round1(r.renewCount) + '건) × 건당 ' + won(r.unitPrice) + ' = ' + won(r.revenue) + '. ';
+    tnote += '결제수수료 = ' + won(r.revenue) + ' × ' + pct(r.feeRate) + ' = ' + won(r.fee) + ', 실입금 = ' + won(r.netReceived) + '. ';
+    tnote += '강사료 = 개인 ' + won(r.privateLine.gross) + ' + 그룹 ' + won(r.groupLine.gross) + ' = ' + won(r.instructorGross) + ' (결제금액의 ' + pct(r.instructorRate) + '), 원천징수 ' + won(r.withholding) + ', 실지급 ' + won(r.instructorNet) + '. ';
+    tnote += '월 공헌이익 = 실입금 ' + won(r.netReceived) + ' − 강사료 ' + won(r.instructorGross) + ' = ' + won(r.contribution) + ' (' + pct(r.contributionRate) + '). ';
+    tnote += '월 영업이익 = 공헌이익 ' + won(r.contribution) + ' − 월 고정비 ' + won(r.fixedCost) + ' = ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    if (r.bepFeasible) {
+      tnote += '손익분기 월 회원권 매출 = 고정비 ' + won(r.fixedCost) + ' ÷ 공헌이익률 ' + pct(1 - r.feeRate - r.instructorRate) + ' = ' + won(r.bepMonthly) + ' → 월 ' + round1(r.bepSalesCount) + '건. ';
+    } else {
+      tnote += '공헌이익률이 0 이하라 손익분기를 계산할 수 없습니다. ';
+    }
+    if (r.targetMarginFeasible) {
+      tnote += '목표 영업이익률 ' + pct(r.targetMargin) + ' 달성에는 월 ' + won(r.targetRevenue) + '의 회원권 매출이 필요합니다.';
+    }
+    $('t-note').textContent = tnote;
+
+    renderInstructors(r);
+
+    /* ---------- 출석률 계산표 ---------- */
+    $('t-attendance').textContent = round1(r.attendance) + '명';
+    $('t-noshow').textContent = round1(r.noShows) + '명';
+    $('t-cancel').textContent = round1(r.cancels) + '명';
+    $('t-attend-rate').textContent = pct(r.attendanceRate);
+    $('t-noshow-rate').textContent = pct(r.noShowCancelRate);
+    $('t-attend-target').textContent = pct(r.targetAttendance);
+    $('t-attend-status').textContent = r.revenue > 0 || r.attendance > 0 ? (r.attendanceTargetMet ? '달성' : '미달 — 노쇼·취소 관리') : '—';
+    $('t-noshow-status').textContent = r.noShowWarn ? '경고 — 노쇼·취소율 기준 초과' : '정상';
+    $('t-noshow-status').className = r.noShowWarn ? 'neg' : 'pos';
+
+    /* ---------- 잔여 횟수 부채 지표 ---------- */
+    $('t-residual-sessions').textContent = round1(r.remainingSessions) + '회';
+    $('t-pass-sessions').textContent = round1(r.passSessions) + '회';
+    $('t-per-session').textContent = won(r.perSessionValue);
+    $('t-residual-value').textContent = won(r.residualValue);
+    $('t-residual-months').textContent = r.revenue > 0 ? (r.residualMonths.toFixed(2) + '개월') : '—';
+    $('t-residual-status').textContent = r.residualStatus;
+    $('t-residual-status').className = r.residualWarn ? 'neg' : (r.residualCaution ? '' : 'pos');
+    $('t-alert-members').textContent = round1(r.alertMembers) + '명';
+    var rnote = '잔여 금액(추정) = 잔여 ' + round1(r.remainingSessions) + '회 × (건당 결제금액 ' + won(r.unitPrice) + ' ÷ 평균 총 횟수 ' + round1(r.passSessions) + '회 = ' + won(r.perSessionValue) + ') = ' + won(r.residualValue) + '. ';
+    rnote += '월 매출 대비 ' + (r.revenue > 0 ? r.residualMonths.toFixed(2) + '개월' : '—') + ' → ' + r.residualStatus + '. ';
+    rnote += '잔여 횟수는 아직 수업을 제공하지 않은 선수금 성격이므로 만료일·잔여 3회 이하 회원(' + round1(r.alertMembers) + '명)을 함께 확인하세요.';
+    $('t-residual-note').textContent = rnote;
+
+    renderPayments(o, selKey);
+    renderScenarios(o);
+  }
+
+  fillSelect($('privateType'), TYPE_KEYS);
+  fillSelect($('groupType'), TYPE_KEYS);
+  $('privateType').value = 'freelance';
+  $('groupType').value = 'freelance';
+  fillPayments();
+  $('payMethod').value = 'card';
+  applyPayment('card');
+
+  $('payMethod').addEventListener('change', function () {
+    if ($('payMethod').value !== 'custom') applyPayment($('payMethod').value);
+    render();
+  });
+
+  var syncFee = function () {
+    var rate = num('feeRate') / 100;
+    var key = matchPayment(rate);
+    $('payMethod').value = key;
+    var pm = PILATES_PAYMENTS[key];
+    $('payMethodNote').textContent = pm ? (pm.name + ' — ' + pm.note) : '직접 입력 요율 — 내 정산서에 찍힌 결제수수료율을 넣으세요.';
+    render();
+  };
+  $('feeRate').addEventListener('input', syncFee);
+  $('feeRate').addEventListener('change', syncFee);
+
+  ['newSales', 'renewalSales', 'passPrice', 'discount', 'minutes',
+    'privateSessions', 'privateAttendees', 'privateRate', 'groupSessions', 'groupAttendees', 'groupRate',
+    'noShows', 'cancels', 'targetAttendance', 'rent', 'utilities', 'ads', 'otherFixed',
+    'targetMargin', 'remainingSessions', 'passSessions', 'residualAlertMembers'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  ['privateType', 'groupType'].forEach(function (id) {
+    $(id).addEventListener('change', render);
+  });
+
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('passPrice').value = btn.getAttribute('data-price');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
