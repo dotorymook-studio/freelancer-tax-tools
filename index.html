@@ -69,8 +69,19 @@
   summary{cursor:pointer;font-weight:600;font-size:14px}
   details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
   footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
-  @media (max-width:640px){ .tool-grid{grid-template-columns:1fr} h1{font-size:23px} }
-  @media print{ header, .ad-slot{display:none} body{background:#fff} }
+  .guidebar{background:#EEF3F7;border-bottom:1px solid var(--line)}
+  .gbwrap{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+  .gbk{font-weight:800;color:var(--teal);letter-spacing:.2px}
+  .gbt{color:var(--muted);flex:1;min-width:180px}
+  .gbwrap a{font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;white-space:nowrap}
+  .guide-banner{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:18px 20px;margin:0 0 20px}
+  .guide-banner .kicker{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.4px}
+  .guide-banner h3{font-size:19px;margin:4px 0 6px;color:var(--navy);letter-spacing:-0.3px}
+  .guide-banner p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .guide-banner a.cta{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:700;font-size:14px}
+  footer a{color:inherit}
+  @media (max-width:640px){ .tool-grid{grid-template-columns:1fr} h1{font-size:23px} .gbwrap{padding:8px 12px} }
+  @media print{ header, .ad-slot, .guidebar{display:none} body{background:#fff} }
 </style>
 </head>
 <body>
@@ -98,6 +109,13 @@
     </nav>
   </div>
 </header>
+<div class="guidebar">
+  <div class="gbwrap">
+    <span class="gbk">실무 가이드 6편</span>
+    <span class="gbt">3.3% 환급 · 부가세 · 배달앱 수수료 · 뷰티샵 인센티브 · 크리에이터 세금 · 셀러 ROAS</span>
+    <a href="guides/">가이드 모아보기 →</a>
+  </div>
+</div>
 <main>
   <section class="hero">
     <h1>프리랜서 돈 계산, 3초면 끝</h1>
@@ -111,6 +129,13 @@
 
   <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
   <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="guide-banner" aria-label="실무 가이드">
+    <div class="kicker">실무 가이드 6편 · 무료</div>
+    <h3>계산기 쓰기 전에 읽어보는 세금·원가 가이드</h3>
+    <p>3.3% 원천징수 환급, 부가세 신고 예상세액, 미용실 인센티브, 배달매장 순수익, 유튜버 애드센스 세금, 스마트스토어·쿠팡 셀러 ROAS를 예시 숫자로 정리했습니다.</p>
+    <a class="cta" href="guides/">실무 가이드 6편 보기 →</a>
+  </section>
 
   <h2>무료 계산기</h2>
   <div class="tool-grid">
@@ -260,7 +285,7 @@
   <p class="note">세금·법률 판단은 국세청(126) 또는 세무 전문가 확인을 권합니다. 이 사이트의 계산기는 계획용 어림값을 제공합니다.</p>
 </main>
 <footer>
-  <p>© 2026 프리랜서 계산소 · 무료 계산기 16종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 16종 · <a href="guides/">실무 가이드 6편</a> · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
 </footer>
 </body>
 </html>
