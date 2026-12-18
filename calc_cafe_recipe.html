@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1인 카페·디저트·베이커리 레시피 원가율·로스율·일매출 손익분기 계산기 (2026)</title>
+<meta name="description" content="1인 카페·디저트·베이커리 사장님용 무료 계산기. 대표 메뉴(아메리카노·카페라떼·디저트) 판매가·레시피 원가(원두·우유·시럽·컵·포장재)·재료 로스율, 일 평균 판매수량·영업일수, 채널 비중(홀·포장·배달)과 수수료, 월 고정비를 넣으면 메뉴별 실제 원가율, 일·월 실매출, 로스 반영 원가, 월 영업이익, 손익분기 일 판매잔수까지 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_cafe_recipe.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="1인 카페·디저트·베이커리 레시피 원가율·로스율·일매출 손익분기 계산기 (2026)">
+<meta property="og:description" content="대표 메뉴 판매가·레시피 원가(원두·우유·시럽·컵·포장재)·재료 로스율, 일 평균 판매수량·영업일수, 채널 비중(홀·포장·배달)과 수수료, 월 고정비로 메뉴별 실제 원가율, 일·월 실매출, 로스 반영 원가, 월 영업이익, 손익분기 일 판매잔수를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_cafe_recipe.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"1인 카페·디저트·베이커리 레시피 원가율·로스율·일매출 손익분기 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_cafe_recipe.html","description":"1인 카페·디저트·베이커리 매장의 대표 메뉴 판매가·레시피 원가(원두·우유·시럽·컵·포장재)·재료 로스율, 일 평균 판매수량·영업일수, 채널 비중(홀·포장·배달)·수수료, 월 고정비를 넣어 메뉴별 실제 원가율, 일·월 실매출, 로스 반영 원가, 월 영업이익, 손익분기 일 판매잔수를 계산하는 무료 계산기.","applicationCategory":"BusinessApplication","applicationSubCategory":"Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["대표 메뉴 3종의 판매가·재료원가·재료 로스율·컵·포장재 입력","재료원가 → 로스 반영 원가(재료 로스율 + 포장재 로스율 2%) → 메뉴별 실제 원가율","일 평균 판매수량·영업일수로 일·월 실매출 계산","채널 비중(홀·포장·배달)과 채널별 수수료율 가중평균 실효 수수료율","결제·배달 수수료, 실입금, 월 공헌이익·월 영업이익 계산","목표 원가율 30%·목표 영업이익률 12%·로스 반영률 2% 경고","손익분기 월매출·일매출·일 판매잔수·안전여유율","채널별 수수료 비교(홀·포장·배달·현재 가중평균)"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"메뉴별 원가율과 로스 반영 원가는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"재료원가에 재료 로스율을 반영해 ROUND(재료원가 × (1 + 로스율))을 구하고, 여기에 컵·포장재(포장재 로스율 2% 반영)를 더해 메뉴의 로스 반영 원가를 만듭니다. 실제 원가율 = 로스 반영 원가 ÷ 판매가입니다. C14 카페 레시피 장부와 같은 방식(재료원가 → 로스 반영 원가)입니다."}},{"@type":"Question","name":"일·월 실매출과 수수료는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"일 실매출 = Σ(메뉴 판매가 × 일 평균 판매수량), 월 실매출 = 일 실매출 × 월 영업일수입니다. 실효 수수료율 = (홀 비중 × 홀 수수료율 + 포장 비중 × 포장 수수료율 + 배달 비중 × 배달 수수료율) ÷ 비중 합계(비중 합계가 100%가 아니면 자동 보정), 월 수수료 = 월 실매출 × 실효 수수료율, 실입금 = 월 실매출 − 수수료입니다."}},{"@type":"Question","name":"월 영업이익과 손익분기 일 판매잔수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 공헌이익 = 실입금 − 로스 반영 원가, 월 영업이익 = 월 공헌이익 − 월 고정비(임차료·인건비·공과금·광고·기타)입니다. 공헌이익률 = 월 공헌이익 ÷ 월 실매출, 손익분기 월매출 = 월 고정비 ÷ 공헌이익률, 손익분기 일매출 = 손익분기 월매출 ÷ 월 영업일수, 손익분기 일 판매잔수 = 손익분기 일매출 ÷ 평균 객단가(월 실매출 ÷ 월 판매수량)입니다."}},{"@type":"Question","name":"채널별 수수료율(홀 2.0% · 배달앱 8.6%)은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"매장(홀) 2.0%, 포장(픽업) 2.0%, 배민배달·쿠팡이츠 8.6%는 C14 장부의 예시값입니다. 실제 카드·간편결제·배달앱 요율은 계약과 결제 수단에 따라 다르므로 각 채널의 수수료율 칸에 실제 요율을 넣으세요."}},{"@type":"Question","name":"재료 로스율과 컵·포장재는 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"재료 로스율은 원두 분쇄·추출 손실, 우유·생크림 유통기한 폐기, 과일 손질 손실처럼 재료마다 실제로 버려지는 비율입니다(예: 원두 8% · 우유 2% · 딸기 10%). 컵·포장재에는 테이크아웃 컵·리드·박스·봉투의 1개당 단가를 넣으면 되고, 포장재 로스율 2%는 자동으로 반영됩니다."}},{"@type":"Question","name":"로스 반영률 경고 기준과 목표 원가율은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"C14 장부의 로스·폐기 경고 기준 2%(폐기 원가 ÷ 실매출)와 같은 기준으로, 레시피에 반영된 재료 로스 원가가 매출의 2%를 넘으면 경고로 표시합니다. 목표 원가율 30%를 넘는 메뉴는 ‘원가율 점검’으로 표시하고, 목표 영업이익률 12%와 함께 달성 여부를 보여 줍니다."}},{"@type":"Question","name":"디저트·베이커리 메뉴도 계산할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 대표 메뉴 3칸의 메뉴명을 바꿔 쓰면 됩니다. 크루아상·소금빵·케이크·브라우니 같은 베이커리·디저트는 재료원가와 로스율을 넣고, 포장 박스·봉투 단가를 컵·포장재에 넣으면 같은 방식으로 원가율을 계산합니다."}},{"@type":"Question","name":"영업이익은 현금 기준인가요, 레시피 원가 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 레시피 원가(이론) 기준으로 영업이익 = 실입금 − 로스 반영 원가 − 월 고정비를 계산합니다. C14 장부의 현금 기준 영업이익(실입금 − 지출장부 합계, 실제 재료 구입 포함)과는 재고 차이만큼 달라질 수 있습니다."}},{"@type":"Question","name":"부가세·세금도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"판매가와 원가는 부가세 포함 금액 기준이며, 이 계산기는 수수료·원가·고정비만 반영한 참고용 어림값입니다. 부가세·종합소득세 신고는 세무사 또는 국세청(126)에 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·재료원가·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html" aria-current="page">카페 원가율</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>1인 카페·디저트·베이커리 레시피 원가율·로스율·일매출 손익분기 계산기</h1>
+  <p class="lead">1인 카페·디저트·베이커리 사장님용 계산기입니다. <b>대표 메뉴(아메리카노·카페라떼·디저트)의 판매가·레시피 원가(원두·우유·시럽·컵·포장재)·재료 로스율</b>, <b>일 평균 판매수량·영업일수</b>, <b>채널 비중(홀·포장·배달)·결제/배달 수수료</b>, <b>월 고정비</b>를 넣으면 <b>메뉴별 실제 원가율</b>, <b>일·월 실매출</b>, <b>로스 반영 원가</b>, <b>월 영업이익</b>, <b>손익분기 일 판매잔수</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">일 실매출</span>
+        <span class="v" id="sumDaily">0원</span>
+        <small id="sumDailySub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실매출</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실입금</span>
+        <span class="v" id="sumNet">0원</span>
+        <small id="sumNetSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 로스 반영 원가</span>
+        <span class="v" id="sumCost">0원</span>
+        <small id="sumCostSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익</span>
+        <span class="v teal" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 일 판매잔수</span>
+        <span class="v" id="sumBepQty">0잔</span>
+        <small id="sumBepQtySub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 대표 메뉴 -->
+  <section class="card">
+    <h2>1. 대표 메뉴 · 레시피 원가 · 재료 로스율</h2>
+
+    <h3>메뉴 1</h3>
+    <div class="row">
+      <div>
+        <label for="m1name">메뉴명</label>
+        <input id="m1name" type="text" value="아메리카노">
+      </div>
+      <div>
+        <label for="m1price">판매가 (원)</label>
+        <input id="m1price" type="number" inputmode="numeric" value="4500" min="0" step="100">
+      </div>
+      <div>
+        <label for="m1ing">재료원가 (원두·우유·시럽 등, 원)</label>
+        <input id="m1ing" type="number" inputmode="numeric" value="504" min="0" step="10">
+        <div class="hint">C14 예시: 원두 18g × 28원 = 504원</div>
+      </div>
+      <div>
+        <label for="m1loss">재료 로스율 (%)</label>
+        <input id="m1loss" type="number" inputmode="decimal" value="8" min="0" max="100" step="0.1">
+        <div class="hint">C14 예시: 원두 분쇄·추출 로스 8%</div>
+      </div>
+      <div>
+        <label for="m1pack">컵·포장재 (원)</label>
+        <input id="m1pack" type="number" inputmode="numeric" value="45" min="0" step="5">
+        <div class="hint">테이크아웃 컵·리드 45원 (포장재 로스 2% 자동 반영)</div>
+      </div>
+      <div>
+        <label for="m1qty">일 평균 판매수량 (잔·개)</label>
+        <input id="m1qty" type="number" inputmode="decimal" value="22" min="0" step="1">
+      </div>
+    </div>
+
+    <h3>메뉴 2</h3>
+    <div class="row">
+      <div>
+        <label for="m2name">메뉴명</label>
+        <input id="m2name" type="text" value="카페라떼">
+      </div>
+      <div>
+        <label for="m2price">판매가 (원)</label>
+        <input id="m2price" type="number" inputmode="numeric" value="5000" min="0" step="100">
+      </div>
+      <div>
+        <label for="m2ing">재료원가 (원두·우유·시럽 등, 원)</label>
+        <input id="m2ing" type="number" inputmode="numeric" value="1064" min="0" step="10">
+        <div class="hint">C14 예시: 원두 504 + 우유 200ml 560 = 1,064원</div>
+      </div>
+      <div>
+        <label for="m2loss">재료 로스율 (%)</label>
+        <input id="m2loss" type="number" inputmode="decimal" value="4.8" min="0" max="100" step="0.1">
+        <div class="hint">C14 예시: 원두 8%·우유 2% 가중평균 약 4.8%</div>
+      </div>
+      <div>
+        <label for="m2pack">컵·포장재 (원)</label>
+        <input id="m2pack" type="number" inputmode="numeric" value="45" min="0" step="5">
+      </div>
+      <div>
+        <label for="m2qty">일 평균 판매수량 (잔·개)</label>
+        <input id="m2qty" type="number" inputmode="decimal" value="15" min="0" step="1">
+      </div>
+    </div>
+
+    <h3>메뉴 3</h3>
+    <div class="row">
+      <div>
+        <label for="m3name">메뉴명</label>
+        <input id="m3name" type="text" value="크루아상">
+      </div>
+      <div>
+        <label for="m3price">판매가 (원)</label>
+        <input id="m3price" type="number" inputmode="numeric" value="4000" min="0" step="100">
+      </div>
+      <div>
+        <label for="m3ing">재료원가 (원두·우유·시럽 등, 원)</label>
+        <input id="m3ing" type="number" inputmode="numeric" value="1185" min="0" step="10">
+        <div class="hint">C14 예시: 크루아상 재료 1,185원</div>
+      </div>
+      <div>
+        <label for="m3loss">재료 로스율 (%)</label>
+        <input id="m3loss" type="number" inputmode="decimal" value="3" min="0" max="100" step="0.1">
+        <div class="hint">C14 예시: 강력분·버터·계란 등 가중평균 약 3%</div>
+      </div>
+      <div>
+        <label for="m3pack">컵·포장재 (원)</label>
+        <input id="m3pack" type="number" inputmode="numeric" value="20" min="0" step="5">
+        <div class="hint">종이 봉투 20원</div>
+      </div>
+      <div>
+        <label for="m3qty">일 평균 판매수량 (잔·개)</label>
+        <input id="m3qty" type="number" inputmode="decimal" value="8" min="0" step="1">
+      </div>
+    </div>
+    <p class="note">로스 반영 원가 = ROUND(재료원가 × (1 + 재료 로스율), 0) + ROUND(컵·포장재 × (1 + 포장재 로스율 2%), 0). 실제 원가율 = 로스 반영 원가 ÷ 판매가. 매장 홀 전용 메뉴라면 컵·포장재를 0으로 두세요.</p>
+  </section>
+
+  <!-- 2. 판매 · 채널 -->
+  <section class="card">
+    <h2>2. 판매 · 채널 비중 · 수수료</h2>
+    <div class="row">
+      <div>
+        <label for="workDays">월 영업일수 (일)</label>
+        <input id="workDays" type="number" inputmode="numeric" value="30" min="0" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="hallShare">매장(홀) 비중 (%)</label>
+        <input id="hallShare" type="number" inputmode="decimal" value="70" min="0" max="100" step="1">
+      </div>
+      <div>
+        <label for="takeoutShare">포장(픽업) 비중 (%)</label>
+        <input id="takeoutShare" type="number" inputmode="decimal" value="25" min="0" max="100" step="1">
+      </div>
+      <div>
+        <label for="deliveryShare">배달앱 비중 (%)</label>
+        <input id="deliveryShare" type="number" inputmode="decimal" value="5" min="0" max="100" step="1">
+      </div>
+    </div>
+    <div class="quick" aria-label="채널 비중 빠른 선택">
+      <button type="button" data-share="70,25,5">홀 중심 70 / 25 / 5</button>
+      <button type="button" data-share="40,55,5">포장 중심 40 / 55 / 5</button>
+      <button type="button" data-share="30,35,35">배달 중심 30 / 35 / 35</button>
+    </div>
+    <div class="hint">비중 합계가 100%가 아니면 자동으로 100% 기준으로 보정합니다. (C14 예시: 홀 70.6% · 포장 26.2% · 배달 2.6%)</div>
+
+    <div class="row">
+      <div>
+        <label for="hallFee">매장(홀) 수수료율 (%)</label>
+        <input id="hallFee" type="number" inputmode="decimal" value="2" min="0" max="100" step="0.1">
+      </div>
+      <div>
+        <label for="takeoutFee">포장(픽업) 수수료율 (%)</label>
+        <input id="takeoutFee" type="number" inputmode="decimal" value="2" min="0" max="100" step="0.1">
+      </div>
+      <div>
+        <label for="deliveryFee">배달앱 수수료율 (%)</label>
+        <input id="deliveryFee" type="number" inputmode="decimal" value="8.6" min="0" max="100" step="0.1">
+        <div class="hint">C14 예시: 매장(홀) 2.0% · 포장(픽업) 2.0% · 배민배달·쿠팡이츠 8.6%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 월 고정비 · 목표 -->
+  <section class="card">
+    <h2>3. 월 고정비 · 목표</h2>
+    <div class="row">
+      <div>
+        <label for="rent">월 임차료 (원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="1800000" min="0" step="50000">
+      </div>
+      <div>
+        <label for="labor">월 인건비 (아르바이트·직원, 원)</label>
+        <input id="labor" type="number" inputmode="numeric" value="528000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="utilities">월 공과금·관리비 (원)</label>
+        <input id="utilities" type="number" inputmode="numeric" value="380000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="ads">월 광고·홍보 (원)</label>
+        <input id="ads" type="number" inputmode="numeric" value="140000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="otherFixed">월 기타 고정비 (소모품·수리·세금·수수료·포장재 보충 등, 원)</label>
+        <input id="otherFixed" type="number" inputmode="numeric" value="595000" min="0" step="10000">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="targetCost">목표 원가율 (%)</label>
+        <input id="targetCost" type="number" inputmode="decimal" value="30" min="0" max="100" step="1">
+        <div class="hint">로스 반영 원가 ÷ 판매가. C14 설정 예시 30% — 넘으면 ‘원가율 점검’.</div>
+      </div>
+      <div>
+        <label for="targetMargin">목표 영업이익률 (%)</label>
+        <input id="targetMargin" type="number" inputmode="decimal" value="12" min="0" max="100" step="1">
+        <div class="hint">영업이익 ÷ 실매출. C14 설정 예시 12%.</div>
+      </div>
+    </div>
+    <div class="hint">재료비(식자재)는 1번 메뉴의 레시피 원가로 반영되므로 고정비에 넣지 마세요.</div>
+  </section>
+
+  <!-- 4. 메뉴별 실제 원가율 -->
+  <section class="card">
+    <h2>4. 메뉴별 실제 원가율</h2>
+    <table aria-label="메뉴별 실제 원가율">
+      <thead>
+        <tr><th>메뉴</th><th>판매가</th><th>재료원가</th><th>로스율</th><th>로스 반영 원가</th><th>실제 원가율</th><th>잔당 공헌이익</th><th>일 판매수량</th><th>일 매출</th><th>판정</th></tr>
+      </thead>
+      <tbody id="menuRows"></tbody>
+    </table>
+    <p class="note" id="menuNote">—</p>
+  </section>
+
+  <!-- 5. 일·월 손익 계산표 -->
+  <section class="card">
+    <h2>5. 일·월 손익 계산표</h2>
+    <table aria-label="일·월 손익 계산표">
+      <tbody>
+        <tr><td>일 평균 판매수량 (3개 메뉴 합계)</td><td id="t-dailyqty">—</td></tr>
+        <tr class="hi"><td>일 실매출 (Σ 판매가 × 일 판매수량)</td><td id="t-dailyrev">—</td></tr>
+        <tr><td>− 일 로스 반영 원가</td><td id="t-dailycost">—</td></tr>
+        <tr><td>− 일 수수료 (일 실매출 × 실효 수수료율)</td><td id="t-dailyfee">—</td></tr>
+        <tr><td>＝ 일 공헌이익 (일 실매출 − 수수료 − 원가)</td><td id="t-dailycontribution">—</td></tr>
+        <tr><td>× 월 영업일수</td><td id="t-workdays">—</td></tr>
+        <tr><td>월 판매수량</td><td id="t-monthlyqty">—</td></tr>
+        <tr class="hi"><td>월 실매출 (일 실매출 × 월 영업일수)</td><td id="t-revenue">—</td></tr>
+        <tr><td>− 결제·배달 수수료 (실효 수수료율 <span id="t-fee-rate">—</span>)</td><td id="t-fee">—</td></tr>
+        <tr class="hi"><td>＝ 월 실입금 (월 실매출 − 수수료)</td><td id="t-net">—</td></tr>
+        <tr><td>− 로스 반영 원가 (원가율 <span id="t-cost-rate">—</span>)</td><td id="t-cost">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익 (실입금 − 로스 반영 원가)</td><td id="t-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="t-contribution-rate">—</td></tr>
+        <tr><td>− 월 고정비 합계 (임차료 + 인건비 + 공과금·관리비 + 광고 + 기타)</td><td id="t-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (공헌이익 − 고정비)</td><td id="t-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="t-operating-rate">—</td></tr>
+        <tr><td>목표 영업이익률</td><td id="t-target-margin">—</td></tr>
+        <tr><td>목표 영업이익률 달성 여부</td><td id="t-target-status">—</td></tr>
+        <tr><td>목표 원가율 (로스 반영)</td><td id="t-target-cost">—</td></tr>
+        <tr><td>목표 원가율 달성 여부 (전체 원가율 기준)</td><td id="t-cost-status">—</td></tr>
+        <tr><td>손익분기 월매출 (월 고정비 ÷ 공헌이익률)</td><td id="t-bep-month">—</td></tr>
+        <tr class="hi"><td>손익분기 일매출 (÷ 월 영업일수)</td><td id="t-bep-day">—</td></tr>
+        <tr class="hi"><td>손익분기 일 판매잔수 (÷ 평균 객단가)</td><td id="t-bep-qty">—</td></tr>
+        <tr><td>안전여유율 (1 − 손익분기 월매출 ÷ 월 실매출)</td><td id="t-safety">—</td></tr>
+        <tr><td>평균 객단가 (월 실매출 ÷ 월 판매수량)</td><td id="t-avg-ticket">—</td></tr>
+        <tr><td>재료 로스 반영분 (로스 반영률, 경고 기준 2%)</td><td id="t-loss-ratio">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 6. 채널별 비교 -->
+  <section class="card">
+    <h2>6. 채널별 수수료 비교 (같은 조건)</h2>
+    <table aria-label="채널별 수수료 비교">
+      <thead>
+        <tr><th>채널</th><th>수수료율</th><th>월 수수료</th><th>월 실입금</th><th>월 영업이익</th></tr>
+      </thead>
+      <tbody id="channelRows"></tbody>
+    </table>
+    <p class="note">앞 3행은 모든 판매가 해당 채널 하나로만 이뤄졌다고 가정한 비교이고, 마지막 행은 위에서 입력한 비중대로 섞었을 때의 가중평균입니다. 배달앱 비중이 높아질수록 실효 수수료율이 올라가 영업이익이 줄어듭니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>재료 단가부터 메뉴 원가율·일매출·월 손익까지 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">카페·디저트 레시피 원가·일매출 장부 — 재료·레시피·메뉴·일매출장부·로스폐기장부·지출장부를 한 줄씩 적으면 메뉴별 원가율, 채널별 수수료, 로스 반영 원가, 월 영업이익·일평균 매출까지 자동으로 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-cafe">카페·디저트 레시피 원가·일매출 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>메뉴별 원가율과 로스 반영 원가는 어떻게 계산하나요?</summary>
+    <p>재료원가에 재료 로스율을 반영해 <b>ROUND(재료원가 × (1 + 로스율))</b>을 구하고, 여기에 <b>컵·포장재(포장재 로스율 2% 반영)</b>를 더해 메뉴의 로스 반영 원가를 만듭니다. <b>실제 원가율 = 로스 반영 원가 ÷ 판매가</b>입니다. C14 카페 레시피 장부와 같은 방식(재료원가 → 로스 반영 원가)입니다.</p>
+  </details>
+  <details><summary>일·월 실매출과 수수료는 어떻게 계산하나요?</summary>
+    <p><b>일 실매출 = Σ(메뉴 판매가 × 일 평균 판매수량)</b>, <b>월 실매출 = 일 실매출 × 월 영업일수</b>입니다. <b>실효 수수료율 = (홀 비중 × 홀 수수료율 + 포장 비중 × 포장 수수료율 + 배달 비중 × 배달 수수료율) ÷ 비중 합계</b>(비중 합계가 100%가 아니면 자동 보정), 월 수수료 = 월 실매출 × 실효 수수료율, 실입금 = 월 실매출 − 수수료입니다.</p>
+  </details>
+  <details><summary>월 영업이익과 손익분기 일 판매잔수는 어떻게 계산하나요?</summary>
+    <p><b>월 공헌이익 = 실입금 − 로스 반영 원가</b>, <b>월 영업이익 = 월 공헌이익 − 월 고정비(임차료·인건비·공과금·광고·기타)</b>입니다. 공헌이익률 = 월 공헌이익 ÷ 월 실매출, <b>손익분기 월매출 = 월 고정비 ÷ 공헌이익률</b>, 손익분기 일매출 = 손익분기 월매출 ÷ 월 영업일수, <b>손익분기 일 판매잔수 = 손익분기 일매출 ÷ 평균 객단가</b>(월 실매출 ÷ 월 판매수량)입니다.</p>
+  </details>
+  <details><summary>채널별 수수료율(홀 2.0% · 배달앱 8.6%)은 실제와 같은가요?</summary>
+    <p>매장(홀) 2.0%, 포장(픽업) 2.0%, 배민배달·쿠팡이츠 8.6%는 C14 장부의 <b>예시값</b>입니다. 실제 카드·간편결제·배달앱 요율은 계약과 결제 수단에 따라 다르므로 각 채널의 수수료율 칸에 실제 요율을 넣으세요.</p>
+  </details>
+  <details><summary>재료 로스율과 컵·포장재는 어떻게 넣나요?</summary>
+    <p>재료 로스율은 원두 분쇄·추출 손실, 우유·생크림 유통기한 폐기, 과일 손질 손실처럼 재료마다 실제로 버려지는 비율입니다(예: 원두 8% · 우유 2% · 딸기 10%). 컵·포장재에는 테이크아웃 컵·리드·박스·봉투의 1개당 단가를 넣으면 되고, 포장재 로스율 2%는 자동으로 반영됩니다.</p>
+  </details>
+  <details><summary>로스 반영률 경고 기준과 목표 원가율은 무엇인가요?</summary>
+    <p>C14 장부의 로스·폐기 경고 기준 2%(폐기 원가 ÷ 실매출)와 같은 기준으로, 레시피에 반영된 재료 로스 원가가 매출의 2%를 넘으면 경고로 표시합니다. 목표 원가율 30%를 넘는 메뉴는 ‘원가율 점검’으로 표시하고, 목표 영업이익률 12%와 함께 달성 여부를 보여 줍니다.</p>
+  </details>
+  <details><summary>디저트·베이커리 메뉴도 계산할 수 있나요?</summary>
+    <p>네. 대표 메뉴 3칸의 메뉴명을 바꿔 쓰면 됩니다. 크루아상·소금빵·케이크·브라우니 같은 베이커리·디저트는 재료원가와 로스율을 넣고, 포장 박스·봉투 단가를 컵·포장재에 넣으면 같은 방식으로 원가율을 계산합니다.</p>
+  </details>
+  <details><summary>영업이익은 현금 기준인가요, 레시피 원가 기준인가요?</summary>
+    <p>이 계산기는 레시피 원가(이론) 기준으로 <b>영업이익 = 실입금 − 로스 반영 원가 − 월 고정비</b>를 계산합니다. C14 장부의 현금 기준 영업이익(실입금 − 지출장부 합계, 실제 재료 구입 포함)과는 재고 차이만큼 달라질 수 있습니다.</p>
+  </details>
+  <details><summary>부가세·세금도 반영되나요?</summary>
+    <p>판매가와 원가는 부가세 포함 금액 기준이며, 이 계산기는 수수료·원가·고정비만 반영한 참고용 어림값입니다. 부가세·종합소득세 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·재료원가·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 카페·디저트 레시피 원가·일매출 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 실제 재료 단가·수수료율·임대료는 거래처와 계약에 따라 다를 수 있으니 실제 금액으로 바꿔 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 16종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var CAFE_RULES = {
+  PACK_LOSS: 0.02,     // 포장재(컵·박스·봉투) 로스율 2% (C14 예시값)
+  LOSS_WARN: 0.02      // 로스·폐기 경고 기준 2% (C14 설정)
+};
+/* 채널별 수수료율 프리셋 (C14 설정 시트와 동일한 예시값) */
+var CAFE_CHANNELS = {
+  hall:     { name: '매장(홀)',       rate: 0.020 },
+  takeout:  { name: '포장(픽업)',     rate: 0.020 },
+  delivery: { name: '배달앱(배민·쿠팡이츠)', rate: 0.086 }
+};
+
+/* 단일 메뉴 원가 계산 (C14 레시피·메뉴 시트와 같은 방식)
+   재료원가(로스 반영) = ROUND(재료원가 × (1 + 재료 로스율), 0)
+   컵·포장재(로스 반영) = ROUND(컵·포장재 × (1 + 포장재 로스율 2%), 0)
+   로스 반영 원가 = 재료원가(로스 반영) + 컵·포장재(로스 반영) · 실제 원가율 = 로스 반영 원가 ÷ 판매가 */
+function cafeMenuCost(m) {
+  var price = Math.max(0, Number(m && m.price) || 0);
+  var ingredient = Math.max(0, Number(m && m.ingredient) || 0);
+  var lossRate = Math.max(0, Math.min(1, Number(m && m.lossRate) || 0));
+  var packaging = Math.max(0, Number(m && m.packaging) || 0);
+  var ingWithLoss = Math.round(ingredient * (1 + lossRate));
+  var packWithLoss = Math.round(packaging * (1 + CAFE_RULES.PACK_LOSS));
+  var cost = ingWithLoss + packWithLoss;
+  return { price: price, ingredient: ingredient, lossRate: lossRate, packaging: packaging,
+    ingWithLoss: ingWithLoss, packWithLoss: packWithLoss, cost: cost,
+    costRate: price > 0 ? cost / price : 0,
+    lossPortion: (ingWithLoss - ingredient) + (packWithLoss - packaging) };
+}
+
+/* 일·월 손익·메뉴별 원가율·손익분기 일 판매잔수 계산 (C14 카페 레시피 장부와 같은 방식)
+   일 실매출 = Σ(판매가 × 일 판매수량) · 월 실매출 = 일 실매출 × 월 영업일수
+   실효 수수료율 = (홀 비중 × 홀 수수료율 + 포장 비중 × 포장 수수료율 + 배달 비중 × 배달 수수료율) ÷ 비중 합계
+   월 수수료 = ROUND(월 실매출 × 실효 수수료율, 0) · 월 실입금 = 월 실매출 − 수수료
+   월 로스 반영 원가 = Σ(로스 반영 원가 × 일 판매수량) × 월 영업일수
+   월 공헌이익 = 월 실입금 − 로스 반영 원가 · 월 영업이익 = 공헌이익 − 월 고정비
+   공헌이익률 = 월 공헌이익 ÷ 월 실매출 · 손익분기 월매출 = 월 고정비 ÷ 공헌이익률
+   손익분기 일매출 = 손익분기 월매출 ÷ 월 영업일수
+   평균 객단가 = 월 실매출 ÷ 월 판매수량 · 손익분기 일 판매잔수 = 손익분기 일매출 ÷ 평균 객단가
+   재료 로스 반영률 = 로스 반영분 ÷ 월 실매출 (경고 기준 2%) */
+function calcCafeRecipe(o) {
+  var menus = o.menus || [];
+  var workDays = Math.max(0, Number(o.workDays) || 0);
+  var hs = Math.max(0, Number(o.hallShare) || 0);
+  var ts = Math.max(0, Number(o.takeoutShare) || 0);
+  var ds = Math.max(0, Number(o.deliveryShare) || 0);
+  var hf = Math.max(0, Math.min(1, Number(o.hallFee) || 0));
+  var tf = Math.max(0, Math.min(1, Number(o.takeoutFee) || 0));
+  var df = Math.max(0, Math.min(1, Number(o.deliveryFee) || 0));
+  var shareSum = hs + ts + ds;
+  var effFeeRate = shareSum > 0 ? (hs * hf + ts * tf + ds * df) / shareSum : 0;
+  var targetCostRate = Math.max(0, Math.min(1, Number(o.targetCostRate) || 0));
+  var targetMargin = Math.max(0, Math.min(1, Number(o.targetMargin) || 0));
+  var rent = Math.max(0, Number(o.rent) || 0);
+  var labor = Math.max(0, Number(o.labor) || 0);
+  var utilities = Math.max(0, Number(o.utilities) || 0);
+  var ads = Math.max(0, Number(o.ads) || 0);
+  var otherFixed = Math.max(0, Number(o.otherFixed) || 0);
+
+  var items = [];
+  var dailyQty = 0, dailyRevenue = 0, dailyCost = 0, dailyLossCost = 0;
+  for (var i = 0; i < menus.length; i++) {
+    var m = menus[i] || {};
+    var name = String(m.name || ('메뉴 ' + (i + 1)));
+    var mc = cafeMenuCost(m);
+    var qty = Math.max(0, Number(m.dailyQty) || 0);
+    var lineRevenue = Math.round(mc.price * qty);
+    var lineCost = mc.cost * qty;
+    var lineLoss = mc.lossPortion * qty;
+    var contribution = mc.price * (1 - effFeeRate) - mc.cost;
+    items.push({ name: name, price: mc.price, ingredient: mc.ingredient, lossRate: mc.lossRate,
+      packaging: mc.packaging, dailyQty: qty, ingWithLoss: mc.ingWithLoss, packWithLoss: mc.packWithLoss,
+      cost: mc.cost, costRate: mc.costRate, contribution: contribution,
+      contributionRate: mc.price > 0 ? contribution / mc.price : 0,
+      dailyRevenue: lineRevenue, dailyCost: lineCost, dailyLoss: lineLoss,
+      costWarn: targetCostRate > 0 && mc.costRate > targetCostRate });
+    dailyQty += qty;
+    dailyRevenue += lineRevenue;
+    dailyCost += lineCost;
+    dailyLossCost += lineLoss;
+  }
+
+  var dailyFee = dailyRevenue * effFeeRate;
+  var dailyContribution = dailyRevenue - dailyFee - dailyCost;
+  var monthlyQty = dailyQty * workDays;
+  var monthlyRevenue = dailyRevenue * workDays;
+  var fee = Math.round(monthlyRevenue * effFeeRate);
+  var netReceived = monthlyRevenue - fee;
+  var cost = dailyCost * workDays;
+  var lossCost = dailyLossCost * workDays;
+  var contribution = netReceived - cost;
+  var contributionRate = monthlyRevenue > 0 ? contribution / monthlyRevenue : 0;
+  var costRate = monthlyRevenue > 0 ? cost / monthlyRevenue : 0;
+  var lossRatio = monthlyRevenue > 0 ? lossCost / monthlyRevenue : 0;
+  var lossWarn = lossRatio > CAFE_RULES.LOSS_WARN;
+  var fixedCost = rent + labor + utilities + ads + otherFixed;
+  var operating = contribution - fixedCost;
+  var operatingRate = monthlyRevenue > 0 ? operating / monthlyRevenue : 0;
+  var marginTargetMet = monthlyRevenue > 0 && operatingRate >= targetMargin;
+  var costTargetMet = monthlyRevenue > 0 && costRate <= targetCostRate;
+  var avgTicket = monthlyQty > 0 ? monthlyRevenue / monthlyQty : 0;
+  var bepFeasible = contributionRate > 0;
+  var bepMonthly = bepFeasible ? fixedCost / contributionRate : 0;
+  var bepDaily = workDays > 0 ? bepMonthly / workDays : 0;
+  var bepDailyQty = avgTicket > 0 ? bepDaily / avgTicket : 0;
+  var safetyRate = (monthlyRevenue > 0 && bepFeasible) ? 1 - bepMonthly / monthlyRevenue : 0;
+
+  return { items: items, workDays: workDays, shareSum: shareSum,
+    hallShare: hs, takeoutShare: ts, deliveryShare: ds,
+    hallFee: hf, takeoutFee: tf, deliveryFee: df, effFeeRate: effFeeRate,
+    dailyQty: dailyQty, dailyRevenue: dailyRevenue, dailyCost: dailyCost, dailyLossCost: dailyLossCost,
+    dailyFee: dailyFee, dailyContribution: dailyContribution,
+    monthlyQty: monthlyQty, monthlyRevenue: monthlyRevenue, fee: fee, netReceived: netReceived,
+    cost: cost, costRate: costRate, lossCost: lossCost, lossRatio: lossRatio, lossWarn: lossWarn,
+    contribution: contribution, contributionRate: contributionRate,
+    rent: rent, labor: labor, utilities: utilities, ads: ads, otherFixed: otherFixed, fixedCost: fixedCost,
+    operating: operating, operatingRate: operatingRate,
+    targetCostRate: targetCostRate, targetMargin: targetMargin,
+    marginTargetMet: marginTargetMet, costTargetMet: costTargetMet,
+    avgTicket: avgTicket, bepFeasible: bepFeasible, bepMonthly: bepMonthly, bepDaily: bepDaily,
+    bepDailyQty: bepDailyQty, safetyRate: safetyRate };
+}
+
+/* 채널별 비교: 앞 3행은 모든 판매가 해당 채널 하나로만 이뤄졌다고 가정, 마지막 행은 현재 비중 가중평균 */
+function calcCafeChannels(base) {
+  var keys = ['hall', 'takeout', 'delivery'];
+  var out = [];
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var o2 = {};
+    for (var k in base) { if (base.hasOwnProperty(k)) o2[k] = base[k]; }
+    o2.hallShare = key === 'hall' ? 1 : 0;
+    o2.takeoutShare = key === 'takeout' ? 1 : 0;
+    o2.deliveryShare = key === 'delivery' ? 1 : 0;
+    var r = calcCafeRecipe(o2);
+    out.push({ key: key, name: CAFE_CHANNELS[key].name, rate: r.effFeeRate, fee: r.fee,
+      netReceived: r.netReceived, operating: r.operating, operatingRate: r.operatingRate });
+  }
+  var cur = calcCafeRecipe(base);
+  out.push({ key: 'current', name: '현재 비중 (가중평균)', rate: cur.effFeeRate, fee: cur.fee,
+    netReceived: cur.netReceived, operating: cur.operating, operatingRate: cur.operatingRate });
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var minus = function (n) { return n > 0 ? '-' + won(n) : '0원'; };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var round1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+
+  function readState() {
+    var menus = [1, 2, 3].map(function (i) {
+      return {
+        name: $('m' + i + 'name').value || ('메뉴 ' + i),
+        price: num('m' + i + 'price'), ingredient: num('m' + i + 'ing'),
+        lossRate: num('m' + i + 'loss') / 100, packaging: num('m' + i + 'pack'), dailyQty: num('m' + i + 'qty')
+      };
+    });
+    return {
+      menus: menus, workDays: num('workDays'),
+      hallShare: num('hallShare'), takeoutShare: num('takeoutShare'), deliveryShare: num('deliveryShare'),
+      hallFee: num('hallFee') / 100, takeoutFee: num('takeoutFee') / 100, deliveryFee: num('deliveryFee') / 100,
+      rent: num('rent'), labor: num('labor'), utilities: num('utilities'), ads: num('ads'), otherFixed: num('otherFixed'),
+      targetCostRate: num('targetCost') / 100, targetMargin: num('targetMargin') / 100
+    };
+  }
+
+  function renderMenus(r) {
+    var html = '';
+    r.items.forEach(function (it) {
+      html += '<tr>' +
+        '<td>' + it.name + '</td>' +
+        '<td>' + won(it.price) + '</td>' +
+        '<td>' + won(it.ingredient) + '</td>' +
+        '<td>' + pct(it.lossRate) + '</td>' +
+        '<td>' + won(it.cost) + '</td>' +
+        '<td' + (it.costWarn ? ' class="neg"' : '') + '>' + pct(it.costRate) + '</td>' +
+        '<td>' + won(it.contribution) + '</td>' +
+        '<td>' + round1(it.dailyQty) + '잔·개</td>' +
+        '<td>' + won(it.dailyRevenue) + '</td>' +
+        '<td' + (it.costWarn ? ' class="neg"' : ' class="pos"') + '>' + (it.costWarn ? '원가율 점검' : '정상') + '</td>' +
+        '</tr>';
+    });
+    $('menuRows').innerHTML = html;
+    var warnNames = r.items.filter(function (it) { return it.costWarn; }).map(function (it) { return it.name; });
+    var mnote = '로스 반영 원가 = ROUND(재료원가 × (1 + 재료 로스율)) + ROUND(컵·포장재 × (1 + 2%)). 잔당 공헌이익 = 판매가 × (1 − 실효 수수료율 ' + pct(r.effFeeRate) + ') − 로스 반영 원가. ';
+    mnote += '목표 원가율 ' + pct(r.targetCostRate) + ' 기준: ' + (warnNames.length ? ('원가율 점검 메뉴 — ' + warnNames.join(', ')) : '모든 메뉴 정상');
+    $('menuNote').textContent = mnote;
+  }
+
+  function renderChannels(o) {
+    var list = calcCafeChannels(o);
+    var html = '';
+    list.forEach(function (c) {
+      html += '<tr' + (c.key === 'current' ? ' class="hi"' : '') + '>' +
+        '<td>' + c.name + '</td>' +
+        '<td>' + pct(c.rate) + '</td>' +
+        '<td>' + won(c.fee) + '</td>' +
+        '<td>' + won(c.netReceived) + '</td>' +
+        '<td' + (c.operating < 0 ? ' class="neg"' : '') + '>' + won(c.operating) + '</td>' +
+        '</tr>';
+    });
+    $('channelRows').innerHTML = html;
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcCafeRecipe(o);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.monthlyRevenue <= 0) { badge.textContent = '금액을 입력하세요'; badge.className = 'badge'; }
+    else if (r.operating < 0) { badge.textContent = '적자 — 고정비·원가·수수료 점검'; badge.className = 'badge off'; }
+    else if (r.lossWarn) { badge.textContent = '흑자 · 로스 반영률 경고 (' + pct(r.lossRatio) + ')'; badge.className = 'badge off'; }
+    else if (r.marginTargetMet) { badge.textContent = '목표 영업이익률 달성 · 흑자'; badge.className = 'badge ok'; }
+    else { badge.textContent = '흑자 · 목표 영업이익률 미달'; badge.className = 'badge'; }
+
+    $('sumDaily').textContent = won(r.dailyRevenue);
+    $('sumDailySub').textContent = '일 ' + round1(r.dailyQty) + '잔·개 · 평균 객단가 ' + won(r.avgTicket);
+    $('sumRevenue').textContent = won(r.monthlyRevenue);
+    $('sumRevenueSub').textContent = '일 실매출 × ' + round1(r.workDays) + '일 · 월 ' + round1(r.monthlyQty) + '잔·개';
+    $('sumNet').textContent = won(r.netReceived);
+    $('sumNetSub').textContent = '결제·배달 수수료 ' + won(r.fee) + ' (' + pct(r.effFeeRate) + ') 차감 후';
+    $('sumCost').textContent = won(r.cost);
+    $('sumCostSub').textContent = '원가율 ' + pct(r.costRate) + ' · 재료 로스 반영률 ' + pct(r.lossRatio) + (r.lossWarn ? ' 경고' : ' 정상');
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : 'teal');
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 목표 ' + pct(r.targetMargin) + ' ' + (r.marginTargetMet ? '달성' : '미달');
+    $('sumBepQty').textContent = r.bepFeasible ? (round1(r.bepDailyQty) + '잔') : '—';
+    $('sumBepQtySub').textContent = r.bepFeasible
+      ? ('손익분기 일매출 ' + won(r.bepDaily) + ' · 안전여유율 ' + pct(r.safetyRate))
+      : '공헌이익률이 0 이하 — 손익분기 불가';
+
+    var note = '일 실매출 ' + won(r.dailyRevenue) + ' · 월 실매출 ' + won(r.monthlyRevenue) + ' · 월 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + ') · 손익분기 일 ' + (r.bepFeasible ? round1(r.bepDailyQty) + '잔' : '—') + '. ';
+    if (r.operating < 0) note += '이 조건에서는 월 영업이익이 마이너스입니다 — 고정비·원가율·수수료를 점검하세요. ';
+    if (r.lossWarn) note += '재료 로스 반영률이 경고 기준(' + (CAFE_RULES.LOSS_WARN * 100).toFixed(0) + '%)을 넘었습니다. ';
+    note += '판매가·원가는 부가세 포함 기준, 부가세·소득세는 제외했습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 메뉴별 원가율 ---------- */
+    renderMenus(r);
+
+    /* ---------- 일·월 손익 계산표 ---------- */
+    $('t-dailyqty').textContent = round1(r.dailyQty) + '잔·개';
+    $('t-dailyrev').textContent = won(r.dailyRevenue);
+    $('t-dailycost').textContent = minus(r.dailyCost);
+    $('t-dailyfee').textContent = minus(r.dailyFee);
+    $('t-dailycontribution').textContent = won(r.dailyContribution);
+    $('t-dailycontribution').className = r.dailyContribution < 0 ? 'neg' : 'pos';
+    $('t-workdays').textContent = round1(r.workDays) + '일';
+    $('t-monthlyqty').textContent = round1(r.monthlyQty) + '잔·개';
+    $('t-revenue').textContent = won(r.monthlyRevenue);
+    $('t-fee-rate').textContent = pct(r.effFeeRate);
+    $('t-fee').textContent = minus(r.fee);
+    $('t-net').textContent = won(r.netReceived);
+    $('t-cost-rate').textContent = pct(r.costRate);
+    $('t-cost').textContent = minus(r.cost);
+    $('t-contribution').textContent = won(r.contribution);
+    $('t-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('t-contribution-rate').textContent = pct(r.contributionRate);
+    $('t-fixed').textContent = minus(r.fixedCost);
+    $('t-operating').textContent = won(r.operating);
+    $('t-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('t-operating-rate').textContent = pct(r.operatingRate);
+    $('t-target-margin').textContent = pct(r.targetMargin);
+    $('t-target-status').textContent = r.monthlyRevenue > 0 ? (r.marginTargetMet ? '달성' : '미달 — 수수료·원가·지출 점검') : '—';
+    $('t-target-cost').textContent = pct(r.targetCostRate);
+    $('t-cost-status').textContent = r.monthlyRevenue > 0 ? (r.costTargetMet ? '달성' : '초과 — 레시피·단가 점검') : '—';
+    $('t-bep-month').textContent = r.bepFeasible ? won(r.bepMonthly) : '손익분기 불가';
+    $('t-bep-day').textContent = r.bepFeasible ? won(r.bepDaily) : '—';
+    $('t-bep-qty').textContent = r.bepFeasible ? (round1(r.bepDailyQty) + '잔') : '—';
+    $('t-safety').textContent = r.bepFeasible ? pct(r.safetyRate) : '—';
+    $('t-avg-ticket').textContent = won(r.avgTicket);
+    $('t-loss-ratio').textContent = pct(r.lossRatio) + (r.lossWarn ? ' — 경고' : ' — 정상');
+    $('t-loss-ratio').className = r.lossWarn ? 'neg' : 'pos';
+
+    var tnote = '일 실매출 = Σ(판매가 × 일 판매수량) = ' + won(r.dailyRevenue) + ' → 월 실매출 = ' + won(r.dailyRevenue) + ' × ' + round1(r.workDays) + '일 = ' + won(r.monthlyRevenue) + '. ';
+    tnote += '실효 수수료율 = (홀 ' + round1(r.hallShare) + '% × ' + pct(r.hallFee) + ' + 포장 ' + round1(r.takeoutShare) + '% × ' + pct(r.takeoutFee) + ' + 배달 ' + round1(r.deliveryShare) + '% × ' + pct(r.deliveryFee) + ') ÷ 비중 합계 ' + round1(r.shareSum) + ' = ' + pct(r.effFeeRate) + ' → 월 수수료 ' + won(r.fee) + ', 월 실입금 ' + won(r.netReceived) + '. ';
+    tnote += '월 로스 반영 원가 ' + won(r.cost) + ' (' + pct(r.costRate) + ') → 월 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + '). ';
+    tnote += '월 영업이익 = 공헌이익 ' + won(r.contribution) + ' − 월 고정비 ' + won(r.fixedCost) + ' = ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    if (r.bepFeasible) {
+      tnote += '손익분기 월매출 = 고정비 ' + won(r.fixedCost) + ' ÷ 공헌이익률 ' + pct(r.contributionRate) + ' = ' + won(r.bepMonthly) + ' → 일매출 ' + won(r.bepDaily) + ' → 평균 객단가 ' + won(r.avgTicket) + ' 기준 일 ' + round1(r.bepDailyQty) + '잔. ';
+    } else {
+      tnote += '공헌이익률이 0 이하라 손익분기를 계산할 수 없습니다. ';
+    }
+    tnote += '재료 로스 반영분은 월 ' + won(r.lossCost) + ' (' + pct(r.lossRatio) + ')입니다.';
+    $('t-note').textContent = tnote;
+
+    renderChannels(o);
+  }
+
+  var ids = ['workDays', 'hallShare', 'takeoutShare', 'deliveryShare', 'hallFee', 'takeoutFee', 'deliveryFee',
+    'rent', 'labor', 'utilities', 'ads', 'otherFixed', 'targetCost', 'targetMargin'];
+  [1, 2, 3].forEach(function (i) {
+    ids.push('m' + i + 'name', 'm' + i + 'price', 'm' + i + 'ing', 'm' + i + 'loss', 'm' + i + 'pack', 'm' + i + 'qty');
+  });
+  ids.forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var parts = btn.getAttribute('data-share').split(',');
+      $('hallShare').value = parts[0];
+      $('takeoutShare').value = parts[1];
+      $('deliveryShare').value = parts[2];
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
