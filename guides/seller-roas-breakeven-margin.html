@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)</title>
+<meta name="description" content="스마트스토어·쿠팡 셀러가 광고 ROAS와 손익분기 ROAS, 목표 마진을 지키는 최대 광고비를 계산하는 방법. 판매가·수수료·사입원가·배송·포장·반품률·광고비를 넣어 공헌이익과 채널별 마진을 예시로 정리했습니다.">
+<meta name="keywords" content="스마트스토어 ROAS 계산, 손익분기 ROAS, 쿠팡 광고비, 셀러 반품 마진, 공헌이익 계산, 최대 광고비 계산">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/seller-roas-breakeven-margin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)">
+<meta property="og:description" content="스마트스토어·쿠팡 셀러가 광고 ROAS와 손익분기 ROAS, 목표 마진을 지키는 최대 광고비를 계산하는 방법. 판매가·수수료·사입원가·배송·포장·반품률·광고비를 넣어 공헌이익과 채널별 마진을 예시로 정리했습니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/seller-roas-breakeven-margin.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)">
+<meta name="twitter:description" content="스마트스토어·쿠팡 셀러가 광고 ROAS와 손익분기 ROAS, 목표 마진을 지키는 최대 광고비를 계산하는 방법. 판매가·수수료·사입원가·배송·포장·반품률·광고비를 넣어 공헌이익과 채널별 마진을 예시로 정리했습니다.">
+<meta name="twitter:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<style>*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#1f2933;line-height:1.75;background:#F5F8FA;-webkit-text-size-adjust:100%}
+a{color:#1b5e91;word-break:break-all}
+.gh{background:#1F3A5F;color:#fff}
+.ghw{max-width:800px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbrand{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.gbrand span{font-weight:400;font-size:12.5px;opacity:.75;margin-left:4px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap}
+.gnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);word-break:keep-all}
+.gnav a:hover{background:rgba(255,255,255,.22)}
+.gnav a[aria-current="page"]{background:#fff;color:#1F3A5F;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:22px 16px 48px}
+article{background:#fff;border:1px solid #D8E0E8;border-radius:14px;padding:28px 28px 34px}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 24px;letter-spacing:-.02em;color:#1A2430}
+h2{font-size:1.25rem;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;color:#1A2430}
+h3{font-size:1.05rem;margin:26px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0}
+.checklist{list-style:none;padding-left:2px}
+.checklist .box{display:inline-block;width:1.1em;color:#3b82f6}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid #d7dce1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;font-weight:700}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+blockquote{margin:22px 0;padding:12px 16px;background:#f7f9fb;border-left:4px solid #2F8F8B;color:#374151}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.9rem;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px solid #e5e7eb;margin:28px 0}
+.related{margin-top:42px;padding:18px 20px;background:#F5F8FA;border:1px solid #D8E0E8;border-radius:12px}
+.related h2{margin:0 0 10px;padding:0;border:0;font-size:1.05rem}
+.related ul{margin:6px 0 12px;padding-left:18px}
+.related li{margin:4px 0}
+.related a{font-weight:600}
+.related .all{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:700;color:#2F8F8B;text-decoration:none}
+.gf{max-width:800px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#5A6B7B}
+.gf a{color:#1b5e91}
+.gf p{margin:4px 0}
+@media (max-width:600px){
+  body{line-height:1.7}
+  main{padding:14px 10px 36px}
+  article{padding:20px 14px 28px;border-radius:10px}
+  h1{font-size:1.42rem}
+  h2{font-size:1.15rem}
+  h3{font-size:1.02rem}
+  th,td{white-space:normal}
+  .ghw{padding:10px 12px}
+  .gnav a{font-size:12.5px;padding:5px 8px}
+  .related{padding:14px}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)", "description": "스마트스토어·쿠팡 셀러가 광고 ROAS와 손익분기 ROAS, 목표 마진을 지키는 최대 광고비를 계산하는 방법. 판매가·수수료·사입원가·배송·포장·반품률·광고비를 넣어 공헌이익과 채널별 마진을 예시로 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "keywords": "스마트스토어 ROAS 계산, 손익분기 ROAS, 쿠팡 광고비, 셀러 반품 마진, 공헌이익 계산, 최대 광고비 계산", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/seller-roas-breakeven-margin.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/seller-roas-breakeven-margin.html"}, "author": {"@type": "Organization", "name": "프리랜서 계산소"}, "publisher": {"@type": "Organization", "name": "프리랜서 계산소"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/", "name": "실무 가이드 6편"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "광고 ROAS와 손익분기 ROAS는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "광고 ROAS는 광고매출 ÷ 광고비 × 100으로 지금 광고가 매출을 얼마나 만들었는지 보여 줍니다. 손익분기 ROAS는 광고비를 이만큼 지출했을 때 공헌이익이 0이 되는 ROAS로, 실제 ROAS가 손익분기 ROAS보다 낮으면 광고로 적자가 난 상태입니다."}}, {"@type": "Question", "name": "손익분기 ROAS는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "광고 전 공헌이익 = 실매출 − 채널수수료 − 사입원가 − 배송비 − 포장비 − 반품 손실. 손익분기 ROAS(%) = 광고매출 ÷ 광고 전 공헌이익 × 100입니다. 광고매출을 따로 입력하지 않으면 실매출 전체를 광고 성과로 간주하므로 1 ÷ 광고 전 공헌이익률 × 100과 같습니다."}}, {"@type": "Question", "name": "채널 수수료율 프리셋은 실제 수수료와 같은가요?", "acceptedAnswer": {"@type": "Answer", "text": "스마트스토어 5%, 쿠팡 12%, 자사몰 2.5%, 오픈마켓 12%, 기타 5%는 셀러 장부와 같은 예시값입니다. 실제 수수료는 카테고리·판매자 유형·결제수단에 따라 다르므로 정산서에 찍힌 요율을 직접 입력하세요."}}, {"@type": "Question", "name": "반품률은 어떻게 계산에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "반품 수량 = 판매 수량 × 반품률, 실매출 = 판매가 × (판매 수량 − 반품 수량)입니다. 반품 손실은 반품 수량 × 왕복 배송비(편도 배송비 × 2)이고, 반품 상품을 폐기하면 사입단가 + 포장비를 더합니다. 재판매 가능한 반품은 사입원가 손실이 없습니다."}}, {"@type": "Question", "name": "목표 마진 달성 최대 광고비는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "목표 마진율을 지키면서 쓸 수 있는 광고비 한도입니다. 최대 광고비 = 광고 전 공헌이익 − 실매출 × 목표 마진율. 이 금액을 넘겨 쓰면 목표 마진에 못 미치고, 이 한도에서의 필요 ROAS(%) = 광고매출 ÷ 최대 광고비 × 100입니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "프리랜서 계산소", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}, {"@type": "ListItem", "position": 2, "name": "실무 가이드", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/"}, {"@type": "ListItem", "position": 3, "name": "스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/seller-roas-breakeven-margin.html"}]}</script>
+</head>
+<body>
+<header class="gh">
+  <div class="ghw">
+    <a class="gbrand" href="./">프리랜서 계산소<span>실무 가이드</span></a>
+    <nav class="gnav" aria-label="가이드 내비게이션">
+      <a href="./">가이드 허브</a>
+      <a href="../">계산기 허브</a>
+      <a href="../calc_seller_roas.html">셀러 ROAS 계산기 →</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+<h1>스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)</h1>
+<p>광고 관리도구에 찍힌 ROAS 600%를 보고 &quot;이번 달 광고는 잘 돌아갔네&quot; 하고 넘기기 쉽습니다. 그런데 채널 수수료, 사입원가, 배송비, 포장비, 반품 손실을 빼고 나면 실제로 남는 돈은 훨씬 적거나 마이너스일 수 있어요. 그래서 필요한 게 <strong>손익분기 ROAS</strong>와 <strong>목표 마진을 지키는 최대 광고비</strong>입니다. 이 글에서는 스마트스토어·쿠팡 셀러가 자기 숫자로 마진을 계산하는 방법을 예시로 정리합니다.</p>
+<h2>ROAS·손익분기 ROAS·공헌이익 공식</h2>
+<pre><code>실매출 = 판매가 × (판매 수량 − 반품 수량)
+반품 손실 = 반품 수량 × (왕복 배송비 2×편도 + 폐기 시 사입단가·포장비)
+광고 전 공헌이익 = 실매출 − 채널수수료 − 사입원가 − 배송비 − 포장비 − 반품 손실
+공헌이익 = 광고 전 공헌이익 − 광고비
+광고 ROAS(%) = 광고매출 ÷ 광고비 × 100
+손익분기 ROAS(%) = 광고매출 ÷ 광고 전 공헌이익 × 100
+최대 광고비 = 광고 전 공헌이익 − 실매출 × 목표 마진율</code></pre>
+<ul><li><strong>광고 ROAS</strong>는 광고가 매출을 얼마나 만들었는지, <strong>손익분기 ROAS</strong>는 광고비를 이만큼 쓸 때 공헌이익이 0이 되는 기준선입니다. 실제 ROAS가 손익분기 ROAS보다 <strong>낮으면 광고로 적자</strong>가 납니다.</li><li>광고매출을 따로 입력하지 않으면 실매출 전체를 광고 성과로 간주합니다(전체 ROAS). 이때는 <code>1 ÷ 광고 전 공헌이익률 × 100</code>과 같습니다.</li><li>반품 상품이 <strong>재판매 가능</strong>하면 사입원가 손실이 없고 왕복 배송비만, <strong>폐기</strong>하면 사입단가와 포장비 손실까지 붙습니다.</li></ul>
+<h2>예시로 계산해 보기 — 32,000원 상품 100건</h2>
+<p>판매가 32,000원, 판매 수량 100건, 스마트스토어 수수료 5%, 사입단가 15,000원, 배송비 3,000원(편도), 포장비 700원, 반품률 5%(재판매 가능), 광고비 500,000원, 목표 마진 15%를 넣어 계산해 보겠습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody><tr><td>총 주문금액 (32,000 × 100건)</td><td>3,200,000원</td></tr><tr><td>− 반품 차감 (5건 × 32,000원)</td><td>160,000원</td></tr><tr><td><strong>실매출 (반품 차감 후)</strong></td><td><strong>3,040,000원</strong></td></tr><tr><td>− 채널수수료 (5%)</td><td>152,000원</td></tr><tr><td>− 사입원가 (15,000 × 95건)</td><td>1,425,000원</td></tr><tr><td>− 배송비 (3,000 × 95건)</td><td>285,000원</td></tr><tr><td>− 포장비 (700 × 95건)</td><td>66,500원</td></tr><tr><td>− 반품 손실 (5건 × 왕복 배송비 6,000원)</td><td>30,000원</td></tr><tr><td><strong>＝ 광고 전 공헌이익</strong></td><td><strong>1,081,500원</strong></td></tr><tr><td>− 광고비</td><td>500,000원</td></tr><tr><td><strong>＝ 공헌이익 (순수익 추정)</strong></td><td><strong>581,500원 (19.1%)</strong></td></tr><tr><td>광고비율 (광고비 ÷ 실매출)</td><td>16.4%</td></tr><tr><td><strong>광고 ROAS (3,040,000 ÷ 500,000 × 100)</strong></td><td><strong>608%</strong></td></tr><tr><td><strong>손익분기 ROAS (3,040,000 ÷ 1,081,500 × 100)</strong></td><td><strong>281%</strong></td></tr><tr><td>목표 마진 금액 (3,040,000 × 15%)</td><td>456,000원</td></tr><tr><td><strong>목표 마진 달성 최대 광고비</strong></td><td><strong>625,500원</strong></td></tr><tr><td>목표 마진 달성 필요 ROAS (3,040,000 ÷ 625,500 × 100)</td><td>486%</td></tr></tbody></table></div>
+<p>읽는 방법은 이렇습니다. 지금 ROAS 608%는 손익분기 ROAS 281%보다 높으니 흑자입니다. 목표 마진 15%를 지키려면 광고비를 최대 625,500원까지 쓸 수 있는데, 지금은 500,000원을 쓰고 있어 목표 마진(19.1% &gt; 15%)을 넘겼습니다. 반대로 ROAS가 281% 아래로 떨어지면 광고비를 줄이거나 단가를 조정해야 합니다.</p>
+<h3>같은 상품, 채널만 바꿔 보면</h3>
+<div class="table-wrap"><table><thead><tr><th>판매 채널</th><th>수수료율</th><th>공헌이익</th><th>마진율</th></tr></thead><tbody><tr><td>자사몰</td><td>2.5%</td><td>657,500원</td><td>21.6%</td></tr><tr><td>스마트스토어</td><td>5%</td><td>581,500원</td><td>19.1%</td></tr><tr><td>쿠팡·오픈마켓</td><td>12%</td><td>368,700원</td><td>12.1%</td></tr></tbody></table></div>
+<p>같은 판매가·원가·광고비라도 채널 수수료율이 5%에서 12%로 올라가면 공헌이익이 581,500원에서 368,700원으로 줄어듭니다. 채널별 비교표는 수수료율 프리셋(스마트스토어 5%·쿠팡 12%·자사몰 2.5%·오픈마켓 12%·기타 5%)으로 한 번에 보여 주니, 어디서 팔 때 남는지 비교해 보세요. 수수료율은 실제 정산서에 찍힌 요율로 &#x27;직접 입력&#x27;하는 게 정확합니다.</p>
+<h3>반품 처리와 반품률 시나리오</h3>
+<ul><li>반품 5건을 <strong>폐기</strong>로 바꾸면 반품 손실이 30,000원에서 108,500원으로 늘고(5건 × 21,700원), 공헌이익은 503,000원, 최대 광고비는 547,000원으로 떨어집니다.</li><li>반품률을 바꾸면 이렇게 달라집니다(나머지 조건 동일).</li></ul>
+<div class="table-wrap"><table><thead><tr><th>반품률</th><th>공헌이익</th></tr></thead><tbody><tr><td>0%</td><td>670,000원</td></tr><tr><td>3%</td><td>616,900원</td></tr><tr><td>5%</td><td>581,500원</td></tr><tr><td>8%</td><td>528,400원</td></tr><tr><td>10%</td><td>493,000원</td></tr></tbody></table></div>
+<h2>연간 장부로 보면 — SKU 12종 예시</h2>
+<p>1년치 예시(매출 838건 중 정상 751건, 광고 156건, 반품장부 49건)로 보면 전체 그림이 이렇게 됩니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody><tr><td>실매출 (751건 · 평균 객단가 32,356원)</td><td>24,299,200원</td></tr><tr><td>채널수수료 (실효 7.15%)</td><td>1,737,377원</td></tr><tr><td>배송비</td><td>2,150,000원</td></tr><tr><td>포장비</td><td>537,000원</td></tr><tr><td>사입원가</td><td>11,344,700원</td></tr><tr><td>반품·교환 손실 (반품률 5.8%)</td><td>508,400원</td></tr><tr><td>광고비</td><td>1,818,000원</td></tr><tr><td>광고매출</td><td>7,413,800원</td></tr><tr><td><strong>광고 ROAS</strong></td><td><strong>408%</strong></td></tr><tr><td><strong>공헌이익 (순수익률 25.5%)</strong></td><td><strong>6,203,723원</strong></td></tr><tr><td>기말 재고자산</td><td>1,343,200원</td></tr><tr><td>재고회전율 / 재고일수</td><td>8.02회 / 45.5일</td></tr></tbody></table></div>
+<ul><li>반품 39건 · 교환 10건은 처리 방식에 따라 폐기 11 · 재판매 가능 19 · 교환 재발송 19로 나뉘었고, 취소 38건은 매출에서 제외했습니다.</li><li>경고 기준은 반품률 8%, 광고비율 12%입니다. 이 예시는 반품률 5.8%, 광고비율 7.5%로 경고가 없었습니다.</li><li>SKU별로 보면 공헌이익률이 가장 높은 상품 36.5%, 가장 낮은 상품 10.0%(광고비 414,000원)처럼 차이가 큽니다. 평균 ROAS만 보면 안 되는 이유입니다.</li></ul>
+<h3>놓치기 쉬운 주의사항</h3>
+<ul><li>상태가 &#x27;취소·반품·교환&#x27;인 주문은 매출장부에서 실매출·원가가 0으로 빠지고, 손실은 반품장부에서 따로 계산합니다(이중 차감 없음).</li><li>광고비는 부가세 포함 실제 결제 금액, 광고매출은 광고 관리도구·정산 리포트의 전환매출 기준입니다.</li><li>판매가와 원가는 부가세 포함 기준이고, 공헌이익에는 부가세·종합소득세·인건비·감가상각·기타 운영비가 반영되지 않았습니다.</li></ul>
+<h3>마진 점검 체크리스트</h3>
+<ul class="checklist"><li><span class="box">☐</span> 실제 정산서의 채널 수수료율로 계산했다</li><li><span class="box">☐</span> 사입단가·배송비·포장비를 판매 건당으로 정리했다</li><li><span class="box">☐</span> 반품률(반품+교환 ÷ 전체 주문)과 반품 처리 방식을 반영했다</li><li><span class="box">☐</span> 광고비와 광고매출을 같은 기간으로 맞췄다</li><li><span class="box">☐</span> 광고 ROAS와 손익분기 ROAS를 비교했다</li><li><span class="box">☐</span> 목표 마진율을 정하고 최대 광고비를 계산했다</li><li><span class="box">☐</span> SKU별 공헌이익률·ROAS를 비교했다</li><li><span class="box">☐</span> 반품률 8%·광고비율 12% 경고 기준을 넘지 않았는지 확인했다</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 광고 ROAS와 손익분기 ROAS는 어떻게 다른가요?</strong> 광고 ROAS는 광고매출 ÷ 광고비 × 100으로 지금 광고가 매출을 얼마나 만들었는지 보여 줍니다. 손익분기 ROAS는 광고비를 이만큼 지출했을 때 공헌이익이 0이 되는 ROAS로, 실제 ROAS가 손익분기 ROAS보다 낮으면 광고로 적자가 난 상태입니다.</p>
+<p><strong>Q. 손익분기 ROAS는 어떻게 계산하나요?</strong> 광고 전 공헌이익 = 실매출 − 채널수수료 − 사입원가 − 배송비 − 포장비 − 반품 손실. 손익분기 ROAS(%) = 광고매출 ÷ 광고 전 공헌이익 × 100입니다. 광고매출을 따로 입력하지 않으면 실매출 전체를 광고 성과로 간주하므로 1 ÷ 광고 전 공헌이익률 × 100과 같습니다.</p>
+<p><strong>Q. 채널 수수료율 프리셋은 실제 수수료와 같은가요?</strong> 스마트스토어 5%, 쿠팡 12%, 자사몰 2.5%, 오픈마켓 12%, 기타 5%는 셀러 장부와 같은 예시값입니다. 실제 수수료는 카테고리·판매자 유형·결제수단에 따라 다르므로 정산서에 찍힌 요율을 직접 입력하세요.</p>
+<p><strong>Q. 반품률은 어떻게 계산에 들어가나요?</strong> 반품 수량 = 판매 수량 × 반품률, 실매출 = 판매가 × (판매 수량 − 반품 수량)입니다. 반품 손실은 반품 수량 × 왕복 배송비(편도 배송비 × 2)이고, 반품 상품을 폐기하면 사입단가 + 포장비를 더합니다. 재판매 가능한 반품은 사입원가 손실이 없습니다.</p>
+<p><strong>Q. 목표 마진 달성 최대 광고비는 무엇인가요?</strong> 목표 마진율을 지키면서 쓸 수 있는 광고비 한도입니다. 최대 광고비 = 광고 전 공헌이익 − 실매출 × 목표 마진율. 이 금액을 넘겨 쓰면 목표 마진에 못 미치고, 이 한도에서의 필요 ROAS(%) = 광고매출 ÷ 최대 광고비 × 100입니다.</p>
+<h2>무료 계산기로 ROAS·손익분기·최대 광고비 계산해 보기</h2>
+<ul><li><strong>스마트스토어·쿠팡 셀러 광고비 ROAS·반품·순수익 마진 계산기 (무료, 설치 없음)</strong> → <a href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_seller_roas.html" target="_blank" rel="noopener">https://dotorymook-studio.github.io/freelancer-tax-tools/calc_seller_roas.html</a></li><li>판매가·수량·채널 수수료·사입단가·배송·포장·반품률·광고비를 넣으면 실매출, 광고 ROAS, 손익분기 ROAS, 공헌이익·마진율, 목표 마진 달성 최대 광고비, 채널별 비교표, 반품률 시나리오까지 계산합니다.</li><li><strong>크몽 엑셀 템플릿 — 셀러 광고비 ROAS·반품·재고·마진 정산 장부 (12,000원)</strong>: 상품·매출장부·광고장부·반품장부·재고장부·상품정산·월별현황·요약까지 10시트. SKU별 판매·광고·반품·재고를 적으면 채널수수료·사입원가·반품 손실·재고회전율·ROAS·공헌이익이 자동으로 계산됩니다. 2026년 12월 20일 크몽 제출 예정입니다.</li></ul>
+<blockquote><p>이 글의 수수료율·경고 기준은 예시값입니다. 실제 수수료·반품·광고 성과는 정산서와 다를 수 있으니 정산서 수치로 확인하세요. 세무·회계 판단은 세무사 또는 국세청(126)에 확인하시길 권합니다.</p></blockquote>
+<section class="related" aria-label="다른 실무 가이드">
+<h2>다른 실무 가이드</h2>
+<ul>
+<li><a href="./delivery-margin-fee-foodcost.html">배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)</a></li>
+<li><a href="./vat-expected-tax-checklist.html">개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트</a></li>
+</ul>
+<a class="all" href="./">실무 가이드 6편 전체 보기 →</a>
+</section>
+</article>
+</main>
+<footer class="gf">
+  <p>© 2026 프리랜서 계산소 · <a href="../">무료 계산기 16종</a> · <a href="./">실무 가이드 6편</a></p>
+  <p>이 글의 세율·요금은 2026년 기준 참고값이며 계획용 어림값입니다. 실제 세액·정산액은 국세청(126) 또는 세무사·각 플랫폼 정산서로 확인하세요.</p>
+</footer>
+</body>
+</html>
