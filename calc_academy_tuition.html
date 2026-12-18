@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학원·공부방·개인레슨 수강료·수납률·순수익 계산기 · 손익분기 원생 수 (2026)</title>
+<meta name="description" content="1인 학원·교습소·공부방·개인레슨 원장님용 무료 계산기. 원생 수·월 수강료·할인·결제수수료·수납률·임차료·운영비를 넣으면 월 예상 매출, 수납률 시나리오별 실수령액, 월 영업이익(추정), 손익분기 원생 수를 바로 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_academy_tuition.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="학원·공부방·개인레슨 수강료·수납률·순수익 계산기 · 손익분기 원생 수 (2026)">
+<meta property="og:description" content="원생 수·월 수강료·할인·결제수수료·수납률·임차료·운영비를 넣으면 월 예상 매출, 수납률 시나리오별 실수령액, 월 영업이익(추정), 손익분기 원생 수를 바로 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_academy_tuition.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"학원·공부방·개인레슨 수강료·수납률·순수익 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_academy_tuition.html","description":"1인 학원·교습소·공부방·개인레슨의 원생 수·월 수강료·할인·결제수수료·수납률·임차료·운영비를 넣어 월 예상 매출, 수납률 시나리오별 실수령액, 월 영업이익(추정), 손익분기 원생 수를 계산하는 무료 계산기.","applicationCategory":"BusinessApplication","applicationSubCategory":"Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["월 예상 매출(청구액) 계산","수납률 시나리오별 실수령액 비교","결제수수료·임차료·운영비 차감 월 영업이익(추정)","손익분기 원생 수 계산"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"월 예상 매출과 수납액은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"월 예상 매출(청구액)은 원생 수 × 월 수강료에서 할인을 뺀 이번 달 청구 금액입니다. 수납액은 그 청구액 중 실제로 들어온 비율(수납률)을 곱한 금액이고, 차이가 미납액입니다."}},{"@type":"Question","name":"수납률이란 무엇이고 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"수납률 = 수납액 ÷ 청구액입니다. 이 계산기는 입력한 수납률로 수납액과 미납액을 계산하고, 85%·90%·95%·98%·100% 시나리오별 실수령액과 월 영업이익을 함께 보여 줍니다."}},{"@type":"Question","name":"손익분기 원생 수는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"(월 임차료 + 월 기타 운영비) ÷ 원생 1인당 실수령 기여액을 올림한 값입니다. 원생 1인당 실수령 기여액은 월 수강료 × (1 − 할인율) × 수납률 × (1 − 결제수수료율)로 계산합니다."}},{"@type":"Question","name":"결제수수료율은 얼마로 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"카드 2.0%, 간편결제 2.2%, 계좌이체·현금 0%가 예시입니다. 학부모 결제 비중에 맞춰 평균 수수료율을 넣거나, 혼합(1.0%)·카드(2.0%)·계좌이체·현금(0%) 버튼을 눌러 적용하세요."}},{"@type":"Question","name":"학원·공부방 수강료에는 부가세가 붙나요?","acceptedAnswer":{"@type":"Answer","text":"학원·교습소·개인과외의 교육용역은 부가가치세 면세입니다. 대신 사업장현황신고(2월 10일)와 종합소득세 신고(5월) 대상이므로, 세무 일정은 세무사나 관할 세무서에 확인하세요."}},{"@type":"Question","name":"미납 원생은 어떻게 관리하나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기에서는 수납률을 낮춰 미수금이 영업이익에 미치는 영향을 먼저 확인할 수 있습니다. 원생별 청구·수납·미납과 연체일수까지 관리하려면 학원·공부방 수강료 정산 장부 템플릿을 이용하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 원생 수·수강료·운영비는 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html" aria-current="page">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>학원·공부방·개인레슨 수강료·수납률·순수익 계산기</h1>
+  <p class="lead">1인 학원·교습소·공부방·개인레슨 원장님용 계산기입니다. <b>원생 수·월 수강료·할인·결제수수료·수납률·임차료·운영비</b>를 넣으면 <b>월 예상 매출(청구액)</b>, <b>수납률 시나리오별 실수령액</b>, <b>월 영업이익(추정)</b>, <b>손익분기 원생 수</b>를 바로 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">월 예상 매출 (청구액)</span>
+        <span class="v" id="sumBilling">0원</span>
+        <small id="sumBillingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실수령액 (수납률 반영)</span>
+        <span class="v teal" id="sumNet">0원</span>
+        <small id="sumNetSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익 (추정)</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 원생 수</span>
+        <span class="v" id="sumBep">0명</span>
+        <small id="sumBepSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 반·원생 -->
+  <section class="card">
+    <h2>1. 반·원생 (월 수강료·할인)</h2>
+    <div class="row">
+      <div>
+        <label for="students">원생 수 (명)</label>
+        <input id="students" type="number" inputmode="numeric" value="18" min="0" step="1">
+      </div>
+      <div>
+        <label for="tuition">원생 1인당 평균 월 수강료 (원)</label>
+        <input id="tuition" type="number" inputmode="numeric" value="200000" min="0" step="10000">
+        <div class="quick" aria-label="월 수강료 빠른 적용">
+          <button type="button" data-tuition="150000">15만</button>
+          <button type="button" data-tuition="200000">20만</button>
+          <button type="button" data-tuition="250000">25만</button>
+          <button type="button" data-tuition="300000">30만</button>
+        </div>
+        <div class="hint">반별 수강료가 다르면 원생 수로 가중 평균한 금액을 넣으세요.</div>
+      </div>
+      <div>
+        <label for="discount">월 할인 합계 (원)</label>
+        <input id="discount" type="number" inputmode="numeric" value="30000" min="0" step="1000">
+        <div class="hint">형제·장학·소개 할인 등 한 달 할인 총액. 청구액에서 뺍니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 수납률·결제수수료 -->
+  <section class="card">
+    <h2>2. 수납률·결제수수료</h2>
+    <div class="row">
+      <div>
+        <label for="collectionRate">수납률 (%)</label>
+        <input id="collectionRate" type="number" inputmode="decimal" value="98" min="0" max="100" step="0.5">
+        <div class="quick" aria-label="수납률 빠른 적용">
+          <button type="button" data-rate="90">90%</button>
+          <button type="button" data-rate="95">95%</button>
+          <button type="button" data-rate="98">98%</button>
+          <button type="button" data-rate="100">100%</button>
+        </div>
+        <div class="hint">청구액 중 실제로 들어온 비율. 미납이 있으면 실제 비율로 낮춰 보세요.</div>
+      </div>
+      <div>
+        <label for="feeRate">평균 결제수수료율 (%, 수납액 기준)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="1.0" min="0" max="20" step="0.1">
+        <div class="quick" aria-label="결제수수료율 빠른 적용">
+          <button type="button" data-fee="0">계좌이체·현금 0%</button>
+          <button type="button" data-fee="1.0">혼합 1.0%</button>
+          <button type="button" data-fee="2.0">카드 2.0%</button>
+        </div>
+        <div class="hint">카드 2.0% · 간편결제 2.2% · 계좌이체·현금 0% 예시. 실제 가맹 수수료율로 바꿔 주세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 월 운영비 -->
+  <section class="card">
+    <h2>3. 월 운영비</h2>
+    <div class="row">
+      <div>
+        <label for="rent">월 임차료 (원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="750000" min="0" step="10000">
+        <div class="hint">학원·공부방 임차료(관리비 별도면 합쳐서 입력).</div>
+      </div>
+      <div>
+        <label for="otherOpex">월 기타 운영비 (원)</label>
+        <input id="otherOpex" type="number" inputmode="numeric" value="625000" min="0" step="10000">
+        <div class="hint">교재·프린트·전기·수도·관리비·광고비·세무·보험·통신비·소모품 등.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 월 손익 계산 -->
+  <section class="card">
+    <h2>4. 월 손익 계산</h2>
+    <table aria-label="월 손익 계산">
+      <tbody>
+        <tr><td>원생 수</td><td id="t-students">—</td></tr>
+        <tr><td>월 수강료 합계 (원생 수 × 월 수강료)</td><td id="t-gross">—</td></tr>
+        <tr><td>− 월 할인</td><td id="t-discount">—</td></tr>
+        <tr class="hi"><td>월 예상 매출 (청구액)</td><td id="t-billing">—</td></tr>
+        <tr><td>× 수납률 (<span id="t-rate">—</span>) → 수납액</td><td id="t-collected">—</td></tr>
+        <tr><td>미납액 (청구액 − 수납액)</td><td id="t-unpaid">—</td></tr>
+        <tr><td>− 결제수수료 (<span id="t-feerate">—</span>)</td><td id="t-fee">—</td></tr>
+        <tr><td>월 실수령액</td><td id="t-net">—</td></tr>
+        <tr><td>− 월 임차료</td><td id="t-rent">—</td></tr>
+        <tr><td>− 월 기타 운영비</td><td id="t-opex">—</td></tr>
+        <tr><td>월 운영비 합계 (임차료 + 기타)</td><td id="t-fixed">—</td></tr>
+        <tr class="hi"><td>월 영업이익 (추정)</td><td id="t-operating">—</td></tr>
+        <tr><td>영업이익률 (수납액 대비)</td><td id="t-operatingrate">—</td></tr>
+        <tr><td>손익분기 원생 수</td><td id="t-bep">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 5. 수납률 시나리오 -->
+  <section class="card">
+    <h2>5. 수납률 시나리오별 실수령액</h2>
+    <table aria-label="수납률 시나리오별 실수령액">
+      <thead>
+        <tr><th>수납률</th><th>수납액</th><th>미납액</th><th>결제수수료</th><th>실수령액</th><th>월 영업이익</th></tr>
+      </thead>
+      <tbody id="scenarioBody"></tbody>
+    </table>
+    <p class="note" id="scenarioNote">—</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>원생별 청구·수납·미납을 장부로 자동 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">1인 학원·공부방·개인레슨 원생·수강료·미납 정산 장부 — 원생별 청구·수납·미납과 연체일수, 반별 정산, 월별 수납률, 지출과 영업이익까지 자동으로 계산되는 엑셀 템플릿입니다. 2026년 12월 19일 크몽 심사 제출 예정 · 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-academy">학원·공부방 수강료 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>월 예상 매출과 수납액은 어떻게 다른가요?</summary>
+    <p><b>월 예상 매출(청구액)</b>은 원생 수 × 월 수강료에서 할인을 뺀 이번 달 청구 금액입니다. <b>수납액</b>은 그 청구액 중 실제로 들어온 비율(수납률)을 곱한 금액이고, 둘의 차이가 <b>미납액</b>입니다. 예를 들어 청구액 3,570,000원에 수납률 98%이면 수납액 3,498,600원, 미납액 71,400원입니다.</p>
+  </details>
+  <details><summary>수납률이란 무엇이고 어떻게 계산하나요?</summary>
+    <p>수납률 = 수납액 ÷ 청구액입니다. 이 계산기는 입력한 수납률로 수납액과 미납액을 계산하고, 85%·90%·95%·98%·100% 시나리오별 실수령액과 월 영업이익을 함께 보여 줍니다. 입력한 수납률이 목록에 없으면 목록에 추가해 정렬합니다.</p>
+  </details>
+  <details><summary>손익분기 원생 수는 어떻게 계산되나요?</summary>
+    <p>(월 임차료 + 월 기타 운영비) ÷ <b>원생 1인당 실수령 기여액</b>을 올림한 값입니다. 원생 1인당 실수령 기여액 = 월 수강료 × (1 − 할인율) × 수납률 × (1 − 결제수수료율). 현재 수납률과 할인율이 그대로 이어진다고 가정한 어림값입니다.</p>
+  </details>
+  <details><summary>결제수수료율은 얼마로 넣어야 하나요?</summary>
+    <p>카드 2.0%·간편결제 2.2%·계좌이체·현금 0%가 예시입니다. 학부모 결제 비중에 맞춰 평균 수수료율을 넣거나 ‘계좌이체·현금 0%’‘혼합 1.0%’‘카드 2.0%’ 버튼을 누르세요. 실제 가맹점 수수료율로 바꿔 계산하는 것이 정확합니다.</p>
+  </details>
+  <details><summary>학원·공부방 수강료에는 부가세가 붙나요?</summary>
+    <p>학원·교습소·개인과외의 교육용역은 <b>부가가치세 면세</b>입니다. 대신 면세사업자 사업장현황신고(2월 10일)와 종합소득세 신고(5월) 대상이므로 신고 일정은 관할 세무서나 세무사에게 확인하세요. 이 계산기에는 부가세를 반영하지 않았습니다.</p>
+  </details>
+  <details><summary>미납 원생은 어떻게 관리하나요?</summary>
+    <p>여기서는 수납률을 낮춰 미수금이 영업이익에 미치는 영향을 먼저 확인할 수 있습니다. 원생별 청구·수납·미납과 연체일수, 반별 정산, 월별 수납률까지 관리하려면 <a href="#ctaLink">학원·공부방 수강료 정산 장부</a>를 이용하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 원생 수·수강료·운영비·수수료율은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">수납률·결제수수료율·운영비는 실제 학원 상황에 맞게 바꿔 주세요. 이 계산기는 계획용 어림값을 제공하며, 세무·회계 판단은 세무사 또는 국세청(126)에 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 10종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var ACADEMY_SCENARIO_RATES = [0.85, 0.90, 0.95, 0.98, 1.00];
+
+/* 월 예상 매출(청구액) = 원생 수 × 월 수강료 − 월 할인(수강료 합계를 넘지 않음)
+   수납액 = round(청구액 × 수납률), 미납액 = 청구액 − 수납액
+   결제수수료 = round(수납액 × 결제수수료율), 실수령액 = 수납액 − 결제수수료
+   월 영업이익(추정) = 실수령액 − 월 임차료 − 월 기타 운영비
+   손익분기 원생 수 = ceil((임차료 + 기타 운영비) ÷ 원생 1인당 실수령 기여액)
+   원생 1인당 실수령 기여액 = 월 수강료 × (1 − 할인율) × 수납률 × (1 − 결제수수료율) */
+function calcAcademy(o) {
+  var students = Math.max(0, Math.floor(Number(o.students) || 0));
+  var tuition = Math.max(0, Number(o.tuition) || 0);
+  var discount = Math.max(0, Number(o.discount) || 0);
+  var collectionRate = Math.min(1, Math.max(0, Number(o.collectionRate) || 0));
+  var feeRate = Math.min(1, Math.max(0, Number(o.feeRate) || 0));
+  var rent = Math.max(0, Number(o.rent) || 0);
+  var otherOpex = Math.max(0, Number(o.otherOpex) || 0);
+
+  var grossTuition = students * tuition;
+  var discountUsed = Math.min(grossTuition, discount);
+  var monthlyBilling = grossTuition - discountUsed;
+  var collected = Math.round(monthlyBilling * collectionRate);
+  var unpaid = monthlyBilling - collected;
+  var fee = Math.round(collected * feeRate);
+  var netReceived = collected - fee;
+  var fixedCost = rent + otherOpex;
+  var operating = netReceived - fixedCost;
+  var operatingRate = collected > 0 ? operating / collected : 0;
+  var discountRate = grossTuition > 0 ? discountUsed / grossTuition : 0;
+  var perStudentNet = tuition * (1 - discountRate) * collectionRate * (1 - feeRate);
+  var breakEvenStudents = perStudentNet > 0 ? Math.ceil(fixedCost / perStudentNet) : 0;
+
+  return {
+    students: students, tuition: tuition, discount: discount, discountUsed: discountUsed,
+    collectionRate: collectionRate, feeRate: feeRate, rent: rent, otherOpex: otherOpex,
+    grossTuition: grossTuition, monthlyBilling: monthlyBilling,
+    collected: collected, unpaid: unpaid, fee: fee, netReceived: netReceived,
+    fixedCost: fixedCost, operating: operating, operatingRate: operatingRate,
+    discountRate: discountRate, perStudentNet: perStudentNet, breakEvenStudents: breakEvenStudents
+  };
+}
+
+/* 수납률 시나리오: 기본 85·90·95·98·100% + 입력 수납률(목록에 없을 때만 추가) 오름차순 */
+function calcAcademyScenarios(o) {
+  var rates = ACADEMY_SCENARIO_RATES.slice();
+  var base = Math.min(1, Math.max(0, Number(o.collectionRate) || 0));
+  var found = false;
+  for (var i = 0; i < rates.length; i++) { if (Math.abs(rates[i] - base) < 1e-9) found = true; }
+  if (!found && base > 0) rates.push(base);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var r = calcAcademy({
+      students: o.students, tuition: o.tuition, discount: o.discount, collectionRate: rates[j],
+      feeRate: o.feeRate, rent: o.rent, otherOpex: o.otherOpex
+    });
+    out.push({
+      rate: rates[j], billing: r.monthlyBilling, collected: r.collected, unpaid: r.unpaid,
+      fee: r.fee, netReceived: r.netReceived, operating: r.operating, operatingRate: r.operatingRate
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+
+  function readState() {
+    return {
+      students: num('students'), tuition: num('tuition'), discount: num('discount'),
+      collectionRate: num('collectionRate') / 100, feeRate: num('feeRate') / 100,
+      rent: num('rent'), otherOpex: num('otherOpex')
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcAcademy(o);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.monthlyBilling <= 0) { badge.textContent = '원생 수·수강료를 입력하세요'; badge.className = 'badge'; }
+    else if (r.operating < 0) { badge.textContent = '월 영업이익 손실 — 원생·비용 점검'; badge.className = 'badge off'; }
+    else { badge.textContent = '수납률 ' + (r.collectionRate * 100).toFixed(1) + '% · 손익분기 ' + r.breakEvenStudents + '명'; badge.className = 'badge ok'; }
+
+    $('sumBilling').textContent = won(r.monthlyBilling);
+    $('sumBillingSub').textContent = r.students.toLocaleString('ko-KR') + '명 × ' + won(r.tuition) + ' − 할인 ' + won(r.discountUsed);
+    $('sumNet').textContent = won(r.netReceived);
+    $('sumNet').className = 'v ' + (r.netReceived < 0 ? 'warn' : 'teal');
+    $('sumNetSub').textContent = '수납률 ' + (r.collectionRate * 100).toFixed(1) + '% · 수납액 ' + won(r.collected) + ' − 수수료 ' + won(r.fee);
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : 'navy');
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 운영비 ' + won(r.fixedCost);
+    $('sumBep').textContent = r.breakEvenStudents.toLocaleString('ko-KR') + '명';
+    $('sumBepSub').textContent = '현재 ' + r.students.toLocaleString('ko-KR') + '명 · ' +
+      (r.students >= r.breakEvenStudents ? '여유 ' + (r.students - r.breakEvenStudents) + '명'
+                                          : '부족 ' + (r.breakEvenStudents - r.students) + '명');
+    $('sumNote').textContent = '원생 ' + r.students.toLocaleString('ko-KR') + '명 · 월 수강료 ' + won(r.tuition) +
+      ' − 할인 ' + won(r.discountUsed) + ' = 월 예상 매출 ' + won(r.monthlyBilling) +
+      ' → 수납률 ' + (r.collectionRate * 100).toFixed(1) + '%면 실수령액 ' + won(r.netReceived) +
+      ' → 운영비 ' + won(r.fixedCost) + '를 빼면 월 영업이익(추정) ' + won(r.operating) + '.';
+
+    /* ---------- monthly P&L table ---------- */
+    $('t-students').textContent = r.students.toLocaleString('ko-KR') + '명';
+    $('t-gross').textContent = won(r.grossTuition);
+    $('t-discount').textContent = '-' + won(r.discountUsed);
+    $('t-billing').textContent = won(r.monthlyBilling);
+    $('t-rate').textContent = (r.collectionRate * 100).toFixed(1) + '%';
+    $('t-collected').textContent = won(r.collected);
+    $('t-unpaid').textContent = '-' + won(r.unpaid);
+    $('t-feerate').textContent = (r.feeRate * 100).toFixed(1) + '%';
+    $('t-fee').textContent = '-' + won(r.fee);
+    $('t-net').textContent = won(r.netReceived);
+    $('t-rent').textContent = '-' + won(r.rent);
+    $('t-opex').textContent = '-' + won(r.otherOpex);
+    $('t-fixed').textContent = won(r.fixedCost);
+    $('t-operating').textContent = won(r.operating);
+    $('t-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('t-operatingrate').textContent = pct(r.operatingRate);
+    $('t-bep').textContent = r.breakEvenStudents.toLocaleString('ko-KR') + '명 (현재 ' + r.students.toLocaleString('ko-KR') + '명)';
+
+    var tnote = '월 영업이익(추정) = 실수령액(수납액 − 결제수수료) − 월 임차료 − 월 기타 운영비. ' +
+      '손익분기 원생 수 ' + r.breakEvenStudents + '명은 원생 1인당 실수령 기여액 ' + won(Math.round(r.perStudentNet)) +
+      '(= 수강료 × (1 − 할인율) × 수납률 × (1 − 수수료율)) 기준입니다. ';
+    if (r.operating < 0) tnote += '현재 조건에서는 월 영업이익이 마이너스입니다 — 원생 수·수강료·운영비를 다시 확인하세요. ';
+    tnote += '교육용역은 부가세 면세이며 부가세·종합소득세는 반영하지 않았습니다.';
+    $('t-note').textContent = tnote;
+
+    /* ---------- scenario table ---------- */
+    var rows = calcAcademyScenarios(o);
+    var tbody = $('scenarioBody');
+    tbody.innerHTML = '';
+    rows.forEach(function (s) {
+      var tr = document.createElement('tr');
+      if (Math.abs(s.rate - r.collectionRate) < 1e-9) tr.className = 'hi';
+      var cells = [
+        (s.rate * 100).toFixed(0) + '%',
+        won(s.collected),
+        '-' + won(s.unpaid),
+        '-' + won(s.fee),
+        won(s.netReceived),
+        won(s.operating)
+      ];
+      cells.forEach(function (text, i) {
+        var td = document.createElement('td');
+        td.textContent = text;
+        if (i === 5 && s.operating < 0) td.className = 'neg';
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    var full = rows[rows.length - 1];
+    $('scenarioNote').textContent = '현재 수납률 ' + (r.collectionRate * 100).toFixed(1) + '% 기준 월 실수령액 ' +
+      won(r.netReceived) + ' · 월 영업이익 ' + won(r.operating) + '. 수납률이 100%가 되면 미납 0원, 실수령액 ' +
+      won(full.netReceived) + ', 월 영업이익 ' + won(full.operating) + '가 됩니다. ' +
+      '결제수수료는 수납액에만 붙으므로 수납률이 낮을수록 수수료도 줄어듭니다.';
+  }
+
+  ['students', 'tuition', 'discount', 'collectionRate', 'feeRate', 'rent', 'otherOpex'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('.quick button[data-tuition]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('tuition').value = Number(btn.getAttribute('data-tuition')) || 0;
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-rate]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('collectionRate').value = Number(btn.getAttribute('data-rate')) || 0;
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-fee]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('feeRate').value = Number(btn.getAttribute('data-fee')) || 0;
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
