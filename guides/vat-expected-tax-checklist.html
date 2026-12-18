@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트</title>
+<meta name="description" content="개인사업자 부가세 신고 전에 예상 납부세액을 미리 계산하는 방법. 매출세액에서 매입세액을 빼는 공식, 접대비·승용차 같은 불공제 사례, 일반과세와 간이과세 비교, 신고 전 체크리스트 10가지.">
+<meta name="keywords" content="부가세 신고 예상세액, 개인사업자 부가세 계산, 부가세 계산기, 일반과세 간이과세 차이, 부가세 불공제, 매입세액 공제">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-expected-tax-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트">
+<meta property="og:description" content="개인사업자 부가세 신고 전에 예상 납부세액을 미리 계산하는 방법. 매출세액에서 매입세액을 빼는 공식, 접대비·승용차 같은 불공제 사례, 일반과세와 간이과세 비교, 신고 전 체크리스트 10가지.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-expected-tax-checklist.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트">
+<meta name="twitter:description" content="개인사업자 부가세 신고 전에 예상 납부세액을 미리 계산하는 방법. 매출세액에서 매입세액을 빼는 공식, 접대비·승용차 같은 불공제 사례, 일반과세와 간이과세 비교, 신고 전 체크리스트 10가지.">
+<meta name="twitter:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<style>*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#1f2933;line-height:1.75;background:#F5F8FA;-webkit-text-size-adjust:100%}
+a{color:#1b5e91;word-break:break-all}
+.gh{background:#1F3A5F;color:#fff}
+.ghw{max-width:800px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbrand{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.gbrand span{font-weight:400;font-size:12.5px;opacity:.75;margin-left:4px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap}
+.gnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);word-break:keep-all}
+.gnav a:hover{background:rgba(255,255,255,.22)}
+.gnav a[aria-current="page"]{background:#fff;color:#1F3A5F;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:22px 16px 48px}
+article{background:#fff;border:1px solid #D8E0E8;border-radius:14px;padding:28px 28px 34px}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 24px;letter-spacing:-.02em;color:#1A2430}
+h2{font-size:1.25rem;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;color:#1A2430}
+h3{font-size:1.05rem;margin:26px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0}
+.checklist{list-style:none;padding-left:2px}
+.checklist .box{display:inline-block;width:1.1em;color:#3b82f6}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid #d7dce1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;font-weight:700}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+blockquote{margin:22px 0;padding:12px 16px;background:#f7f9fb;border-left:4px solid #2F8F8B;color:#374151}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.9rem;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px solid #e5e7eb;margin:28px 0}
+.related{margin-top:42px;padding:18px 20px;background:#F5F8FA;border:1px solid #D8E0E8;border-radius:12px}
+.related h2{margin:0 0 10px;padding:0;border:0;font-size:1.05rem}
+.related ul{margin:6px 0 12px;padding-left:18px}
+.related li{margin:4px 0}
+.related a{font-weight:600}
+.related .all{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:700;color:#2F8F8B;text-decoration:none}
+.gf{max-width:800px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#5A6B7B}
+.gf a{color:#1b5e91}
+.gf p{margin:4px 0}
+@media (max-width:600px){
+  body{line-height:1.7}
+  main{padding:14px 10px 36px}
+  article{padding:20px 14px 28px;border-radius:10px}
+  h1{font-size:1.42rem}
+  h2{font-size:1.15rem}
+  h3{font-size:1.02rem}
+  th,td{white-space:normal}
+  .ghw{padding:10px 12px}
+  .gnav a{font-size:12.5px;padding:5px 8px}
+  .related{padding:14px}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트", "description": "개인사업자 부가세 신고 전에 예상 납부세액을 미리 계산하는 방법. 매출세액에서 매입세액을 빼는 공식, 접대비·승용차 같은 불공제 사례, 일반과세와 간이과세 비교, 신고 전 체크리스트 10가지.", "inLanguage": "ko-KR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "keywords": "부가세 신고 예상세액, 개인사업자 부가세 계산, 부가세 계산기, 일반과세 간이과세 차이, 부가세 불공제, 매입세액 공제", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-expected-tax-checklist.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-expected-tax-checklist.html"}, "author": {"@type": "Organization", "name": "프리랜서 계산소"}, "publisher": {"@type": "Organization", "name": "프리랜서 계산소"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/", "name": "실무 가이드 6편"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "부가세 신고는 언제 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "일반과세자는 1기(1~6월)를 7월 1~25일, 2기(7~12월)를 다음 해 1월 1~25일에 신고·납부합니다. 간이과세자는 다음 해 1월 1~25일에 연 1회 신고합니다. 개인 일반과세자의 예정고지 일정은 홈택스에서 확인하세요."}}, {"@type": "Question", "name": "매입세액이 매출세액보다 크면요?", "acceptedAnswer": {"@type": "Answer", "text": "차액이 환급됩니다. 다만 환급 심사가 있을 수 있어 세금계산서·카드·현금영수증 등 적격증빙을 그대로 제출할 수 있게 정리해 두어야 합니다."}}, {"@type": "Question", "name": "간이과세와 일반과세 중 뭐가 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "매출 규모, 업종 부가가치율, 매입 비중에 따라 다릅니다. 부가세만 보면 간이과세가 유리한 경우가 많지만, 매입이 많은 업종은 일반과세가 유리할 수 있고 종합소득세·4대보험도 함께 봐야 합니다. 두 가지를 나란히 계산해 비교해 보세요."}}, {"@type": "Question", "name": "현금영수증·신용카드 매출도 신고해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 현금영수증·신용카드 매출도 과세 매출에 포함됩니다. 다만 사업용 신용카드 사용액은 홈택스에 자동으로 올라오니, 빠진 매입이 없는지 확인만 해도 놓치는 금액을 줄일 수 있습니다."}}, {"@type": "Question", "name": "세금계산서를 발행하지 않은 매출은요?", "acceptedAnswer": {"@type": "Answer", "text": "계좌이체·현금으로 받은 매출도 신고 대상입니다. 거래처별 입금 내역과 매출을 대조해 빠진 매출이 없는지 확인하세요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "프리랜서 계산소", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}, {"@type": "ListItem", "position": 2, "name": "실무 가이드", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/"}, {"@type": "ListItem", "position": 3, "name": "개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-expected-tax-checklist.html"}]}</script>
+</head>
+<body>
+<header class="gh">
+  <div class="ghw">
+    <a class="gbrand" href="./">프리랜서 계산소<span>실무 가이드</span></a>
+    <nav class="gnav" aria-label="가이드 내비게이션">
+      <a href="./">가이드 허브</a>
+      <a href="../">계산기 허브</a>
+      <a href="../calc_vat_income.html">부가세 계산기 →</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+<h1>개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트</h1>
+<p>부가세 신고 달만 되면 &quot;이번엔 얼마나 나올까&quot;부터 걱정됩니다. 매출이 얼마인지는 아는데 매입세액이 얼마나 빠지는지, 어떤 매입이 공제되고 어떤 매입이 안 되는지 헷갈리기 때문이죠. 신고 기간에 쫓기지 않으려면 <strong>신고 전에 예상 납부세액을 먼저 계산해 보는 것</strong>이 가장 빠릅니다. 이 글에서는 부가세 구조, 공제·불공제 사례, 일반과세와 간이과세 비교, 신고 전 체크리스트를 정리합니다.</p>
+<h2>부가세는 &#x27;매출세액 − 매입세액&#x27;입니다</h2>
+<p>부가세(부가가치세)는 사업자가 물건을 팔거나 서비스를 제공할 때 손님에게 받은 세금에서, 사업을 위해 지출하면서 이미 낸 세금을 빼는 구조입니다.</p>
+<pre><code>예상 납부세액 = 매출세액 (과세 매출 × 10%) − 매입세액 (공제되는 매입 × 10%)</code></pre>
+<ul><li><strong>매출세액</strong>: 과세 매출의 공급가액 × 10%. 세금계산서·현금영수증·신용카드 매출이 여기에 해당합니다. 면세 매출(예: 교육용역 등)은 0원이고, 계산에서 빠집니다.</li><li><strong>매입세액</strong>: 사업용 매입 중 세금계산서·카드·현금영수증 등 적격증빙이 있고 용도가 공제 대상인 것만 뺍니다.</li><li>매입세액이 매출세액보다 크면 차액은 <strong>환급</strong>됩니다. 다만 환급 심사가 있을 수 있어 증빙을 깔끔하게 준비해야 합니다.</li></ul>
+<h3>신고 일정은 이렇게 됩니다 (2026년 기준)</h3>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>대상 기간</th><th>신고·납부 기간</th></tr></thead><tbody><tr><td>일반과세 1기 확정</td><td>1월 1일~6월 30일</td><td>7월 1일~25일</td></tr><tr><td>일반과세 2기 확정</td><td>7월 1일~12월 31일</td><td>다음 해 1월 1일~25일</td></tr><tr><td>간이과세</td><td>1월 1일~12월 31일</td><td>다음 해 1월 1일~25일</td></tr></tbody></table></div>
+<p>개인 일반과세자는 사업 형태에 따라 1월·7월에 예정고지서가 나오는 경우가 있습니다(직전 과세기간 납부세액 기준). 예정고지 대상인지, 얼마인지는 홈택스 고지 내역에서 확인하세요. 신고·납부 기한을 넘기면 가산세가 붙으니 25일 전에는 끝내 두는 게 안전합니다.</p>
+<h2>공제되는 매입과 안 되는 매입</h2>
+<p>매입세액 공제에서 가장 많이 실수하는 부분이 <strong>불공제</strong>입니다. 대표적인 예시 세 가지를 보겠습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>매입 내용</th><th>증빙</th><th>매입세액</th><th>공제 여부</th></tr></thead><tbody><tr><td>거래처 식사(접대비)</td><td>신용카드</td><td>12,000원</td><td>불공제 (특수불공제)</td></tr><tr><td>승용차 정비</td><td>세금계산서</td><td>22,000원</td><td>불공제 (비영업용 승용차)</td></tr><tr><td>면세사업 관련 인쇄물</td><td>세금계산서</td><td>10,000원</td><td>불공제 (면세사업 관련)</td></tr><tr><td>과세사업용 사무용품</td><td>세금계산서·카드·현금영수증</td><td>106,480원</td><td>공제</td></tr></tbody></table></div>
+<ul><li><strong>접대비</strong>: 사업과 관련된 접대비는 소득세 경비에는 일부 반영될 수 있지만 부가세 매입세액은 공제되지 않습니다.</li><li><strong>비영업용 승용차</strong>: 사업용으로만 쓰는 차량·화물차 등 예외를 빼고, 승용차 구입·임차·유지비의 매입세액은 대체로 불공제입니다.</li><li><strong>면세사업 관련 매입</strong>: 면세 매출을 위해 쓴 매입은 부가세를 공제받지 못합니다.</li><li><strong>증빙 없는 매입</strong>: 간이영수증만 있거나 적격증빙이 없으면 공제 대상에서 빠집니다.</li></ul>
+<p>이 예시를 그대로 합산하면 공제 매입세액 106,480원, 불공제 매입세액 44,000원(12,000 + 22,000 + 10,000)이 됩니다. 장부에 매입을 적을 때 <strong>증빙 유형·용도·특수불공제 여부</strong>만 함께 표시해 두면 신고할 때 자동으로 나눠집니다.</p>
+<h2>예시로 계산해 보기 — 일반과세 vs 간이과세</h2>
+<p>2027년 1기 예시 데이터(과세 공급가액 48,800,000원, 면세 매출 600,000원)로 계산해 보겠습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody><tr><td>과세 공급가액</td><td>48,800,000원</td></tr><tr><td>매출세액 (× 10%)</td><td>4,880,000원</td></tr><tr><td>공제 매입세액</td><td>106,480원</td></tr><tr><td><strong>일반과세 예상 납부세액</strong></td><td><strong>4,773,520원</strong></td></tr></tbody></table></div>
+<p>같은 매출을 간이과세로 계산하면 이렇습니다. 공급대가(부가세 포함)는 53,680,000원이고, 업종 부가가치율 30%를 적용하면 <code>53,680,000 × 30% × 10% = 1,610,400원</code>입니다. 여기서 매입세액 공제(공급대가의 0.5%) 5,856원을 빼면 <strong>1,604,544원</strong>입니다. 일반과세와의 차이는 <strong>3,168,976원</strong>이죠.</p>
+<ul><li>간이과세는 업종별 부가가치율(15~40%)을 적용합니다. 소매·음식점업 15%, 제조·농림어업 20%, 숙박업 25%, 건설·운수·정보통신업 30%, 전문·과학·기술·부동산임대업 40% 수준입니다(기타 서비스업 30% 예시).</li><li>연 공급대가 4,800만 원 미만이면 간이과세자 중 납부의무가 면제됩니다(신고는 해야 함).</li><li>직전 연도 공급대가 1억 400만 원 이상이면 다음 해 7월 1일부터 일반과세자로 전환됩니다.</li></ul>
+<h3>종합소득세·4대보험까지 같이 보면</h3>
+<p>부가세만 보면 간이과세가 유리해 보이지만, 사업 형태에 따라 종합소득세와 건강보험료·국민연금도 달라집니다. 무료 계산기에 연 매출 48,000,000원, 연 필요경비 9,600,000원을 넣고 &#x27;인적용역 프리랜서(3.3%, 부가세 없음)&#x27; 기준으로 계산하면 다음이 나옵니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액 (연간)</th></tr></thead><tbody><tr><td>사업소득금액 (매출 − 경비)</td><td>38,400,000원</td></tr><tr><td>국민연금 소득공제 (월 304,000원 × 12)</td><td>3,648,000원</td></tr><tr><td>과세표준 (기본공제 150만 원 반영)</td><td>33,252,000원</td></tr><tr><td>종합소득세 + 지방소득세</td><td>4,100,580원</td></tr><tr><td>기납부 세액 (3.3% 원천징수)</td><td>1,584,000원</td></tr><tr><td><strong>5월에 더 낼 세금</strong></td><td><strong>2,516,580원</strong></td></tr><tr><td>건강보험료·국민연금 (월 564,313원)</td><td>6,771,756원</td></tr></tbody></table></div>
+<p>같은 매출에서 부가세만 따로 비교하면(매입 6,000,000원 기준) 일반과세 4,200,000원, 간이과세 1,551,000원으로 차이가 큽니다. 계산기에서 &#x27;사업자 유형&#x27;을 바꿔 가며 본인 숫자로 확인해 보세요.</p>
+<h2>신고 전 체크리스트 10가지</h2>
+<ul class="checklist"><li><span class="box">☐</span> 이번 과세기간(1기·2기)과 신고 기한을 확인했다</li><li><span class="box">☐</span> 세금계산서·현금영수증·신용카드 매출을 모두 합산했다</li><li><span class="box">☐</span> 면세 매출을 과세 매출과 분리했다</li><li><span class="box">☐</span> 매입 증빙을 유형별(세금계산서·현금영수증·카드·간이영수증)로 정리했다</li><li><span class="box">☐</span> 접대비·비영업용 승용차·면세사업 관련 매입을 불공제로 표시했다</li><li><span class="box">☐</span> 공제/불공제 금액을 합산해 예상 납부세액을 계산했다</li><li><span class="box">☐</span> 일반과세·간이과세 중 내 유형의 부가가치율·공제율을 확인했다</li><li><span class="box">☐</span> 예정고지·예정신고 해당 여부와 기납부 금액을 확인했다</li><li><span class="box">☐</span> 환급 대상이면 환급 계좌와 증빙을 준비했다</li><li><span class="box">☐</span> 신고서·증빙을 최소 5년 보관할 폴더를 만들었다</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 부가세 신고는 언제 하나요?</strong> 일반과세자는 1기(1~6월)를 7월 1~25일, 2기(7~12월)를 다음 해 1월 1~25일에 신고·납부합니다. 간이과세자는 다음 해 1월 1~25일에 연 1회 신고합니다. 개인 일반과세자의 예정고지 일정은 홈택스에서 확인하세요.</p>
+<p><strong>Q. 매입세액이 매출세액보다 크면요?</strong> 차액이 환급됩니다. 다만 환급 심사가 있을 수 있어 세금계산서·카드·현금영수증 등 적격증빙을 그대로 제출할 수 있게 정리해 두어야 합니다.</p>
+<p><strong>Q. 간이과세와 일반과세 중 뭐가 유리한가요?</strong> 매출 규모, 업종 부가가치율, 매입 비중에 따라 다릅니다. 부가세만 보면 간이과세가 유리한 경우가 많지만, 매입이 많은 업종은 일반과세가 유리할 수 있고 종합소득세·4대보험도 함께 봐야 합니다. 두 가지를 나란히 계산해 비교해 보세요.</p>
+<p><strong>Q. 현금영수증·신용카드 매출도 신고해야 하나요?</strong> 네. 현금영수증·신용카드 매출도 과세 매출에 포함됩니다. 다만 사업용 신용카드 사용액은 홈택스에 자동으로 올라오니, 빠진 매입이 없는지 확인만 해도 놓치는 금액을 줄일 수 있습니다.</p>
+<p><strong>Q. 세금계산서를 발행하지 않은 매출은요?</strong> 계좌이체·현금으로 받은 매출도 신고 대상입니다. 거래처별 입금 내역과 매출을 대조해 빠진 매출이 없는지 확인하세요.</p>
+<h2>무료 계산기로 부가세·종합소득세 같이 계산해 보기</h2>
+<ul><li><strong>부가세·종합소득세·4대보험 계산기 (무료, 설치 없음)</strong> → <a href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_income.html" target="_blank" rel="noopener">https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_income.html</a></li><li>연 매출·경비를 넣으면 종합소득세, 일반과세 vs 간이과세, 건강보험료·국민연금, 절세 시뮬레이터를 한 화면에서 계산합니다.</li><li><strong>크몽 엑셀 템플릿 — 부가세 신고 준비 키트 (12,000원)</strong>: 매출·매입을 적으면 공제/불공제 자동 분류, 일반·간이 비교, 신고 준비 체크리스트까지 들어 있는 6시트 장부입니다. 크몽에서 &#x27;부가세 신고 준비 키트&#x27;로 검색하세요. (상품 번호 #944598 · 심사 중)</li></ul>
+<blockquote><p>이 글의 세율·공제 기준은 2026년 기준 참고값입니다. 업종·매출 규모·매입 증빙·감면에 따라 실제 세액은 달라지므로 신고 전 국세청(126) 또는 세무사에게 확인하세요.</p></blockquote>
+<section class="related" aria-label="다른 실무 가이드">
+<h2>다른 실무 가이드</h2>
+<ul>
+<li><a href="./freelancer-33-withholding-refund.html">프리랜서 3.3% 원천징수 환급 계산법 — 실수령액부터 5월 정산까지</a></li>
+<li><a href="./youtuber-adsense-vat-zero-rate.html">유튜버·크리에이터 애드센스 영세율 부가세 정리 — 협찬·외주 세금 계산법</a></li>
+</ul>
+<a class="all" href="./">실무 가이드 6편 전체 보기 →</a>
+</section>
+</article>
+</main>
+<footer class="gf">
+  <p>© 2026 프리랜서 계산소 · <a href="../">무료 계산기 16종</a> · <a href="./">실무 가이드 6편</a></p>
+  <p>이 글의 세율·요금은 2026년 기준 참고값이며 계획용 어림값입니다. 실제 세액·정산액은 국세청(126) 또는 세무사·각 플랫폼 정산서로 확인하세요.</p>
+</footer>
+</body>
+</html>
