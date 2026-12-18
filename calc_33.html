@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3% 원천징수 계산기 · 프리랜서 실수령액 계산 (2026)</title>
+<meta name="description" content="프리랜서·인적용역 3.3% 원천징수 계산기. 지급액을 넣으면 소득세 3%, 지방소득세 0.3%와 실수령액, 부가세 포함 금액, 연간 종합소득세 참고액까지 바로 계산합니다.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_33.html">
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  header a{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px}
+  header span{opacity:.7;font-weight:400;font-size:13px;margin-left:8px}
+  .hwrap{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hwrap nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .hwrap nav a{font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10);font-weight:600}
+  .hwrap nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:22px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{flex:1 1 auto;min-width:120px;padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;
+       font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:12px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:#FFFDF7;color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 160px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .out{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .big{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0}
+  .big .k{font-size:14px;color:var(--muted)}
+  .big .v{font-size:26px;font-weight:800;color:var(--teal);letter-spacing:-0.5px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  .neg{color:var(--warn)}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:10px}
+  .chk input{width:18px;height:18px;accent-color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  h2{font-size:16px;margin:22px 0 8px;letter-spacing:-0.3px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:720px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  .cta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px}
+  .cta b{color:var(--navy)}
+  .cta a{display:inline-block;margin-top:10px;background:var(--teal);color:#fff;text-decoration:none;
+         padding:11px 16px;border-radius:10px;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span>돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html" aria-current="page">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>3.3% 원천징수 계산기</h1>
+  <p class="lead">지급액을 넣으면 원천징수(소득세 3% + 지방소득세 0.3%), 실수령액, 부가세 포함 금액을 바로 계산합니다.</p>
+
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-mode="withhold">원천징수 3.3%</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="vat">부가세 10%</button>
+    </div>
+
+    <div id="mode-withhold">
+      <label for="amount">지급받은 금액 (총액, 원)</label>
+      <input id="amount" type="number" inputmode="numeric" value="1000000" min="0" step="1000">
+      <div class="hint">거래처에서 실제로 입금된 금액을 넣으세요. 세전 금액을 모르면 아래 '역산'을 참고하세요.</div>
+
+      <div class="row">
+        <div>
+          <label for="incomeType">소득 구분</label>
+          <select id="incomeType">
+            <option value="0.033" selected>인적용역 사업소득 (3.3%)</option>
+            <option value="0.033">프리랜서 기타소득 (3.3%)</option>
+            <option value="0">원천징수 없음 (사업자·세금계산서)</option>
+          </select>
+        </div>
+        <div>
+          <label for="vatIncluded">부가세</label>
+          <select id="vatIncluded">
+            <option value="no" selected>미과세 (부가세 없음)</option>
+            <option value="in">총액에 부가세 포함</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chk"><input type="checkbox" id="reverse"><label for="reverse" style="margin:0">역산: 실수령액 기준으로 원 지급액 계산</label></div>
+
+      <div class="out">
+        <div class="big"><span class="k" id="bigLabel">실수령액</span><span class="v" id="bigValue">967,000원</span></div>
+        <table>
+          <tbody>
+            <tr><td>지급액(총액)</td><td id="r-gross">1,000,000원</td></tr>
+            <tr><td>공급가액</td><td id="r-supply">1,000,000원</td></tr>
+            <tr><td>부가세</td><td id="r-vat">0원</td></tr>
+            <tr><td>소득세 (3%)</td><td id="r-tax" class="neg">-30,000원</td></tr>
+            <tr><td>지방소득세 (0.3%)</td><td id="r-local" class="neg">-3,000원</td></tr>
+            <tr><td>원천징수 합계</td><td id="r-wh" class="neg">-33,000원</td></tr>
+          </tbody>
+          <tfoot><tr><td>실수령액</td><td id="r-net">967,000원</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div id="mode-vat" hidden>
+      <label for="vatAmount">금액 (원)</label>
+      <input id="vatAmount" type="number" inputmode="numeric" value="1100000" min="0" step="1000">
+      <div class="row">
+        <div>
+          <label for="vatBase">이 금액은</label>
+          <select id="vatBase">
+            <option value="incl" selected>부가세 포함 금액</option>
+            <option value="excl">공급가액 (부가세 별도)</option>
+          </select>
+        </div>
+        <div>
+          <label for="vatRate">부가세율</label>
+          <select id="vatRate"><option value="0.1" selected>10%</option><option value="0">면세</option></select>
+        </div>
+      </div>
+      <div class="out">
+        <div class="big"><span class="k">공급가액</span><span class="v" id="v-supply">1,000,000원</span></div>
+        <table><tbody>
+          <tr><td>부가세</td><td id="v-vat">100,000원</td></tr>
+          <tr><td>합계</td><td id="v-total">1,100,000원</td></tr>
+        </tbody></table>
+        <div class="note">세금계산서를 발행하면 받은 부가세는 내 돈이 아니라 다음 달에 납부할 돈입니다. 통장에 들어왔다고 수입으로 잡으면 안 됩니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="card">
+    <h2 style="margin-top:0">연간 소득세 참고 계산</h2>
+    <p class="hint" style="margin-top:0">월 평균 수입과 경비를 넣으면 5월 종합소득세 때 돌려받거나 더 낼 금액을 어림해 봅니다.</p>
+    <div class="row">
+      <div><label for="mIncome">월 평균 수입 (세전)</label><input id="mIncome" type="number" value="4000000" step="100000"></div>
+      <div><label for="mCost">월 평균 경비</label><input id="mCost" type="number" value="800000" step="100000"></div>
+      <div><label for="months">일한 개월 수</label><input id="months" type="number" value="12" min="1" max="12"></div>
+    </div>
+    <div class="chk"><input type="checkbox" id="basicDed" checked><label for="basicDed" style="margin:0">기본공제 150만 원 적용</label></div>
+    <div class="out">
+      <table><tbody>
+        <tr><td>연 매출</td><td id="y-rev">48,000,000원</td></tr>
+        <tr><td>연 경비</td><td id="y-cost">9,600,000원</td></tr>
+        <tr><td>과세표준(참고)</td><td id="y-base">36,900,000원</td></tr>
+        <tr><td>산출세액(지방세 포함)</td><td id="y-tax">4,702,500원</td></tr>
+        <tr><td>이미 원천징수된 세금(3.3%)</td><td id="y-prepaid">1,584,000원</td></tr>
+      </tbody>
+      <tfoot><tr><td id="y-resultLabel">5월에 더 낼 세금(참고)</td><td id="y-result">3,118,500원</td></tr></tfoot>
+      </table>
+      <div class="note">실제 세액은 소득공제·세액공제·부양가족·사업 형태에 따라 크게 달라집니다. 이 숫자는 계획용 어림값입니다.</div>
+    </div>
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <details><summary>3.3%는 어떤 세금인가요?</summary><p>인적용역 사업소득에 대해 거래처가 미리 떼어 내는 소득세 3%와 지방소득세 0.3%입니다. 최종 세금이 아니라 미리 낸 세금이고, 다음 해 5월 종합소득세 신고에서 소득과 경비를 반영해 정산합니다.</p></details>
+  <details><summary>경비를 얼마나 인정받나요?</summary><p>장부를 쓰면 실제 경비를 인정받습니다. 장부가 없으면 단순경비율로 계산하는데, 업종마다 다릅니다. 경비가 많은 프리랜서일수록 장부(간편장부)를 쓰는 편이 유리합니다.</p></details>
+  <details><summary>부가세 신고도 해야 하나요?</summary><p>일반과세자로 사업자등록을 한 경우 매출·매입 부가세를 신고합니다. 인적용역 프리랜서라면 보통 부가세 과세 대상이 아니지만, 사업 형태에 따라 다르니 세무서나 세무사에게 확인하세요.</p></details>
+  <details><summary>실수령액에서 원래 금액을 역산하려면?</summary><p>위 계산기의 '역산'을 체크하면 실수령 기준으로 계산합니다. 원천징수 3.3%일 때 원 지급액 = 실수령액 ÷ 0.967입니다.</p></details>
+
+  <div class="cta">
+    <b>매달 장부 정리가 부담된다면</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">건별 수입·경비·원천징수가 자동으로 정리되는 엑셀 장부를 준비하고 있습니다.</span><br>
+    <!-- 크몽 상품 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-ledger">장부 템플릿 보기</a>
+  </div>
+</main>
+<footer>
+  <p>이 계산기는 참고용입니다. 세금·법률 판단은 국세청(126) 또는 세무 전문가 확인을 권합니다.<br>
+  © 2026 프리랜서 계산소</p>
+</footer>
+
+<script>
+(function(){
+  const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+  const $ = id => document.getElementById(id);
+
+  /* ---------- tab switching ---------- */
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected','false'));
+      t.setAttribute('aria-selected','true');
+      const m = t.dataset.mode;
+      $('mode-withhold').hidden = m !== 'withhold';
+      $('mode-vat').hidden = m !== 'vat';
+    });
+  });
+
+  /* ---------- withholding ---------- */
+  function calcWithhold(){
+    const raw = Math.max(0, Number($('amount').value) || 0);
+    const rate = Number($('incomeType').value);
+    const vatMode = $('vatIncluded').value;
+    const reverse = $('reverse').checked;
+
+    let gross, supply, vat;
+    if (vatMode === 'in'){
+      supply = raw / 1.1;
+      vat = raw - supply;
+      gross = raw;
+      if (reverse){ supply = raw; vat = raw * 0.1; gross = raw + vat; }
+    } else {
+      supply = reverse ? raw / (1 - rate) : raw;
+      vat = 0;
+      gross = reverse ? raw : raw;
+    }
+
+    const taxMain = Math.round(gross * 0.03 * 100) / 100;
+    const local = Math.round(gross * 0.003 * 100) / 100;
+    const withhold = Math.round(taxMain + local);
+    const net = Math.round(gross - withhold);
+
+    $('r-gross').textContent = won(gross);
+    $('r-supply').textContent = won(supply);
+    $('r-vat').textContent = won(vat);
+    $('r-tax').textContent = (rate ? '-' + won(taxMain) : '0원');
+    $('r-local').textContent = (rate ? '-' + won(local) : '0원');
+    $('r-wh').textContent = (rate ? '-' + won(withhold) : '0원');
+    $('r-net').textContent = won(net);
+
+    if (reverse){
+      $('bigLabel').textContent = '필요한 지급액(세전)';
+      $('bigValue').textContent = won(gross);
+      $('r-net').textContent = won(rate ? raw : gross);
+    } else {
+      $('bigLabel').textContent = '실수령액';
+      $('bigValue').textContent = won(net);
+    }
+  }
+
+  /* ---------- vat ---------- */
+  function calcVat(){
+    const amt = Math.max(0, Number($('vatAmount').value) || 0);
+    const rate = Number($('vatRate').value);
+    let supply, vat;
+    if ($('vatBase').value === 'incl'){
+      supply = amt / (1 + rate);
+      vat = amt - supply;
+    } else {
+      supply = amt;
+      vat = amt * rate;
+    }
+    $('v-supply').textContent = won(supply);
+    $('v-vat').textContent = won(vat);
+    $('v-total').textContent = won(supply + vat);
+  }
+
+  /* ---------- annual tax estimate ---------- */
+  const brackets = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
+  ];
+  function calcAnnual(){
+    const inc = Math.max(0, Number($('mIncome').value) || 0);
+    const cost = Math.max(0, Number($('mCost').value) || 0);
+    const months = Math.min(12, Math.max(1, Number($('months').value) || 12));
+    const rev = inc * months;
+    const costY = cost * months;
+    let base = rev - costY;
+    if ($('basicDed').checked) base -= 1500000;
+    base = Math.max(0, base);
+
+    let tax = 0;
+    for (const [cap, rate, ded] of brackets){
+      if (base <= cap){ tax = base * rate - ded; break; }
+    }
+    tax = Math.max(0, tax);
+    const taxWithLocal = tax * 1.1;
+    const prepaid = Math.round(rev * 0.033);
+    const diff = Math.round(taxWithLocal - prepaid);
+
+    $('y-rev').textContent = won(rev);
+    $('y-cost').textContent = won(costY);
+    $('y-base').textContent = won(base);
+    $('y-tax').textContent = won(taxWithLocal);
+    $('y-prepaid').textContent = won(prepaid);
+    $('y-result').textContent = won(Math.abs(diff));
+    $('y-resultLabel').textContent = diff >= 0 ? '5월에 더 낼 세금(참고)' : '5월에 돌려받을 세금(참고)';
+  }
+
+  ['amount','incomeType','vatIncluded','reverse'].forEach(id => {
+    $(id).addEventListener('input', calcWithhold); $(id).addEventListener('change', calcWithhold);
+  });
+  ['vatAmount','vatBase','vatRate'].forEach(id => {
+    $(id).addEventListener('input', calcVat); $(id).addEventListener('change', calcVat);
+  });
+  ['mIncome','mCost','months','basicDed'].forEach(id => {
+    $(id).addEventListener('input', calcAnnual); $(id).addEventListener('change', calcAnnual);
+  });
+
+  calcWithhold(); calcVat(); calcAnnual();
+})();
+</script>
+</body>
+</html>
