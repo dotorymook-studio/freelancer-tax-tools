@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카페 레시피 원가율·로스율 계산법 — 일매출과 손익분기 잔수까지</title>
+<meta name="description" content="카페 아메리카노 4,500원의 로스 반영 원가가 590원(13.1%)인 이유와, 로스율·컵·포장재·채널 수수료를 넣어 월 영업이익과 손익분기 일 판매잔수를 계산하는 방법. 메뉴별 원가율과 배달 비중 시나리오까지 예시로 정리했습니다.">
+<meta name="keywords" content="카페 원가율 계산, 카페 레시피 원가, 카페 로스율, 카페 손익분기 잔수, 카페 메뉴 원가표, 카페 배달 수수료 마진">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/cafe-recipe-foodcost-loss-rate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="카페 레시피 원가율·로스율 계산법 — 일매출과 손익분기 잔수까지">
+<meta property="og:description" content="카페 아메리카노 4,500원의 로스 반영 원가가 590원(13.1%)인 이유와, 로스율·컵·포장재·채널 수수료를 넣어 월 영업이익과 손익분기 일 판매잔수를 계산하는 방법. 메뉴별 원가율과 배달 비중 시나리오까지 예시로 정리했습니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/cafe-recipe-foodcost-loss-rate.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="카페 레시피 원가율·로스율 계산법 — 일매출과 손익분기 잔수까지">
+<meta name="twitter:description" content="카페 아메리카노 4,500원의 로스 반영 원가가 590원(13.1%)인 이유와, 로스율·컵·포장재·채널 수수료를 넣어 월 영업이익과 손익분기 일 판매잔수를 계산하는 방법. 메뉴별 원가율과 배달 비중 시나리오까지 예시로 정리했습니다.">
+<meta name="twitter:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<style>*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#1f2933;line-height:1.75;background:#F5F8FA;-webkit-text-size-adjust:100%}
+a{color:#1b5e91;word-break:break-all}
+.gh{background:#1F3A5F;color:#fff}
+.ghw{max-width:800px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbrand{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.gbrand span{font-weight:400;font-size:12.5px;opacity:.75;margin-left:4px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap}
+.gnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);word-break:keep-all}
+.gnav a:hover{background:rgba(255,255,255,.22)}
+.gnav a[aria-current="page"]{background:#fff;color:#1F3A5F;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:22px 16px 48px}
+article{background:#fff;border:1px solid #D8E0E8;border-radius:14px;padding:28px 28px 34px}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 24px;letter-spacing:-.02em;color:#1A2430}
+h2{font-size:1.25rem;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;color:#1A2430}
+h3{font-size:1.05rem;margin:26px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0}
+.checklist{list-style:none;padding-left:2px}
+.checklist .box{display:inline-block;width:1.1em;color:#3b82f6}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid #d7dce1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;font-weight:700}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+blockquote{margin:22px 0;padding:12px 16px;background:#f7f9fb;border-left:4px solid #2F8F8B;color:#374151}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.9rem;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px solid #e5e7eb;margin:28px 0}
+.related{margin-top:42px;padding:18px 20px;background:#F5F8FA;border:1px solid #D8E0E8;border-radius:12px}
+.related h2{margin:0 0 10px;padding:0;border:0;font-size:1.05rem}
+.related ul{margin:6px 0 12px;padding-left:18px}
+.related li{margin:4px 0}
+.related a{font-weight:600}
+.related .all{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:700;color:#2F8F8B;text-decoration:none}
+.gf{max-width:800px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#5A6B7B}
+.gf a{color:#1b5e91}
+.gf p{margin:4px 0}
+@media (max-width:600px){
+  body{line-height:1.7}
+  main{padding:14px 10px 36px}
+  article{padding:20px 14px 28px;border-radius:10px}
+  h1{font-size:1.42rem}
+  h2{font-size:1.15rem}
+  h3{font-size:1.02rem}
+  th,td{white-space:normal}
+  .ghw{padding:10px 12px}
+  .gnav a{font-size:12.5px;padding:5px 8px}
+  .related{padding:14px}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "카페 레시피 원가율·로스율 계산법 — 일매출과 손익분기 잔수까지", "description": "카페 아메리카노 4,500원의 로스 반영 원가가 590원(13.1%)인 이유와, 로스율·컵·포장재·채널 수수료를 넣어 월 영업이익과 손익분기 일 판매잔수를 계산하는 방법. 메뉴별 원가율과 배달 비중 시나리오까지 예시로 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "keywords": "카페 원가율 계산, 카페 레시피 원가, 카페 로스율, 카페 손익분기 잔수, 카페 메뉴 원가표, 카페 배달 수수료 마진", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/cafe-recipe-foodcost-loss-rate.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/cafe-recipe-foodcost-loss-rate.html"}, "author": {"@type": "Organization", "name": "프리랜서 계산소"}, "publisher": {"@type": "Organization", "name": "프리랜서 계산소"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/", "name": "실무 가이드 10편"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "아메리카노 원가율이 13%인데 왜 카페가 힘든가요?", "acceptedAnswer": {"@type": "Answer", "text": "재료원가만 보면 낮지만, 컵·포장재, 로스, 채널 수수료, 임차료, 인건비가 붙기 때문입니다. 이 예시에서도 월 실매출 6,180,000원 중 로스 반영 원가 1,209,690원, 수수료 143,994원, 고정비 3,443,000원을 빼면 1,383,316원이 남아요. 영업이익률 22.4%는 재료원가율 19.6%만 봐서는 알 수 없는 숫자입니다."}}, {"@type": "Question", "name": "로스율은 어떻게 정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "메뉴별로 실제 버려지는 양을 측정해 정하는 게 정확합니다. 원두는 분쇄·추출 실패, 우유는 폐기 기한, 베이커리는 당일 미판매분을 기준으로 잡아요. 계산기 기본값은 아메리카노 8%, 카페라떼 4.8%, 크루아상 3%이고, 컵·포장재에는 별도로 2%를 적용합니다."}}, {"@type": "Question", "name": "손익분기 일 판매잔수는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "손익분기 월매출 = 월 고정비 ÷ 공헌이익률, 손익분기 일매출 = 월매출 ÷ 영업일수, 일 판매잔수 = 일매출 ÷ 평균 객단가입니다. 기본 예시는 3,443,000 ÷ 0.7810 = 4,408,692원, ÷ 30일 = 146,956원, ÷ 4,578원 = 32.1잔이에요."}}, {"@type": "Question", "name": "배달 비중이 늘면 얼마나 손해인가요?", "acceptedAnswer": {"@type": "Answer", "text": "배달앱 수수료율이 8.6%라 홀·포장(2.0%)보다 6.6%p 높습니다. 배달 비중이 5%에서 35%로 늘면 실효 수수료율이 2.33%에서 4.31%로 오르고, 월 영업이익은 1,383,316원에서 1,260,952원으로 122,364원 줄어요. 배달은 매출을 늘리는 수단이지만 마진은 낮아집니다."}}, {"@type": "Question", "name": "원가율 30%가 기준인 이유가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "카페·베이커리에서 흔히 쓰는 관리 기준으로, 재료원가율이 30%를 넘으면 임차료·인건비를 감당하기 어려워지는 경우가 많습니다. 이 계산기는 목표 원가율(기본 30%)을 넘는 메뉴를 '원가율 점검'으로 표시해요. 크루아상이 31.0%로 여기에 해당합니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "프리랜서 계산소", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}, {"@type": "ListItem", "position": 2, "name": "실무 가이드", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/"}, {"@type": "ListItem", "position": 3, "name": "카페 레시피 원가율·로스율 계산법 — 일매출과 손익분기 잔수까지", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/cafe-recipe-foodcost-loss-rate.html"}]}</script>
+</head>
+<body>
+<header class="gh">
+  <div class="ghw">
+    <a class="gbrand" href="./">프리랜서 계산소<span>실무 가이드</span></a>
+    <nav class="gnav" aria-label="가이드 내비게이션">
+      <a href="./">가이드 허브</a>
+      <a href="../">계산기 허브</a>
+      <a href="../calc_cafe_recipe.html">카페 원가율 계산기 →</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+<h1>카페 레시피 원가율·로스율 계산법 — 일매출과 손익분기 잔수까지</h1>
+<p>아메리카노 4,500원 한 잔의 재료원가는 504원, 원가율로 따지면 11.2%밖에 안 됩니다. 그런데 카페가 어려워지는 이유는 재료원가가 아니라 <strong>로스(버려지는 원두·우유), 컵·포장재, 채널 수수료, 임차료와 인건비</strong>입니다.</p>
+<p>그래서 메뉴 원가표를 만들 때는 재료원가만 보면 안 되고, 로스율과 포장재까지 넣은 &#x27;실제 원가&#x27;를 봐야 해요. 이 글은 메뉴 3종으로 원가율 → 월 매출 → 채널 수수료 → 영업이익 → 손익분기 일 판매잔수까지 순서대로 계산합니다.</p>
+<h2>카페 손익 공식</h2>
+<pre><code>재료원가(로스 반영) = ROUND(재료원가 × (1 + 재료 로스율))
+컵·포장재(로스 반영) = ROUND(컵·포장재 × (1 + 포장재 로스율 2%))
+로스 반영 원가 = 재료원가(로스 반영) + 컵·포장재(로스 반영)
+실제 원가율 = 로스 반영 원가 ÷ 판매가
+일 실매출 = Σ(판매가 × 일 판매수량)    월 실매출 = 일 실매출 × 월 영업일수
+실효 수수료율 = (홀 비중 × 홀 수수료율 + 포장 비중 × 포장 수수료율 + 배달 비중 × 배달 수수료율) ÷ 비중 합계
+월 수수료 = 월 실매출 × 실효 수수료율   월 실입금 = 월 실매출 − 월 수수료
+월 공헌이익 = 월 실입금 − 로스 반영 원가
+월 영업이익 = 공헌이익 − 월 고정비
+공헌이익률 = 월 공헌이익 ÷ 월 실매출
+손익분기 월매출 = 월 고정비 ÷ 공헌이익률
+손익분기 일 판매잔수 = (손익분기 월매출 ÷ 월 영업일수) ÷ 평균 객단가</code></pre>
+<ul><li><strong>로스율은 재료에만 붙이는 게 아닙니다.</strong> 컵·뚜껑·홀더·봉투 같은 포장재도 깨지고 버려져서 기본 2%를 더해 계산해요.</li><li><strong>채널 비중은 합이 100이 아니어도 됩니다.</strong> 70·25·5를 넣으면 그대로 가중평균하고, 50·50·50처럼 합이 150이면 비중 합계로 나눠 보정합니다.</li><li><strong>원가율 30% 초과 메뉴는 &#x27;원가율 점검&#x27;</strong>으로 표시됩니다. 판매가를 올리거나 레시피·재료 단가를 손봐야 한다는 신호예요.</li></ul>
+<h2>메뉴별 실제 원가 — 아메리카노·카페라떼·크루아상</h2>
+<div class="table-wrap"><table><thead><tr><th>메뉴</th><th>판매가</th><th>재료원가</th><th>로스율</th><th>로스 반영 재료</th><th>컵·포장재</th><th>로스 반영 포장</th><th>실제 원가</th><th>원가율</th></tr></thead><tbody><tr><td>아메리카노</td><td>4,500원</td><td>504원</td><td>8%</td><td>544원</td><td>45원</td><td>46원</td><td>590원</td><td>13.1%</td></tr><tr><td>카페라떼</td><td>5,000원</td><td>1,064원</td><td>4.8%</td><td>1,115원</td><td>45원</td><td>46원</td><td>1,161원</td><td>23.2%</td></tr><tr><td>크루아상</td><td>4,000원</td><td>1,185원</td><td>3%</td><td>1,221원</td><td>20원</td><td>20원</td><td>1,241원</td><td>31.0%</td></tr></tbody></table></div>
+<ul><li>아메리카노는 재료 504원에 로스 8%(40원)를 더해 544원, 컵과 뚜껑 45원에 2%를 더해 46원, 합계 <strong>590원</strong>입니다. 원가율 13.1%로 여유가 있어요.</li><li>카페라떼는 우유가 들어가 재료원가가 두 배입니다. 1,064원 → 1,115원 + 46원 = <strong>1,161원</strong>, 원가율 23.2%예요.</li><li>크루아상은 1,185원 → 1,221원 + 20원 = <strong>1,241원</strong>으로 원가율이 <strong>31.0%</strong>입니다. 목표 원가율 30%를 넘어서 &#x27;원가율 점검&#x27; 대상이에요.</li><li>로스 반영분만 따로 보면 아메리카노 41원, 카페라떼 52원, 크루아상 36원입니다. 잔당 40~50원이 매일 버려지는 셈이에요.</li></ul>
+<h2>하루 45잔, 한 달 손익</h2>
+<p>아메리카노 22잔·카페라떼 15잔·크루아상 8개(하루 45건), 월 30일 영업, 채널 비중 홀 70%·포장 25%·배달 5%, 수수료율 홀 2.0%·포장 2.0%·배달앱 8.6%, 고정비 3,443,000원(임차료 1,800,000 + 인건비 528,000 + 공과금 380,000 + 광고 140,000 + 기타 595,000)으로 계산해 볼게요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>계산</th><th>금액</th></tr></thead><tbody><tr><td>일 실매출</td><td>99,000 + 75,000 + 32,000</td><td>206,000원</td></tr><tr><td>월 실매출</td><td>206,000 × 30일</td><td>6,180,000원</td></tr><tr><td>실효 수수료율</td><td>(70×2.0 + 25×2.0 + 5×8.6) ÷ 100</td><td>2.33%</td></tr><tr><td>− 월 수수료</td><td>6,180,000 × 0.0233</td><td>143,994원</td></tr><tr><td><strong>월 실입금</strong></td><td>6,180,000 − 143,994</td><td><strong>6,036,006원</strong></td></tr><tr><td>− 로스 반영 원가</td><td>일 40,323 × 30일</td><td>1,209,690원 (19.6%)</td></tr><tr><td><strong>월 공헌이익</strong></td><td>6,036,006 − 1,209,690</td><td><strong>4,826,316원 (78.1%)</strong></td></tr><tr><td>− 월 고정비</td><td></td><td>3,443,000원</td></tr><tr><td><strong>월 영업이익</strong></td><td>4,826,316 − 3,443,000</td><td><strong>1,383,316원 (22.4%)</strong></td></tr><tr><td>손익분기 월매출</td><td>3,443,000 ÷ 0.7810</td><td>4,408,692원</td></tr><tr><td>손익분기 일매출</td><td>4,408,692 ÷ 30일</td><td>146,956원</td></tr><tr><td><strong>손익분기 일 판매잔수</strong></td><td>146,956 ÷ 평균 객단가 4,578원</td><td><strong>32.1잔</strong></td></tr><tr><td>안전여유율</td><td>1 − 4,408,692 ÷ 6,180,000</td><td>28.7%</td></tr><tr><td>재료 로스 반영률</td><td>59,100 ÷ 6,180,000</td><td>1.0% (정상)</td></tr></tbody></table></div>
+<p>지금은 하루 45건, 월 1,350잔을 팔아 월 1,383,316원이 남습니다. 적자를 면하려면 하루 <strong>32.1잔</strong>만 팔면 된다는 뜻이고, 안전여유는 28.7%예요. 로스 반영률 1.0%는 경고 기준 2% 아래라 정상입니다.</p>
+<h2>채널을 바꾸면 남는 돈이 달라져요</h2>
+<div class="table-wrap"><table><thead><tr><th>채널</th><th>수수료율</th><th>월 수수료</th><th>월 실입금</th><th>월 영업이익</th><th>영업이익률</th></tr></thead><tbody><tr><td>매장(홀) 100%</td><td>2.0%</td><td>123,600원</td><td>6,056,400원</td><td>1,403,710원</td><td>22.7%</td></tr><tr><td>포장(픽업) 100%</td><td>2.0%</td><td>123,600원</td><td>6,056,400원</td><td>1,403,710원</td><td>22.7%</td></tr><tr><td>배달앱 100%</td><td>8.6%</td><td>531,480원</td><td>5,648,520원</td><td>995,830원</td><td>16.1%</td></tr><tr><td>현재 비중(70·25·5)</td><td>2.33%</td><td>143,994원</td><td>6,036,006원</td><td>1,383,316원</td><td>22.4%</td></tr></tbody></table></div>
+<p>전부 배달로 팔면 수수료가 531,480원으로 뛰어 영업이익이 995,830원까지 떨어집니다. 홀·포장만으로 팔 때보다 <strong>407,880원</strong> 적어요. 같은 45잔을 팔아도 어디서 파느냐가 마진을 바꿉니다.</p>
+<p>배달 비중을 30%·35%·35%로 늘리면 실효 수수료율이 4.31%로 오르고, 수수료 266,358원, 실입금 5,913,642원, 영업이익 1,260,952원(20.4%)이 됩니다. 손익분기 일 판매잔수는 32.9잔으로 올라가요.</p>
+<h2>로스율과 인건비가 흔들면</h2>
+<div class="table-wrap"><table><thead><tr><th>바꾼 조건</th><th>로스 반영 원가</th><th>재료 로스 반영률</th><th>월 영업이익</th><th>손익분기 잔수</th></tr></thead><tbody><tr><td>기본(로스 8·4.8·3%)</td><td>1,209,690원</td><td>1.0%</td><td>1,383,316원</td><td>32.1잔</td></tr><tr><td>전 메뉴 로스율 20%</td><td>1,371,090원</td><td>3.6% (경고)</td><td>1,221,916원</td><td>33.2잔</td></tr><tr><td>인건비 2배(1,056,000원)</td><td>1,209,690원</td><td>1.0%</td><td>855,316원</td><td>37.0잔</td></tr></tbody></table></div>
+<p>로스율을 20%로 올리면 원가가 161,400원 늘고 영업이익은 1,221,916원으로 떨어집니다. 재료 로스 반영률이 3.6%로 경고 기준 2%를 넘어요. 인건비가 두 배가 되면 영업이익이 855,316원(13.8%), 손익분기 잔수는 37.0잔까지 올라갑니다. 직원을 한 명 더 쓰는 결정은 하루 판매량 5잔을 더 파는 것과 맞바꾸는 일이에요.</p>
+<h3>카페 원가·손익 점검 체크리스트</h3>
+<ul class="checklist"><li><span class="box">☐</span> 메뉴별 판매가를 부가세 포함 기준으로 정리했다</li><li><span class="box">☐</span> 레시피 기준 재료 사용량(g·ml)과 재료 단가를 확인했다</li><li><span class="box">☐</span> 재료 로스율(폐기·샘플·실수)을 메뉴별로 넣었다</li><li><span class="box">☐</span> 컵·뚜껑·홀더·봉투 등 포장재 단가를 반영했다</li><li><span class="box">☐</span> 채널 비중(홀·포장·배달)을 실제 주문 기준으로 셌다</li><li><span class="box">☐</span> 채널별 수수료율을 정산서에서 확인했다</li><li><span class="box">☐</span> 월 영업일수와 평균 객단가를 계산했다</li><li><span class="box">☐</span> 원가율 30% 초과 메뉴를 표시해 점검했다</li><li><span class="box">☐</span> 재료 로스 반영률이 2%를 넘는지 확인했다</li><li><span class="box">☐</span> 손익분기 일 판매잔수와 현재 판매량을 비교했다</li></ul>
+<h2>놓치기 쉬운 주의사항</h2>
+<ul><li><strong>판매가·재료원가는 부가세 포함 기준</strong>으로 넣습니다. 일반과세 사업자는 매출의 10%를 부가세로 내야 하니, 원가율을 볼 때도 같은 기준으로 맞춰야 해요.</li><li><strong>재료 단가는 구매 단위를 1잔 기준으로 환산</strong>해야 합니다. 원두 1kg 30,000원이면 1잔에 18g 쓸 때 540원처럼 계산해요.</li><li><strong>로스율은 &#x27;버려지는 비율&#x27;입니다.</strong> 재료를 넣고 남긴 양, 샘플 제공, 실수로 버린 양을 모두 포함해요. 판매량 대비 폐기량으로 계산하면 관리가 쉬워집니다.</li><li><strong>수수료율은 예시값입니다.</strong> 배달앱 수수료는 매출 구간·요금제에 따라 달라지니 계약서와 정산서의 실효 요율을 넣으세요.</li><li><strong>고정비에 대표 인건비·세금·감가상각이 빠져 있을 수 있어요.</strong> 이 계산기의 영업이익은 입력한 고정비만 뺀 값입니다.</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 아메리카노 원가율이 13%인데 왜 카페가 힘든가요?</strong> 재료원가만 보면 낮지만, 컵·포장재, 로스, 채널 수수료, 임차료, 인건비가 붙기 때문입니다. 이 예시에서도 월 실매출 6,180,000원 중 로스 반영 원가 1,209,690원, 수수료 143,994원, 고정비 3,443,000원을 빼면 1,383,316원이 남아요. 영업이익률 22.4%는 재료원가율 19.6%만 봐서는 알 수 없는 숫자입니다.</p>
+<p><strong>Q. 로스율은 어떻게 정하나요?</strong> 메뉴별로 실제 버려지는 양을 측정해 정하는 게 정확합니다. 원두는 분쇄·추출 실패, 우유는 폐기 기한, 베이커리는 당일 미판매분을 기준으로 잡아요. 계산기 기본값은 아메리카노 8%, 카페라떼 4.8%, 크루아상 3%이고, 컵·포장재에는 별도로 2%를 적용합니다.</p>
+<p><strong>Q. 손익분기 일 판매잔수는 어떻게 계산하나요?</strong> 손익분기 월매출 = 월 고정비 ÷ 공헌이익률, 손익분기 일매출 = 월매출 ÷ 영업일수, 일 판매잔수 = 일매출 ÷ 평균 객단가입니다. 기본 예시는 3,443,000 ÷ 0.7810 = 4,408,692원, ÷ 30일 = 146,956원, ÷ 4,578원 = 32.1잔이에요.</p>
+<p><strong>Q. 배달 비중이 늘면 얼마나 손해인가요?</strong> 배달앱 수수료율이 8.6%라 홀·포장(2.0%)보다 6.6%p 높습니다. 배달 비중이 5%에서 35%로 늘면 실효 수수료율이 2.33%에서 4.31%로 오르고, 월 영업이익은 1,383,316원에서 1,260,952원으로 122,364원 줄어요. 배달은 매출을 늘리는 수단이지만 마진은 낮아집니다.</p>
+<p><strong>Q. 원가율 30%가 기준인 이유가 있나요?</strong> 카페·베이커리에서 흔히 쓰는 관리 기준으로, 재료원가율이 30%를 넘으면 임차료·인건비를 감당하기 어려워지는 경우가 많습니다. 이 계산기는 목표 원가율(기본 30%)을 넘는 메뉴를 &#x27;원가율 점검&#x27;으로 표시해요. 크루아상이 31.0%로 여기에 해당합니다.</p>
+<h2>무료 계산기로 카페 원가율·손익분기 계산해 보기</h2>
+<ul><li><strong>1인 카페·디저트·베이커리 레시피 원가율·로스율·일매출 손익분기 계산기 (무료, 설치 없음)</strong> → <a href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_cafe_recipe.html" target="_blank" rel="noopener">https://dotorymook-studio.github.io/freelancer-tax-tools/calc_cafe_recipe.html</a></li><li>메뉴 3종의 판매가·재료원가·로스율·컵·포장재·일 판매수량과 월 영업일수, 채널 비중·수수료율, 월 고정비, 목표 원가율·영업이익률을 넣으면 메뉴별 실제 원가율, 일·월 실매출, 실효 수수료율, 로스 반영 원가, 월 영업이익, 손익분기 월·일매출과 일 판매잔수, 안전여유율, 채널별 비교표를 계산합니다.</li><li><strong>크몽 엑셀 템플릿 — 카페·디저트 레시피 원가·일매출 장부 (12,000원)</strong>: 재료·레시피·메뉴·일매출장부·지출장부·로스폐기장부·메뉴정산까지 11시트로, 재료 단가와 레시피를 적으면 메뉴별 원가율과 로스율, 일평균 매출이 자동으로 정리되는 장부입니다. 2026년 12월 20일 크몽에 제출할 예정이고, 공개되면 상품 페이지에서 확인할 수 있어요.</li></ul>
+<blockquote><p>이 글의 수수료율·단가는 예시값입니다. 실제 원가·수수료·세금은 거래처 단가와 계약 조건에 따라 다르니 국세청(126) 또는 세무사에게 확인하세요.</p></blockquote>
+<section class="related" aria-label="다른 실무 가이드">
+<h2>다른 실무 가이드</h2>
+<ul>
+<li><a href="./delivery-margin-fee-foodcost.html">배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)</a></li>
+<li><a href="./seller-roas-breakeven-margin.html">스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)</a></li>
+</ul>
+<a class="all" href="./">실무 가이드 10편 전체 보기 →</a>
+</section>
+</article>
+</main>
+<footer class="gf">
+  <p>© 2026 프리랜서 계산소 · <a href="../">무료 계산기 16종</a> · <a href="./">실무 가이드 10편</a></p>
+  <p>이 글의 세율·요금은 2026년 기준 참고값이며 계획용 어림값입니다. 실제 세액·정산액은 국세청(126) 또는 세무사·각 플랫폼 정산서로 확인하세요.</p>
+</footer>
+</body>
+</html>
