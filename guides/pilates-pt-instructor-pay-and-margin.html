@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필라테스·PT 강사 수당과 스튜디오 마진 계산법 — 회원권·출석률·손익분기</title>
+<meta name="description" content="필라테스·PT 스튜디오에서 회원권 8건 4,000,000원이 결제돼도 강사료·결제수수료·고정비를 빼면 얼마가 남는지 계산하는 방법. 1인 배정 강사료, 3.3% 원천징수, 손익분기 회원권 매출과 잔여 횟수 부채까지 예시로 정리했습니다.">
+<meta name="keywords" content="필라테스 강사료 계산, PT 강사 수당 3.3%, 필라테스 회원권 정산, 필라테스 손익분기 매출, 필라테스 잔여 횟수 부채, 필라테스 스튜디오 마진">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/pilates-pt-instructor-pay-and-margin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="필라테스·PT 강사 수당과 스튜디오 마진 계산법 — 회원권·출석률·손익분기">
+<meta property="og:description" content="필라테스·PT 스튜디오에서 회원권 8건 4,000,000원이 결제돼도 강사료·결제수수료·고정비를 빼면 얼마가 남는지 계산하는 방법. 1인 배정 강사료, 3.3% 원천징수, 손익분기 회원권 매출과 잔여 횟수 부채까지 예시로 정리했습니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/pilates-pt-instructor-pay-and-margin.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="필라테스·PT 강사 수당과 스튜디오 마진 계산법 — 회원권·출석률·손익분기">
+<meta name="twitter:description" content="필라테스·PT 스튜디오에서 회원권 8건 4,000,000원이 결제돼도 강사료·결제수수료·고정비를 빼면 얼마가 남는지 계산하는 방법. 1인 배정 강사료, 3.3% 원천징수, 손익분기 회원권 매출과 잔여 횟수 부채까지 예시로 정리했습니다.">
+<meta name="twitter:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<style>*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#1f2933;line-height:1.75;background:#F5F8FA;-webkit-text-size-adjust:100%}
+a{color:#1b5e91;word-break:break-all}
+.gh{background:#1F3A5F;color:#fff}
+.ghw{max-width:800px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbrand{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.gbrand span{font-weight:400;font-size:12.5px;opacity:.75;margin-left:4px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap}
+.gnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);word-break:keep-all}
+.gnav a:hover{background:rgba(255,255,255,.22)}
+.gnav a[aria-current="page"]{background:#fff;color:#1F3A5F;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:22px 16px 48px}
+article{background:#fff;border:1px solid #D8E0E8;border-radius:14px;padding:28px 28px 34px}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 24px;letter-spacing:-.02em;color:#1A2430}
+h2{font-size:1.25rem;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;color:#1A2430}
+h3{font-size:1.05rem;margin:26px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0}
+.checklist{list-style:none;padding-left:2px}
+.checklist .box{display:inline-block;width:1.1em;color:#3b82f6}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid #d7dce1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;font-weight:700}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+blockquote{margin:22px 0;padding:12px 16px;background:#f7f9fb;border-left:4px solid #2F8F8B;color:#374151}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.9rem;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px solid #e5e7eb;margin:28px 0}
+.related{margin-top:42px;padding:18px 20px;background:#F5F8FA;border:1px solid #D8E0E8;border-radius:12px}
+.related h2{margin:0 0 10px;padding:0;border:0;font-size:1.05rem}
+.related ul{margin:6px 0 12px;padding-left:18px}
+.related li{margin:4px 0}
+.related a{font-weight:600}
+.related .all{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:700;color:#2F8F8B;text-decoration:none}
+.gf{max-width:800px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#5A6B7B}
+.gf a{color:#1b5e91}
+.gf p{margin:4px 0}
+@media (max-width:600px){
+  body{line-height:1.7}
+  main{padding:14px 10px 36px}
+  article{padding:20px 14px 28px;border-radius:10px}
+  h1{font-size:1.42rem}
+  h2{font-size:1.15rem}
+  h3{font-size:1.02rem}
+  th,td{white-space:normal}
+  .ghw{padding:10px 12px}
+  .gnav a{font-size:12.5px;padding:5px 8px}
+  .related{padding:14px}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "필라테스·PT 강사 수당과 스튜디오 마진 계산법 — 회원권·출석률·손익분기", "description": "필라테스·PT 스튜디오에서 회원권 8건 4,000,000원이 결제돼도 강사료·결제수수료·고정비를 빼면 얼마가 남는지 계산하는 방법. 1인 배정 강사료, 3.3% 원천징수, 손익분기 회원권 매출과 잔여 횟수 부채까지 예시로 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "keywords": "필라테스 강사료 계산, PT 강사 수당 3.3%, 필라테스 회원권 정산, 필라테스 손익분기 매출, 필라테스 잔여 횟수 부채, 필라테스 스튜디오 마진", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/pilates-pt-instructor-pay-and-margin.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/pilates-pt-instructor-pay-and-margin.html"}, "author": {"@type": "Organization", "name": "프리랜서 계산소"}, "publisher": {"@type": "Organization", "name": "프리랜서 계산소"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/", "name": "실무 가이드 10편"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "그룹 수업 강사료는 왜 인원수로 나누나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 회차에 여러 명이 들어오면 강사료를 회원들이 나눠 부담하는 구조로 계산하기 때문입니다. 35,000원 × 50분 ÷ 60 ÷ 4명 = 7,292원이 1인 배정액이고, 4명을 곱하면 회차당 29,168원이 돼요. 인원이 늘면 1인 배정액은 줄지만 회차 총액은 거의 같습니다."}}, {"@type": "Question", "name": "대표가 직접 수업하면 강사료를 0원으로 봐도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 계산기에서 고용형태를 '대표 직접 진행'으로 바꾸면 그 라인의 강사료와 원천징수가 0원이 됩니다. 대신 대표의 인건비는 고정비나 대표 소득으로 따로 봐야 해요. 개인 수업을 대표가 직접 하면 월 영업이익이 869,980원에서 1,269,976원으로 늘어납니다."}}, {"@type": "Question", "name": "손익분기 회원권 매출은 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "공헌이익률 = 1 − 결제수수료율 − 강사료율입니다. 기본 예시는 1 − 0.02 − 0.2313 = 0.7487이고, 월 고정비 2,125,000 ÷ 0.7487 = 2,838,082원이에요. 회원권 정가 500,000원으로 나누면 월 5.7건이 손익분기 판매량입니다."}}, {"@type": "Question", "name": "잔여 횟수 부채는 왜 봐야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "회원권은 돈을 먼저 받고 나중에 서비스를 주는 구조라, 잔여 횟수만큼이 돌려줘야 할 의무입니다. 잔여 70회 × 50,000원 = 3,500,000원처럼 계산하고, 월 매출의 1.5개월치를 넘으면 환불 요구가 몰릴 때 현금이 부족해질 수 있어요. 계산기는 1.0개월 초과를 '보통', 1.5개월 초과를 '주의'로 표시합니다."}}, {"@type": "Question", "name": "노쇼·취소율은 어디까지가 정상인가요?", "acceptedAnswer": {"@type": "Answer", "text": "계산기의 경고 기준은 10%입니다. 기본 예시 8.7%는 정상 구간이고, 17.6%로 올라가면 출석률이 89.4%로 떨어지며 강사료 효율도 나빠져요. 노쇼 수수료나 당일 취소 규정을 정해 두면 이 비율을 낮출 수 있습니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "프리랜서 계산소", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}, {"@type": "ListItem", "position": 2, "name": "실무 가이드", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/"}, {"@type": "ListItem", "position": 3, "name": "필라테스·PT 강사 수당과 스튜디오 마진 계산법 — 회원권·출석률·손익분기", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/pilates-pt-instructor-pay-and-margin.html"}]}</script>
+</head>
+<body>
+<header class="gh">
+  <div class="ghw">
+    <a class="gbrand" href="./">프리랜서 계산소<span>실무 가이드</span></a>
+    <nav class="gnav" aria-label="가이드 내비게이션">
+      <a href="./">가이드 허브</a>
+      <a href="../">계산기 허브</a>
+      <a href="../calc_pilates_studio.html">필라테스 회원권 계산기 →</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+<h1>필라테스·PT 강사 수당과 스튜디오 마진 계산법 — 회원권·출석률·손익분기</h1>
+<p>필라테스·PT 스튜디오를 하다 보면 &quot;이번 달 회원권 8건 팔았으니 매출 400만 원&quot;이라는 말이 자연스럽게 나옵니다. 하지만 그 400만 원에서 결제수수료와 강사료를 빼고, 임차료·관리비를 빼고 나면 남는 돈은 절반도 안 될 때가 많아요.</p>
+<p>특히 강사료는 <strong>한 회차에 몇 명이 들어왔는지</strong>에 따라 1인당 배정액이 달라지고, 프리랜서 강사면 3.3% 원천징수까지 붙습니다. 이 글은 회원권 결제 → 강사료 → 공헌이익 → 영업이익 → 손익분기까지 숫자로 따라가는 계산법입니다.</p>
+<h2>스튜디오 손익 공식</h2>
+<pre><code>결제금액 = (신규 + 재등록) × (정가 − 할인)
+결제수수료 = 결제금액 × 수수료율
+실입금 = 결제금액 − 결제수수료
+강사료 1인 배정 = ROUND(시간당 강사료 × 수업 시간 ÷ 60 ÷ 같은 회차 인원)
+회차당 강사료 = 1인 배정 × 인원      월 강사료 = 회차당 강사료 × 월 출석 회차
+프리랜서 원천징수 = 월 강사료 × 3.3%   실지급 = 월 강사료 − 원천징수
+월 공헌이익 = 실입금 − 강사료(세전)
+월 영업이익 = 공헌이익 − 월 고정비
+공헌이익률 = 1 − 수수료율 − 강사료율
+손익분기 월매출 = 월 고정비 ÷ 공헌이익률
+잔여 금액(추정) = 잔여 횟수 × (건당 결제금액 ÷ 회원권 평균 총 횟수)</code></pre>
+<ul><li>강사료는 <strong>회차 전체 금액을 인원수로 나눠 1인 배정액을 먼저 구하고</strong>, 다시 인원을 곱해 회차 금액을 만듭니다. 그래서 1인 배정액에서 원 단위가 반올림돼요.</li><li>대표가 직접 수업하면 그 라인의 강사료는 0원이 됩니다. 정규직 강사는 4대보험 대상이라 원천징수 3.3%를 떼지 않습니다.</li><li>노쇼·취소는 출석 회차에 넣지 않습니다. 강사료는 실제로 수업한 회차에만 발생해요.</li></ul>
+<h2>기본 예시 — 회원권 8건 4,000,000원</h2>
+<p>신규 4건, 재등록 4건, 회원권 정가 500,000원, 할인 0원, 카드 결제 2.0%, 개인 수업 12회(1명, 시간당 40,000원), 그룹 수업 18회(4명, 시간당 35,000원), 수업 50분, 노쇼 4·취소 4, 고정비 2,125,000원(임차료 1,500,000 + 관리비 200,000 + 광고 130,000 + 기타 295,000), 목표 영업이익률 20%로 계산해 볼게요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>계산</th><th>금액</th></tr></thead><tbody><tr><td>결제금액</td><td>8건 × 500,000원</td><td>4,000,000원</td></tr><tr><td>− 결제수수료 (2.0%)</td><td>4,000,000 × 0.02</td><td>80,000원</td></tr><tr><td><strong>실입금</strong></td><td>4,000,000 − 80,000</td><td><strong>3,920,000원</strong></td></tr><tr><td>− 강사료(세전)</td><td>개인 399,996 + 그룹 525,024</td><td>925,020원</td></tr><tr><td><strong>월 공헌이익</strong></td><td>3,920,000 − 925,020</td><td><strong>2,994,980원 (74.9%)</strong></td></tr><tr><td>− 월 고정비</td><td>임차·관리·광고·기타</td><td>2,125,000원</td></tr><tr><td><strong>월 영업이익</strong></td><td>2,994,980 − 2,125,000</td><td><strong>869,980원 (21.7%)</strong></td></tr><tr><td><strong>손익분기 회원권 매출</strong></td><td>2,125,000 ÷ 0.7487</td><td><strong>2,838,082원</strong></td></tr><tr><td>손익분기 판매 건수</td><td>2,838,082 ÷ 500,000</td><td>5.7건</td></tr><tr><td>목표 20% 달성 필요 매출</td><td>2,125,000 ÷ (0.7487 − 0.20)</td><td>3,872,473원</td></tr><tr><td>안전여유율</td><td>1 − 2,838,082 ÷ 4,000,000</td><td>29.0%</td></tr></tbody></table></div>
+<p>매출 4,000,000원에서 실제로 남는 돈이 869,980원입니다. 영업이익률 21.7%는 목표 20%를 조금 넘는 수준이고, 매출이 2,838,082원(월 5.7건) 아래로 떨어지면 적자로 돌아서요. 지금은 안전여유가 29.0% 남아 있는 셈입니다.</p>
+<h2>강사료는 이렇게 계산돼요</h2>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>회차 × 인원</th><th>시간당</th><th>1인 배정</th><th>회차당</th><th>월 강사료</th><th>원천징수 3.3%</th><th>실지급</th></tr></thead><tbody><tr><td>개인 수업</td><td>12회 × 1명</td><td>40,000원</td><td>33,333원</td><td>33,333원</td><td>399,996원</td><td>13,200원</td><td>386,796원</td></tr><tr><td>그룹 수업</td><td>18회 × 4명</td><td>35,000원</td><td>7,292원</td><td>29,168원</td><td>525,024원</td><td>17,326원</td><td>507,698원</td></tr><tr><td><strong>합계</strong></td><td></td><td></td><td></td><td></td><td><strong>925,020원</strong></td><td><strong>30,526원</strong></td><td><strong>894,494원</strong></td></tr></tbody></table></div>
+<ul><li>개인 수업은 40,000원 × 50분 ÷ 60 ÷ 1명 = 33,333원(반올림)이고, 1명이니 회차당도 33,333원입니다. 12회면 399,996원이에요.</li><li>그룹 수업은 35,000원 × 50분 ÷ 60 ÷ 4명 = 7,292원이 1인 배정액이고, 4명이 나눠 부담하니 회차당 29,168원이 됩니다. 18회면 525,024원이에요.</li><li>시간당 강사료는 &quot;그 회차를 한 시간 끌었을 때의 강사료&quot;라서, 50분 수업이면 60분으로 나눠 환산합니다. 그래서 40,000원인데 1인 배정이 33,333원으로 나와요.</li><li>프리랜서 강사면 월 강사료의 3.3%를 원천징수하고 실지급합니다. 강사는 다음 해 5월 종합소득세에서 정산해요.</li></ul>
+<h3>강사 고용형태를 바꾸면</h3>
+<div class="table-wrap"><table><thead><tr><th>조건</th><th>월 강사료(세전)</th><th>원천징수</th><th>월 영업이익</th><th>영업이익률</th><th>손익분기 매출</th></tr></thead><tbody><tr><td>기본(개인·그룹 모두 프리랜서)</td><td>925,020원</td><td>30,526원</td><td>869,980원</td><td>21.7%</td><td>2,838,082원</td></tr><tr><td>개인 수업을 대표가 직접</td><td>525,024원</td><td>17,326원</td><td>1,269,976원</td><td>31.7%</td><td>2,503,700원</td></tr><tr><td>그룹 수업을 대표가 직접</td><td>399,996원</td><td>13,200원</td><td>1,395,004원</td><td>34.9%</td><td>2,414,770원</td></tr><tr><td>개인 강사를 정규직으로</td><td>925,020원</td><td>17,326원</td><td>869,980원</td><td>21.7%</td><td>2,838,082원</td></tr></tbody></table></div>
+<p>정규직 강사는 원천징수 대신 4대보험(근로자·사업주 부담)이 붙기 때문에, 위 표의 영업이익은 4대보험을 넣기 전 값입니다. 실제로는 사업주 부담분만큼 더 줄어들어요.</p>
+<h2>결제수단별 비교</h2>
+<div class="table-wrap"><table><thead><tr><th>결제수단</th><th>수수료율</th><th>결제수수료</th><th>실입금</th><th>월 영업이익</th><th>영업이익률</th></tr></thead><tbody><tr><td>카드</td><td>2.0%</td><td>80,000원</td><td>3,920,000원</td><td>869,980원</td><td>21.7%</td></tr><tr><td>간편결제</td><td>2.2%</td><td>88,000원</td><td>3,912,000원</td><td>861,980원</td><td>21.5%</td></tr><tr><td>계좌이체</td><td>0%</td><td>0원</td><td>4,000,000원</td><td>949,980원</td><td>23.7%</td></tr><tr><td>현금</td><td>0%</td><td>0원</td><td>4,000,000원</td><td>949,980원</td><td>23.7%</td></tr></tbody></table></div>
+<p>카드와 계좌이체의 차이는 월 80,000원, 연 960,000원입니다. 회원권을 계좌이체로 유도하면 남는 돈이 늘지만, 결제 편의를 포기하는 trade-off가 있어요. 3개월·6개월 분납 회원권이 많다면 카드 수수료를 감수하는 쪽이 나을 수 있습니다.</p>
+<h2>판매 건수가 10% 줄면</h2>
+<p>회원권 판매 건수와 수업 회차를 같은 비율로 바꾼 시나리오입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>시나리오</th><th>매출</th><th>실입금</th><th>강사료(세전)</th><th>월 영업이익</th><th>영업이익률</th><th>안전여유율</th></tr></thead><tbody><tr><td>−20%</td><td>3,200,000원</td><td>3,136,000원</td><td>740,016원</td><td>270,984원</td><td>8.5%</td><td>11.3%</td></tr><tr><td>−10%</td><td>3,600,000원</td><td>3,528,000원</td><td>832,518원</td><td>570,482원</td><td>15.8%</td><td>21.2%</td></tr><tr><td>현재</td><td>4,000,000원</td><td>3,920,000원</td><td>925,020원</td><td>869,980원</td><td>21.7%</td><td>29.0%</td></tr><tr><td>+10%</td><td>4,400,000원</td><td>4,312,000원</td><td>1,017,522원</td><td>1,169,478원</td><td>26.6%</td><td>35.5%</td></tr><tr><td>+20%</td><td>4,800,000원</td><td>4,704,000원</td><td>1,110,024원</td><td>1,468,976원</td><td>30.6%</td><td>40.9%</td></tr></tbody></table></div>
+<p>매출이 20% 줄면 영업이익은 869,980원에서 270,984원으로 <strong>68.8% 줄어요</strong>. 고정비가 그대로이기 때문입니다. 반대로 20% 늘면 1,468,976원까지 올라가요. 회원권 판매가 조금만 흔들려도 손익이 크게 흔들리는 구조라는 걸 보여 줍니다.</p>
+<h2>출석률과 잔여 횟수 부채도 같이 봐요</h2>
+<ul><li><strong>출석률</strong> = 출석 ÷ (출석 + 노쇼). 기본값은 출석 84회(개인 12 + 그룹 72), 노쇼 4회라서 95.5%입니다. 목표 85%를 넘겼어요.</li><li><strong>노쇼·취소율</strong> = (노쇼 + 취소) ÷ (출석 + 노쇼 + 취소) = 8 ÷ 92 = <strong>8.7%</strong>. 경고 기준 10% 아래라 정상입니다. 노쇼 10·취소 8로 늘리면 17.6%로 올라가고 출석률은 89.4%로 떨어져요.</li><li><strong>잔여 횟수 부채(선수금)</strong>: 잔여 70회 × (500,000 ÷ 10회) = 50,000원 × 70 = <strong>3,500,000원</strong>입니다. 월 매출 4,000,000원의 0.88개월치라 &#x27;양호&#x27; 구간이에요. 잔여가 200회로 늘면 10,000,000원, 2.5개월치라 &#x27;주의&#x27;가 됩니다.</li><li>잔여 금액은 이미 받은 돈이지만 아직 서비스를 제공하지 않은 의무예요. 환불 요구가 들어오면 바로 나가야 하는 돈이라, 월 매출의 1.5개월치를 넘으면 경고로 봅니다.</li></ul>
+<h3>스튜디오 정산 체크리스트</h3>
+<ul class="checklist"><li><span class="box">☐</span> 신규·재등록 회원권 판매 건수와 정가를 확인했다</li><li><span class="box">☐</span> 할인(재등록·이벤트·지인)을 건당 금액으로 반영했다</li><li><span class="box">☐</span> 결제수단별 수수료율을 실제 가맹 요율로 넣었다</li><li><span class="box">☐</span> 개인·그룹 수업의 월 출석 회차와 인원을 셌다</li><li><span class="box">☐</span> 강사 고용형태(프리랜서·정규직·대표 직접)를 구분했다</li><li><span class="box">☐</span> 1인 배정 강사료와 원천징수 3.3%를 확인했다</li><li><span class="box">☐</span> 월 고정비(임차료·관리비·공과금·광고)를 빠짐없이 넣었다</li><li><span class="box">☐</span> 공헌이익률로 손익분기 매출과 판매 건수를 구했다</li><li><span class="box">☐</span> 출석률·노쇼·취소율을 목표와 비교했다</li><li><span class="box">☐</span> 잔여 횟수 부채가 월 매출의 1.5개월치를 넘지 않는지 확인했다</li></ul>
+<h2>놓치기 쉬운 주의사항</h2>
+<ul><li><strong>강사료는 세전 기준으로 공헌이익에 넣습니다.</strong> 원천징수는 강사가 낼 세금을 미리 떼는 것이라, 스튜디오 비용은 세전 금액이에요.</li><li><strong>프리랜서 강사에게 3.3%를 떼지 않으면</strong> 원천징수 의무 위반이 될 수 있습니다. 지급명세서 제출도 함께 확인하세요.</li><li><strong>정규직 강사는 4대보험 사업주 부담</strong>이 추가됩니다. 표의 영업이익에서 4대보험을 빼면 실제와 가까워져요.</li><li><strong>수업 시간이 60분으로 늘면</strong> 강사료가 1,110,000원으로 오르고 영업이익은 685,000원(17.1%), 손익분기 매출은 3,024,911원으로 올라갑니다.</li><li><strong>회원권 단가를 낮추면 마진이 급하게 줄어요.</strong> 정가를 500,000원에서 400,000원으로 내리면 매출 3,200,000원, 영업이익 85,980원(2.7%), 손익분기 3,075,559원(7.7건)이 됩니다.</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 그룹 수업 강사료는 왜 인원수로 나누나요?</strong> 같은 회차에 여러 명이 들어오면 강사료를 회원들이 나눠 부담하는 구조로 계산하기 때문입니다. 35,000원 × 50분 ÷ 60 ÷ 4명 = 7,292원이 1인 배정액이고, 4명을 곱하면 회차당 29,168원이 돼요. 인원이 늘면 1인 배정액은 줄지만 회차 총액은 거의 같습니다.</p>
+<p><strong>Q. 대표가 직접 수업하면 강사료를 0원으로 봐도 되나요?</strong> 네. 계산기에서 고용형태를 &#x27;대표 직접 진행&#x27;으로 바꾸면 그 라인의 강사료와 원천징수가 0원이 됩니다. 대신 대표의 인건비는 고정비나 대표 소득으로 따로 봐야 해요. 개인 수업을 대표가 직접 하면 월 영업이익이 869,980원에서 1,269,976원으로 늘어납니다.</p>
+<p><strong>Q. 손익분기 회원권 매출은 어떻게 구하나요?</strong> 공헌이익률 = 1 − 결제수수료율 − 강사료율입니다. 기본 예시는 1 − 0.02 − 0.2313 = 0.7487이고, 월 고정비 2,125,000 ÷ 0.7487 = 2,838,082원이에요. 회원권 정가 500,000원으로 나누면 월 5.7건이 손익분기 판매량입니다.</p>
+<p><strong>Q. 잔여 횟수 부채는 왜 봐야 하나요?</strong> 회원권은 돈을 먼저 받고 나중에 서비스를 주는 구조라, 잔여 횟수만큼이 돌려줘야 할 의무입니다. 잔여 70회 × 50,000원 = 3,500,000원처럼 계산하고, 월 매출의 1.5개월치를 넘으면 환불 요구가 몰릴 때 현금이 부족해질 수 있어요. 계산기는 1.0개월 초과를 &#x27;보통&#x27;, 1.5개월 초과를 &#x27;주의&#x27;로 표시합니다.</p>
+<p><strong>Q. 노쇼·취소율은 어디까지가 정상인가요?</strong> 계산기의 경고 기준은 10%입니다. 기본 예시 8.7%는 정상 구간이고, 17.6%로 올라가면 출석률이 89.4%로 떨어지며 강사료 효율도 나빠져요. 노쇼 수수료나 당일 취소 규정을 정해 두면 이 비율을 낮출 수 있습니다.</p>
+<h2>무료 계산기로 강사료·회원권 마진 계산해 보기</h2>
+<ul><li><strong>1인 필라테스·PT 스튜디오 회원권·출석률·강사정산 계산기 (무료, 설치 없음)</strong> → <a href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pilates_studio.html" target="_blank" rel="noopener">https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pilates_studio.html</a></li><li>회원권 판매 건수·정가·할인, 결제수단, 개인·그룹 수업 회차와 인원, 시간당 강사료, 고용형태, 고정비, 목표 영업이익률을 넣으면 실입금·강사료(세전·원천징수·실지급)·공헌이익·월 영업이익·손익분기 회원권 매출·판매 건수·안전여유율·출석률·노쇼·취소율·잔여 횟수 부채를 한 번에 계산합니다. 결제수단별 비교와 판매 시나리오 표도 함께 나와요.</li><li><strong>크몽 엑셀 템플릿 — 필라테스·PT 회원권·강사정산 장부 (12,000원)</strong>: 회원권판매·출석장부·강사정산·회원정산·월별현황까지 11시트로, 회차별 출석 인원과 강사료·원천징수·잔여 횟수가 자동으로 정리되는 장부입니다. 2026년 12월 20일 크몽에 제출할 예정이고, 공개되면 상품 페이지에서 확인할 수 있어요.</li></ul>
+<blockquote><p>이 글의 수수료율·요율은 예시값입니다. 실제 강사료·원천징수·4대보험은 계약 형태에 따라 다르니 국세청(126) 또는 세무사에게 확인하세요.</p></blockquote>
+<section class="related" aria-label="다른 실무 가이드">
+<h2>다른 실무 가이드</h2>
+<ul>
+<li><a href="./hair-salon-designer-incentive-cost.html">미용실 디자이너 인센티브 정산·재료비 원가 관리법 (계산 예시)</a></li>
+<li><a href="./freelancer-33-withholding-refund.html">프리랜서 3.3% 원천징수 환급 계산법 — 실수령액부터 5월 정산까지</a></li>
+</ul>
+<a class="all" href="./">실무 가이드 10편 전체 보기 →</a>
+</section>
+</article>
+</main>
+<footer class="gf">
+  <p>© 2026 프리랜서 계산소 · <a href="../">무료 계산기 16종</a> · <a href="./">실무 가이드 10편</a></p>
+  <p>이 글의 세율·요금은 2026년 기준 참고값이며 계획용 어림값입니다. 실제 세액·정산액은 국세청(126) 또는 세무사·각 플랫폼 정산서로 확인하세요.</p>
+</footer>
+</body>
+</html>
