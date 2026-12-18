@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기</title>
+<meta name="description" content="2026년 귀속 연말정산에서 총급여 5,000만 원·월세 840만 원이면 월세 세액공제 1,428,000원을 포함해 결정세액이 2,298,450원으로 줄어듭니다. 근로소득공제·인적공제·근로소득세액공제 계산과 기납부 300만 원일 때 환급 1,001,550원 예시까지 정리했습니다.">
+<meta name="keywords" content="연말정산 환급 계산, 월세 세액공제 계산, 연말정산 계산기, 인적공제 150만원, 근로소득세액공제, 2026 연말정산">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-refund-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기">
+<meta property="og:description" content="2026년 귀속 연말정산에서 총급여 5,000만 원·월세 840만 원이면 월세 세액공제 1,428,000원을 포함해 결정세액이 2,298,450원으로 줄어듭니다. 근로소득공제·인적공제·근로소득세액공제 계산과 기납부 300만 원일 때 환급 1,001,550원 예시까지 정리했습니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-refund-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기">
+<meta name="twitter:description" content="2026년 귀속 연말정산에서 총급여 5,000만 원·월세 840만 원이면 월세 세액공제 1,428,000원을 포함해 결정세액이 2,298,450원으로 줄어듭니다. 근로소득공제·인적공제·근로소득세액공제 계산과 기납부 300만 원일 때 환급 1,001,550원 예시까지 정리했습니다.">
+<meta name="twitter:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<style>*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#1f2933;line-height:1.75;background:#F5F8FA;-webkit-text-size-adjust:100%}
+a{color:#1b5e91;word-break:break-all}
+.gh{background:#1F3A5F;color:#fff}
+.ghw{max-width:800px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbrand{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.gbrand span{font-weight:400;font-size:12.5px;opacity:.75;margin-left:4px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap}
+.gnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);word-break:keep-all}
+.gnav a:hover{background:rgba(255,255,255,.22)}
+.gnav a[aria-current="page"]{background:#fff;color:#1F3A5F;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:22px 16px 48px}
+article{background:#fff;border:1px solid #D8E0E8;border-radius:14px;padding:28px 28px 34px}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 24px;letter-spacing:-.02em;color:#1A2430}
+h2{font-size:1.25rem;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;color:#1A2430}
+h3{font-size:1.05rem;margin:26px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0}
+.checklist{list-style:none;padding-left:2px}
+.checklist .box{display:inline-block;width:1.1em;color:#3b82f6}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid #d7dce1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;font-weight:700}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+blockquote{margin:22px 0;padding:12px 16px;background:#f7f9fb;border-left:4px solid #2F8F8B;color:#374151}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.9rem;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px solid #e5e7eb;margin:28px 0}
+.related{margin-top:42px;padding:18px 20px;background:#F5F8FA;border:1px solid #D8E0E8;border-radius:12px}
+.related h2{margin:0 0 10px;padding:0;border:0;font-size:1.05rem}
+.related ul{margin:6px 0 12px;padding-left:18px}
+.related li{margin:4px 0}
+.related a{font-weight:600}
+.related .all{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:700;color:#2F8F8B;text-decoration:none}
+.gf{max-width:800px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#5A6B7B}
+.gf a{color:#1b5e91}
+.gf p{margin:4px 0}
+@media (max-width:600px){
+  body{line-height:1.7}
+  main{padding:14px 10px 36px}
+  article{padding:20px 14px 28px;border-radius:10px}
+  h1{font-size:1.42rem}
+  h2{font-size:1.15rem}
+  h3{font-size:1.02rem}
+  th,td{white-space:normal}
+  .ghw{padding:10px 12px}
+  .gnav a{font-size:12.5px;padding:5px 8px}
+  .related{padding:14px}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기", "description": "2026년 귀속 연말정산에서 총급여 5,000만 원·월세 840만 원이면 월세 세액공제 1,428,000원을 포함해 결정세액이 2,298,450원으로 줄어듭니다. 근로소득공제·인적공제·근로소득세액공제 계산과 기납부 300만 원일 때 환급 1,001,550원 예시까지 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "keywords": "연말정산 환급 계산, 월세 세액공제 계산, 연말정산 계산기, 인적공제 150만원, 근로소득세액공제, 2026 연말정산", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-refund-guide.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-refund-guide.html"}, "author": {"@type": "Organization", "name": "프리랜서 계산소"}, "publisher": {"@type": "Organization", "name": "프리랜서 계산소"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/", "name": "실무 가이드 13편"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연말정산 환급액은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 동안 미리 낸 소득세(기납부 세액)와 결정세액의 차이입니다. 결정세액은 산출세액에서 근로소득세액공제와 월세 세액공제 등을 뺀 금액이고, 여기에 지방소득세 10%를 더해 총 세금을 구한 뒤 기납부 세액과 비교해요. 기본 예시처럼 기납부 소득세 3,000,000원이면 지방소득세 포함 3,300,000원에서 총 세금 2,298,450원을 빼 1,001,550원 환급입니다."}}, {"@type": "Question", "name": "월세 세액공제는 얼마까지 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "연간 월세액 1,000만 원 한도로, 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 17%, 총급여 8,000만 원 이하(종합소득금액 7,000만 원 이하)는 15%를 공제해요. 월세 8,400,000원이면 17%로 1,428,000원, 월세 12,000,000원이면 한도 10,000,000원에 17%를 곱해 1,700,000원입니다."}}, {"@type": "Question", "name": "인적공제는 1명당 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "기본공제는 본인 포함 1명당 150만 원이에요. 추가공제로 경로우대(70세 이상) 1명당 100만 원, 장애인 1명당 200만 원, 부녀자 50만 원, 한부모 100만 원이 있고, 한부모와 부녀자가 중복되면 한부모만 적용돼요. 부양가족은 나이 요건과 연간 소득금액 100만 원 이하 요건을 모두 충족해야 합니다."}}, {"@type": "Question", "name": "근로소득세액공제는 얼마나 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "산출세액이 130만 원 이하면 55%, 130만 원을 넘으면 71만 5,000원 + 130만 원 초과분의 30%이고, 총급여에 따라 한도(74만·66만·50만·20만 원)가 적용돼요. 기본 예시는 산출세액 4,177,500원으로 계산하면 1,578,250원이지만 한도 660,000원이 적용됩니다."}}, {"@type": "Question", "name": "총급여가 8,000만 원을 넘으면 월세 공제를 못 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 월세 세액공제는 총급여 8,000만 원 이하이고 종합소득금액 7,000만 원 이하일 때만 받을 수 있어요. 총급여 80,000,000원은 15%로 1,260,000원을 받지만 80,000,001원부터는 공제 대상이 아니고, 총 세금은 8,822,000원에서 10,208,000원으로 오릅니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "프리랜서 계산소", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}, {"@type": "ListItem", "position": 2, "name": "실무 가이드", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/"}, {"@type": "ListItem", "position": 3, "name": "연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-refund-guide.html"}]}</script>
+</head>
+<body>
+<header class="gh">
+  <div class="ghw">
+    <a class="gbrand" href="./">프리랜서 계산소<span>실무 가이드</span></a>
+    <nav class="gnav" aria-label="가이드 내비게이션">
+      <a href="./">가이드 허브</a>
+      <a href="../">계산기 허브</a>
+      <a href="../calc_year_end.html">연말정산 계산기 →</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+<h1>연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기</h1>
+<p>연말정산은 1년 동안 월급에서 미리 뗀 소득세(기납부 세액)와 실제로 내야 할 결정세액의 차이를 정산하는 일이에요. 총급여 5,000만 원, 월세 연 840만 원(월 70만 원), 부양가족 본인 1명이라면 <strong>결정세액이 2,089,500원(지방소득세 포함 2,298,450원)</strong>으로 줄어들고, 미리 낸 소득세가 3,000,000원이면 <strong>1,001,550원을 돌려받게 됩니다</strong>.</p>
+<p>이 글은 2026년 귀속 기준으로 <strong>근로소득공제 → 인적공제 → 과세표준 → 산출세액 → 근로소득세액공제 → 월세 세액공제 → 환급액</strong>까지 순서대로 계산합니다. 모든 숫자는 무료 계산기에 같은 값을 넣었을 때 나오는 결과예요.</p>
+<h2>연말정산 환급 공식</h2>
+<pre><code>근로소득공제 = 구간별 산식 (한도 2,000만 원)
+근로소득금액 = 총급여 − 근로소득공제
+종합소득금액 = 근로소득금액 + 근로 외 종합소득금액
+과세표준 = 종합소득금액 − 인적공제 − 그 밖의 소득공제
+산출세액 = 과세표준 × 세율(6~45%) − 누진공제
+근로소득세액공제 = min(산출세액 × 55% (130만 원 초과 시 71.5만 원 + 30%), 총급여별 한도)
+월세 세액공제 = min(연간 월세액, 1,000만 원) × 17% 또는 15%
+결정세액 = 산출세액 − 근로소득세액공제 − 월세 세액공제
+총 세금 = 결정세액 + 지방소득세(결정세액 × 10%)
+환급액 = 기납부 세액 × 1.1 − 총 세금</code></pre>
+<ul><li>근로소득공제는 총급여 구간마다 달라요. 500만 원 이하 70%, 1,500만 원 이하 350만 원 + 초과분 40%, 4,500만 원 이하 750만 원 + 초과분 15%, 1억 원 이하 1,200만 원 + 초과분 5%, 1억 원 초과 1,475만 원 + 초과분 2%이고 한도는 2,000만 원이에요.</li><li>월세 세액공제는 <strong>총급여 8,000만 원 이하</strong>(종합소득금액 7,000만 원 이하)일 때만 받을 수 있어요. 총급여 5,500만 원 이하이면서 종합소득금액 4,500만 원 이하면 17%, 그 밖의 대상자는 15%이고 연간 월세액 1,000만 원까지만 공제해요.</li><li>인적공제는 본인과 부양가족 1명당 기본 150만 원, 경로우대(70세 이상) 100만 원, 장애인 200만 원, 부녀자 50만 원, 한부모 100만 원이에요. 한부모와 부녀자가 겹치면 한부모만 적용돼요.</li><li>세액공제는 <strong>낼 세금에서 바로 빼는 공제</strong>라서 산출세액보다 공제액이 크면 넘는 부분은 돌려받지 못해요. 산출세액이 작으면 결정세액이 0원이 됩니다.</li></ul>
+<h2>기본 예시: 총급여 5,000만 원, 월세 840만 원</h2>
+<p>총급여 50,000,000원, 부양가족 본인 1명, 연간 월세 8,400,000원(월 70만 원), 그 밖의 소득공제 0원으로 계산해 볼게요.</p>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>계산</th><th>금액</th></tr></thead><tbody><tr><td>연간 총급여</td><td>—</td><td>50,000,000원</td></tr><tr><td>− 근로소득공제</td><td>12,000,000 + (50,000,000 − 45,000,000) × 5%</td><td>12,250,000원</td></tr><tr><td>= 근로소득금액</td><td>50,000,000 − 12,250,000</td><td>37,750,000원</td></tr><tr><td>− 기본공제 (1명)</td><td>1,500,000 × 1명</td><td>1,500,000원</td></tr><tr><td><strong>과세표준</strong></td><td>37,750,000 − 1,500,000</td><td><strong>36,250,000원</strong></td></tr><tr><td>산출세액 (15% 구간)</td><td>36,250,000 × 15% − 1,260,000</td><td>4,177,500원</td></tr><tr><td>− 근로소득세액공제</td><td>715,000 + (4,177,500 − 1,300,000) × 30% = 1,578,250 → 한도 660,000</td><td>660,000원</td></tr><tr><td>− 월세 세액공제 (17%)</td><td>8,400,000 × 17%</td><td>1,428,000원</td></tr><tr><td><strong>결정세액 (소득세)</strong></td><td>4,177,500 − 660,000 − 1,428,000</td><td><strong>2,089,500원</strong></td></tr><tr><td>＋ 지방소득세</td><td>2,089,500 × 10%</td><td>208,950원</td></tr><tr><td><strong>총 세금</strong></td><td>2,089,500 + 208,950</td><td><strong>2,298,450원</strong></td></tr><tr><td>기납부 세액 (연 3,000,000원)</td><td>3,000,000 × 1.1</td><td>3,300,000원</td></tr><tr><td><strong>환급 예상액</strong></td><td>3,300,000 − 2,298,450</td><td><strong>1,001,550원</strong></td></tr></tbody></table></div>
+<ul><li>월세 세액공제가 없었다면 결정세액은 3,517,500원(총 세금 3,869,250원)이에요. 월세 공제로 줄어든 세금은 지방소득세까지 합쳐 <strong>1,570,800원</strong>입니다.</li><li>매월 원천징수된 소득세 합계가 2,000,000원이라면 기납부 세액은 2,200,000원이라 총 세금 2,298,450원보다 적어서 <strong>98,450원 추가 납부</strong>가 됩니다.</li><li>기납부 세액이 0원이면 계산기는 환급액 대신 결정세액만 보여 줘요. 급여명세서의 &#x27;소득세&#x27; 칸을 12개월 더해 넣으면 됩니다.</li></ul>
+<h2>월세 세액공제, 공제율은 17%와 15%</h2>
+<div class="table-wrap"><table><thead><tr><th>조건</th><th>공제율</th><th>월세 8,400,000원 공제액</th><th>지방세 포함 절세</th></tr></thead><tbody><tr><td>총급여 5,500만 원 이하 + 종합소득금액 4,500만 원 이하</td><td>17%</td><td>1,428,000원</td><td>1,570,800원</td></tr><tr><td>총급여 8,000만 원 이하 + 종합소득금액 7,000만 원 이하</td><td>15%</td><td>1,260,000원</td><td>1,386,000원</td></tr><tr><td>총급여 8,000만 원 초과 또는 종합소득금액 7,000만 원 초과</td><td>대상 아님</td><td>0원</td><td>0원</td></tr></tbody></table></div>
+<ul><li>연간 월세액이 1,000만 원을 넘으면 1,000만 원까지만 공제해요. 월세 12,000,000원이면 공제 대상은 10,000,000원, 17% 공제액은 1,700,000원(지방세 포함 1,870,000원)입니다.</li><li>경계선도 확인해 봐요. 총급여 55,000,000원은 17%로 1,428,000원이지만 1원이라도 넘으면 15%로 1,260,000원이에요. 총급여 80,000,000원은 15%로 1,260,000원, 80,000,001원부터는 공제 대상에서 빠져 0원이 됩니다.</li><li>요건은 12월 31일 기준 무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원), 전용 85㎡ 이하 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함), 임대차계약서 주소와 주민등록 주소 일치, 계좌이체 내역 등 지급 증빙이에요.</li><li>2026년 귀속 달라지는 점: 세대주와 다른 시·군·구에 살면서 월세를 내는 배우자도 요건을 갖추면 따로 공제받을 수 있고(부부 합산 연 1,000만 원 한도), 기본공제대상 자녀·손자녀가 3명 이상이면 주택 면적 기준이 85㎡에서 100㎡로 넓어집니다. 공제율과 총급여 8,000만 원 한도는 그대로예요.</li></ul>
+<h2>인적공제·소득공제로 더 줄일 수 있어요</h2>
+<p>기본 예시(총급여 5,000만 원·월세 840만 원)에서 공제만 바꿔 계산했어요.</p>
+<div class="table-wrap"><table><thead><tr><th>바꾼 조건</th><th>인적공제 합계</th><th>과세표준</th><th>총 세금(지방 포함)</th><th>그 공제로 줄어드는 세금</th></tr></thead><tbody><tr><td>기본 (본인 1명)</td><td>1,500,000원</td><td>36,250,000원</td><td>2,298,450원</td><td>—</td></tr><tr><td>부양가족 1명 추가 (2명)</td><td>3,000,000원</td><td>34,750,000원</td><td>2,050,950원</td><td>247,500원</td></tr><tr><td>2명 + 경로우대 1명</td><td>4,000,000원</td><td>33,750,000원</td><td>1,885,950원</td><td>부양가족 247,500원 + 경로우대 165,000원</td></tr><tr><td>3명 + 장애인 1명</td><td>6,500,000원</td><td>31,250,000원</td><td>1,473,450원</td><td>장애인 330,000원</td></tr><tr><td>2명 + 한부모</td><td>4,000,000원</td><td>33,750,000원</td><td>1,885,950원</td><td>한부모 165,000원</td></tr><tr><td>부녀자 (기본 1명)</td><td>2,000,000원</td><td>35,750,000원</td><td>2,215,950원</td><td>82,500원</td></tr><tr><td>그 밖의 소득공제 3,000,000원</td><td>1,500,000원</td><td>33,250,000원</td><td>1,803,450원</td><td>—</td></tr></tbody></table></div>
+<ul><li>15% 구간(지방세 포함 16.5%)이라 과세표준을 150만 원 줄이면 세금이 247,500원 줄어요. 부양가족 1명을 추가하는 것과 같은 효과입니다.</li><li>경로우대 100만 원은 165,000원, 장애인 200만 원은 330,000원, 부녀자 50만 원은 82,500원, 한부모 100만 원은 165,000원의 절세 효과가 있어요.</li><li>그 밖의 소득공제(국민연금·건강보험료, 신용카드 등)를 3,000,000원 넣으면 과세표준이 33,250,000원으로 내려가 총 세금이 1,803,450원이 됩니다.</li></ul>
+<h2>총급여가 달라지면 세금도 달라져요</h2>
+<p>월세 8,400,000원, 부양가족 본인 1명, 그 밖의 소득공제 0원 기준이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>총급여</th><th>근로소득공제</th><th>과세표준</th><th>산출세액</th><th>총 세금(지방 포함)</th><th>월세 공제</th></tr></thead><tbody><tr><td>20,000,000원</td><td>8,250,000원</td><td>10,250,000원</td><td>615,000원</td><td>0원</td><td>17%</td></tr><tr><td>30,000,000원</td><td>9,750,000원</td><td>18,750,000원</td><td>1,552,500원</td><td>0원</td><td>17%</td></tr><tr><td>35,000,000원</td><td>10,500,000원</td><td>23,000,000원</td><td>2,190,000원</td><td>41,800원</td><td>17%</td></tr><tr><td>45,000,000원</td><td>12,000,000원</td><td>31,500,000원</td><td>3,465,000원</td><td>1,514,700원</td><td>17%</td></tr><tr><td>50,000,000원 (기본)</td><td>12,250,000원</td><td>36,250,000원</td><td>4,177,500원</td><td>2,298,450원</td><td>17%</td></tr><tr><td>55,000,000원</td><td>12,500,000원</td><td>41,000,000원</td><td>4,890,000원</td><td>3,082,200원</td><td>17%</td></tr><tr><td>60,000,000원</td><td>12,750,000원</td><td>45,750,000원</td><td>5,602,500원</td><td>4,050,750원</td><td>15%</td></tr><tr><td>70,000,000원</td><td>13,250,000원</td><td>55,250,000원</td><td>7,500,000원</td><td>6,138,000원</td><td>15%</td></tr><tr><td>80,000,000원</td><td>13,750,000원</td><td>64,750,000원</td><td>9,780,000원</td><td>8,822,000원</td><td>15%</td></tr><tr><td>80,000,001원</td><td>13,750,000원</td><td>64,750,001원</td><td>9,780,000원</td><td>10,208,000원</td><td>대상 아님</td></tr><tr><td>100,000,000원</td><td>14,750,000원</td><td>83,750,000원</td><td>14,340,000원</td><td>15,224,000원</td><td>대상 아님</td></tr></tbody></table></div>
+<ul><li>총급여 2,000만 원이면 산출세액 615,000원에서 근로소득세액공제 338,250원을 뺀 276,750원(지방세 포함 304,425원)만 남아서 월세 공제로 세금이 0원이 돼요. 이때 실제 절세는 304,425원이고, 공제 한도를 다 쓰지 못한 금액은 사라집니다.</li><li>총급여 3,000만 원이면 월세 공제로 893,750원이 줄어 결정세액이 0원이 되고, 35,000,000원이면 근로소득세액공제 한도 724,000원과 월세 세액공제 1,428,000원을 써도 <strong>38,000원</strong>이 남아 지방소득세 포함 41,800원을 냅니다.</li><li>총급여 6,000만 원부터는 공제율이 17%에서 15%로 내려가고, 80,000,001원부터는 월세 세액공제가 아예 빠져 총 세금이 8,822,000원에서 10,208,000원으로 오릅니다.</li></ul>
+<h2>N잡·프리랜서라면 5월 종합소득세도 함께</h2>
+<ul><li>직장인도 근로 외 종합소득금액(사업·이자·배당 등)이 있으면 종합소득금액에 합산돼요. 총급여 5,000만 원 + 근로 외 종합소득금액 20,000,000원이면 종합소득금액이 57,750,000원이 되어 월세 공제율이 15%로 내려가고, 총 세금은 6,402,000원이 됩니다.</li><li>3.3% 원천징수 프리랜서는 5월 종합소득세 신고 때 수입과 경비를 합산해 실제 세금을 다시 계산하고, 이미 원천징수된 3.3%를 빼서 추가 납부나 환급을 정산해요. 장부에 수입·경비·적격증빙을 정리해 두면 이때 숫자가 맞아요.</li><li>크몽 엑셀 템플릿 예시로 보면, 수입 60,000,000원·경비 19,000,000원이면 사업소득금액 41,000,000원, 인적공제·국민연금·노란우산공제를 뺀 과세표준 35,100,000원, 산출세액 4,005,000원, 연금저축·IRP 세액공제 450,000원을 뺀 결정세액 3,555,000원 + 지방소득세 355,500원 = 총 세금 3,910,500원이에요. 기납부 1,963,500원을 빼면 2027년 5월에 1,947,000원 추가 납부(실효세율 9.5%)가 됩니다.</li><li>단순경비율 65% 추계로는 필요경비 39,000,000원, 사업소득금액 21,000,000원이라 장부 신고와 20,000,000원 차이가 나요. 절세 시뮬레이션은 노란우산 495,000원, 연금저축·IRP 990,000원, 경비 1,000,000원 적격증빙 165,000원, 부양가족 1명 추가 247,500원으로 합계 1,897,500원이에요.</li></ul>
+<h2>연말정산 체크리스트</h2>
+<ul class="checklist"><li><span class="box">☐</span> 급여명세서의 1년치 소득세 합계(기납부 세액)를 확인했다</li><li><span class="box">☐</span> 연간 총급여를 비과세(식대 등)를 뺀 금액으로 확인했다</li><li><span class="box">☐</span> 부양가족 수와 나이·장애인 여부를 확인했다</li><li><span class="box">☐</span> 부양가족의 연간 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하) 요건을 확인했다</li><li><span class="box">☐</span> 월세 세액공제 요건(무주택 세대주·85㎡ 이하·기준시가 4억 원 이하·주소 일치)을 확인했다</li><li><span class="box">☐</span> 월세 1년치 합계와 계좌이체 등 지급 증빙을 챙겼다</li><li><span class="box">☐</span> 월세 공제 한도(연 1,000만 원)를 넘는 금액은 잘리는지 확인했다</li><li><span class="box">☐</span> 국민연금·건강보험료·신용카드 등 그 밖의 소득공제를 넣었다</li><li><span class="box">☐</span> 근로 외 종합소득이 있으면 5월 종합소득세 신고 대상인지 확인했다</li><li><span class="box">☐</span> 회사 연말정산 담당자에게 공제 서류 제출 기한을 확인했다</li></ul>
+<h2>놓치기 쉬운 주의사항</h2>
+<ul><li><strong>월세 세액공제는 세대주 요건</strong>이 있어요. 세대주가 아니면 세대원이라도 세대주가 주택 관련 공제를 받지 않는 경우에만 가능해요.</li><li><strong>월세 공제는 주소가 같아야</strong> 하고, 임대차계약서·계좌이체 내역 같은 지급 증빙이 있어야 해요. 현금 영수증이 없으면 인정받기 어려울 수 있습니다.</li><li><strong>세액공제는 산출세액을 넘으면 소멸</strong>해요. 총급여가 낮아 낼 세금이 적으면 월세 공제액을 다 받지 못할 수 있어요.</li><li><strong>월세액은 연 1,000만 원 한도</strong>로 잘려요. 월세가 더 비싸면 넘는 부분은 공제되지 않아요.</li><li><strong>부양가족은 나이 요건과 소득 요건</strong>을 모두 충족해야 해요. 직계존속 60세 이상, 직계비속 20세 이하 등이고 연간 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)예요.</li><li><strong>이 계산기는 근로소득만 있는 경우를 기준</strong>으로 한 계획용 어림값이에요. 신용카드·의료비·교육비·기부금 공제, 자녀세액공제, 연금계좌 세액공제, 중소기업 취업자 감면 등은 반영되지 않았어요.</li><li><strong>정확한 환급액은 홈택스 연말정산 간소화 서비스</strong>와 회사 급여 담당자에게 확인하세요.</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 연말정산 환급액은 어떻게 계산하나요?</strong> 1년 동안 미리 낸 소득세(기납부 세액)와 결정세액의 차이입니다. 결정세액은 산출세액에서 근로소득세액공제와 월세 세액공제 등을 뺀 금액이고, 여기에 지방소득세 10%를 더해 총 세금을 구한 뒤 기납부 세액과 비교해요. 기본 예시처럼 기납부 소득세 3,000,000원이면 지방소득세 포함 3,300,000원에서 총 세금 2,298,450원을 빼 1,001,550원 환급입니다.</p>
+<p><strong>Q. 월세 세액공제는 얼마까지 받을 수 있나요?</strong> 연간 월세액 1,000만 원 한도로, 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 17%, 총급여 8,000만 원 이하(종합소득금액 7,000만 원 이하)는 15%를 공제해요. 월세 8,400,000원이면 17%로 1,428,000원, 월세 12,000,000원이면 한도 10,000,000원에 17%를 곱해 1,700,000원입니다.</p>
+<p><strong>Q. 인적공제는 1명당 얼마인가요?</strong> 기본공제는 본인 포함 1명당 150만 원이에요. 추가공제로 경로우대(70세 이상) 1명당 100만 원, 장애인 1명당 200만 원, 부녀자 50만 원, 한부모 100만 원이 있고, 한부모와 부녀자가 중복되면 한부모만 적용돼요. 부양가족은 나이 요건과 연간 소득금액 100만 원 이하 요건을 모두 충족해야 합니다.</p>
+<p><strong>Q. 근로소득세액공제는 얼마나 되나요?</strong> 산출세액이 130만 원 이하면 55%, 130만 원을 넘으면 71만 5,000원 + 130만 원 초과분의 30%이고, 총급여에 따라 한도(74만·66만·50만·20만 원)가 적용돼요. 기본 예시는 산출세액 4,177,500원으로 계산하면 1,578,250원이지만 한도 660,000원이 적용됩니다.</p>
+<p><strong>Q. 총급여가 8,000만 원을 넘으면 월세 공제를 못 받나요?</strong> 네. 월세 세액공제는 총급여 8,000만 원 이하이고 종합소득금액 7,000만 원 이하일 때만 받을 수 있어요. 총급여 80,000,000원은 15%로 1,260,000원을 받지만 80,000,001원부터는 공제 대상이 아니고, 총 세금은 8,822,000원에서 10,208,000원으로 오릅니다.</p>
+<h2>무료 계산기로 연말정산 환급액 계산해 보기</h2>
+<ul><li><strong>2026 연말정산·월세 세액공제 &amp; 인적공제 환급 계산기 (무료, 설치·로그인 없음)</strong> → <a href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html" target="_blank" rel="noopener">https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html</a></li><li>연간 총급여, 매월 원천징수된 소득세 합계, 근로 외 종합소득금액, 그 밖의 소득공제, 부양가족 수(경로우대·장애인·한부모·부녀자), 월세액을 넣으면 근로소득공제·인적공제·산출세액·근로소득세액공제·월세 세액공제를 반영한 결정세액과 예상 환급액(추가 납부액), 공제 항목별 절세 효과를 계산합니다.</li><li><strong>크몽 엑셀 템플릿 — 프리랜서·1인사업자 종합소득세·절세 경비장부 &amp; 신고 체크리스트 (12,000원)</strong>: 수입·경비 장부와 세금 계산이 한 파일에서 연결돼, 한 줄 적으면 월별 집계 → 사업소득금액 → 종합소득세 → 5월 정산액까지 자동으로 따라오는 8시트 장부입니다. 크몽 <code>#946028</code>으로 심사 중이고, 공개되면 상품 페이지에서 확인할 수 있어요.</li></ul>
+<blockquote><p>이 글의 세율·공제 한도는 2026년 귀속 기준 참고값입니다. 실제 결정세액과 환급액은 소득·공제·감면에 따라 달라질 수 있으니 홈택스 또는 국세청(126), 세무사에게 확인하세요.</p></blockquote>
+<section class="related" aria-label="다른 실무 가이드">
+<h2>다른 실무 가이드</h2>
+<ul>
+<li><a href="./freelancer-33-withholding-refund.html">프리랜서 3.3% 원천징수 환급 계산법 — 실수령액부터 5월 정산까지</a></li>
+<li><a href="./youtuber-adsense-vat-zero-rate.html">유튜버·크리에이터 애드센스 영세율 부가세 정리 — 협찬·외주 세금 계산법</a></li>
+</ul>
+<a class="all" href="./">실무 가이드 13편 전체 보기 →</a>
+</section>
+</article>
+</main>
+<footer class="gf">
+  <p>© 2026 프리랜서 계산소 · <a href="../">무료 계산기 16종</a> · <a href="./">실무 가이드 13편</a></p>
+  <p>이 글의 세율·요금은 2026년 기준 참고값이며 계획용 어림값입니다. 실제 세액·정산액은 국세청(126) 또는 세무사·각 플랫폼 정산서로 확인하세요.</p>
+</footer>
+</body>
+</html>
