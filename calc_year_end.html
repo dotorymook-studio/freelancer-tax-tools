@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연말정산 계산기 · 2026 월세 세액공제·인적공제 환급 시뮬레이터</title>
+<meta name="description" content="2026년 귀속 연말정산 계산기. 연간 총급여와 부양가족(인적공제) 수, 월세액을 넣으면 근로소득공제·기본공제 150만원·추가공제(경로우대·장애인·한부모)·근로소득세액공제·월세 세액공제(17%·15%, 연 1,000만원 한도)를 반영해 예상 환급액 또는 추가 납부액을 계산합니다. 무료, 설치 없음.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="연말정산 계산기 · 2026 월세 세액공제·인적공제 환급 시뮬레이터">
+<meta property="og:description" content="총급여·인적공제·월세액을 넣으면 2026년 연말정산 예상 환급액을 계산합니다. 월세 세액공제 17%·15%(연 1,000만원 한도), 기본공제 1명당 150만원, 경로우대·장애인·한부모 추가공제 반영.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:10px}
+  .chk input{width:18px;height:18px;accent-color:var(--teal)}
+  .chk label{margin:0;font-weight:500;color:var(--ink);font-size:14px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+  .pill.good{background:#E6F4F1;color:var(--teal)}
+  .pill.bad{background:#FBEAE8;color:var(--warn)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html" aria-current="page">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>2026 연말정산 · 월세 세액공제 &amp; 인적공제 환급 계산기</h1>
+  <p class="lead">연간 총급여와 부양가족 수, 월세액을 넣으면 <b>2026년 귀속 연말정산</b> 예상 환급액(또는 추가 납부액)을 계산합니다. 근로소득공제·인적공제(기본공제 150만 원, 경로우대·장애인·한부모 추가공제)·근로소득세액공제·<b>월세 세액공제(17%·15%, 연 1,000만 원 한도)</b>를 반영합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">예상 환급액 (또는 추가 납부)</span>
+        <span class="v teal" id="sumDiff">0원</span>
+        <small id="sumDiffSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">결정세액 (지방소득세 포함)</span>
+        <span class="v" id="sumTax">0원</span>
+        <small id="sumTaxSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월세 세액공제</span>
+        <span class="v" id="sumRent">0원</span>
+        <small id="sumRentSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">인적공제 합계</span>
+        <span class="v" id="sumPersonal">0원</span>
+        <small id="sumPersonalSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 소득 정보 -->
+  <section class="card">
+    <h2>1. 소득·기납부 세액</h2>
+    <div class="row">
+      <div>
+        <label for="gross">연간 총급여 (비과세 제외, 세전)</label>
+        <input id="gross" type="number" inputmode="numeric" value="50000000" min="0" step="1000000">
+        <div class="hint">연봉 계약서 금액이 아니라 비과세(식대 등)를 뺀 총급여입니다.</div>
+      </div>
+      <div>
+        <label for="prepaid">매월 원천징수된 소득세 합계 (연간, 선택)</label>
+        <input id="prepaid" type="number" inputmode="numeric" value="0" min="0" step="100000">
+        <div class="hint">급여명세서의 ‘소득세’ 칸을 12개월 더한 금액. 비워 두면(0) 환급액 대신 결정세액만 보여 줍니다.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="otherIncome">근로 외 종합소득금액 (사업·이자·배당 등, 선택)</label>
+        <input id="otherIncome" type="number" inputmode="numeric" value="0" min="0" step="100000">
+        <div class="hint">N잡 사업소득 등이 있으면 그 ‘소득금액’(매출−경비). 없으면 0.</div>
+      </div>
+      <div>
+        <label for="otherDeductions">그 밖의 소득공제 (국민연금·건강보험료·신용카드 등, 선택)</label>
+        <input id="otherDeductions" type="number" inputmode="numeric" value="0" min="0" step="100000">
+        <div class="hint">국민연금 보험료 소득공제, 신용카드 등 사용액 공제 합계. 모르면 0으로 두고 나머지 차이를 확인하세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 인적공제 -->
+  <section class="card">
+    <h2>2. 인적공제 (부양가족)</h2>
+    <div class="row">
+      <div>
+        <label for="basicCount">기본공제 대상 인원 (본인 포함)</label>
+        <input id="basicCount" type="number" inputmode="numeric" value="1" min="1" max="20" step="1">
+        <div class="hint">본인 + 배우자·부양가족. 1명당 연 150만 원.</div>
+      </div>
+      <div>
+        <label for="seniorCount">경로우대 (70세 이상, 명)</label>
+        <input id="seniorCount" type="number" inputmode="numeric" value="0" min="0" max="20" step="1">
+        <div class="hint">기본공제 대상자 중 70세 이상 1명당 100만 원.</div>
+      </div>
+      <div>
+        <label for="disabledCount">장애인 (명)</label>
+        <input id="disabledCount" type="number" inputmode="numeric" value="0" min="0" max="20" step="1">
+        <div class="hint">기본공제 대상자 중 장애인 1명당 200만 원.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="chk"><input type="checkbox" id="singleParent"><label for="singleParent">한부모 공제 100만 원 (배우자 없이 기본공제 자녀를 키우는 경우)</label></div>
+      <div class="chk"><input type="checkbox" id="femaleHead"><label for="femaleHead">부녀자 공제 50만 원 (종합소득금액 3,000만 원 이하 여성 근로자)</label></div>
+    </div>
+    <p class="note">한부모 공제와 부녀자 공제에 모두 해당하면 <b>한부모 공제(100만 원)만</b> 적용됩니다. 부양가족은 나이 요건(직계존속 60세 이상, 직계비속 20세 이하 등)과 연간 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하) 요건을 모두 충족해야 합니다.</p>
+  </section>
+
+  <!-- 3. 월세 세액공제 -->
+  <section class="card">
+    <h2>3. 월세 세액공제</h2>
+    <div class="chk"><input type="checkbox" id="rentEligible" checked><label for="rentEligible">월세 세액공제 요건을 충족합니다 (무주택 세대주·세대원, 전용 85㎡ 이하 또는 기준시가 4억 원 이하 주택, 임대차계약서 주소 = 주민등록 주소)</label></div>
+    <div class="row">
+      <div>
+        <label for="rent">연간 월세액 (1년 동안 낸 월세 합계, 원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="8400000" min="0" step="100000">
+        <div class="hint">연 1,000만 원까지만 공제 대상입니다(초과분은 잘림).</div>
+        <div class="quick" aria-label="월세 빠른 입력">
+          <button type="button" data-rent="4800000">월 40만</button>
+          <button type="button" data-rent="6000000">월 50만</button>
+          <button type="button" data-rent="7200000">월 60만</button>
+          <button type="button" data-rent="8400000">월 70만</button>
+          <button type="button" data-rent="10000000">월 83만</button>
+          <button type="button" data-rent="12000000">월 100만</button>
+        </div>
+      </div>
+    </div>
+
+    <table aria-label="월세 세액공제 계산">
+      <tbody>
+        <tr><td>공제 대상 월세액 (연 1,000만 원 한도)</td><td id="r-base">—</td></tr>
+        <tr><td>적용 공제율 (총급여·종합소득금액 구간)</td><td id="r-rate">—</td></tr>
+        <tr class="hi"><td>월세 세액공제액 (소득세에서 차감)</td><td id="r-credit">—</td></tr>
+        <tr><td>지방소득세까지 포함한 절세 효과</td><td id="r-total">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="r-note">—</p>
+  </section>
+
+  <!-- 4. 연말정산 계산 -->
+  <section class="card">
+    <h2>4. 연말정산 계산 내역</h2>
+    <table aria-label="연말정산 계산 내역">
+      <tbody>
+        <tr><td>연간 총급여</td><td id="t-gross">—</td></tr>
+        <tr><td>− 근로소득공제 (구간별, 한도 2,000만 원)</td><td id="t-eid">—</td></tr>
+        <tr><td>= 근로소득금액</td><td id="t-earned">—</td></tr>
+        <tr><td>＋ 근로 외 종합소득금액</td><td id="t-other">—</td></tr>
+        <tr><td>= 종합소득금액</td><td id="t-total">—</td></tr>
+        <tr><td>− 기본공제 (150만 원 × <span id="t-basic-n">1</span>명)</td><td id="t-basic">—</td></tr>
+        <tr><td>− 경로우대 추가공제</td><td id="t-senior">—</td></tr>
+        <tr><td>− 장애인 추가공제</td><td id="t-disabled">—</td></tr>
+        <tr><td>− 한부모·부녀자 추가공제</td><td id="t-extra">—</td></tr>
+        <tr><td>= 인적공제 합계</td><td id="t-personal">—</td></tr>
+        <tr><td>− 그 밖의 소득공제</td><td id="t-otherded">—</td></tr>
+        <tr class="hi"><td>과세표준</td><td id="t-base">—</td></tr>
+        <tr><td>산출세액 (세율 <span id="t-rate">—</span>)</td><td id="t-computed">—</td></tr>
+        <tr><td>− 근로소득세액공제 (한도 <span id="t-elim">—</span>)</td><td id="t-earnedcredit">—</td></tr>
+        <tr><td>− 월세 세액공제</td><td id="t-rent">—</td></tr>
+        <tr class="hi"><td>결정세액 (소득세)</td><td id="t-determined">—</td></tr>
+        <tr><td>＋ 지방소득세 (결정세액의 10%)</td><td id="t-local">—</td></tr>
+        <tr class="hi"><td>총 세금 (지방소득세 포함)</td><td id="t-total">—</td></tr>
+        <tr><td>− 기납부 세액 (원천징수 소득세 × 1.1)</td><td id="t-prepaid">—</td></tr>
+        <tr class="hi"><td id="t-difflabel">환급 예상액</td><td id="t-diff">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 5. 절세 효과 -->
+  <section class="card">
+    <h2>5. 공제 항목별 절세 효과</h2>
+    <p class="hint" style="margin-top:-6px">지금 입력한 공제를 하나씩 빼 보았을 때 늘어나는 세금입니다(지방소득세 포함).</p>
+    <table aria-label="공제 항목별 절세 효과">
+      <thead><tr><th>공제 항목</th><th>공제 금액</th><th>줄어드는 세금</th></tr></thead>
+      <tbody id="s-body"></tbody>
+    </table>
+    <p class="note" id="s-note">—</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>5월 종합소득세까지 한 번에 준비하려면</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">수입·경비·원천징수 3.3%가 자동으로 정리되는 엑셀 장부 템플릿입니다. 매달 10분으로 장부를 끝내세요.</span><br>
+    <!-- 크몽 상품 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-ledger">프리랜서 간편장부 템플릿 보기 →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>2026년 귀속 연말정산에서 달라진 점은?</summary>
+    <p>① 월세 세액공제: 세대주와 다른 시·군·구에 살면서 월세를 내는 배우자도 요건을 갖추면 따로 공제받을 수 있습니다(부부 합산 연 1,000만 원 한도). ② 기본공제대상 자녀·손자녀가 3명 이상이면 월세 공제 대상 주택 면적 기준이 85㎡에서 100㎡로 넓어집니다. 공제율(17%·15%)과 총급여 8,000만 원 한도, 연 1,000만 원 한도는 그대로입니다.</p>
+  </details>
+  <details><summary>월세 세액공제는 누가 받을 수 있나요?</summary>
+    <p>12월 31일 현재 무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원)이고, 총급여 8,000만 원 이하(종합소득금액 7,000만 원 이하)인 근로자입니다. 전용면적 85㎡ 이하 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함)이어야 하고, 임대차계약서 주소와 주민등록 주소가 같아야 하며, 계좌이체 내역 등 지급 증빙이 있어야 합니다. 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 17%, 그 밖의 대상자는 15%입니다.</p>
+  </details>
+  <details><summary>인적공제 기본공제와 추가공제는 얼마인가요?</summary>
+    <p>기본공제는 본인과 요건을 갖춘 배우자·부양가족 1명당 연 150만 원입니다. 추가공제는 경로우대(70세 이상) 1명당 100만 원, 장애인 1명당 200만 원, 부녀자 50만 원, 한부모 100만 원(부녀자와 중복되면 한부모만)입니다. 부양가족은 나이 요건과 연간 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하) 요건을 모두 충족해야 합니다.</p>
+  </details>
+  <details><summary>근로소득세액공제는 무엇인가요?</summary>
+    <p>직장인이라면 따로 신청하지 않아도 자동으로 받는 세액공제입니다. 산출세액이 130만 원 이하면 55%, 130만 원을 넘으면 71만 5,000원 + 130만 원 초과분의 30%이고, 총급여에 따라 한도(74만·66만·50만·20만 원)가 적용됩니다.</p>
+  </details>
+  <details><summary>계산 결과가 실제 환급액과 다른데요?</summary>
+    <p>이 계산기는 근로소득만 있는 경우를 기준으로 한 계획용 어림값입니다. 실제 결정세액에는 국민연금·건강보험료 공제, 신용카드·의료비·교육비·기부금 공제, 자녀세액공제, 연금계좌 세액공제, 중소기업 취업자 감면 등이 더해져 달라집니다. 정확한 금액은 국세청 홈택스의 ‘연말정산 간소화 서비스’ 또는 회사 급여 담당자에게 확인하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 급여·월세액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">세금·법률 판단은 국세청(126) 또는 세무 전문가 확인을 권합니다. 이 사이트의 계산기는 계획용 어림값을 제공합니다.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 6종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var RULES_2026 = {
+  BASIC_DEDUCTION: 1500000,         // 기본공제 1명당 (소득세법 제50조)
+  SENIOR_DEDUCTION: 1000000,        // 경로우대(70세 이상) 1명당 (제51조)
+  DISABLED_DEDUCTION: 2000000,      // 장애인 1명당
+  FEMALE_HEAD_DEDUCTION: 500000,    // 부녀자
+  SINGLE_PARENT_DEDUCTION: 1000000, // 한부모 (부녀자와 중복 시 한부모만)
+  RENT_LIMIT: 10000000,             // 월세액 공제 대상 한도 (연)
+  RENT_RATE_LOW: 0.17,              // 총급여 5,500만원 이하 + 종합소득금액 4,500만원 이하
+  RENT_RATE_HIGH: 0.15,             // 총급여 8,000만원 이하 (종합소득금액 7,000만원 이하)
+  RENT_SALARY_LOW: 55000000,
+  RENT_SALARY_CAP: 80000000,
+  RENT_INCOME_LOW: 45000000,
+  RENT_INCOME_CAP: 70000000,
+  EARNED_DEDUCTION_CAP: 20000000,   // 근로소득공제 한도
+  LOCAL_RATE: 0.10                  // 지방소득세 = 결정세액의 10%
+};
+var BRACKETS = [
+  [14000000, 0.06, 0],
+  [50000000, 0.15, 1260000],
+  [88000000, 0.24, 5760000],
+  [150000000, 0.35, 15440000],
+  [300000000, 0.38, 19940000],
+  [500000000, 0.40, 25940000],
+  [1000000000, 0.42, 35940000],
+  [Infinity, 0.45, 65940000]
+];
+
+function rawTax(base) {
+  var b = Math.max(0, Number(base) || 0);
+  for (var i = 0; i < BRACKETS.length; i++) {
+    if (b <= BRACKETS[i][0]) return Math.max(0, b * BRACKETS[i][1] - BRACKETS[i][2]);
+  }
+  return 0;
+}
+function marginalRate(base) {
+  var b = Math.max(0, Number(base) || 0);
+  for (var i = 0; i < BRACKETS.length; i++) {
+    if (b <= BRACKETS[i][0]) return BRACKETS[i][1];
+  }
+  return 0.45;
+}
+
+/* 근로소득공제 (소득세법 제47조): 구간별 산식, 한도 2,000만원 */
+function earnedIncomeDeduction(gross) {
+  var g = Math.max(0, Number(gross) || 0), d;
+  if (g <= 5000000) d = g * 0.7;
+  else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+  else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+  else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+  else d = 14750000 + (g - 100000000) * 0.02;
+  return Math.floor(Math.min(g, d, RULES_2026.EARNED_DEDUCTION_CAP));
+}
+
+/* 근로소득세액공제 (소득세법 제59조): 산출세액 130만원 기준 55% / 71.5만 + 30%, 총급여별 한도 */
+function earnedTaxCredit(computedTax, gross) {
+  var t = Math.max(0, Number(computedTax) || 0);
+  var g = Math.max(0, Number(gross) || 0);
+  var raw = t <= 1300000 ? t * 0.55 : 715000 + (t - 1300000) * 0.3;
+  var limit;
+  if (g <= 33000000) limit = 740000;
+  else if (g <= 70000000) limit = Math.max(660000, 740000 - (g - 33000000) * 0.008);
+  else if (g <= 120000000) limit = Math.max(500000, 660000 - (g - 70000000) * 0.5);
+  else limit = Math.max(200000, 500000 - (g - 120000000) * 0.5);
+  return { raw: Math.floor(raw), limit: Math.floor(limit), credit: Math.floor(Math.min(raw, limit)) };
+}
+
+/* 월세 세액공제 (조세특례제한법 제95조의2, 2026년 귀속):
+   총급여 8,000만원 이하 + 종합소득금액 7,000만원 이하, 월세액 연 1,000만원 한도
+   총급여 5,500만원 이하 + 종합소득금액 4,500만원 이하 17%, 그 외 15% */
+function rentTaxCredit(o, totalIncome) {
+  var gross = Math.max(0, Number(o.gross) || 0);
+  var rent = Math.max(0, Number(o.rent) || 0);
+  var income = Math.max(0, Number(totalIncome) || 0);
+  if (!o.rentEligible) return { eligible: false, reason: '요건 미충족으로 선택', rate: 0, base: 0, credit: 0 };
+  if (gross > RULES_2026.RENT_SALARY_CAP) return { eligible: false, reason: '총급여 8,000만원 초과', rate: 0, base: 0, credit: 0 };
+  if (income > RULES_2026.RENT_INCOME_CAP) return { eligible: false, reason: '종합소득금액 7,000만원 초과', rate: 0, base: 0, credit: 0 };
+  var rate = (gross <= RULES_2026.RENT_SALARY_LOW && income <= RULES_2026.RENT_INCOME_LOW)
+    ? RULES_2026.RENT_RATE_LOW : RULES_2026.RENT_RATE_HIGH;
+  var base = Math.min(rent, RULES_2026.RENT_LIMIT);
+  var credit = Math.floor(base * rate);
+  return { eligible: true, reason: '', rate: rate, base: base, credit: credit };
+}
+
+function calcYearEnd(o) {
+  var R = RULES_2026;
+  var gross = Math.max(0, Number(o.gross) || 0);
+  var eid = earnedIncomeDeduction(gross);
+  var earnedIncome = gross - eid;
+  var otherIncome = Math.max(0, Number(o.otherIncome) || 0);
+  var totalIncome = earnedIncome + otherIncome;
+  var basicCount = Math.max(1, Math.floor(Number(o.basicCount) || 1));
+  var seniorCount = Math.max(0, Math.floor(Number(o.seniorCount) || 0));
+  var disabledCount = Math.max(0, Math.floor(Number(o.disabledCount) || 0));
+  var basic = R.BASIC_DEDUCTION * basicCount;
+  var senior = R.SENIOR_DEDUCTION * seniorCount;
+  var disabled = R.DISABLED_DEDUCTION * disabledCount;
+  var extraType = o.singleParent ? 'single' : (o.femaleHead ? 'female' : 'none');
+  var extra = extraType === 'single' ? R.SINGLE_PARENT_DEDUCTION
+            : (extraType === 'female' ? R.FEMALE_HEAD_DEDUCTION : 0);
+  var personal = basic + senior + disabled + extra;
+  var otherDed = Math.max(0, Number(o.otherDeductions) || 0);
+  var taxBase = Math.max(0, totalIncome - personal - otherDed);
+  var computedTax = Math.floor(rawTax(taxBase));
+  var earned = earnedTaxCredit(computedTax, gross);
+  var rent = rentTaxCredit(o, totalIncome);
+  var creditUsed = Math.min(computedTax, earned.credit + rent.credit);
+  var determined = computedTax - creditUsed;            // 결정세액(소득세)
+  var local = Math.floor(determined * R.LOCAL_RATE);    // 지방소득세
+  var totalTax = determined + local;
+  var prepaid = Math.max(0, Number(o.prepaid) || 0);
+  var prepaidTotal = Math.floor(prepaid * (1 + R.LOCAL_RATE));
+  return {
+    gross: gross, eid: eid, earnedIncome: earnedIncome, otherIncome: otherIncome, totalIncome: totalIncome,
+    basicCount: basicCount, seniorCount: seniorCount, disabledCount: disabledCount,
+    basic: basic, senior: senior, disabled: disabled, extraType: extraType, extra: extra, personal: personal,
+    otherDed: otherDed, taxBase: taxBase, computedTax: computedTax, marginal: marginalRate(taxBase),
+    earnedCredit: earned.credit, earnedRaw: earned.raw, earnedLimit: earned.limit,
+    rent: rent, creditUsed: creditUsed, determined: determined, local: local, totalTax: totalTax,
+    prepaid: prepaid, prepaidTotal: prepaidTotal, diff: prepaidTotal - totalTax
+  };
+}
+
+/* 공제 항목별 절세 효과 (지방세 포함): 해당 공제를 하나 뺐을 때 늘어나는 세금 */
+function calcSavings(o) {
+  var base = calcYearEnd(o);
+  var noRent = calcYearEnd(Object.assign({}, o, { rentEligible: false }));
+  var s = { rent: noRent.totalTax - base.totalTax, dependent: 0, senior: 0, disabled: 0, extra: 0 };
+  if (base.basicCount > 1) {
+    s.dependent = calcYearEnd(Object.assign({}, o, { basicCount: base.basicCount - 1 })).totalTax - base.totalTax;
+  }
+  if (base.seniorCount > 0) {
+    s.senior = calcYearEnd(Object.assign({}, o, { seniorCount: base.seniorCount - 1 })).totalTax - base.totalTax;
+  }
+  if (base.disabledCount > 0) {
+    s.disabled = calcYearEnd(Object.assign({}, o, { disabledCount: base.disabledCount - 1 })).totalTax - base.totalTax;
+  }
+  if (base.extraType === 'single') {
+    s.extra = calcYearEnd(Object.assign({}, o, { singleParent: false, femaleHead: false })).totalTax - base.totalTax;
+  } else if (base.extraType === 'female') {
+    s.extra = calcYearEnd(Object.assign({}, o, { femaleHead: false })).totalTax - base.totalTax;
+  }
+  return s;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+
+  function readState() {
+    return {
+      gross: num('gross'),
+      otherIncome: num('otherIncome'),
+      otherDeductions: num('otherDeductions'),
+      prepaid: num('prepaid'),
+      basicCount: Math.max(1, Math.floor(num('basicCount') || 1)),
+      seniorCount: Math.floor(num('seniorCount')),
+      disabledCount: Math.floor(num('disabledCount')),
+      singleParent: $('singleParent').checked,
+      femaleHead: $('femaleHead').checked,
+      rent: num('rent'),
+      rentEligible: $('rentEligible').checked
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcYearEnd(o);
+    var s = calcSavings(o);
+    var badge = $('statusBadge');
+
+    /* ---------- summary ---------- */
+    if (r.prepaid <= 0) {
+      badge.textContent = '기납부 세액을 넣으면 환급액 표시';
+      badge.className = 'badge';
+      $('sumDiff').textContent = '—';
+      $('sumDiff').className = 'v';
+      $('sumDiffSub').textContent = '매월 원천징수된 소득세 합계를 입력하세요';
+    } else if (r.diff > 0) {
+      badge.textContent = '환급 예상';
+      badge.className = 'badge ok';
+      $('sumDiff').textContent = won(r.diff);
+      $('sumDiff').className = 'v teal';
+      $('sumDiffSub').textContent = '기납부 ' + won(r.prepaidTotal) + ' − 총 세금 ' + won(r.totalTax);
+    } else if (r.diff < 0) {
+      badge.textContent = '추가 납부 예상';
+      badge.className = 'badge off';
+      $('sumDiff').textContent = won(-r.diff) + ' 추가';
+      $('sumDiff').className = 'v warn';
+      $('sumDiffSub').textContent = '총 세금 ' + won(r.totalTax) + ' − 기납부 ' + won(r.prepaidTotal);
+    } else {
+      badge.textContent = '낼 세금과 기납부액 일치';
+      badge.className = 'badge ok';
+      $('sumDiff').textContent = '0원';
+      $('sumDiff').className = 'v teal';
+      $('sumDiffSub').textContent = '환급·추가 납부 없음';
+    }
+    $('sumTax').textContent = won(r.totalTax);
+    $('sumTaxSub').textContent = '소득세 ' + won(r.determined) + ' + 지방소득세 ' + won(r.local);
+    $('sumRent').textContent = r.rent.eligible ? won(r.rent.credit) : '0원';
+    $('sumRent').className = 'v' + (r.rent.eligible && r.rent.credit > 0 ? ' teal' : '');
+    $('sumRentSub').textContent = r.rent.eligible
+      ? ('월세 ' + won(r.rent.base) + ' × ' + (r.rent.rate * 100).toFixed(0) + '%' + (s.rent > 0 ? ' · 지방세 포함 절세 ' + won(s.rent) : ''))
+      : ('공제 대상 아님' + (r.rent.reason ? ' · ' + r.rent.reason : ''));
+    $('sumPersonal').textContent = won(r.personal);
+    var psub = '기본 ' + won(r.basic) + ' (' + r.basicCount + '명)';
+    if (r.senior > 0) psub += ' + 경로우대 ' + won(r.senior);
+    if (r.disabled > 0) psub += ' + 장애인 ' + won(r.disabled);
+    if (r.extra > 0) psub += ' + ' + (r.extraType === 'single' ? '한부모' : '부녀자') + ' ' + won(r.extra);
+    $('sumPersonalSub').textContent = psub;
+    $('sumNote').textContent = '과세표준 ' + won(r.taxBase) + ' · 세율 ' + (r.marginal * 100).toFixed(0) + '% 구간(지방세 포함 ' +
+      (r.marginal * 110).toFixed(1) + '%). 산출세액 ' + won(r.computedTax) + '에서 근로소득세액공제 ' + won(r.earnedCredit) +
+      '과 월세 세액공제 ' + won(r.rent.eligible ? r.rent.credit : 0) + '을 뺀 결정세액이 ' + won(r.determined) + '입니다.';
+
+    /* ---------- rent detail ---------- */
+    $('r-base').textContent = r.rent.eligible ? won(r.rent.base) + (o.rent > 10000000 ? ' (연 1,000만 원 한도 적용)' : '') : '—';
+    $('r-rate').textContent = r.rent.eligible
+      ? (r.rent.rate * 100).toFixed(0) + '% (총급여 ' + won(r.gross) + ' · 종합소득금액 ' + won(r.totalIncome) + ')'
+      : '—';
+    $('r-credit').textContent = r.rent.eligible ? won(r.rent.credit) : '0원';
+    $('r-total').textContent = won(s.rent);
+    if (!o.rentEligible) {
+      $('r-note').textContent = '월세 세액공제 요건을 충족하지 않는 것으로 계산했습니다. 요건에 해당하면 체크해 주세요.';
+      $('r-note').className = 'note warn';
+    } else if (!r.rent.eligible) {
+      $('r-note').textContent = '월세 세액공제 대상이 아닙니다: ' + r.rent.reason + '. 총급여 8,000만 원 이하·종합소득금액 7,000만 원 이하일 때만 받을 수 있습니다.';
+      $('r-note').className = 'note warn';
+    } else {
+      $('r-note').textContent = '총급여 ' + (r.gross <= 55000000 ? '5,500만 원 이하' : '5,500만 원 초과') + '·종합소득금액 ' +
+        (r.totalIncome <= 45000000 ? '4,500만 원 이하' : '4,500만 원 초과') + '라서 공제율 ' + (r.rent.rate * 100).toFixed(0) + '%가 적용되었습니다. ' +
+        '세액공제는 낼 세금에서 바로 빼 주므로, 산출세액보다 공제액이 크면 넘는 부분은 돌려받지 못합니다.';
+      $('r-note').className = 'note';
+    }
+
+    /* ---------- detail table ---------- */
+    $('t-gross').textContent = won(r.gross);
+    $('t-eid').textContent = '-' + won(r.eid);
+    $('t-earned').textContent = won(r.earnedIncome);
+    $('t-other').textContent = '+' + won(r.otherIncome);
+    $('t-total').textContent = won(r.totalIncome);
+    $('t-basic-n').textContent = r.basicCount;
+    $('t-basic').textContent = '-' + won(r.basic);
+    $('t-senior').textContent = r.senior > 0 ? '-' + won(r.senior) + ' (' + r.seniorCount + '명)' : '0원';
+    $('t-disabled').textContent = r.disabled > 0 ? '-' + won(r.disabled) + ' (' + r.disabledCount + '명)' : '0원';
+    $('t-extra').textContent = r.extra > 0 ? '-' + won(r.extra) + ' (' + (r.extraType === 'single' ? '한부모' : '부녀자') + ')' : '0원';
+    $('t-personal').textContent = '-' + won(r.personal);
+    $('t-otherded').textContent = '-' + won(r.otherDed);
+    $('t-base').textContent = won(r.taxBase);
+    $('t-rate').textContent = (r.marginal * 100).toFixed(0) + '%';
+    $('t-computed').textContent = won(r.computedTax);
+    $('t-elim').textContent = won(r.earnedLimit);
+    $('t-earnedcredit').textContent = '-' + won(r.earnedCredit) + (r.earnedRaw > r.earnedLimit ? ' (한도 적용)' : '');
+    $('t-rent').textContent = '-' + won(r.rent.eligible ? r.rent.credit : 0);
+    $('t-determined').textContent = won(r.determined);
+    $('t-local').textContent = '+' + won(r.local);
+    $('t-total').textContent = won(r.totalTax);
+    $('t-prepaid').textContent = '-' + won(r.prepaidTotal);
+    if (r.prepaid <= 0) {
+      $('t-difflabel').textContent = '환급 예상액 (기납부 입력 필요)';
+      $('t-diff').textContent = '—';
+      $('t-diff').className = '';
+    } else if (r.diff >= 0) {
+      $('t-difflabel').textContent = '환급 예상액';
+      $('t-diff').textContent = won(r.diff);
+      $('t-diff').className = 'pos';
+    } else {
+      $('t-difflabel').textContent = '추가 납부액';
+      $('t-diff').textContent = won(-r.diff);
+      $('t-diff').className = 'neg';
+    }
+    var tnote = '2026년 귀속 기준: 근로소득공제(한도 2,000만 원), 기본공제 150만 원, 경로우대 100만 원, 장애인 200만 원, 부녀자 50만 원, 한부모 100만 원, 근로소득세액공제(산출세액 130만 원 기준 55%·30%, 총급여별 한도), 월세 세액공제 17%·15%(연 1,000만 원 한도).';
+    if (r.computedTax === 0) tnote += ' 과세표준이 0원이라 낼 세금이 없습니다. 세액공제는 산출세액을 넘으면 남는 부분이 사라집니다.';
+    $('t-note').textContent = tnote;
+
+    /* ---------- savings ---------- */
+    var rows = [
+      ['월세 세액공제 (' + (r.rent.eligible ? (r.rent.rate * 100).toFixed(0) + '%' : '미적용') + ')', r.rent.eligible ? '-' + won(r.rent.credit) : '0원', s.rent],
+      ['부양가족 기본공제 1명 추가', r.basicCount > 1 ? '-' + won(1500000) : '—', s.dependent],
+      ['경로우대 추가공제 (1명당 100만 원)', r.seniorCount > 0 ? '-' + won(1000000 * r.seniorCount) : '—', s.senior],
+      ['장애인 추가공제 (1명당 200만 원)', r.disabledCount > 0 ? '-' + won(2000000 * r.disabledCount) : '—', s.disabled],
+      ['한부모·부녀자 추가공제', r.extra > 0 ? '-' + won(r.extra) : '—', s.extra]
+    ];
+    var body = '';
+    rows.forEach(function (row) {
+      body += '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td><td class="' + (row[2] > 0 ? 'pos' : '') + '">' + won(row[2]) + '</td></tr>';
+    });
+    $('s-body').innerHTML = body;
+    var totalSave = s.rent + s.dependent + s.senior + s.disabled + s.extra;
+    $('s-note').textContent = '지금 적용 중인 공제를 모두 챙겨서 세금이 ' + won(totalSave) + ' 줄어든 상태입니다(지방소득세 포함). ' +
+      '과세표준 100만 원을 더 줄이면 세금이 약 ' + won(r.marginal * 1100000) + ' 줄어듭니다. ' +
+      '월세 세액공제와 인적공제는 신청·서류 제출이 있어야 적용되므로 회사 연말정산 담당자에게 확인하세요.';
+  }
+
+  ['gross', 'otherIncome', 'otherDeductions', 'prepaid', 'basicCount', 'seniorCount', 'disabledCount', 'rent']
+    .forEach(function (id) {
+      $(id).addEventListener('input', render);
+      $(id).addEventListener('change', render);
+    });
+  ['singleParent', 'femaleHead', 'rentEligible'].forEach(function (id) {
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('rent').value = btn.getAttribute('data-rent');
+      $('rentEligible').checked = true;
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
