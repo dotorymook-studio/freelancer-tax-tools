@@ -466,7 +466,7 @@ function calcCommercialRental(o) {
     var v = Math.round(Math.abs(n));
     return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
   };
-  var minus = function (n) { return n > 0 ? minus(n) : '0원'; };
+  var minus = function (n) { return n > 0 ? '-' + won(n) : '0원'; };
   var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
   var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
 
