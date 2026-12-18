@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공방·원데이클래스 수강료·재료비·강사료 순수익 계산기 (2026)</title>
+<meta name="description" content="원데이클래스·공방(도자기·캔들·베이킹·플라워) 사장님용 무료 계산기. 회당 수강료·수강 인원·월 운영 횟수·노쇼/취소율·예약채널/결제 수수료·인당 재료비·외부 강사료(3.3% 원천징수)·월 임차료/고정비를 넣으면 월 실매출, 공헌이익, 영업이익, 손익분기 회차·인원을 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_workshop_profit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="공방·원데이클래스 수강료·재료비·강사료 순수익 계산기 (2026)">
+<meta property="og:description" content="회당 수강료·수강 인원·월 운영 횟수·노쇼/취소율·예약채널/결제 수수료·인당 재료비·외부 강사료(3.3% 원천징수)·월 임차료/고정비로 월 실매출, 공헌이익, 영업이익, 손익분기 회차·인원을 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_workshop_profit.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"공방·원데이클래스 수강료·재료비·강사료 순수익 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_workshop_profit.html","description":"원데이클래스·공방(도자기·캔들·베이킹·플라워)의 회당 수강료·수강 인원·월 운영 횟수·노쇼/취소율·예약채널/결제 수수료·인당 재료비·외부 강사료(3.3% 원천징수)·월 임차료/고정비를 넣어 월 실매출, 공헌이익, 영업이익, 손익분기 회차·인원을 계산하는 무료 계산기.","applicationCategory":"BusinessApplication","applicationSubCategory":"Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["공방·원데이클래스 회당 수강료·인원·월 운영 횟수 계산","노쇼·취소율 반영 완료 회차·놓친 수강료","예약채널(자체·네이버 예약·클래스 플랫폼·기업·단체) 수수료 프리셋","결제수단(카드·간편결제·계좌이체·현금) 수수료 프리셋","1인 재료비·프리랜서 강사료 3.3% 원천징수 구분","월 공헌이익·영업이익·손익분기 회차·인원 계산","노쇼·취소율 시나리오·예약채널별 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"원데이클래스·공방 순수익은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 실매출 = 완료 회차 × 회당 인원 × 수강료입니다. 여기서 예약채널 수수료·결제수수료·재료비(1인 재료비 × 인원 × 완료 회차)·강사료를 빼면 공헌이익, 여기서 월 임차료와 기타 고정비를 빼면 월 영업이익(추정)이 됩니다."}},{"@type":"Question","name":"노쇼·취소율은 계산에 어떻게 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"완료 회차 = 월 예약 회차 × (1 − 노쇼·취소율)입니다. 예를 들어 월 30회 예약에 노쇼·취소율 10%이면 완료 회차는 27회이고, 취소된 3회 분의 수강료는 실매출에서 빠지며 ‘놓친 수강료’로 따로 표시됩니다."}},{"@type":"Question","name":"프리랜서 강사 원천징수 3.3%는 비용인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 강사료(세전)는 공방의 비용이고, 3.3%(소득세 3% + 지방소득세 0.3%)는 그 강사료에서 원천징수해 대신 납부하는 금액입니다. 계산기에서는 강사료 세전 금액을 비용으로 빼고, 원천징수액과 강사 실지급액을 나눠 보여 줍니다."}},{"@type":"Question","name":"예약 채널 수수료율 프리셋은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"자체 예약 0%, 네이버 예약 2.0%, 클래스 플랫폼 15.0%, 기업·단체 0%는 공방 장부와 같은 예시값입니다. 실제 수수료는 계약·플랫폼 정산 요율에 따라 다르므로 정산서에 찍힌 요율을 ‘직접 입력’으로 넣으세요."}},{"@type":"Question","name":"손익분기 회차는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"회차당 공헌이익 = 인원 × 수강료 × (1 − 예약채널 수수료율 − 결제수수료율) − 인원 × 1인 재료비 − 회차당 강사료입니다. 손익분기 회차 = 월 고정비 ÷ 회차당 공헌이익을 올림한 값이고, 여기에 노쇼·취소율을 반영한 예약 회차와 수강 인원도 함께 보여 줍니다."}},{"@type":"Question","name":"재료비는 이론값인가요 실제 구입액인가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기의 재료비는 1인 재료비 × 인원 × 완료 회차로 계산한 이론값입니다. 실제 재료 구입액은 재고·낭비에 따라 달라지므로 공방 장부의 ‘지출장부(재료 구입)’와 비교해 차이를 확인하세요."}},{"@type":"Question","name":"대표가 직접 가르치면 어떻게 입력하나요?","acceptedAnswer":{"@type":"Answer","text":"강사 유형에서 ‘대표 직접 진행(강사료 0원)’을 고르면 강사료와 원천징수 3.3%가 0원으로 계산됩니다. 프리랜서 강사를 쓸 때만 ‘프리랜서 외부 강사(3.3% 원천징수)’를 고르고 시간당 강사료와 회당 수업 시간을 넣으세요."}},{"@type":"Question","name":"부가세·세금도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"수강료와 재료비는 부가세 포함 금액 기준이며, 이 계산기는 예약채널 수수료·결제수수료·재료비·강사료·고정비만 반영한 참고용 어림값입니다. 부가세·종합소득세·감가상각은 반영하지 않았으니 신고는 세무사 또는 국세청(126)에 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 수강료·재료비·강사료·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html" aria-current="page">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>공방·원데이클래스 수강료·재료비·강사료 순수익 계산기</h1>
+  <p class="lead">도자기·캔들·베이킹·플라워 같은 원데이클래스·공방 사장님용 계산기입니다. <b>회당 수강료·수강 인원·월 운영 횟수·노쇼/취소율</b>, <b>예약채널/결제 수수료</b>, <b>1인 재료비·외부 강사료(3.3% 원천징수)</b>, <b>월 임차료/고정비</b>를 넣으면 <b>월 실매출</b>, <b>공헌이익</b>, <b>월 영업이익</b>, <b>손익분기 회차·인원</b>을 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">월 실매출 (결제금액)</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 공헌이익</span>
+        <span class="v teal" id="sumContribution">0원</span>
+        <small id="sumContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익 (추정)</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 회차 (월)</span>
+        <span class="v" id="sumBep">0회</span>
+        <small id="sumBepSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 클래스·예약 -->
+  <section class="card">
+    <h2>1. 클래스·예약</h2>
+    <div class="row">
+      <div>
+        <label for="price">회당 수강료 (1인 정가, 원)</label>
+        <input id="price" type="number" inputmode="numeric" value="45000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="attendees">회당 평균 수강 인원 (명)</label>
+        <input id="attendees" type="number" inputmode="decimal" value="4" min="0" step="1">
+      </div>
+      <div>
+        <label for="monthlySessions">월 운영(예약) 횟수 (회)</label>
+        <input id="monthlySessions" type="number" inputmode="numeric" value="30" min="0" step="1">
+        <div class="hint">노쇼·취소까지 포함한 월 예약 회차입니다.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="noShowRate">노쇼·취소율 (%, (취소+노쇼) ÷ 전체 예약)</label>
+        <input id="noShowRate" type="number" inputmode="decimal" value="10" min="0" max="100" step="0.1">
+        <div class="quick" aria-label="노쇼·취소율 빠른 선택">
+          <button type="button" data-noshow="0">0%</button>
+          <button type="button" data-noshow="5">5%</button>
+          <button type="button" data-noshow="10">10%</button>
+          <button type="button" data-noshow="15">15%</button>
+          <button type="button" data-noshow="20">20%</button>
+        </div>
+      </div>
+      <div>
+        <label for="material">1인 재료비 (원 · 이론 레시피 원가)</label>
+        <input id="material" type="number" inputmode="numeric" value="11000" min="0" step="500">
+        <div class="hint">실제 재료 구입액이 아니라 1인당 표준 원가입니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 수수료·강사 -->
+  <section class="card">
+    <h2>2. 수수료·강사</h2>
+    <div class="row">
+      <div>
+        <label for="channel">예약 채널 (수수료율 프리셋)</label>
+        <select id="channel"></select>
+        <div class="hint" id="channelNote">—</div>
+      </div>
+      <div>
+        <label for="channelRate">예약채널 수수료율 (%)</label>
+        <input id="channelRate" type="number" inputmode="decimal" value="2" min="0" max="100" step="0.1">
+        <div class="hint">정산서의 실제 요율을 넣으면 채널이 ‘직접 입력’으로 바뀝니다.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="payment">결제수단 (수수료율 프리셋)</label>
+        <select id="payment"></select>
+        <div class="hint" id="paymentNote">—</div>
+      </div>
+      <div>
+        <label for="payRate">결제수수료율 (%)</label>
+        <input id="payRate" type="number" inputmode="decimal" value="2" min="0" max="100" step="0.1">
+        <div class="hint">카드 2.0% · 간편결제 2.2% · 계좌이체·현금 0% (예시값)</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="instructorType">강사 유형</label>
+        <select id="instructorType">
+          <option value="freelance" selected>프리랜서 외부 강사 (3.3% 원천징수)</option>
+          <option value="owner">대표 직접 진행 (강사료 0원)</option>
+        </select>
+        <div class="hint">대표가 직접 가르치면 강사료 없이 공헌이익이 계산됩니다.</div>
+      </div>
+      <div>
+        <label for="hourlyRate">시간당 강사료 (원)</label>
+        <input id="hourlyRate" type="number" inputmode="numeric" value="32000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="minutes">회당 수업 시간 (분)</label>
+        <input id="minutes" type="number" inputmode="numeric" value="90" min="0" step="10">
+        <div class="hint">강사료 = 시간당 강사료 × 수업 시간 ÷ 60 (회차당, 반올림)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 월 고정비 -->
+  <section class="card">
+    <h2>3. 월 고정비</h2>
+    <div class="row">
+      <div>
+        <label for="rent">월 임차료 (원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="800000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="otherFixed">월 기타 고정비 (관리비·공과금·광고 등, 원)</label>
+        <input id="otherFixed" type="number" inputmode="numeric" value="600000" min="0" step="10000">
+        <div class="hint">강사료는 위 예약 계산에서 자동으로 빠지므로 여기에 넣지 마세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 월 손익 계산표 -->
+  <section class="card">
+    <h2>4. 월 손익 계산표</h2>
+    <table aria-label="월 손익 계산표">
+      <tbody>
+        <tr><td>월 예약 회차</td><td id="t-booked">—</td></tr>
+        <tr><td>− 노쇼·취소 (<span id="t-noshow-rate">—</span>)</td><td id="t-lost-sessions">—</td></tr>
+        <tr><td>완료 회차</td><td id="t-completed">—</td></tr>
+        <tr><td>놓친 수강료 (노쇼·취소)</td><td id="t-lost-revenue">—</td></tr>
+        <tr class="hi"><td>월 실매출 (완료 회차 × 인원 × 수강료)</td><td id="t-revenue">—</td></tr>
+        <tr><td>− 예약채널 수수료 (<span id="t-channel-rate">—</span>)</td><td id="t-channel-fee">—</td></tr>
+        <tr><td>− 결제수수료 (<span id="t-pay-rate">—</span>)</td><td id="t-pay-fee">—</td></tr>
+        <tr><td>− 재료비 (이론 · 인당 <span id="t-material-unit">—</span>)</td><td id="t-material">—</td></tr>
+        <tr><td>− 강사료 (세전 · 회차당 <span id="t-instructor-unit">—</span>)</td><td id="t-instructor">—</td></tr>
+        <tr><td>강사 원천징수 3.3% (지급액에서 차감)</td><td id="t-withholding">—</td></tr>
+        <tr><td>강사 실지급액</td><td id="t-net-instructor">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="t-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="t-contribution-rate">—</td></tr>
+        <tr><td>− 월 고정비 (임차료 + 기타)</td><td id="t-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (추정)</td><td id="t-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="t-operating-rate">—</td></tr>
+        <tr><td>회차당 공헌이익</td><td id="t-per-session">—</td></tr>
+        <tr class="hi"><td>손익분기 회차 (월)</td><td id="t-bep-sessions">—</td></tr>
+        <tr><td>손익분기 수강 인원 (월)</td><td id="t-bep-attendees">—</td></tr>
+        <tr><td>손익분기 예약 회차 (노쇼·취소 반영)</td><td id="t-bep-booked">—</td></tr>
+        <tr><td>안전여유율 (현재 실매출 대비)</td><td id="t-safety">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 5. 노쇼·취소율 시나리오 -->
+  <section class="card">
+    <h2>5. 노쇼·취소율 시나리오</h2>
+    <table aria-label="노쇼·취소율 시나리오">
+      <thead>
+        <tr><th>노쇼·취소율</th><th>완료 회차</th><th>월 실매출</th><th>월 공헌이익</th><th>월 영업이익</th><th>영업이익률</th></tr>
+      </thead>
+      <tbody id="scenarioRows"></tbody>
+    </table>
+    <p class="note">노쇼·취소율만 바꾸고 수강료·인원·수수료·재료비·강사료·고정비는 위 입력값 그대로 두었습니다. 노쇼·취소율이 오르면 완료 회차와 실매출이 함께 줄어 영업이익이 빠르게 내려갑니다.</p>
+  </section>
+
+  <!-- 6. 예약채널별 비교 -->
+  <section class="card">
+    <h2>6. 예약채널별 비교 (같은 조건)</h2>
+    <table aria-label="예약채널별 비교">
+      <thead>
+        <tr><th>예약 채널</th><th>수수료율</th><th>월 예약채널 수수료</th><th>월 공헌이익</th><th>월 영업이익</th><th>영업이익률</th></tr>
+      </thead>
+      <tbody id="channelRows"></tbody>
+    </table>
+    <p class="note">예약 채널 수수료율 프리셋은 공방 장부와 같은 예시값(자체 예약 0% · 네이버 예약 2.0% · 클래스 플랫폼 15.0% · 기업·단체 0%)입니다. 결제수단 수수료·재료비·강사료·고정비는 위 입력값을 그대로 적용했습니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>클래스별·강사별·월별 정산까지 엑셀 장부 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">공방·클래스 매출 정산 장부 — 예약 1건(회차)마다 수강료·예약채널/결제수수료·재료비·강사료·공헌이익이 자동 계산되고, 클래스별·강사별(3.3% 원천징수)·월별 현황과 노쇼·취소 현황까지 한 파일에서 확인하는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-workshop">공방·클래스 매출 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>원데이클래스·공방 순수익은 어떻게 계산하나요?</summary>
+    <p><b>월 실매출</b> = 완료 회차 × 회당 인원 × 수강료입니다. 여기서 예약채널 수수료·결제수수료·재료비(1인 재료비 × 인원 × 완료 회차)·강사료를 빼면 <b>공헌이익</b>, 여기서 월 임차료와 기타 고정비를 빼면 <b>월 영업이익(추정)</b>이 됩니다.</p>
+  </details>
+  <details><summary>노쇼·취소율은 계산에 어떻게 반영되나요?</summary>
+    <p><b>완료 회차 = 월 예약 회차 × (1 − 노쇼·취소율)</b>입니다. 예를 들어 월 30회 예약에 노쇼·취소율 10%이면 완료 회차는 27회이고, 취소된 3회 분의 수강료는 실매출에서 빠지며 ‘놓친 수강료’로 따로 표시됩니다.</p>
+  </details>
+  <details><summary>프리랜서 강사 원천징수 3.3%는 비용인가요?</summary>
+    <p>아니요. <b>강사료(세전)는 공방의 비용</b>이고, 3.3%(소득세 3% + 지방소득세 0.3%)는 그 강사료에서 원천징수해 대신 납부하는 금액입니다. 계산기에서는 강사료 세전 금액을 비용으로 빼고, 원천징수액과 강사 실지급액을 나눠 보여 줍니다.</p>
+  </details>
+  <details><summary>예약 채널 수수료율 프리셋은 실제와 같은가요?</summary>
+    <p>자체 예약 0%, 네이버 예약 2.0%, 클래스 플랫폼 15.0%, 기업·단체 0%는 공방 장부와 같은 <b>예시값</b>입니다. 실제 수수료는 계약·플랫폼 정산 요율에 따라 다르므로 정산서에 찍힌 요율을 <b>‘직접 입력’</b>으로 넣으세요.</p>
+  </details>
+  <details><summary>손익분기 회차는 어떻게 계산하나요?</summary>
+    <p>회차당 공헌이익 = 인원 × 수강료 × (1 − 예약채널 수수료율 − 결제수수료율) − 인원 × 1인 재료비 − 회차당 강사료입니다. <b>손익분기 회차 = 월 고정비 ÷ 회차당 공헌이익을 올림</b>한 값이고, 여기에 노쇼·취소율을 반영한 예약 회차와 수강 인원도 함께 보여 줍니다.</p>
+  </details>
+  <details><summary>재료비는 이론값인가요 실제 구입액인가요?</summary>
+    <p>이 계산기의 재료비는 1인 재료비 × 인원 × 완료 회차로 계산한 <b>이론값</b>입니다. 실제 재료 구입액은 재고·낭비에 따라 달라지므로 공방 장부의 ‘지출장부(재료 구입)’와 비교해 차이를 확인하세요.</p>
+  </details>
+  <details><summary>대표가 직접 가르치면 어떻게 입력하나요?</summary>
+    <p>강사 유형에서 <b>‘대표 직접 진행(강사료 0원)’</b>을 고르면 강사료와 원천징수 3.3%가 0원으로 계산됩니다. 프리랜서 강사를 쓸 때만 ‘프리랜서 외부 강사(3.3% 원천징수)’를 고르고 시간당 강사료와 회당 수업 시간을 넣으세요.</p>
+  </details>
+  <details><summary>부가세·세금도 반영되나요?</summary>
+    <p>수강료와 재료비는 부가세 포함 금액 기준이며, 이 계산기는 예약채널 수수료·결제수수료·재료비·강사료·고정비만 반영한 참고용 어림값입니다. 부가세·종합소득세·감가상각은 반영하지 않았으니 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 수강료·재료비·강사료·고정비 금액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 공방·클래스 매출 정산 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 실제 수수료·재료비·강사료는 계약과 다를 수 있으니 정산서 수치로 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 14종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var WORKSHOP_RULES = {
+  WITHHOLDING: 0.033,   // 프리랜서 강사 원천징수 3.3% (소득세 3% + 지방소득세 0.3%)
+  NOSHOW_WARN: 0.10,    // 노쇼·취소 경고 기준 10% (C12 설정)
+  MATERIAL_WARN: 0.30   // 재료비율 경고 기준 30% (C12 설정)
+};
+/* 예약 채널별 수수료율 프리셋 (C12 설정 시트와 동일한 예시값) */
+var WORKSHOP_CHANNELS = {
+  own:       { name: '자체 예약(방문·폼)', rate: 0,    note: '공방 직접 예약(방문·온라인 신청 폼·DM) — 수수료 없음' },
+  naver:     { name: '네이버 예약',        rate: 0.02, note: '네이버 예약 이용 수수료 — 예시 2.0%, 실제 정산 요율로 수정' },
+  platform:  { name: '클래스 플랫폼',      rate: 0.15, note: '클래스·체험 플랫폼 중개 수수료 — 예시 15.0%' },
+  corporate: { name: '기업·단체',          rate: 0,    note: '기업·단체 출강·단체 예약 — 수수료 없음' }
+};
+/* 결제수단별 수수료율 프리셋 (C12 설정 시트와 동일한 예시값) */
+var WORKSHOP_PAYMENTS = {
+  card:     { name: '카드',     rate: 0.02,  note: '신용·체크카드 — 예시 2.0%, 실제 가맹 수수료율로 수정' },
+  easy:     { name: '간편결제', rate: 0.022, note: '간편결제(앱·간편송금) — 예시 2.2%, 실제 요율로 수정' },
+  transfer: { name: '계좌이체', rate: 0,     note: '계좌이체·무통장입금 — 수수료 없음' },
+  cash:     { name: '현금',     rate: 0,     note: '현장 현금 결제 — 수수료 없음' }
+};
+
+/* 월 손익 계산 (C12 공방·클래스 매출 정산 장부와 같은 방식)
+   완료 회차 = 월 예약 회차 × (1 − 노쇼·취소율)
+   월 실매출 = 완료 회차 × 인원 × 수강료
+   예약채널 수수료 = 월 실매출 × 예약채널 수수료율, 결제수수료 = 월 실매출 × 결제수수료율
+   재료비(이론) = 완료 회차 × 인원 × 1인 재료비
+   회차당 강사료 = ROUND(시간당 강사료 × 수업 시간 ÷ 60) (프리랜서만 · 대표는 0)
+   강사료 = 완료 회차 × 회차당 강사료, 원천징수 3.3% = 강사료 × 0.033 (지급액에서 차감)
+   공헌이익 = 월 실매출 − 예약채널 수수료 − 결제수수료 − 재료비 − 강사료
+   영업이익 = 공헌이익 − (월 임차료 + 월 기타 고정비)
+   회차당 공헌이익 = 인원 × 수강료 × (1 − 예약채널 수수료율 − 결제수수료율) − 인원 × 1인 재료비 − 회차당 강사료
+   손익분기 회차 = ceil(월 고정비 ÷ 회차당 공헌이익)
+   손익분기 수강 인원 = 손익분기 회차 × 인원
+   손익분기 예약 회차 = ceil(손익분기 회차 ÷ (1 − 노쇼·취소율)) */
+function calcWorkshopProfit(o) {
+  var price = Math.max(0, Number(o.price) || 0);
+  var attendees = Math.max(0, Number(o.attendees) || 0);
+  var monthlySessions = Math.max(0, Number(o.monthlySessions) || 0);
+  var noShowRate = Math.max(0, Math.min(1, Number(o.noShowRate) || 0));
+  var channelRate = Math.max(0, Math.min(1, Number(o.channelRate) || 0));
+  var payRate = Math.max(0, Math.min(1, Number(o.payRate) || 0));
+  var material = Math.max(0, Number(o.material) || 0);
+  var isFreelance = o.instructorType !== 'owner';
+  var hourlyRate = Math.max(0, Number(o.hourlyRate) || 0);
+  var minutes = Math.max(0, Number(o.minutes) || 0);
+  var rent = Math.max(0, Number(o.rent) || 0);
+  var otherFixed = Math.max(0, Number(o.otherFixed) || 0);
+
+  var lostSessions = monthlySessions * noShowRate;
+  var completed = monthlySessions * (1 - noShowRate);
+  var lostRevenue = Math.round(lostSessions * attendees * price);
+  var revenue = Math.round(completed * attendees * price);
+  var channelFee = Math.round(revenue * channelRate);
+  var payFee = Math.round(revenue * payRate);
+  var materialCost = Math.round(completed * attendees * material);
+  var instructorPerSession = isFreelance ? Math.round(hourlyRate * minutes / 60) : 0;
+  var instructorFee = Math.round(completed * instructorPerSession);
+  var withholding = isFreelance ? Math.round(instructorFee * WORKSHOP_RULES.WITHHOLDING) : 0;
+  var netInstructor = instructorFee - withholding;
+  var contribution = revenue - channelFee - payFee - materialCost - instructorFee;
+  var contributionRate = revenue > 0 ? contribution / revenue : 0;
+  var fixedCost = rent + otherFixed;
+  var operating = contribution - fixedCost;
+  var operatingRate = revenue > 0 ? operating / revenue : 0;
+  var perSession = attendees * price * (1 - channelRate - payRate) - attendees * material - instructorPerSession;
+  var bepFeasible = perSession > 0;
+  var bepSessions = 0;
+  if (bepFeasible && fixedCost > 0) bepSessions = Math.ceil(fixedCost / perSession - 1e-9);
+  if (!bepFeasible && fixedCost <= 0) bepSessions = 0;
+  var bepAttendees = bepSessions * attendees;
+  var bepBooked = 0;
+  if (bepSessions > 0 && noShowRate < 1) bepBooked = Math.ceil(bepSessions / (1 - noShowRate) - 1e-9);
+  var bepRevenue = bepSessions * attendees * price;
+  var safetyRate = revenue > 0 && bepFeasible ? 1 - bepRevenue / revenue : 0;
+  var materialRate = revenue > 0 ? materialCost / revenue : 0;
+
+  return {
+    price: price, attendees: attendees, monthlySessions: monthlySessions, noShowRate: noShowRate,
+    channelRate: channelRate, payRate: payRate, material: material, isFreelance: isFreelance,
+    hourlyRate: hourlyRate, minutes: minutes, rent: rent, otherFixed: otherFixed,
+    lostSessions: lostSessions, completed: completed, lostRevenue: lostRevenue, revenue: revenue,
+    channelFee: channelFee, payFee: payFee, materialCost: materialCost,
+    instructorPerSession: instructorPerSession, instructorFee: instructorFee, withholding: withholding,
+    netInstructor: netInstructor, contribution: contribution, contributionRate: contributionRate,
+    fixedCost: fixedCost, operating: operating, operatingRate: operatingRate, perSession: perSession,
+    bepFeasible: bepFeasible, bepSessions: bepSessions, bepAttendees: bepAttendees, bepBooked: bepBooked,
+    bepRevenue: bepRevenue, safetyRate: safetyRate, materialRate: materialRate
+  };
+}
+
+/* 노쇼·취소율 시나리오: 0·5·10·15% + 입력값(없으면 추가)을 정렬 */
+function calcWorkshopScenarios(base) {
+  var rates = [0, 0.05, 0.10, 0.15];
+  var cur = Math.max(0, Math.min(1, Number(base.noShowRate) || 0));
+  var found = false;
+  for (var i = 0; i < rates.length; i++) {
+    if (Math.abs(rates[i] - cur) < 1e-9) found = true;
+  }
+  if (!found) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var itype = (base.instructorType === 'owner' || base.isFreelance === false) ? 'owner' : 'freelance';
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var o = {
+      price: base.price, attendees: base.attendees, monthlySessions: base.monthlySessions,
+      noShowRate: rates[j], channelRate: base.channelRate, payRate: base.payRate,
+      material: base.material, instructorType: itype,
+      hourlyRate: base.hourlyRate, minutes: base.minutes, rent: base.rent, otherFixed: base.otherFixed
+    };
+    var r = calcWorkshopProfit(o);
+    out.push({ rate: rates[j], completed: r.completed, revenue: r.revenue,
+      contribution: r.contribution, operating: r.operating, operatingRate: r.operatingRate });
+  }
+  return out;
+}
+
+/* 예약채널별 비교: 같은 조건에서 예약채널 수수료율 프리셋만 바꿔 계산 */
+function calcWorkshopChannels(base) {
+  var itype = (base.instructorType === 'owner' || base.isFreelance === false) ? 'owner' : 'freelance';
+  var out = [];
+  for (var key in WORKSHOP_CHANNELS) {
+    if (!WORKSHOP_CHANNELS.hasOwnProperty(key)) continue;
+    var ch = WORKSHOP_CHANNELS[key];
+    var r = calcWorkshopProfit({
+      price: base.price, attendees: base.attendees, monthlySessions: base.monthlySessions,
+      noShowRate: base.noShowRate, channelRate: ch.rate, payRate: base.payRate,
+      material: base.material, instructorType: itype,
+      hourlyRate: base.hourlyRate, minutes: base.minutes, rent: base.rent, otherFixed: base.otherFixed
+    });
+    out.push({ key: key, name: ch.name, rate: ch.rate, channelFee: r.channelFee,
+      contribution: r.contribution, operating: r.operating, operatingRate: r.operatingRate });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var minus = function (n) { return n > 0 ? '-' + won(n) : '0원'; };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var round1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+  var CHANNEL_KEYS = [];
+  for (var k in WORKSHOP_CHANNELS) { if (WORKSHOP_CHANNELS.hasOwnProperty(k)) CHANNEL_KEYS.push(k); }
+  var PAYMENT_KEYS = [];
+  for (var p in WORKSHOP_PAYMENTS) { if (WORKSHOP_PAYMENTS.hasOwnProperty(p)) PAYMENT_KEYS.push(p); }
+
+  function fillSelect(selId, obj, keys) {
+    var sel = $(selId);
+    keys.forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key; o.textContent = obj[key].name + ' (' + (obj[key].rate * 100).toFixed(1) + '%)';
+      sel.appendChild(o);
+    });
+    var c = document.createElement('option');
+    c.value = 'custom'; c.textContent = '직접 입력 (내 정산서 요율)';
+    sel.appendChild(c);
+  }
+
+  function applyPreset(selId, obj, key, rateId, noteId) {
+    var x = obj[key];
+    if (!x) return;
+    $(rateId).value = (x.rate * 100).toFixed(1).replace(/\.0$/, '');
+    $(noteId).textContent = x.name + ' — ' + x.note;
+  }
+
+  function matchRate(obj, keys, rate) {
+    for (var i = 0; i < keys.length; i++) {
+      if (Math.abs(obj[keys[i]].rate - rate) < 1e-9) return keys[i];
+    }
+    return 'custom';
+  }
+
+  function readState() {
+    return {
+      price: num('price'), attendees: num('attendees'), monthlySessions: num('monthlySessions'),
+      noShowRate: num('noShowRate') / 100, channelRate: num('channelRate') / 100,
+      payRate: num('payRate') / 100, material: num('material'),
+      instructorType: $('instructorType').value === 'owner' ? 'owner' : 'freelance',
+      hourlyRate: num('hourlyRate'), minutes: num('minutes'),
+      rent: num('rent'), otherFixed: num('otherFixed')
+    };
+  }
+
+  function renderScenarios(o) {
+    var list = calcWorkshopScenarios(o);
+    var html = '';
+    list.forEach(function (s) {
+      var isCur = Math.abs(s.rate - o.noShowRate) < 1e-9;
+      html += '<tr' + (isCur ? ' class="hi"' : '') + '>' +
+        '<td>' + pct(s.rate) + '</td>' +
+        '<td>' + round1(s.completed) + '회</td>' +
+        '<td>' + won(s.revenue) + '</td>' +
+        '<td>' + won(s.contribution) + '</td>' +
+        '<td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + won(s.operating) + '</td>' +
+        '<td>' + pct(s.operatingRate) + '</td>' +
+        '</tr>';
+    });
+    $('scenarioRows').innerHTML = html;
+  }
+
+  function renderChannels(o, selKey) {
+    var list = calcWorkshopChannels(o);
+    var html = '';
+    list.forEach(function (c) {
+      html += '<tr data-key="' + c.key + '"' + (c.key === selKey ? ' class="hi"' : '') + '>' +
+        '<td>' + c.name + '</td>' +
+        '<td>' + (c.rate * 100).toFixed(1) + '%</td>' +
+        '<td>' + won(c.channelFee) + '</td>' +
+        '<td>' + won(c.contribution) + '</td>' +
+        '<td' + (c.operating < 0 ? ' class="neg"' : '') + '>' + won(c.operating) + '</td>' +
+        '<td>' + pct(c.operatingRate) + '</td>' +
+        '</tr>';
+    });
+    $('channelRows').innerHTML = html;
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcWorkshopProfit(o);
+    var selKey = matchRate(WORKSHOP_CHANNELS, CHANNEL_KEYS, o.channelRate);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.revenue <= 0) { badge.textContent = '금액을 입력하세요'; badge.className = 'badge'; }
+    else if (r.contribution < 0) { badge.textContent = '적자 — 수수료·재료비·강사료 점검'; badge.className = 'badge off'; }
+    else if (r.operating < 0) { badge.textContent = '공헌이익 흑자 · 고정비 미달'; badge.className = 'badge off'; }
+    else if (!r.bepFeasible) { badge.textContent = '흑자 · 회차당 공헌이익 0 이하'; badge.className = 'badge'; }
+    else { badge.textContent = '흑자 · 영업이익률 ' + pct(r.operatingRate); badge.className = 'badge ok'; }
+
+    $('sumRevenue').textContent = won(r.revenue);
+    $('sumRevenueSub').textContent = '완료 ' + round1(r.completed) + '회 · ' + round1(r.completed * r.attendees) + '명 · 노쇼·취소 ' + round1(r.lostSessions) + '회';
+    $('sumContribution').textContent = won(r.contribution);
+    $('sumContribution').className = 'v ' + (r.contribution < 0 ? 'warn' : 'teal');
+    $('sumContributionSub').textContent = '공헌이익률 ' + pct(r.contributionRate) + ' · 회차당 ' + won(r.perSession);
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : '');
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 고정비 ' + won(r.fixedCost);
+    $('sumBep').textContent = r.bepFeasible ? (r.bepSessions.toLocaleString('ko-KR') + '회') : '—';
+    $('sumBepSub').textContent = r.bepFeasible
+      ? ('수강 ' + round1(r.bepAttendees) + '명 · 예약 ' + r.bepBooked.toLocaleString('ko-KR') + '회 (안전여유율 ' + pct(r.safetyRate) + ')')
+      : '회차당 공헌이익이 0 이하 — 회차·인원을 늘려도 손익분기 불가';
+
+    var note = '월 실매출 ' + won(r.revenue) + ' · 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + ') · 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    if (r.contribution < 0) note += '이 조건에서는 공헌이익이 마이너스입니다 — 수수료·재료비·강사료를 점검하세요. ';
+    if (r.noShowRate > WORKSHOP_RULES.NOSHOW_WARN) note += '노쇼·취소율이 경고 기준(' + (WORKSHOP_RULES.NOSHOW_WARN * 100).toFixed(0) + '%)을 넘었습니다. ';
+    if (r.materialRate > WORKSHOP_RULES.MATERIAL_WARN) note += '재료비율이 경고 기준(' + (WORKSHOP_RULES.MATERIAL_WARN * 100).toFixed(0) + '%)을 넘었습니다. ';
+    note += '수강료·재료비는 부가세 포함 기준, 부가세·소득세·감가상각은 제외했습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 계산표 ---------- */
+    $('t-booked').textContent = round1(r.monthlySessions) + '회';
+    $('t-noshow-rate').textContent = pct(r.noShowRate);
+    $('t-lost-sessions').textContent = round1(r.lostSessions) + '회';
+    $('t-completed').textContent = round1(r.completed) + '회';
+    $('t-lost-revenue').textContent = won(r.lostRevenue);
+    $('t-revenue').textContent = won(r.revenue);
+    $('t-channel-rate').textContent = pct(r.channelRate);
+    $('t-channel-fee').textContent = minus(r.channelFee);
+    $('t-pay-rate').textContent = pct(r.payRate);
+    $('t-pay-fee').textContent = minus(r.payFee);
+    $('t-material-unit').textContent = won(r.material);
+    $('t-material').textContent = minus(r.materialCost);
+    $('t-instructor-unit').textContent = won(r.instructorPerSession);
+    $('t-instructor').textContent = minus(r.instructorFee);
+    $('t-withholding').textContent = r.isFreelance ? minus(r.withholding) : '0원';
+    $('t-net-instructor').textContent = won(r.netInstructor);
+    $('t-contribution').textContent = won(r.contribution);
+    $('t-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('t-contribution-rate').textContent = pct(r.contributionRate);
+    $('t-fixed').textContent = minus(r.fixedCost);
+    $('t-operating').textContent = won(r.operating);
+    $('t-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('t-operating-rate').textContent = pct(r.operatingRate);
+    $('t-per-session').textContent = won(r.perSession);
+    $('t-bep-sessions').textContent = r.bepFeasible ? (r.bepSessions.toLocaleString('ko-KR') + '회') : '—';
+    $('t-bep-attendees').textContent = r.bepFeasible ? (round1(r.bepAttendees) + '명') : '—';
+    $('t-bep-booked').textContent = r.bepFeasible ? (r.bepBooked.toLocaleString('ko-KR') + '회') : '—';
+    $('t-safety').textContent = r.bepFeasible ? pct(r.safetyRate) : '—';
+
+    var tnote = '월 실매출 = 완료 회차 ' + round1(r.completed) + ' × 인원 ' + round1(r.attendees) + '명 × 수강료 ' + won(r.price) + ' = ' + won(r.revenue) + '. ';
+    tnote += '공헌이익 = 실매출 ' + won(r.revenue) + ' − 예약채널 수수료 ' + won(r.channelFee) + ' − 결제수수료 ' + won(r.payFee) +
+      ' − 재료비 ' + won(r.materialCost) + ' − 강사료 ' + won(r.instructorFee) + ' = ' + won(r.contribution) + '. ';
+    if (r.isFreelance) {
+      tnote += '프리랜서 강사료 세전 ' + won(r.instructorFee) + '에서 3.3% ' + won(r.withholding) + '을 원천징수해 실지급액은 ' + won(r.netInstructor) + '입니다(원천징수는 추가 비용이 아님). ';
+    } else {
+      tnote += '대표 직접 진행이라 강사료는 0원입니다. ';
+    }
+    tnote += r.bepFeasible
+      ? ('손익분기 회차 = 고정비 ' + won(r.fixedCost) + ' ÷ 회차당 공헌이익 ' + won(r.perSession) + ' = ' + r.bepSessions.toLocaleString('ko-KR') + '회(올림), 수강 인원 ' + round1(r.bepAttendees) + '명. ')
+      : '회차당 공헌이익이 0 이하라 손익분기를 계산할 수 없습니다. ';
+    tnote += '예약채널 수수료율 ' + pct(r.channelRate) + ' · 결제수수료율 ' + pct(r.payRate) + ' 기준입니다.';
+    $('t-note').textContent = tnote;
+
+    renderScenarios(o);
+    renderChannels(o, selKey);
+  }
+
+  fillSelect('channel', WORKSHOP_CHANNELS, CHANNEL_KEYS);
+  fillSelect('payment', WORKSHOP_PAYMENTS, PAYMENT_KEYS);
+  $('channel').value = 'naver';
+  applyPreset('channel', WORKSHOP_CHANNELS, 'naver', 'channelRate', 'channelNote');
+  $('payment').value = 'card';
+  applyPreset('payment', WORKSHOP_PAYMENTS, 'card', 'payRate', 'paymentNote');
+
+  $('channel').addEventListener('change', function () {
+    if ($('channel').value !== 'custom') applyPreset('channel', WORKSHOP_CHANNELS, $('channel').value, 'channelRate', 'channelNote');
+    render();
+  });
+  $('payment').addEventListener('change', function () {
+    if ($('payment').value !== 'custom') applyPreset('payment', WORKSHOP_PAYMENTS, $('payment').value, 'payRate', 'paymentNote');
+    render();
+  });
+
+  var syncChannel = function () {
+    var rate = num('channelRate') / 100;
+    var key = matchRate(WORKSHOP_CHANNELS, CHANNEL_KEYS, rate);
+    $('channel').value = key;
+    var x = WORKSHOP_CHANNELS[key];
+    $('channelNote').textContent = x ? (x.name + ' — ' + x.note) : '직접 입력 요율 — 내 정산서에 찍힌 예약채널 수수료율을 넣으세요.';
+    render();
+  };
+  $('channelRate').addEventListener('input', syncChannel);
+  $('channelRate').addEventListener('change', syncChannel);
+
+  var syncPayment = function () {
+    var rate = num('payRate') / 100;
+    var key = matchRate(WORKSHOP_PAYMENTS, PAYMENT_KEYS, rate);
+    $('payment').value = key;
+    var x = WORKSHOP_PAYMENTS[key];
+    $('paymentNote').textContent = x ? (x.name + ' — ' + x.note) : '직접 입력 요율 — 내 정산서에 찍힌 결제수수료율을 넣으세요.';
+    render();
+  };
+  $('payRate').addEventListener('input', syncPayment);
+  $('payRate').addEventListener('change', syncPayment);
+
+  ['price', 'attendees', 'monthlySessions', 'noShowRate', 'material', 'hourlyRate', 'minutes', 'rent', 'otherFixed'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('instructorType').addEventListener('change', render);
+
+  document.querySelectorAll('.quick button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('noShowRate').value = btn.getAttribute('data-noshow');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
