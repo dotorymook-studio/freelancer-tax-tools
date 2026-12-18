@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임대소득 분리과세 vs 종합과세 2026 — 2,000만 원 이하 세금 비교 계산법</title>
+<meta name="description" content="주택임대 연 수입 19,560,000원이면 미등록 분리과세 1,198,120원, 등록임대 588,896원, 종합과세 546,480원. 필요경비 50%·60%와 공제 200만·400만 원, 2,000만 원 기준, 상가 부가세 10%와 월 순수익 520,000원까지 예시로 정리했습니다.">
+<meta name="keywords" content="임대소득 분리과세, 주택임대 종합과세, 임대소득 세금 계산, 분리과세 14%, 등록임대 필요경비 60%, 상가 부가세 계산">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/rental-income-separate-vs-comprehensive-tax.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="임대소득 분리과세 vs 종합과세 2026 — 2,000만 원 이하 세금 비교 계산법">
+<meta property="og:description" content="주택임대 연 수입 19,560,000원이면 미등록 분리과세 1,198,120원, 등록임대 588,896원, 종합과세 546,480원. 필요경비 50%·60%와 공제 200만·400만 원, 2,000만 원 기준, 상가 부가세 10%와 월 순수익 520,000원까지 예시로 정리했습니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/guides/rental-income-separate-vs-comprehensive-tax.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="임대소득 분리과세 vs 종합과세 2026 — 2,000만 원 이하 세금 비교 계산법">
+<meta name="twitter:description" content="주택임대 연 수입 19,560,000원이면 미등록 분리과세 1,198,120원, 등록임대 588,896원, 종합과세 546,480원. 필요경비 50%·60%와 공제 200만·400만 원, 2,000만 원 기준, 상가 부가세 10%와 월 순수익 520,000원까지 예시로 정리했습니다.">
+<meta name="twitter:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<style>*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#1f2933;line-height:1.75;background:#F5F8FA;-webkit-text-size-adjust:100%}
+a{color:#1b5e91;word-break:break-all}
+.gh{background:#1F3A5F;color:#fff}
+.ghw{max-width:800px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbrand{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.gbrand span{font-weight:400;font-size:12.5px;opacity:.75;margin-left:4px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap}
+.gnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);word-break:keep-all}
+.gnav a:hover{background:rgba(255,255,255,.22)}
+.gnav a[aria-current="page"]{background:#fff;color:#1F3A5F;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:22px 16px 48px}
+article{background:#fff;border:1px solid #D8E0E8;border-radius:14px;padding:28px 28px 34px}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 24px;letter-spacing:-.02em;color:#1A2430}
+h2{font-size:1.25rem;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;color:#1A2430}
+h3{font-size:1.05rem;margin:26px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0}
+.checklist{list-style:none;padding-left:2px}
+.checklist .box{display:inline-block;width:1.1em;color:#3b82f6}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid #d7dce1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;font-weight:700}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+blockquote{margin:22px 0;padding:12px 16px;background:#f7f9fb;border-left:4px solid #2F8F8B;color:#374151}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.9rem;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px solid #e5e7eb;margin:28px 0}
+.related{margin-top:42px;padding:18px 20px;background:#F5F8FA;border:1px solid #D8E0E8;border-radius:12px}
+.related h2{margin:0 0 10px;padding:0;border:0;font-size:1.05rem}
+.related ul{margin:6px 0 12px;padding-left:18px}
+.related li{margin:4px 0}
+.related a{font-weight:600}
+.related .all{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:700;color:#2F8F8B;text-decoration:none}
+.gf{max-width:800px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#5A6B7B}
+.gf a{color:#1b5e91}
+.gf p{margin:4px 0}
+@media (max-width:600px){
+  body{line-height:1.7}
+  main{padding:14px 10px 36px}
+  article{padding:20px 14px 28px;border-radius:10px}
+  h1{font-size:1.42rem}
+  h2{font-size:1.15rem}
+  h3{font-size:1.02rem}
+  th,td{white-space:normal}
+  .ghw{padding:10px 12px}
+  .gnav a{font-size:12.5px;padding:5px 8px}
+  .related{padding:14px}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "임대소득 분리과세 vs 종합과세 2026 — 2,000만 원 이하 세금 비교 계산법", "description": "주택임대 연 수입 19,560,000원이면 미등록 분리과세 1,198,120원, 등록임대 588,896원, 종합과세 546,480원. 필요경비 50%·60%와 공제 200만·400만 원, 2,000만 원 기준, 상가 부가세 10%와 월 순수익 520,000원까지 예시로 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "keywords": "임대소득 분리과세, 주택임대 종합과세, 임대소득 세금 계산, 분리과세 14%, 등록임대 필요경비 60%, 상가 부가세 계산", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/rental-income-separate-vs-comprehensive-tax.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/rental-income-separate-vs-comprehensive-tax.html"}, "author": {"@type": "Organization", "name": "프리랜서 계산소"}, "publisher": {"@type": "Organization", "name": "프리랜서 계산소"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/", "name": "실무 가이드 13편"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "주택임대소득 분리과세는 언제 선택할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "주택임대 총수입금액 합계가 2,000만 원 이하이면 분리과세(14%)와 종합과세 중 유리한 쪽을 고를 수 있어요. 2,000만 원을 넘으면 다른 소득과 합산하는 종합과세만 가능합니다. 총수입 20,000,000원은 선택 가능하지만 20,000,001원은 선택할 수 없어요."}}, {"@type": "Question", "name": "필요경비 50%·60%와 공제 200만·400만 원은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "분리과세 때 미등록 임대주택은 총수입금액의 50%, 등록임대주택은 60%를 필요경비로 인정해요. 분리과세 주택임대소득을 제외한 종합소득금액이 2,000만 원 이하면 미등록 200만 원, 등록임대 400만 원을 추가로 공제합니다. 그 과세표준에 14%를 곱하고 지방소득세 10%를 더해요."}}, {"@type": "Question", "name": "분리과세와 종합과세 중 어느 쪽이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "다른 소득이 적어 합산 과세표준이 6% 구간(1,400만 원 이하)에 머물면 종합과세가 더 적을 수 있고, 다른 소득이 많아 15% 이상 구간으로 올라가면 분리과세가 유리해질 수 있어요. 예시(총수입 19,560,000원·다른 소득 0원)에서는 종합과세 546,480원이 미등록 분리과세 1,198,120원보다 651,640원 유리했습니다."}}, {"@type": "Question", "name": "등록임대주택은 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "민간임대주택법에 따른 임대사업자 등록과 세무서 사업자 등록, 임대보증금·임대료 증가율 5% 이하 요건을 갖추면 분리과세 때 필요경비율이 60%로 오르고 기본공제도 400만 원으로 늘어요. 예시에서는 분리과세 세액이 1,198,120원에서 588,896원으로 609,224원 줄었지만, 10년 이상 임대하지 않으면 차액을 추징할 수 있어요."}}, {"@type": "Question", "name": "상가·오피스텔 부가세는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상가와 업무용 오피스텔은 월세와 관리비 공급가액의 10%가 매출세액이고 매입세액을 빼서 납부해요. 예시처럼 월세 800,000원·관리비 200,000원이면 공급가액 1,000,000원, 매출세액 100,000원이고 매입세액이 없으면 100,000원을 냅니다. 이 부가세는 임차인에게 청구하는 돈이라 월 순수익(520,000원)에서는 빼고 따로 표시해요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "프리랜서 계산소", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}, {"@type": "ListItem", "position": 2, "name": "실무 가이드", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/"}, {"@type": "ListItem", "position": 3, "name": "임대소득 분리과세 vs 종합과세 2026 — 2,000만 원 이하 세금 비교 계산법", "item": "https://dotorymook-studio.github.io/freelancer-tax-tools/guides/rental-income-separate-vs-comprehensive-tax.html"}]}</script>
+</head>
+<body>
+<header class="gh">
+  <div class="ghw">
+    <a class="gbrand" href="./">프리랜서 계산소<span>실무 가이드</span></a>
+    <nav class="gnav" aria-label="가이드 내비게이션">
+      <a href="./">가이드 허브</a>
+      <a href="../">계산기 허브</a>
+      <a href="../calc_rental_tax.html">임대소득 세금 계산기 →</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+<h1>임대소득 분리과세 vs 종합과세 2026 — 2,000만 원 이하 세금 비교 계산법</h1>
+<p>원룸·오피스텔·상가를 직접 관리하는 소규모 임대인이라면 매년 5월 신고 전에 &quot;분리과세로 낼까, 종합과세로 낼까?&quot;를 따져 봐야 해요. 주택임대 연 수입 19,560,000원을 예시로 계산하면 <strong>미등록 분리과세 1,198,120원, 등록임대 분리과세 588,896원, 종합과세 546,480원</strong>으로 갈립니다.</p>
+<p>이 글은 2026년 기준으로 <strong>분리과세(14%·필요경비 50%/60%·공제 200만/400만 원) → 종합과세(6~45% 누진) → 2,000만 원 기준 → 상가·오피스텔 부가세 10%와 월 순수익</strong>까지 순서대로 계산합니다. 모든 숫자는 무료 계산기에 같은 값을 넣었을 때 나오는 결과예요.</p>
+<h2>임대소득 세금 공식</h2>
+<pre><code>[분리과세 — 주택임대 총수입 2,000만 원 이하]
+필요경비 = 총수입 × 50% (미등록) 또는 60% (등록임대)
+기본공제 = 200만 원 (미등록) 또는 400만 원 (등록임대)
+           — 분리과세 외 종합소득금액이 2,000만 원 이하일 때
+과세표준 = 총수입 − 필요경비 − 기본공제
+세액 = floor(과세표준 × 14%) + floor(소득세 × 10%)
+
+[종합과세]
+임대소득금액 = 총수입 − 총수입 × 필요경비율 (장부는 실제 경비, 추계는 단순경비율)
+합산 과세표준 = 다른 종합소득금액 + 임대소득금액 − 본인 기본공제 150만 원
+임대소득분 세액 = (누진세액(합산) − 누진세액(다른 소득만)) × 1.1
+
+[상가·오피스텔 부가세·순수익]
+공급가액 = 월세 + 관리비
+매출세액 = 공급가액 × 10%   예상 납부 부가세 = 매출세액 − 매입세액
+월 순수익 = 공급가액 − 관리비 지출 − 대출이자 − 기타 운영비</code></pre>
+<ul><li>주택임대 총수입금액이 <strong>2,000만 원 이하</strong>면 분리과세(14%)와 종합과세 중 유리한 쪽을 고를 수 있어요. 2,000만 원을 넘으면 종합과세만 가능합니다.</li><li>분리과세는 필요경비를 실제 경비 대신 <strong>미등록 50%, 등록임대 60%</strong>로 정해 비율로 인정해 줘요. 여기에 다른 종합소득금액이 2,000만 원 이하면 미등록 200만 원, 등록임대 400만 원을 추가로 공제합니다.</li><li>분리과세 세율은 14%이고 지방소득세 10%를 더하면 실효세율 15.4%예요. 종합과세는 다른 소득과 합산해 6~45% 누진세율을 적용해요.</li><li>종합과세는 합산 과세표준이 1,400만 원 이하(6% 구간)면 지방세 포함 6.6%라서 분리과세(15.4%)보다 유리해요. 반대로 합산 과세표준이 1,400만 원을 넘어 15% 구간으로 올라가면 지방세 포함 16.5%가 되어 분리과세가 유리해질 수 있어요.</li><li>상가·업무용 오피스텔은 부가세 과세(10%)라서 월세·관리비 공급가액의 10%가 매출세액이고 매입세액을 뺀 금액을 납부해요. 부가세는 임차인에게 청구해 납부하는 돈이라 순수익에서 빼고 따로 표시합니다.</li></ul>
+<h2>주택임대 19,560,000원 — 분리과세와 종합과세 비교</h2>
+<p>호실 6개(원룸 3·주거용 오피스텔 1·상가 1·사무실 1) 중 주택임대 4호실의 연간 월세·관리비 합계 19,560,000원을 예시로 계산해 볼게요. 다른 종합소득은 0원, 종합과세 필요경비율은 50%로 넣었어요.</p>
+<h3>분리과세 (미등록 vs 등록임대)</h3>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>미등록</th><th>등록임대</th></tr></thead><tbody><tr><td>연간 총수입금액</td><td>19,560,000원</td><td>19,560,000원</td></tr><tr><td>필요경비율</td><td>50%</td><td>60%</td></tr><tr><td>− 필요경비</td><td>9,780,000원</td><td>11,736,000원</td></tr><tr><td>− 기본공제</td><td>2,000,000원</td><td>4,000,000원</td></tr><tr><td>과세표준 (소득금액)</td><td>7,780,000원</td><td>3,824,000원</td></tr><tr><td>산출세액 (14%)</td><td>1,089,200원</td><td>535,360원</td></tr><tr><td>지방소득세 (10%)</td><td>108,920원</td><td>53,536원</td></tr><tr><td><strong>총 세액</strong></td><td><strong>1,198,120원</strong></td><td><strong>588,896원</strong></td></tr></tbody></table></div>
+<h3>종합과세 추정</h3>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>계산</th><th>금액</th></tr></thead><tbody><tr><td>주택임대 소득금액 (수입 − 필요경비 50%)</td><td>19,560,000 − 9,780,000</td><td>9,780,000원</td></tr><tr><td>＋ 다른 종합소득금액</td><td>—</td><td>0원</td></tr><tr><td>− 본인 기본공제</td><td>—</td><td>1,500,000원</td></tr><tr><td><strong>종합 과세표준</strong></td><td>9,780,000 − 1,500,000</td><td><strong>8,280,000원</strong></td></tr><tr><td>산출세액 (6% 구간)</td><td>8,280,000 × 6%</td><td>496,800원</td></tr><tr><td>− 다른 소득만의 산출세액</td><td>—</td><td>0원</td></tr><tr><td>임대소득분 소득세</td><td>496,800 − 0</td><td>496,800원</td></tr><tr><td>임대소득분 지방소득세</td><td>496,800 × 10%</td><td>49,680원</td></tr><tr><td><strong>종합과세 시 임대소득분 총 세액</strong></td><td>496,800 + 49,680</td><td><strong>546,480원</strong></td></tr></tbody></table></div>
+<ul><li>이 조건에서는 <strong>종합과세(546,480원)가 미등록 분리과세(1,198,120원)보다 651,640원 유리</strong>해요. 합산 과세표준이 8,280,000원으로 6% 구간에 머물기 때문입니다.</li><li>등록임대 분리과세(588,896원)는 종합과세(546,480원)보다 42,416원 많아요. 등록임대여도 이 조건에서는 종합과세가 조금 더 유리합니다.</li><li>미등록에서 등록임대로 바꾸면 분리과세 세액이 1,198,120원 → 588,896원으로 <strong>609,224원</strong> 줄어요. 다만 등록임대는 요건과 10년 이상 임대 의무(위반 시 차액 추징)를 확인해야 합니다.</li></ul>
+<h2>2,000만 원 기준과 다른 소득에 따라 결과가 달라져요</h2>
+<div class="table-wrap"><table><thead><tr><th>조건</th><th>미등록 분리과세</th><th>등록임대 분리과세</th><th>종합과세 추정</th><th>유리한 방식 · 절감액</th></tr></thead><tbody><tr><td>기본 (19,560,000원 · 다른 소득 0원)</td><td>1,198,120원</td><td>588,896원</td><td>546,480원</td><td>종합과세 · 651,640원</td></tr><tr><td>총수입 12,000,000원</td><td>616,000원</td><td>123,200원</td><td>297,000원</td><td>종합과세 · 319,000원</td></tr><tr><td>총수입 12,000,000원 + 다른 소득 5,000,000원</td><td>616,000원</td><td>123,200원</td><td>396,000원</td><td>종합과세 · 220,000원</td></tr><tr><td>총수입 20,000,000원</td><td>1,232,000원</td><td>616,000원</td><td>561,000원</td><td>종합과세 · 671,000원</td></tr><tr><td>총수입 20,000,001원</td><td>선택 불가</td><td>선택 불가</td><td>561,000원</td><td>종합과세만 가능</td></tr><tr><td>총수입 30,000,000원 (다른 소득 0원)</td><td>선택 불가</td><td>선택 불가</td><td>891,000원</td><td>종합과세만 가능 (한계 6%)</td></tr><tr><td>총수입 24,000,000원 + 다른 소득 30,000,000원</td><td>선택 불가 (공제 미적용)</td><td>선택 불가 (공제 미적용)</td><td>1,980,000원</td><td>종합과세만 가능 (한계 15%)</td></tr><tr><td>총수입 19,560,000원 + 다른 소득 25,000,000원</td><td>1,506,120원</td><td>1,204,896원</td><td>1,613,700원</td><td>분리과세 · 107,580원</td></tr></tbody></table></div>
+<ul><li><strong>2,000만 원 경계</strong>: 총수입 20,000,000원은 분리과세를 고를 수 있지만 20,000,001원은 고를 수 없어요. 총수입을 1원이라도 넘기면 선택권이 사라지니 연말에 월세·관리비 합계를 미리 확인하세요.</li><li><strong>다른 종합소득금액이 2,000만 원을 넘으면</strong> 분리과세 기본공제(200만·400만 원)가 적용되지 않아요. 위 표의 25,000,000원·30,000,000원 사례처럼 세액이 크게 올라갑니다.</li><li><strong>다른 소득이 15% 구간 이상이면 분리과세가 유리해질 수 있어요.</strong> 표의 마지막 줄(다른 소득 25,000,000원)에서는 분리과세가 107,580원 유리했고, 등록임대를 적용하면 301,224원을 더 줄일 수 있어요.</li><li>총수입 20,000,001원·30,000,000원처럼 분리과세를 고를 수 없을 때도 계산기는 참고용 분리과세 세액을 함께 보여 줘요(총수입 30,000,000원이면 미등록 2,002,000원·등록임대 1,232,000원).</li><li>종합과세 필요경비율을 42.6%(주거용 건물 임대업 2025년 귀속 단순경비율 참고)로 넣으면 임대소득금액 11,227,440원, 과세표준 9,727,440원, 종합과세 추정 642,010원이에요. 필요경비율 70%로 장부 경비를 반영하면 과세표준 4,368,000원, 종합과세 추정 288,288원까지 내려갑니다.</li></ul>
+<h2>등록임대주택이면 필요경비 60%·공제 400만 원</h2>
+<ul><li>등록임대 요건은 민간임대주택법에 따른 임대사업자 등록과 세무서 사업자 등록, 그리고 임대보증금·임대료 증가율 5% 이하예요.</li><li>60% 필요경비율과 400만 원 공제를 적용받고 나서 10년 이상 임대하지 않으면 차액을 추징할 수 있어요. 등록 전에 세무서나 세무사와 확인하세요.</li><li>소형주택 임대사업자 세액감면(단기 30%·장기 75% 등)은 이 계산기에 반영되지 않았어요.</li></ul>
+<h2>상가·오피스텔은 부가세 10%를 따로 계산해요</h2>
+<p>상가 1층의 월세 800,000원, 월 관리비 200,000원, 월 관리비 지출 100,000원, 월 대출이자 300,000원, 월 기타 운영비 80,000원을 예시로 볼게요(금액은 모두 부가세 별도).</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>계산</th><th>금액</th></tr></thead><tbody><tr><td>월 임대료 (공급가액)</td><td>—</td><td>800,000원</td></tr><tr><td>월 관리비 (공급가액)</td><td>—</td><td>200,000원</td></tr><tr><td><strong>월 공급가액 합계</strong></td><td>800,000 + 200,000</td><td><strong>1,000,000원</strong></td></tr><tr><td>부가세 매출세액 (10%)</td><td>1,000,000 × 10%</td><td>100,000원</td></tr><tr><td>− 매입세액 공제</td><td>입력값</td><td>0원</td></tr><tr><td><strong>예상 납부 부가세</strong></td><td>100,000 − 0</td><td><strong>100,000원</strong></td></tr><tr><td>− 월 관리비 지출</td><td>—</td><td>100,000원</td></tr><tr><td>− 월 대출이자</td><td>—</td><td>300,000원</td></tr><tr><td>− 월 기타 운영비</td><td>—</td><td>80,000원</td></tr><tr><td><strong>월 순수익</strong></td><td>1,000,000 − 100,000 − 300,000 − 80,000</td><td><strong>520,000원</strong></td></tr><tr><td>연간 순수익</td><td>520,000 × 12개월</td><td>6,240,000원</td></tr><tr><td>순수익률 (공급가액 대비)</td><td>520,000 ÷ 1,000,000</td><td>52.0%</td></tr><tr><td>연간 예상 납부 부가세</td><td>100,000 × 12개월</td><td>1,200,000원</td></tr></tbody></table></div>
+<p>조건을 바꾸면 이렇게 달라져요.</p>
+<div class="table-wrap"><table><thead><tr><th>바꾼 조건</th><th>공급가액</th><th>예상 납부 부가세</th><th>월 순수익</th><th>순수익률</th></tr></thead><tbody><tr><td>기본 (월세 800,000원 · 관리비 200,000원)</td><td>1,000,000원</td><td>100,000원</td><td>520,000원</td><td>52.0%</td></tr><tr><td>매입세액 50,000원</td><td>1,000,000원</td><td>50,000원</td><td>520,000원</td><td>52.0%</td></tr><tr><td>대출이자 100,000원</td><td>1,000,000원</td><td>100,000원</td><td>720,000원</td><td>72.0%</td></tr><tr><td>월세 1,000,000원 · 관리비 200,000원</td><td>1,200,000원</td><td>120,000원</td><td>720,000원</td><td>60.0%</td></tr><tr><td>월세 700,000원 · 관리비 100,000원 · 관리비 지출 50,000원 · 대출이자 200,000원 · 기타 50,000원 · 매입세액 20,000원</td><td>800,000원</td><td>60,000원</td><td>500,000원</td><td>62.5%</td></tr><tr><td>월세 300,000원 · 관리비 100,000원 (대출이자 300,000원 그대로)</td><td>400,000원</td><td>40,000원</td><td>−80,000원</td><td>−20.0%</td></tr></tbody></table></div>
+<ul><li>부가세는 임차인에게 청구해 받아 납부하는 돈이라 순수익에서 빼지 않았어요. 월 순수익은 공급가액(월세+관리비)에서 관리비 지출·대출이자·기타 운영비만 뺀 금액입니다.</li><li>대출이자가 커서 월 순수익이 마이너스가 되면 재산세·보험료·공실까지 합쳐 실제 수익은 더 낮아져요.</li><li>주거용 오피스텔은 주택(면세), 업무용 오피스텔과 상가는 과세(10%)로 구분해요. 계약서에 용도를 적어 두세요.</li><li>상가 보증금의 간주임대료(보증금 × 3.1% × 임대일수 ÷ 365)는 부가세 과세표준에 포함되지만 세금계산서 발급 대상은 아니에요. 부가세 신고는 1기 7월 25일·2기 다음 해 1월 25일, 사업장현황신고는 2월 10일까지예요.</li></ul>
+<h2>임대소득 세금·부가세 점검 체크리스트</h2>
+<ul class="checklist"><li><span class="box">☐</span> 주택임대 연간 총수입금액(월세 + 관리비)을 계산했다</li><li><span class="box">☐</span> 총수입 2,000만 원 이하인지 확인했다 (넘으면 종합과세만 가능)</li><li><span class="box">☐</span> 미등록·등록임대 필요경비율(50%·60%)을 구분했다</li><li><span class="box">☐</span> 분리과세 외 종합소득금액이 2,000만 원 이하인지 확인했다</li><li><span class="box">☐</span> 종합과세 필요경비율(장부 실제 경비 또는 단순경비율)을 넣었다</li><li><span class="box">☐</span> 두 방식의 세액을 나란히 비교했다</li><li><span class="box">☐</span> 상가·업무용 호실과 주거용 호실을 과세구분으로 나눴다</li><li><span class="box">☐</span> 상가 부가세 매출세액과 매입세액을 정리했다</li><li><span class="box">☐</span> 대출이자·관리비 지출·기타 운영비를 반영해 월 순수익을 계산했다</li><li><span class="box">☐</span> 호실별 미수금과 수납률을 확인했다</li></ul>
+<h2>놓치기 쉬운 주의사항</h2>
+<ul><li><strong>종합과세 계산은 본인 기본공제 150만 원만 반영한 어림값</strong>이에요. 세액공제·감면·인적공제 추가분은 반영되지 않았어요.</li><li><strong>필요경비율은 장부 신고 시 실제 경비</strong>, 추계 신고 시 단순경비율을 넣어요. 주거용 건물 임대업 2025년 귀속 단순경비율은 42.6% 참고값이고, 실제 적용 비율은 국세청 고시에서 확인하세요.</li><li><strong>1주택(기준시가 12억 원 이하) 월세는 비과세</strong>이고, 2주택 이상은 과세 대상이에요. 2026년 귀속부터는 기준시가 12억 원 초과 고가주택 2채·보증금 합계 12억 원 초과 시에도 간주임대료가 과세돼요.</li><li><strong>3주택 이상 보유 시 보증금 간주임대료</strong>와 소형주택 주택 수 제외(2026년 말까지) 등은 계산기에 반영되지 않았어요.</li><li><strong>부가세는 임차인 청구분</strong>이라 순수익에서 제외했어요. 재산세·보험료·공실·종합소득세는 반영하지 않았어요.</li><li><strong>호실별 미수금과 수납률</strong>을 따로 관리해야 실제 현금 흐름이 보여요. 장부 예시에서는 연간 청구 40,152,000원 중 38,771,000원(96.6%)이 수납되고 1,381,000원이 미수금으로 남았어요.</li><li><strong>신고 전 국세청(126) 또는 세무사</strong>에게 확인하세요.</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 주택임대소득 분리과세는 언제 선택할 수 있나요?</strong> 주택임대 총수입금액 합계가 2,000만 원 이하이면 분리과세(14%)와 종합과세 중 유리한 쪽을 고를 수 있어요. 2,000만 원을 넘으면 다른 소득과 합산하는 종합과세만 가능합니다. 총수입 20,000,000원은 선택 가능하지만 20,000,001원은 선택할 수 없어요.</p>
+<p><strong>Q. 필요경비 50%·60%와 공제 200만·400만 원은 무엇인가요?</strong> 분리과세 때 미등록 임대주택은 총수입금액의 50%, 등록임대주택은 60%를 필요경비로 인정해요. 분리과세 주택임대소득을 제외한 종합소득금액이 2,000만 원 이하면 미등록 200만 원, 등록임대 400만 원을 추가로 공제합니다. 그 과세표준에 14%를 곱하고 지방소득세 10%를 더해요.</p>
+<p><strong>Q. 분리과세와 종합과세 중 어느 쪽이 유리한가요?</strong> 다른 소득이 적어 합산 과세표준이 6% 구간(1,400만 원 이하)에 머물면 종합과세가 더 적을 수 있고, 다른 소득이 많아 15% 이상 구간으로 올라가면 분리과세가 유리해질 수 있어요. 예시(총수입 19,560,000원·다른 소득 0원)에서는 종합과세 546,480원이 미등록 분리과세 1,198,120원보다 651,640원 유리했습니다.</p>
+<p><strong>Q. 등록임대주택은 무엇이 다른가요?</strong> 민간임대주택법에 따른 임대사업자 등록과 세무서 사업자 등록, 임대보증금·임대료 증가율 5% 이하 요건을 갖추면 분리과세 때 필요경비율이 60%로 오르고 기본공제도 400만 원으로 늘어요. 예시에서는 분리과세 세액이 1,198,120원에서 588,896원으로 609,224원 줄었지만, 10년 이상 임대하지 않으면 차액을 추징할 수 있어요.</p>
+<p><strong>Q. 상가·오피스텔 부가세는 어떻게 계산하나요?</strong> 상가와 업무용 오피스텔은 월세와 관리비 공급가액의 10%가 매출세액이고 매입세액을 빼서 납부해요. 예시처럼 월세 800,000원·관리비 200,000원이면 공급가액 1,000,000원, 매출세액 100,000원이고 매입세액이 없으면 100,000원을 냅니다. 이 부가세는 임차인에게 청구하는 돈이라 월 순수익(520,000원)에서는 빼고 따로 표시해요.</p>
+<h2>무료 계산기로 임대소득 세금 비교해 보기</h2>
+<ul><li><strong>주택·상가 소규모 임대인 월세·임대소득 분리과세·종합과세 계산기 (무료, 설치·로그인 없음)</strong> → <a href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_rental_tax.html" target="_blank" rel="noopener">https://dotorymook-studio.github.io/freelancer-tax-tools/calc_rental_tax.html</a></li><li>주택임대 연간 총수입금액, 임대인 유형(미등록·등록임대), 다른 종합소득금액, 종합과세 필요경비율을 넣으면 미등록·등록임대 분리과세와 종합과세 추정 세액을 나란히 비교하고 유리한 과세 방식과 절감액을 계산합니다. 상가·오피스텔 월세·관리비·매입세액·관리비 지출·대출이자·기타 운영비를 넣으면 예상 납부 부가세와 월·연 순수익, 순수익률을 계산합니다.</li><li><strong>크몽 엑셀 템플릿 — 소규모 임대인·원룸·오피스텔 월세·관리비·미수금·임대소득 정산 장부 (12,000원)</strong>: 호실별 청구·수납·미수금·연체일수와 지출, 월별 현황, 세금정리(주택임대 분리과세 참고·상가 부가세)까지 10시트로 정리되는 장부입니다. 호실 6개 예시 기준 연간 청구 40,152,000원, 수납 38,771,000원(수납률 96.6%), 미수금 1,381,000원, 지출 7,590,000원, 영업이익(추정) 31,173,800원(80.4%), 상가·업무용 부가세 매출세액 1,872,000원으로 자동 계산됩니다. 이 글 예시의 주택임대 19,560,000원 세금정리도 미등록 1,198,120원·등록임대 588,896원과 같아요. 크몽 <code>#948356</code>으로 심사 중이고, 공개되면 상품 페이지에서 확인할 수 있어요.</li></ul>
+<blockquote><p>이 계산기는 2026년 세법 기준의 참고용 어림값입니다. 실제 세액은 임대주택 수·등록 여부·다른 소득·공제·감면에 따라 달라지므로 신고 전 국세청(126) 또는 세무사에게 확인하세요.</p></blockquote>
+<section class="related" aria-label="다른 실무 가이드">
+<h2>다른 실무 가이드</h2>
+<ul>
+<li><a href="./vat-expected-tax-checklist.html">개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트</a></li>
+<li><a href="./year-end-tax-settlement-refund-guide.html">연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기</a></li>
+</ul>
+<a class="all" href="./">실무 가이드 13편 전체 보기 →</a>
+</section>
+</article>
+</main>
+<footer class="gf">
+  <p>© 2026 프리랜서 계산소 · <a href="../">무료 계산기 16종</a> · <a href="./">실무 가이드 13편</a></p>
+  <p>이 글의 세율·요금은 2026년 기준 참고값이며 계획용 어림값입니다. 실제 세액·정산액은 국세청(126) 또는 세무사·각 플랫폼 정산서로 확인하세요.</p>
+</footer>
+</body>
+</html>
