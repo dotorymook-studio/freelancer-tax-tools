@@ -367,6 +367,7 @@ function calcAcademyScenarios(o) {
     var v = Math.round(Math.abs(n));
     return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
   };
+  var minus = function (n) { return n > 0 ? minus(n) : '0원'; };
   var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
   var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
 
@@ -403,21 +404,21 @@ function calcAcademyScenarios(o) {
     $('sumNote').textContent = '원생 ' + r.students.toLocaleString('ko-KR') + '명 · 월 수강료 ' + won(r.tuition) +
       ' − 할인 ' + won(r.discountUsed) + ' = 월 예상 매출 ' + won(r.monthlyBilling) +
       ' → 수납률 ' + (r.collectionRate * 100).toFixed(1) + '%면 실수령액 ' + won(r.netReceived) +
-      ' → 운영비 ' + won(r.fixedCost) + '를 빼면 월 영업이익(추정) ' + won(r.operating) + '.';
+      ' → 운영비 ' + won(r.fixedCost) + '을 빼면 월 영업이익(추정) ' + won(r.operating) + '입니다.';
 
     /* ---------- monthly P&L table ---------- */
     $('t-students').textContent = r.students.toLocaleString('ko-KR') + '명';
     $('t-gross').textContent = won(r.grossTuition);
-    $('t-discount').textContent = '-' + won(r.discountUsed);
+    $('t-discount').textContent = minus(r.discountUsed);
     $('t-billing').textContent = won(r.monthlyBilling);
     $('t-rate').textContent = (r.collectionRate * 100).toFixed(1) + '%';
     $('t-collected').textContent = won(r.collected);
-    $('t-unpaid').textContent = '-' + won(r.unpaid);
+    $('t-unpaid').textContent = minus(r.unpaid);
     $('t-feerate').textContent = (r.feeRate * 100).toFixed(1) + '%';
-    $('t-fee').textContent = '-' + won(r.fee);
+    $('t-fee').textContent = minus(r.fee);
     $('t-net').textContent = won(r.netReceived);
-    $('t-rent').textContent = '-' + won(r.rent);
-    $('t-opex').textContent = '-' + won(r.otherOpex);
+    $('t-rent').textContent = minus(r.rent);
+    $('t-opex').textContent = minus(r.otherOpex);
     $('t-fixed').textContent = won(r.fixedCost);
     $('t-operating').textContent = won(r.operating);
     $('t-operating').className = r.operating < 0 ? 'neg' : 'pos';
@@ -441,8 +442,8 @@ function calcAcademyScenarios(o) {
       var cells = [
         (s.rate * 100).toFixed(0) + '%',
         won(s.collected),
-        '-' + won(s.unpaid),
-        '-' + won(s.fee),
+        minus(s.unpaid),
+        minus(s.fee),
         won(s.netReceived),
         won(s.operating)
       ];
@@ -457,7 +458,7 @@ function calcAcademyScenarios(o) {
     var full = rows[rows.length - 1];
     $('scenarioNote').textContent = '현재 수납률 ' + (r.collectionRate * 100).toFixed(1) + '% 기준 월 실수령액 ' +
       won(r.netReceived) + ' · 월 영업이익 ' + won(r.operating) + '. 수납률이 100%가 되면 미납 0원, 실수령액 ' +
-      won(full.netReceived) + ', 월 영업이익 ' + won(full.operating) + '가 됩니다. ' +
+      won(full.netReceived) + ', 월 영업이익 ' + won(full.operating) + '이 됩니다. ' +
       '결제수수료는 수납액에만 붙으므로 수납률이 낮을수록 수수료도 줄어듭니다.';
   }
 
