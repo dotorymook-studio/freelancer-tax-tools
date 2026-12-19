@@ -594,7 +594,7 @@ function calcInteriorScenarios(o) {
     $('t-recperpy').textContent = won(r.recPerPyeongSupply);
 
     var tnote = '원가 합계 ' + won(r.cost) + ' → 목표 마진율 ' + pct(r.targetMargin) + ' 기준 최소 공급가 = 올림(' + won(r.cost) + ' ÷ (1 − ' + pct(r.targetMargin) + '), 100원) = ' + won(r.recSupply) + '. ';
-    tnote += (r.vatIncluded ? '입력 견적가 ' + won(r.quote) + '는 부가세 포함 합계 → 공급가 = ROUND(' + won(r.quote) + ' ÷ 1.1) = ' + won(r.supply) + ', 부가세 = ' + won(r.vat) + '. ' : '입력 견적가 ' + won(r.quote) + '는 공급가 → 부가세 = ROUND(' + won(r.supply) + ' × 10%) = ' + won(r.vat) + ', 합계 = ' + won(r.total) + '. ');
+    tnote += (r.vatIncluded ? '입력 견적가 ' + won(r.quote) + '을 부가세 포함 합계로 보면 → 공급가 = ROUND(' + won(r.quote) + ' ÷ 1.1) = ' + won(r.supply) + ', 부가세 = ' + won(r.vat) + '. ' : '입력 견적가 ' + won(r.quote) + '을 공급가로 보면 → 부가세 = ROUND(' + won(r.supply) + ' × 10%) = ' + won(r.vat) + ', 합계 = ' + won(r.total) + '. ');
     tnote += '공헌이익 = ' + won(r.supply) + ' − ' + won(r.cost) + ' = ' + won(r.contribution) + ' (' + pct(r.marginRate) + '). ';
     tnote += '평당 견적 = ' + won(r.supply) + ' ÷ ' + round1(r.area) + '평 = ' + won(r.perPyeongSupply) + ' (부가세 포함 ' + won(r.perPyeongTotal) + ').';
     $('t-note').textContent = tnote;
