@@ -611,8 +611,8 @@ function calcBeautyPriceScenarios(o) {
 
     /* ---------- 1건 손익 ---------- */
     $('u-price').textContent = won(r.price);
-    $('u-fee').textContent = '-' + won(r.fee);
-    $('u-material').textContent = '-' + won(r.material);
+    $('u-fee').textContent = r.fee > 0 ? '-' + won(r.fee) : '0원';
+    $('u-material').textContent = r.material > 0 ? '-' + won(r.material) : '0원';
     $('u-contribution').textContent = won(r.contribution);
     $('u-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
     $('u-contributionrate').textContent = pct(r.contributionRate);
@@ -628,8 +628,8 @@ function calcBeautyPriceScenarios(o) {
     $('m-lost').textContent = num1(r.lostBookings) + '건 (' + pct(r.noShowRate) + ')';
     $('m-completed').textContent = num1(r.completed) + '건';
     $('m-revenue').textContent = won(r.monthlyRevenue);
-    $('m-fee').textContent = '-' + won(r.monthlyFee);
-    $('m-material').textContent = '-' + won(r.monthlyMaterial);
+    $('m-fee').textContent = r.monthlyFee > 0 ? '-' + won(r.monthlyFee) : '0원';
+    $('m-material').textContent = r.monthlyMaterial > 0 ? '-' + won(r.monthlyMaterial) : '0원';
     $('m-contribution').textContent = won(r.monthlyContribution);
     $('m-contribution').className = r.monthlyContribution < 0 ? 'neg' : 'pos';
     $('m-fixed').textContent = r.fixedCost > 0 ? '-' + won(r.fixedCost) : '0원';
@@ -650,7 +650,7 @@ function calcBeautyPriceScenarios(o) {
     $('m-zeronoshow').textContent = won(r.zeroNoShowOperating) + ' (' + pct(r.zeroNoShowRate) + ') · ' + ((r.zeroNoShowOperating - r.operating) >= 0 ? '+' : '−') + won(Math.abs(r.zeroNoShowOperating - r.operating));
 
     var mnote = '월 매출 = ' + num1(r.completed) + '건 × ' + won(r.price) + ' = ' + won(r.monthlyRevenue) + ' → 공헌이익 ' + won(r.monthlyContribution) + ' (' + pct(r.contributionRate) + ') − 고정지출 ' + won(r.fixedCost) + ' = 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
-    mnote += '손익분기 시술완료 건수 = ' + won(r.fixedCost) + ' ÷ ' + won(r.contribution) + ' = ' + num1(r.bepCompleted) + '건 → 예약건수 ' + num1(r.bepBookings) + '건 (' + (1 - r.noShowRate) > 0 ? '노쇼/취소율 ' + pct(r.noShowRate) + ' 반영' : '') + '). ';
+    mnote += '손익분기 시술완료 건수 = ' + won(r.fixedCost) + ' ÷ ' + won(r.contribution) + ' = ' + num1(r.bepCompleted) + '건 → 예약건수 ' + num1(r.bepBookings) + '건 (노쇼/취소율 ' + pct(r.noShowRate) + ' 반영). ';
     mnote += '노쇼·취소 ' + num1(r.lostBookings) + '건은 정가 기준 기회손실 ' + won(r.monthlyLoss) + ', 놓친 공헌이익 ' + won(r.lostContribution) + ', 잃은 시간 ' + num1(r.lostMinutes) + '분입니다.';
     $('monthTableNote').textContent = mnote;
 
