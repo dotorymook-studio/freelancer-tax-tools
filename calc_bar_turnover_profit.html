@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이자카야·호프·와인바 안주·주류 원가율·테이블 회전율·손익분기 계산기 (2026)</title>
+<meta name="description" content="이자카야·호프·와인바 사장님용 무료 계산기. 안주 16종·주류 16종(병·잔 마진)을 고르면 실효 원가, 원가율, 단품 마진, 마진율과 잔 마진을 계산하고, 보유 테이블 수·월 영업일수·월 테이블 수(영수증)·평균 객단가·안주·주류 매출 비중·평균 원가율·결제수수료율·월 고정비로 일 회전율, 월 영업이익, 손익분기 월매출·손익분기 일 회전율, 안전여유율, 회전율·주류 비중 시나리오를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_bar_turnover_profit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="이자카야·호프·와인바 안주·주류 원가율·테이블 회전율·손익분기 계산기 (2026)">
+<meta property="og:description" content="안주·주류 32종의 원가율·마진율·잔 마진과 테이블 회전율·객단가·고정비로 월 영업이익, 손익분기 월매출·일 회전율, 안전여유율을 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_bar_turnover_profit.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"이자카야·호프·와인바 안주·주류 원가율·테이블 회전율·손익분기 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_bar_turnover_profit.html","description":"이자카야·호프·와인바 사장님을 위한 무료 계산기. 안주 16종·주류 16종(병·잔 마진)을 고르면 실효 원가, 원가율, 단품 마진, 마진율과 잔 마진을 계산하고, 보유 테이블 수·월 영업일수·월 테이블 수(영수증)·평균 객단가·안주·주류 매출 비중·평균 원가율·결제수수료율·월 고정비로 일 회전율, 월 영업이익, 손익분기 월매출·손익분기 일 회전율, 안전여유율, 회전율·주류 비중 시나리오를 계산합니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Bar Menu Cost & Table Turnover Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["안주 16종(안주·식사·사이드) + 주류 16종(생맥주(케그)·병맥주·소주·사케·위스키·와인·기타) C28 프리셋 32종", "실효 원가 = ROUND(식재료 원가 ÷ (1 − 로스율), 0) + 부자재비(안주) · ROUND(구입 원가 ÷ (1 − 로스율), 0)(주류) · 원가율·단품 마진·마진율", "병 판매 주류의 잔당 원가·잔 마진·잔 마진율", "결제수수료 후 공헌이익 (카드 2.0%·간편결제 2.2%·C28 실효 1.63%·계좌이체·현금 0%)", "보유 테이블 수·월 영업일수·월 테이블 수(영수증) — 일 회전율·월 가용 테이블 수·목표 회전율 달성 여부", "평균 객단가·안주·주류 매출 비중·평균 원가율 — 월 실매출·월 공헌이익·월 영업이익", "손익분기 월매출·손익분기 월 테이블 수·손익분기 일 회전율·안전여유율", "일 회전율 시나리오·주류 매출 비중 시나리오", "C28 이자카야·호프·와인바 장부 안주 16종·주류 16종·연간 예시 수치"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"안주·주류 원가율과 단품 마진은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"안주는 실효 원가 = ROUND(식재료 원가 ÷ (1 − 로스율), 0) + 부자재비, 주류는 실효 원가 = ROUND(구입 원가 ÷ (1 − 로스율), 0)입니다. 원가율 = 실효 원가 ÷ 판매가, 단품 마진 = 판매가 − 실효 원가, 마진율 = 단품 마진 ÷ 판매가입니다. 모둠 사시미(22,000원 · 식재료 8,500원 · 부자재 1,000원 · 로스 8%)는 8,500 ÷ 0.92 = 9,239 + 1,000 = 10,239원(원가율 46.5%, 단품 마진 11,761원, 마진율 53.5%), 소주(5,000원 · 1,300원)는 실효 원가 1,300원(26.0%), 마진 3,700원(74.0%)입니다."}},{"@type":"Question","name":"병으로 파는 주류의 잔 마진은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"잔당 원가 = 실효 원가 ÷ 병당 잔 수, 잔 마진 = 잔 판매가 − 잔당 원가, 잔 마진율 = 잔 마진 ÷ 잔 판매가입니다. 위스키 700ml(짐빔, 120,000원 · 구입 42,000원 · 로스 2%)은 실효 원가 42,857원, 15잔이면 잔당 원가 2,857원 → 잔 판매가 9,000원일 때 잔 마진 6,143원(68.3%)입니다. 위스키 700ml(발베니 12년)은 실효 원가 132,653원 ÷ 16잔 = 잔당 8,290.8원 → 잔 판매가 25,000원이면 잔 마진 16,709.2원(66.8%)으로 잔당 마진이 가장 큽니다. 레드 와인(750ml)은 15,306원 ÷ 5잔 = 3,061.2원 → 12,000원 잔 마진 8,938.8원(74.5%)입니다."}},{"@type":"Question","name":"일 회전율과 손익분기(BEP) 일 회전율은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"일 회전율 = 월 테이블 수(영수증 건수) ÷ (보유 테이블 수 × 월 영업일수)입니다. C28 예시(보유 6테이블 · 월 영업일수 26일 · 3개월 494건)는 494 ÷ (6 × 26 × 3 = 468) = 1.0556회였습니다. 손익분기 월매출 = 월평균 고정비 ÷ 공헌이익률, 손익분기 월 테이블 수 = 손익분기 월매출 ÷ 평균 객단가, 손익분기 일 회전율 = 손익분기 월 테이블 수 ÷ 월 가용 테이블 수(보유 테이블 수 × 월 영업일수)입니다. C28 예시는 손익분기 월매출 8,794,016원, 월 테이블 수 134.0건, 월 가용 156건 → 손익분기 일 회전율 0.86이었습니다."}},{"@type":"Question","name":"기본값(테이블 6 · 26일 · 월 165건 · 객단가 65,615원)의 월 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"보유 테이블 수 6 · 월 영업일수 26일 · 월 테이블 수(영수증) 165건 · 평균 객단가 65,615원 · 결제수수료율 1.63% · 안주 매출 비중 52.0% · 안주 원가율 37.47% · 주류 원가율 41.64% · 월 고정지출 5,180,000원이면 월 가용 테이블 156건, 일 회전율 1.06회, 월 실매출 10,826,475원, 평균 원가율 39.47%, 월 실제 원가 4,273,383원, 결제수수료 176,472원 → 월 공헌이익 6,376,620원(58.9%), 월 영업이익 1,196,620원(11.1%)입니다. 손익분기 월매출 8,794,807원, 손익분기 월 테이블 수 134.0건, 손익분기 일 회전율 0.86, 안전여유율 18.8%입니다."}},{"@type":"Question","name":"C28 예시 이자카야의 매출과 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"C28 이자카야·호프·와인바 장부 예시(2026년 10~12월 3개월 · 테이블 494건 · 판매 라인 1,876건 · 지출 39건)는 실매출 32,414,000원(안주 52.0% · 주류 48.0%), 실제 원가 12,793,413원(39.5%), 결제수수료 527,545원 → 공헌이익 19,093,042원(58.9%), 지출 15,540,000원 → 영업이익 3,553,042원(11.0% ≥ 목표 10%)입니다. 일 회전율 1.06, 객단가 65,615원, 인당 매출 24,915원, 방문 인원 1,301명, 월평균 매출 10,804,667원, 월평균 영업이익 1,184,347원입니다."}},{"@type":"Question","name":"안주와 주류의 매출 비중·원가율은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"C28 상품분석에서 안주는 판매 1,089라인 · 1,245개 · 실매출 16,856,000원(52.0%) · 실효 원가 6,315,588원(원가율 37.5%) · 공헌이익 10,273,488원(60.9%)이고, 주류는 787라인 · 1,048개 · 실매출 15,558,000원(48.0%) · 실효 원가 6,477,825원(원가율 41.6%) · 공헌이익 8,819,554원(56.7%)입니다. 최고 매출 안주는 치킨 가라아게 2,325,000원, 최고 매출 주류는 위스키 700ml(짐빔) 3,590,000원이었습니다."}},{"@type":"Question","name":"가장 마진이 좋은 안주·주류와 원가율이 높은 메뉴는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"C28 안주메뉴 16종에서 마진율 1위는 멸치 주먹밥 (2개) 73.4%(원가율 26.6%), 오이 아사즈키 71.6%, 감자 사라다 70.4% 순이고, 원가율이 가장 높은 안주는 모둠 사시미 46.5% · 참치 적미 46.2% · 연어 사시미 46.0% · 소고기 타다키 45.7%입니다(원가율 50% 초과 안주 0종). 주류메뉴 16종에서는 소주 마진율 74.0%가 가장 높고, 생맥주 300ml (수제)는 판매가 3,500원 · 실효 원가 3,022원으로 마진율 13.7%(원가율 86.3%)로 가장 낮습니다. 니혼슈 1.8L는 실효 원가 61,224원(원가율 51.0%)입니다."}},{"@type":"Question","name":"손익분기 월매출과 안전여유율은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"손익분기 월매출 = 월 고정지출 ÷ 공헌이익률이고, 안전여유율 = 1 − 손익분기 월매출 ÷ 월 실매출입니다. C28 예시는 월평균 고정지출 5,180,000원 ÷ 공헌이익률 58.9% = 손익분기 월매출 8,794,016원, 평균 객단가 65,615원으로 나눈 손익분기 월 테이블 수 134.0건, 월 가용 156건(6테이블 × 26일) 기준 손익분기 일 회전율 0.86, 안전여유율 18.6%였습니다. 목표 일 회전율 1.0회(월 156건)를 달성하면 월매출 10,235,940원 · 영업이익 848,804원(8.3%)입니다."}},{"@type":"Question","name":"세금 적립과 개선 시뮬레이션은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"C28 예시는 매출세액 2,946,727원 − 매입세액 332,729원 = 납부 예정 부가세 2,613,998원, 종합소득세 적립 532,956원(월 영업이익 × 15%)으로 총 적립액 3,146,954원, 영업이익 − 총 적립액 406,088원이었습니다. 개선 시뮬레이션은 주류 판매가 5% 인상 +777,900원 · 안주 판매가 5% 인상 +842,800원 · 일 회전율 0.2회 상승 +6,141,600원 · 심야 인건비 10% 절감 +510,000원 · 광고·홍보 20% 절감 +140,000원 → 합계 +8,412,300원, 영업이익(추정) 11,965,342원(36.9%)이었습니다."}},{"@type":"Question","name":"이자카야·호프·와인바 장부(C28)와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 안주·주류 32종 프리셋으로 원가율·마진율·잔 마진을 계산하고, 테이블 수·회전율·객단가·고정비로 월 영업이익과 손익분기 일 회전율을 바로 계산하는 무료 계산기입니다. C28 이자카야·호프·와인바 주류·안주 원가율·회전율 손익 장부(12,000원)는 안주메뉴 16종, 주류메뉴 16종, 판매장부 2,110행, 테이블장부 660행, 지출장부 160행, 회전율분석, 상품분석, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 엑셀 12탭으로 정리하는 유료 템플릿입니다. 12월 23일 크몽 제출 예정입니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·원가·로스율·테이블 수·영업일수·영수증 수·객단가·매출 비중·원가율·수수료율·고정지출은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  .scroll{overflow-x:auto}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+      <a href="calc_interior_margin.html">인테리어 견적</a>
+      <a href="calc_resell_customs.html">관부가세·리셀</a>
+      <a href="calc_pension_bep.html">펜션 손익분기</a>
+      <a href="calc_hairsalon_incentive.html">헤어샵 인센티브</a>
+      <a href="calc_petgroom_profit.html">반려동물 미용·호텔</a>
+      <a href="calc_realtor_fee.html">부동산 중개보수</a>
+      <a href="calc_beautyshop_profit.html">네일·왁싱 뷰티샵</a>
+      <a href="calc_delivery_profit.html">배달 수수료·원가</a>
+      <a href="calc_studycafe_bep.html">스터디카페 가동률</a>
+      <a href="calc_flowershop_margin.html">꽃집 생화 마진</a>
+      <a href="calc_detailing_margin.html">디테일링 시급환산</a>
+      <a href="calc_camping_bep.html">캠핑장 가동률</a>
+      <a href="calc_bar_turnover_profit.html" aria-current="page">주점 원가·회전율</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>이자카야·호프·와인바 안주·주류 원가율·테이블 회전율·손익분기 계산기</h1>
+  <p class="lead">이자카야·호프·와인바 사장님용 계산기입니다. <b>안주 16종·주류 16종</b> 가운데 메뉴를 고르면 C28의 <b>식재료 원가·부자재·로스율(안주)</b>, <b>구입 원가·로스율·병당 잔 수·잔 판매가(주류)</b>가 채워지고 <b>실효 원가</b>, <b>원가율</b>, <b>단품 마진</b>, <b>마진율</b>, <b>잔 마진</b>을 계산합니다. 이어 <b>보유 테이블 수·월 영업일수·월 테이블 수(영수증)·평균 객단가·안주·주류 매출 비중·평균 원가율·결제수수료율·월 고정지출</b>로 <b>일 회전율</b>, <b>월 영업이익</b>, <b>손익분기 월매출·일 회전율</b>, <b>안전여유율</b>, <b>회전율·주류 비중 시나리오</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">선택 메뉴 원가율</span>
+        <span class="v teal" id="sumItemCostRate">0%</span>
+        <small id="sumItemCostRateSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">선택 메뉴 단품 마진율</span>
+        <span class="v" id="sumItemMarginRate">0%</span>
+        <small id="sumItemMarginRateSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">일 회전율 (하루 영수증 ÷ 보유 테이블)</span>
+        <span class="v teal" id="sumTurnover">0회</span>
+        <small id="sumTurnoverSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실매출</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 공헌이익</span>
+        <span class="v" id="sumContribution">0원</span>
+        <small id="sumContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익 (추정)</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 월매출 (BEP)</span>
+        <span class="v" id="sumBepRevenue">0원</span>
+        <small id="sumBepRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 일 회전율</span>
+        <span class="v" id="sumBepTurnover">0회</span>
+        <small id="sumBepTurnoverSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 메뉴 원가 -->
+  <section class="card">
+    <h2>1. 메뉴 1개 — 판매가 · 원가 · 로스율 · 병·잔</h2>
+    <div class="row">
+      <div>
+        <label for="item">메뉴 (C28 안주 16종 · 주류 16종)</label>
+        <select id="item">
+          <optgroup label="안주 · 식사 · 사이드 (16종)">
+            <option value="A-01" selected>모둠 사시미 · 안주 · 22,000원</option>
+            <option value="A-02">연어 사시미 · 안주 · 19,000원</option>
+            <option value="A-03">참치 적미 · 안주 · 21,000원</option>
+            <option value="A-04">모둠 꼬치구이 (5종) · 안주 · 18,000원</option>
+            <option value="A-05">닭다리살 숯불구이 · 안주 · 17,000원</option>
+            <option value="A-06">소고기 타다키 · 안주 · 21,000원</option>
+            <option value="A-07">치킨 가라아게 · 안주 · 15,000원</option>
+            <option value="A-08">명란구이 · 안주 · 10,000원</option>
+            <option value="A-09">문어 와사비 · 안주 · 12,000원</option>
+            <option value="A-10">감자 사라다 · 안주 · 8,000원</option>
+            <option value="A-11">명란 크림 파스타 · 식사 · 13,000원</option>
+            <option value="A-12">야키소바 · 식사 · 11,000원</option>
+            <option value="A-13">오코노미야키 · 식사 · 13,000원</option>
+            <option value="A-14">멸치 주먹밥 (2개) · 식사 · 5,000원</option>
+            <option value="A-15">에다마메 · 사이드 · 5,000원</option>
+            <option value="A-16">오이 아사즈키 · 사이드 · 4,000원</option>
+          </optgroup>
+          <optgroup label="주류 (16종)">
+            <option value="J-01">생맥주 500ml (케그) · 잔 · 5,000원</option>
+            <option value="J-02">생맥주 300ml (수제) · 잔 · 3,500원</option>
+            <option value="J-03">병맥주 (카스·테라 500ml) · 병 · 5,000원</option>
+            <option value="J-04">수입 병맥주 (아사히 633ml) · 병 · 7,000원</option>
+            <option value="J-05">소주 (참이슬·처음처럼) · 병 · 5,000원</option>
+            <option value="J-06">청하 (300ml) · 병 · 6,000원</option>
+            <option value="J-07">사케 300ml (준마이) · 병 · 25,000원</option>
+            <option value="J-08">사케 720ml (이치노쿠라) · 병 · 55,000원</option>
+            <option value="J-09">니혼슈 1.8L · 병 · 120,000원</option>
+            <option value="J-10">위스키 하이볼 (짐빔) · 잔 · 7,000원</option>
+            <option value="J-11">위스키 700ml (짐빔) · 병 · 120,000원</option>
+            <option value="J-12">위스키 700ml (발베니 12년) · 병 · 290,000원</option>
+            <option value="J-13">하우스 와인 (글라스) · 잔 · 7,000원</option>
+            <option value="J-14">레드 와인 (750ml) · 병 · 49,000원</option>
+            <option value="J-15">스파클링 (750ml) · 병 · 55,000원</option>
+            <option value="J-16">매실주 (잔) · 잔 · 6,000원</option>
+          </optgroup>
+        </select>
+        <div class="hint">메뉴를 바꾸면 아래 값이 C28 안주메뉴·주류메뉴 표의 실제 값으로 채워집니다</div>
+      </div>
+      <div>
+        <label for="price">판매가 (원)</label>
+        <input id="price" type="number" inputmode="numeric" value="22000" min="0" step="500">
+        <div class="hint">모둠 사시미 22,000원 (부가세 포함)</div>
+      </div>
+      <div>
+        <label for="cost">식재료 원가 · 주류 구입 원가 (원)</label>
+        <input id="cost" type="number" inputmode="numeric" value="8500" min="0" step="100">
+        <div class="hint">안주는 식재료 원가, 주류는 구입 원가(단위) — 모둠 사시미 8,500원</div>
+      </div>
+      <div>
+        <label for="material">부자재비 (안주, 원)</label>
+        <input id="material" type="number" inputmode="numeric" value="1000" min="0" step="100">
+        <div class="hint">안주·식사·사이드만 — 주류는 0원</div>
+      </div>
+      <div>
+        <label for="lossRate">로스율 (%)</label>
+        <input id="lossRate" type="number" inputmode="decimal" value="8" min="0" max="90" step="0.1">
+        <div class="hint">C28 안주 3~8% · 주류 0~9% (케그 로스 8~9%)</div>
+      </div>
+      <div>
+        <label for="bottles">병당 잔 수 (잔)</label>
+        <input id="bottles" type="number" inputmode="numeric" value="0" min="0" step="1">
+        <div class="hint">병 판매 주류만: 위스키 짐빔 15잔 · 발베니 16잔 · 레드 와인 5잔 · 사케 300ml 4잔</div>
+      </div>
+      <div>
+        <label for="glassPrice">잔 판매가 (원)</label>
+        <input id="glassPrice" type="number" inputmode="numeric" value="0" min="0" step="500">
+        <div class="hint">잔으로 팔 때의 가격 — 병 판매 주류만</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="C28 대표 메뉴 프리셋">
+      <button type="button" data-item="A-01">모둠 사시미</button>
+      <button type="button" data-item="A-04">모둠 꼬치구이</button>
+      <button type="button" data-item="A-07">치킨 가라아게</button>
+      <button type="button" data-item="J-01">생맥주 500ml</button>
+      <button type="button" data-item="J-05">소주</button>
+      <button type="button" data-item="J-11">위스키 700ml (짐빔)</button>
+      <button type="button" data-item="J-12">위스키 700ml (발베니 12년)</button>
+      <button type="button" data-item="J-14">레드 와인 750ml</button>
+    </div>
+    <p class="note" id="itemNote">—</p>
+  </section>
+
+  <!-- 2. 가게 손익 -->
+  <section class="card">
+    <h2>2. 가게 손익 — 테이블 · 영업일수 · 영수증 · 객단가 · 원가율 · 고정비</h2>
+    <div class="row">
+      <div>
+        <label for="tables">보유 테이블 수 (테이블)</label>
+        <input id="tables" type="number" inputmode="numeric" value="6" min="0" step="1">
+        <div class="hint">C28 설정 6테이블 (T1~T6 · 20석)</div>
+      </div>
+      <div>
+        <label for="openDays">월 영업일수 (일)</label>
+        <input id="openDays" type="number" inputmode="numeric" value="26" min="1" max="31" step="1">
+        <div class="hint">C28 설정 26일 (월요일 휴무)</div>
+      </div>
+      <div>
+        <label for="monthlyReceipts">월 테이블 수 · 영수증 건수 (건)</label>
+        <input id="monthlyReceipts" type="number" inputmode="numeric" value="165" min="0" step="1">
+        <div class="hint">C28 494건 ÷ 3개월 = 164.67건 → 165건</div>
+      </div>
+      <div>
+        <label for="avgTicket">평균 객단가 (원)</label>
+        <input id="avgTicket" type="number" inputmode="numeric" value="65615" min="0" step="100">
+        <div class="hint">C28 실매출 32,414,000원 ÷ 494건 = 65,615원</div>
+      </div>
+      <div>
+        <label for="feeRate">결제수수료율 (%, 부가세 포함)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="1.63" min="0" max="30" step="0.01">
+        <div class="hint">C28 실효 1.63% (527,545 ÷ 32,414,000) · 카드 2.0% · 간편결제 2.2% · 계좌이체·현금 0%</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="anjuShare">안주 매출 비중 (%)</label>
+        <input id="anjuShare" type="number" inputmode="decimal" value="52" min="0" max="100" step="1">
+        <div class="hint">C28 안주 16,856,000원 ÷ 32,414,000원 = 52.0% (나머지는 주류 48.0%)</div>
+      </div>
+      <div>
+        <label for="anjuCostRate">안주 평균 원가율 (%)</label>
+        <input id="anjuCostRate" type="number" inputmode="decimal" value="37.47" min="0" max="100" step="0.01">
+        <div class="hint">C28 안주 실효 원가 6,315,588원 ÷ 16,856,000원 = 37.47%</div>
+      </div>
+      <div>
+        <label for="juryoCostRate">주류 평균 원가율 (%)</label>
+        <input id="juryoCostRate" type="number" inputmode="decimal" value="41.64" min="0" max="100" step="0.01">
+        <div class="hint">C28 주류 실효 원가 6,477,825원 ÷ 15,558,000원 = 41.64%</div>
+      </div>
+      <div>
+        <label for="monthlyFixed">월 고정지출 (원)</label>
+        <input id="monthlyFixed" type="number" inputmode="numeric" value="5180000" min="0" step="10000">
+        <div class="hint">C28 지출 15,540,000원 ÷ 3개월 = 5,180,000원 (임차료·심야 인건비·전기·가스·광고 등 12종)</div>
+      </div>
+      <div>
+        <label for="targetTurnover">목표 일 회전율 (회)</label>
+        <input id="targetTurnover" type="number" inputmode="decimal" value="1.0" min="0" step="0.1">
+        <div class="hint">C28 설정 목표 일 회전율 1.0회 (실제 1.06회 · 달성)</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="결제수수료율 프리셋">
+      <button type="button" data-fee="2.0">카드 2.0%</button>
+      <button type="button" data-fee="2.2">간편결제 2.2%</button>
+      <button type="button" data-fee="1.63">C28 실효 1.63%</button>
+      <button type="button" data-fee="0">계좌이체·현금 0%</button>
+    </div>
+    <div class="quick" aria-label="월 테이블 수 프리셋">
+      <button type="button" data-receipts="130">월 130건</button>
+      <button type="button" data-receipts="150">월 150건</button>
+      <button type="button" data-receipts="165">C28 165건</button>
+      <button type="button" data-receipts="180">월 180건</button>
+      <button type="button" data-receipts="200">월 200건</button>
+    </div>
+    <p class="note" id="fixedNote">—</p>
+  </section>
+
+  <!-- 3. 메뉴 원가 계산표 -->
+  <section class="card">
+    <h2>3. 메뉴 1개 원가 계산표</h2>
+    <table aria-label="메뉴 1개 원가 계산표">
+      <tbody>
+        <tr><td>판매가</td><td id="u-price">—</td></tr>
+        <tr><td>− 식재료 원가 · 구입 원가</td><td id="u-cost">—</td></tr>
+        <tr><td>로스율</td><td id="u-lossrate">—</td></tr>
+        <tr><td>로스 반영 원가 (ROUND(원가 ÷ (1 − 로스율), 0))</td><td id="u-efffood">—</td></tr>
+        <tr><td>＋ 부자재비 (안주)</td><td id="u-material">—</td></tr>
+        <tr class="hi"><td>＝ 실효 원가</td><td id="u-effcost">—</td></tr>
+        <tr><td>원가율 (실효 원가 ÷ 판매가)</td><td id="u-costrate">—</td></tr>
+        <tr><td>단품 마진 (판매가 − 실효 원가)</td><td id="u-margin">—</td></tr>
+        <tr><td>마진율 (단품 마진 ÷ 판매가)</td><td id="u-marginrate">—</td></tr>
+        <tr><td>병당 잔 수 (병 판매 주류)</td><td id="u-bottles">—</td></tr>
+        <tr><td>잔당 원가 (실효 원가 ÷ 병당 잔 수)</td><td id="u-perglass">—</td></tr>
+        <tr><td>잔 판매가</td><td id="u-glassprice">—</td></tr>
+        <tr class="hi"><td>잔 마진 (잔 판매가 − 잔당 원가)</td><td id="u-glassmargin">—</td></tr>
+        <tr><td>잔 마진율</td><td id="u-glassrate">—</td></tr>
+        <tr><td>− 결제수수료 (판매가 × 결제수수료율)</td><td id="u-fee">—</td></tr>
+        <tr class="hi"><td>＝ 공헌이익 (수수료 후 · 판매가 − 실효 원가 − 수수료)</td><td id="u-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="u-contributionrate">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="itemTableNote">—</p>
+  </section>
+
+  <!-- 4. 월 손익·회전율·손익분기 -->
+  <section class="card">
+    <h2>4. 월 손익 · 테이블 회전율 · 손익분기(BEP)</h2>
+    <table aria-label="월 손익·회전율·손익분기 계산표">
+      <tbody>
+        <tr><td>보유 테이블 수</td><td id="m-tables">—</td></tr>
+        <tr><td>월 영업일수</td><td id="m-days">—</td></tr>
+        <tr><td>월 가용 테이블 수 (보유 테이블 수 × 월 영업일수)</td><td id="m-avail">—</td></tr>
+        <tr><td>월 테이블 수 · 영수증 건수</td><td id="m-receipts">—</td></tr>
+        <tr class="hi"><td>＝ 일 회전율 (월 테이블 수 ÷ 월 가용 테이블 수)</td><td id="m-turnover">—</td></tr>
+        <tr><td>목표 일 회전율 달성 여부</td><td id="m-targetmet">—</td></tr>
+        <tr><td>평균 객단가</td><td id="m-ticket">—</td></tr>
+        <tr class="hi"><td>＝ 월 실매출 (월 테이블 수 × 평균 객단가)</td><td id="m-revenue">—</td></tr>
+        <tr><td>평균 원가율 (안주 비중 × 안주 원가율 + 주류 비중 × 주류 원가율)</td><td id="m-costrate">—</td></tr>
+        <tr><td>− 월 실제 원가</td><td id="m-cost">—</td></tr>
+        <tr><td>− 월 결제수수료</td><td id="m-fee">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="m-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="m-contributionrate">—</td></tr>
+        <tr><td>− 월 고정지출</td><td id="m-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (추정)</td><td id="m-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="m-operatingrate">—</td></tr>
+        <tr><td>손익분기 월매출 (월 고정지출 ÷ 공헌이익률)</td><td id="m-beprevenue">—</td></tr>
+        <tr><td>손익분기 월 테이블 수 (손익분기 월매출 ÷ 평균 객단가)</td><td id="m-beptables">—</td></tr>
+        <tr class="hi"><td>손익분기 일 회전율 (손익분기 월 테이블 수 ÷ 월 가용 테이블 수)</td><td id="m-bepTurnover">—</td></tr>
+        <tr><td>안전여유율 (1 − 손익분기 월매출 ÷ 월 실매출)</td><td id="m-safety">—</td></tr>
+        <tr><td>목표 일 회전율 달성 시 월매출 · 영업이익</td><td id="m-targetop">—</td></tr>
+        <tr><td>부가세 예상 (월 실매출 × 10 ÷ 110)</td><td id="m-vat">—</td></tr>
+        <tr><td>종합소득세 적립 (월 영업이익 × 15%)</td><td id="m-tax">—</td></tr>
+        <tr><td>세금 적립 후 남는 돈 (추정)</td><td id="m-aftertax">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="monthTableNote">—</p>
+  </section>
+
+  <!-- 5. 일 회전율 시나리오 -->
+  <section class="card">
+    <h2>5. 일 회전율 시나리오 (같은 객단가·원가율·고정지출 기준)</h2>
+    <div class="scroll">
+      <table aria-label="일 회전율 시나리오">
+        <thead>
+          <tr><th>일 회전율</th><th>월 테이블 수</th><th>월 실매출</th><th>월 공헌이익</th><th>월 영업이익</th><th>영업이익률</th><th>판정</th></tr>
+        </thead>
+        <tbody id="turnoverRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="turnoverNote">—</p>
+  </section>
+
+  <!-- 6. 주류 매출 비중 시나리오 -->
+  <section class="card">
+    <h2>6. 주류 매출 비중 시나리오 (같은 월 실매출·고정지출 기준)</h2>
+    <div class="scroll">
+      <table aria-label="주류 매출 비중 시나리오">
+        <thead>
+          <tr><th>주류 매출 비중</th><th>안주 비중</th><th>평균 원가율</th><th>공헌이익률</th><th>월 공헌이익</th><th>월 영업이익</th><th>영업이익률</th></tr>
+        </thead>
+        <tbody id="shareRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="shareNote">—</p>
+  </section>
+
+  <!-- 7. C28 예시 -->
+  <section class="card">
+    <h2>7. C28 이자카야·호프·와인바 장부 예시 — 안주 16종</h2>
+    <div class="scroll">
+      <table aria-label="C28 안주 16종">
+        <thead>
+          <tr><th>메뉴</th><th>구분</th><th>판매가</th><th>식재료 원가</th><th>부자재</th><th>로스율</th><th>실효 원가</th><th>원가율</th><th>단품 마진</th><th>마진율</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi"><td>모둠 사시미</td><td>안주</td><td>22,000원</td><td>8,500원</td><td>1,000원</td><td>8%</td><td>10,239원</td><td>46.5%</td><td>11,761원</td><td>53.5%</td></tr>
+          <tr><td>연어 사시미</td><td>안주</td><td>19,000원</td><td>7,200원</td><td>1,000원</td><td>7%</td><td>8,742원</td><td>46.0%</td><td>10,258원</td><td>54.0%</td></tr>
+          <tr><td>참치 적미</td><td>안주</td><td>21,000원</td><td>8,000원</td><td>1,000원</td><td>8%</td><td>9,696원</td><td>46.2%</td><td>11,304원</td><td>53.8%</td></tr>
+          <tr><td>모둠 꼬치구이 (5종)</td><td>안주</td><td>18,000원</td><td>5,400원</td><td>1,000원</td><td>5%</td><td>6,684원</td><td>37.1%</td><td>11,316원</td><td>62.9%</td></tr>
+          <tr><td>닭다리살 숯불구이</td><td>안주</td><td>17,000원</td><td>4,800원</td><td>1,000원</td><td>6%</td><td>6,106원</td><td>35.9%</td><td>10,894원</td><td>64.1%</td></tr>
+          <tr><td>소고기 타다키</td><td>안주</td><td>21,000원</td><td>7,900원</td><td>1,000원</td><td>8%</td><td>9,587원</td><td>45.7%</td><td>11,413원</td><td>54.3%</td></tr>
+          <tr><td>치킨 가라아게</td><td>안주</td><td>15,000원</td><td>4,200원</td><td>1,000원</td><td>5%</td><td>5,421원</td><td>36.1%</td><td>9,579원</td><td>63.9%</td></tr>
+          <tr><td>명란구이</td><td>안주</td><td>10,000원</td><td>2,600원</td><td>400원</td><td>5%</td><td>3,137원</td><td>31.4%</td><td>6,863원</td><td>68.6%</td></tr>
+          <tr><td>문어 와사비</td><td>안주</td><td>12,000원</td><td>3,500원</td><td>400원</td><td>7%</td><td>4,163원</td><td>34.7%</td><td>7,837원</td><td>65.3%</td></tr>
+          <tr><td>감자 사라다</td><td>안주</td><td>8,000원</td><td>1,800원</td><td>500원</td><td>4%</td><td>2,375원</td><td>29.7%</td><td>5,625원</td><td>70.3%</td></tr>
+          <tr><td>명란 크림 파스타</td><td>식사</td><td>13,000원</td><td>3,400원</td><td>700원</td><td>5%</td><td>4,279원</td><td>32.9%</td><td>8,721원</td><td>67.1%</td></tr>
+          <tr><td>야키소바</td><td>식사</td><td>11,000원</td><td>3,000원</td><td>700원</td><td>5%</td><td>3,858원</td><td>35.1%</td><td>7,142원</td><td>64.9%</td></tr>
+          <tr><td>오코노미야키</td><td>식사</td><td>13,000원</td><td>3,600원</td><td>800원</td><td>5%</td><td>4,589원</td><td>35.3%</td><td>8,411원</td><td>64.7%</td></tr>
+          <tr><td>멸치 주먹밥 (2개)</td><td>식사</td><td>5,000원</td><td>1,000원</td><td>300원</td><td>3%</td><td>1,331원</td><td>26.6%</td><td>3,669원</td><td>73.4%</td></tr>
+          <tr><td>에다마메</td><td>사이드</td><td>5,000원</td><td>1,100원</td><td>300원</td><td>4%</td><td>1,446원</td><td>28.9%</td><td>3,554원</td><td>71.1%</td></tr>
+          <tr><td>오이 아사즈키</td><td>사이드</td><td>4,000원</td><td>900원</td><td>200원</td><td>4%</td><td>1,138원</td><td>28.5%</td><td>2,862원</td><td>71.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <table aria-label="C28 주류 16종">
+      <thead>
+        <tr><th>주류</th><th>단위</th><th>판매가</th><th>구입 원가</th><th>로스율</th><th>실효 원가</th><th>단위 마진</th><th>마진율</th><th>병당 잔</th><th>잔당 원가</th><th>잔 판매가</th><th>잔 마진</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>생맥주 500ml (케그)</td><td>잔</td><td>5,000원</td><td>3,056원</td><td>8%</td><td>3,322원</td><td>1,678원</td><td>33.6%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>생맥주 300ml (수제)</td><td>잔</td><td>3,500원</td><td>2,750원</td><td>9%</td><td>3,022원</td><td>478원</td><td>13.7%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>병맥주 (카스·테라 500ml)</td><td>병</td><td>5,000원</td><td>1,600원</td><td>0%</td><td>1,600원</td><td>3,400원</td><td>68.0%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>수입 병맥주 (아사히 633ml)</td><td>병</td><td>7,000원</td><td>2,800원</td><td>0%</td><td>2,800원</td><td>4,200원</td><td>60.0%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>소주 (참이슬·처음처럼)</td><td>병</td><td>5,000원</td><td>1,300원</td><td>0%</td><td>1,300원</td><td>3,700원</td><td>74.0%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>청하 (300ml)</td><td>병</td><td>6,000원</td><td>2,400원</td><td>0%</td><td>2,400원</td><td>3,600원</td><td>60.0%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>사케 300ml (준마이)</td><td>병</td><td>25,000원</td><td>9,500원</td><td>2%</td><td>9,694원</td><td>15,306원</td><td>61.2%</td><td>4</td><td>2,423.5원</td><td>7,000원</td><td>4,576.5원</td></tr>
+        <tr><td>사케 720ml (이치노쿠라)</td><td>병</td><td>55,000원</td><td>24,000원</td><td>2%</td><td>24,490원</td><td>30,510원</td><td>55.5%</td><td>10</td><td>2,449.0원</td><td>8,000원</td><td>5,551.0원</td></tr>
+        <tr><td>니혼슈 1.8L</td><td>병</td><td>120,000원</td><td>60,000원</td><td>2%</td><td>61,224원</td><td>58,776원</td><td>49.0%</td><td>26</td><td>2,354.8원</td><td>8,000원</td><td>5,645.2원</td></tr>
+        <tr><td>위스키 하이볼 (짐빔)</td><td>잔</td><td>7,000원</td><td>2,900원</td><td>3%</td><td>2,990원</td><td>4,010원</td><td>57.3%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>위스키 700ml (짐빔)</td><td>병</td><td>120,000원</td><td>42,000원</td><td>2%</td><td>42,857원</td><td>77,143원</td><td>64.3%</td><td>15</td><td>2,857.1원</td><td>9,000원</td><td>6,142.9원</td></tr>
+        <tr class="hi"><td>위스키 700ml (발베니 12년)</td><td>병</td><td>290,000원</td><td>130,000원</td><td>2%</td><td>132,653원</td><td>157,347원</td><td>54.3%</td><td>16</td><td>8,290.8원</td><td>25,000원</td><td>16,709.2원</td></tr>
+        <tr><td>하우스 와인 (글라스)</td><td>잔</td><td>7,000원</td><td>2,600원</td><td>4%</td><td>2,708원</td><td>4,292원</td><td>61.3%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>레드 와인 (750ml)</td><td>병</td><td>49,000원</td><td>15,000원</td><td>2%</td><td>15,306원</td><td>33,694원</td><td>68.8%</td><td>5</td><td>3,061.2원</td><td>12,000원</td><td>8,938.8원</td></tr>
+        <tr><td>스파클링 (750ml)</td><td>병</td><td>55,000원</td><td>19,000원</td><td>3%</td><td>19,588원</td><td>35,412원</td><td>64.4%</td><td>5</td><td>3,917.6원</td><td>13,000원</td><td>9,082.4원</td></tr>
+        <tr><td>매실주 (잔)</td><td>잔</td><td>6,000원</td><td>2,000원</td><td>2%</td><td>2,041원</td><td>3,959원</td><td>66.0%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <table aria-label="C28 연간 손익 요약">
+      <tbody>
+        <tr><td>테이블 · 판매 라인</td><td>테이블 494건 · 판매 라인 1,876건 · 방문 인원 1,301명 · 객단가 65,615원 · 인당 매출 24,915원</td></tr>
+        <tr><td>실매출 · 원가</td><td>32,414,000원(안주 52.0% · 주류 48.0%) · 실제 원가 12,793,413원(39.5%)</td></tr>
+        <tr><td>결제수수료 · 공헌이익</td><td>527,545원 → 공헌이익 19,093,042원(58.9%)</td></tr>
+        <tr><td>지출 · 영업이익</td><td>15,540,000원 → 영업이익 3,553,042원 (11.0% ≥ 목표 10%) · 일 회전율 1.06회 · 달성</td></tr>
+        <tr class="hi"><td>손익분기 (BEP)</td><td>월매출 8,794,016원 · 월 테이블 수 134.0건 · 손익분기 일 회전율 0.86 · 안전여유율 18.6%</td></tr>
+        <tr><td>세금 적립</td><td>납부 예정 부가세 2,613,998원 · 종합소득세 적립 532,956원 → 총 3,146,954원</td></tr>
+        <tr><td>개선 시뮬레이션</td><td>주류 5% ↑ +777,900 · 안주 5% ↑ +842,800 · 회전율 0.2회 ↑ +6,141,600 · 심야 인건비 10% ↓ +510,000 · 광고 20% ↓ +140,000 → 합계 +8,412,300원</td></tr>
+      </tbody>
+    </table>
+    <p class="note">C28 이자카야·호프·와인바 주류·안주 원가율·회전율 손익 장부(달빛 이자카야 · 2026년 10~12월 3개월 예시)의 실계산값입니다. 이 계산기의 기본값(테이블 6 · 26일 · 월 165건 · 객단가 65,615원 · 안주 52% · 결제수수료율 1.63% · 고정지출 5,180,000원)은 C28 3개월 실적을 월평균으로 옮긴 값으로, 월 영업이익 1,196,620원(11.1%)이 C28 월평균 1,184,347원(11.0%)과 거의 같습니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>영수증 한 줄로 안주·주류 원가율·회전율·세금 적립까지, 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">이자카야·호프·와인바 주류·안주 원가율·회전율 손익 장부 — 안주메뉴 16종, 주류메뉴 16종(병·잔 마진), 판매장부 2,110행, 테이블장부 660행, 지출장부 160행, 회전율분석, 상품분석, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 한 줄씩 적으면 실효 원가·공헌이익·회전율·손익분기가 자동 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-bar">이자카야·호프·와인바 원가율·회전율 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>안주·주류 원가율과 단품 마진은 어떻게 계산하나요?</summary>
+    <p>안주는 실효 원가 = ROUND(식재료 원가 ÷ (1 − 로스율), 0) + 부자재비, 주류는 실효 원가 = ROUND(구입 원가 ÷ (1 − 로스율), 0)입니다. 원가율 = 실효 원가 ÷ 판매가, 단품 마진 = 판매가 − 실효 원가, 마진율 = 단품 마진 ÷ 판매가입니다. 모둠 사시미(22,000원 · 식재료 8,500원 · 부자재 1,000원 · 로스 8%)는 8,500 ÷ 0.92 = 9,239 + 1,000 = 10,239원(원가율 46.5%, 단품 마진 11,761원, 마진율 53.5%), 소주(5,000원 · 1,300원)는 실효 원가 1,300원(26.0%), 마진 3,700원(74.0%)입니다.</p>
+  </details>
+  <details><summary>병으로 파는 주류의 잔 마진은 어떻게 계산하나요?</summary>
+    <p>잔당 원가 = 실효 원가 ÷ 병당 잔 수, 잔 마진 = 잔 판매가 − 잔당 원가, 잔 마진율 = 잔 마진 ÷ 잔 판매가입니다. 위스키 700ml(짐빔, 120,000원 · 구입 42,000원 · 로스 2%)은 실효 원가 42,857원, 15잔이면 잔당 원가 2,857원 → 잔 판매가 9,000원일 때 잔 마진 6,143원(68.3%)입니다. 위스키 700ml(발베니 12년)은 실효 원가 132,653원 ÷ 16잔 = 잔당 8,290.8원 → 잔 판매가 25,000원이면 잔 마진 16,709.2원(66.8%)으로 잔당 마진이 가장 큽니다. 레드 와인(750ml)은 15,306원 ÷ 5잔 = 3,061.2원 → 12,000원 잔 마진 8,938.8원(74.5%)입니다.</p>
+  </details>
+  <details><summary>일 회전율과 손익분기(BEP) 일 회전율은 어떻게 계산하나요?</summary>
+    <p>일 회전율 = 월 테이블 수(영수증 건수) ÷ (보유 테이블 수 × 월 영업일수)입니다. C28 예시(보유 6테이블 · 월 영업일수 26일 · 3개월 494건)는 494 ÷ (6 × 26 × 3 = 468) = 1.0556회였습니다. 손익분기 월매출 = 월평균 고정비 ÷ 공헌이익률, 손익분기 월 테이블 수 = 손익분기 월매출 ÷ 평균 객단가, 손익분기 일 회전율 = 손익분기 월 테이블 수 ÷ 월 가용 테이블 수(보유 테이블 수 × 월 영업일수)입니다. C28 예시는 손익분기 월매출 8,794,016원, 월 테이블 수 134.0건, 월 가용 156건 → 손익분기 일 회전율 0.86이었습니다.</p>
+  </details>
+  <details><summary>기본값(테이블 6 · 26일 · 월 165건 · 객단가 65,615원)의 월 영업이익은 얼마인가요?</summary>
+    <p>보유 테이블 수 6 · 월 영업일수 26일 · 월 테이블 수(영수증) 165건 · 평균 객단가 65,615원 · 결제수수료율 1.63% · 안주 매출 비중 52.0% · 안주 원가율 37.47% · 주류 원가율 41.64% · 월 고정지출 5,180,000원이면 월 가용 테이블 156건, 일 회전율 1.06회, 월 실매출 10,826,475원, 평균 원가율 39.47%, 월 실제 원가 4,273,383원, 결제수수료 176,472원 → 월 공헌이익 6,376,620원(58.9%), 월 영업이익 1,196,620원(11.1%)입니다. 손익분기 월매출 8,794,807원, 손익분기 월 테이블 수 134.0건, 손익분기 일 회전율 0.86, 안전여유율 18.8%입니다.</p>
+  </details>
+  <details><summary>C28 예시 이자카야의 매출과 영업이익은 얼마인가요?</summary>
+    <p>C28 이자카야·호프·와인바 장부 예시(2026년 10~12월 3개월 · 테이블 494건 · 판매 라인 1,876건 · 지출 39건)는 실매출 32,414,000원(안주 52.0% · 주류 48.0%), 실제 원가 12,793,413원(39.5%), 결제수수료 527,545원 → 공헌이익 19,093,042원(58.9%), 지출 15,540,000원 → 영업이익 3,553,042원(11.0% ≥ 목표 10%)입니다. 일 회전율 1.06, 객단가 65,615원, 인당 매출 24,915원, 방문 인원 1,301명, 월평균 매출 10,804,667원, 월평균 영업이익 1,184,347원입니다.</p>
+  </details>
+  <details><summary>안주와 주류의 매출 비중·원가율은 어떻게 다른가요?</summary>
+    <p>C28 상품분석에서 안주는 판매 1,089라인 · 1,245개 · 실매출 16,856,000원(52.0%) · 실효 원가 6,315,588원(원가율 37.5%) · 공헌이익 10,273,488원(60.9%)이고, 주류는 787라인 · 1,048개 · 실매출 15,558,000원(48.0%) · 실효 원가 6,477,825원(원가율 41.6%) · 공헌이익 8,819,554원(56.7%)입니다. 최고 매출 안주는 치킨 가라아게 2,325,000원, 최고 매출 주류는 위스키 700ml(짐빔) 3,590,000원이었습니다.</p>
+  </details>
+  <details><summary>가장 마진이 좋은 안주·주류와 원가율이 높은 메뉴는 무엇인가요?</summary>
+    <p>C28 안주메뉴 16종에서 마진율 1위는 멸치 주먹밥 (2개) 73.4%(원가율 26.6%), 오이 아사즈키 71.6%, 감자 사라다 70.4% 순이고, 원가율이 가장 높은 안주는 모둠 사시미 46.5% · 참치 적미 46.2% · 연어 사시미 46.0% · 소고기 타다키 45.7%입니다(원가율 50% 초과 안주 0종). 주류메뉴 16종에서는 소주 마진율 74.0%가 가장 높고, 생맥주 300ml (수제)는 판매가 3,500원 · 실효 원가 3,022원으로 마진율 13.7%(원가율 86.3%)로 가장 낮습니다. 니혼슈 1.8L는 실효 원가 61,224원(원가율 51.0%)입니다.</p>
+  </details>
+  <details><summary>손익분기 월매출과 안전여유율은 어떻게 계산하나요?</summary>
+    <p>손익분기 월매출 = 월 고정지출 ÷ 공헌이익률이고, 안전여유율 = 1 − 손익분기 월매출 ÷ 월 실매출입니다. C28 예시는 월평균 고정지출 5,180,000원 ÷ 공헌이익률 58.9% = 손익분기 월매출 8,794,016원, 평균 객단가 65,615원으로 나눈 손익분기 월 테이블 수 134.0건, 월 가용 156건(6테이블 × 26일) 기준 손익분기 일 회전율 0.86, 안전여유율 18.6%였습니다. 목표 일 회전율 1.0회(월 156건)를 달성하면 월매출 10,235,940원 · 영업이익 848,804원(8.3%)입니다.</p>
+  </details>
+  <details><summary>세금 적립과 개선 시뮬레이션은 어떻게 되나요?</summary>
+    <p>C28 예시는 매출세액 2,946,727원 − 매입세액 332,729원 = 납부 예정 부가세 2,613,998원, 종합소득세 적립 532,956원(월 영업이익 × 15%)으로 총 적립액 3,146,954원, 영업이익 − 총 적립액 406,088원이었습니다. 개선 시뮬레이션은 주류 판매가 5% 인상 +777,900원 · 안주 판매가 5% 인상 +842,800원 · 일 회전율 0.2회 상승 +6,141,600원 · 심야 인건비 10% 절감 +510,000원 · 광고·홍보 20% 절감 +140,000원 → 합계 +8,412,300원, 영업이익(추정) 11,965,342원(36.9%)이었습니다.</p>
+  </details>
+  <details><summary>이자카야·호프·와인바 장부(C28)와 무엇이 다른가요?</summary>
+    <p>이 계산기는 안주·주류 32종 프리셋으로 원가율·마진율·잔 마진을 계산하고, 테이블 수·회전율·객단가·고정비로 월 영업이익과 손익분기 일 회전율을 바로 계산하는 무료 계산기입니다. C28 이자카야·호프·와인바 주류·안주 원가율·회전율 손익 장부(12,000원)는 안주메뉴 16종, 주류메뉴 16종, 판매장부 2,110행, 테이블장부 660행, 지출장부 160행, 회전율분석, 상품분석, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 엑셀 12탭으로 정리하는 유료 템플릿입니다. 12월 23일 크몽 제출 예정입니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·원가·로스율·테이블 수·영업일수·영수증 수·객단가·매출 비중·원가율·수수료율·고정지출은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 이자카야·호프·와인바 주류·안주 원가율·회전율 손익 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 판매가·식재료 원가·주류 구입 단가·로스율·수수료율·고정지출은 예시이고 실제 단가·시급·임대료와 다를 수 있으니 실제 금액으로 바꿔 확인하세요. 부가세·종합소득세·대표 인건비·이자·감가상각은 단순화했으며, 세무 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 29종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var BAR_RULES = { VAT: 0.10, INCOME_TAX_RESERVE: 0.15 };
+
+function barClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+/* C28 ‘안주메뉴’ 16종 — 코드·메뉴명·구분·판매가·식재료 원가·부자재비·로스율 */
+var BAR_AJO = [
+  { code: 'A-01', name: '모둠 사시미', group: '안주', price: 22000, cost: 8500, material: 1000, lossRate: 0.08 },
+  { code: 'A-02', name: '연어 사시미', group: '안주', price: 19000, cost: 7200, material: 1000, lossRate: 0.07 },
+  { code: 'A-03', name: '참치 적미', group: '안주', price: 21000, cost: 8000, material: 1000, lossRate: 0.08 },
+  { code: 'A-04', name: '모둠 꼬치구이 (5종)', group: '안주', price: 18000, cost: 5400, material: 1000, lossRate: 0.05 },
+  { code: 'A-05', name: '닭다리살 숯불구이', group: '안주', price: 17000, cost: 4800, material: 1000, lossRate: 0.06 },
+  { code: 'A-06', name: '소고기 타다키', group: '안주', price: 21000, cost: 7900, material: 1000, lossRate: 0.08 },
+  { code: 'A-07', name: '치킨 가라아게', group: '안주', price: 15000, cost: 4200, material: 1000, lossRate: 0.05 },
+  { code: 'A-08', name: '명란구이', group: '안주', price: 10000, cost: 2600, material: 400, lossRate: 0.05 },
+  { code: 'A-09', name: '문어 와사비', group: '안주', price: 12000, cost: 3500, material: 400, lossRate: 0.07 },
+  { code: 'A-10', name: '감자 사라다', group: '안주', price: 8000, cost: 1800, material: 500, lossRate: 0.04 },
+  { code: 'A-11', name: '명란 크림 파스타', group: '식사', price: 13000, cost: 3400, material: 700, lossRate: 0.05 },
+  { code: 'A-12', name: '야키소바', group: '식사', price: 11000, cost: 3000, material: 700, lossRate: 0.05 },
+  { code: 'A-13', name: '오코노미야키', group: '식사', price: 13000, cost: 3600, material: 800, lossRate: 0.05 },
+  { code: 'A-14', name: '멸치 주먹밥 (2개)', group: '식사', price: 5000, cost: 1000, material: 300, lossRate: 0.03 },
+  { code: 'A-15', name: '에다마메', group: '사이드', price: 5000, cost: 1100, material: 300, lossRate: 0.04 },
+  { code: 'A-16', name: '오이 아사즈키', group: '사이드', price: 4000, cost: 900, material: 200, lossRate: 0.04 }
+];
+/* C28 ‘주류메뉴’ 16종 — 코드·주류명·구분·판매 단위·판매가·구입 원가·로스율·병당 잔 수·잔 판매가 */
+var BAR_JURYO = [
+  { code: 'J-01', name: '생맥주 500ml (케그)', group: '생맥주(케그)', unit: '잔', price: 5000, cost: 3056, lossRate: 0.08, bottles: 0, glassPrice: 0 },
+  { code: 'J-02', name: '생맥주 300ml (수제)', group: '생맥주(케그)', unit: '잔', price: 3500, cost: 2750, lossRate: 0.09, bottles: 0, glassPrice: 0 },
+  { code: 'J-03', name: '병맥주 (카스·테라 500ml)', group: '병맥주', unit: '병', price: 5000, cost: 1600, lossRate: 0, bottles: 0, glassPrice: 0 },
+  { code: 'J-04', name: '수입 병맥주 (아사히 633ml)', group: '병맥주', unit: '병', price: 7000, cost: 2800, lossRate: 0, bottles: 0, glassPrice: 0 },
+  { code: 'J-05', name: '소주 (참이슬·처음처럼)', group: '소주·칼', unit: '병', price: 5000, cost: 1300, lossRate: 0, bottles: 0, glassPrice: 0 },
+  { code: 'J-06', name: '청하 (300ml)', group: '소주·칼', unit: '병', price: 6000, cost: 2400, lossRate: 0, bottles: 0, glassPrice: 0 },
+  { code: 'J-07', name: '사케 300ml (준마이)', group: '사케·청주', unit: '병', price: 25000, cost: 9500, lossRate: 0.02, bottles: 4, glassPrice: 7000 },
+  { code: 'J-08', name: '사케 720ml (이치노쿠라)', group: '사케·청주', unit: '병', price: 55000, cost: 24000, lossRate: 0.02, bottles: 10, glassPrice: 8000 },
+  { code: 'J-09', name: '니혼슈 1.8L', group: '사케·청주', unit: '병', price: 120000, cost: 60000, lossRate: 0.02, bottles: 26, glassPrice: 8000 },
+  { code: 'J-10', name: '위스키 하이볼 (짐빔)', group: '위스키·하이볼', unit: '잔', price: 7000, cost: 2900, lossRate: 0.03, bottles: 0, glassPrice: 0 },
+  { code: 'J-11', name: '위스키 700ml (짐빔)', group: '위스키·하이볼', unit: '병', price: 120000, cost: 42000, lossRate: 0.02, bottles: 15, glassPrice: 9000 },
+  { code: 'J-12', name: '위스키 700ml (발베니 12년)', group: '위스키·하이볼', unit: '병', price: 290000, cost: 130000, lossRate: 0.02, bottles: 16, glassPrice: 25000 },
+  { code: 'J-13', name: '하우스 와인 (글라스)', group: '와인', unit: '잔', price: 7000, cost: 2600, lossRate: 0.04, bottles: 0, glassPrice: 0 },
+  { code: 'J-14', name: '레드 와인 (750ml)', group: '와인', unit: '병', price: 49000, cost: 15000, lossRate: 0.02, bottles: 5, glassPrice: 12000 },
+  { code: 'J-15', name: '스파클링 (750ml)', group: '와인', unit: '병', price: 55000, cost: 19000, lossRate: 0.03, bottles: 5, glassPrice: 13000 },
+  { code: 'J-16', name: '매실주 (잔)', group: '기타', unit: '잔', price: 6000, cost: 2000, lossRate: 0.02, bottles: 0, glassPrice: 0 }
+];
+
+function barItemBy(code) {
+  for (var i = 0; i < BAR_AJO.length; i++) { if (BAR_AJO[i].code === code) return { kind: 'anju', item: BAR_AJO[i] }; }
+  for (var j = 0; j < BAR_JURYO.length; j++) { if (BAR_JURYO[j].code === code) return { kind: 'juryo', item: BAR_JURYO[j] }; }
+  return { kind: 'anju', item: BAR_AJO[0] };
+}
+
+/* 이자카야·호프·와인바 안주·주류 원가율 — C28 장부 규칙 재현
+   (안주) 실효 원가 = ROUND(식재료 원가 ÷ (1 − 로스율), 0) + 부자재비
+   (주류) 실효 원가 = ROUND(구입 원가 ÷ (1 − 로스율), 0)
+   원가율 = 실효 원가 ÷ 판매가 · 단품 마진 = 판매가 − 실효 원가 · 마진율 = 단품 마진 ÷ 판매가
+   잔당 원가 = 실효 원가 ÷ 병당 잔 수 · 잔 마진 = 잔 판매가 − 잔당 원가
+   결제수수료 = ROUND(판매가 × 결제수수료율)
+   공헌이익(수수료 후) = 판매가 − 실효 원가 − 결제수수료 */
+function calcBarItem(o) {
+  o = o || {};
+  var price = Math.max(0, Number(o.price) || 0);
+  var cost = Math.max(0, Number(o.cost) || 0);
+  var material = Math.max(0, Number(o.material) || 0);
+  var lossRate = barClamp(Number(o.lossRate) || 0, 0, 0.9);
+  var bottles = Math.max(0, Math.round(Number(o.bottles) || 0));
+  var glassPrice = Math.max(0, Number(o.glassPrice) || 0);
+  var feeRate = barClamp(Number(o.feeRate) || 0, 0, 0.5);
+
+  var effFood = Math.round(cost / (1 - lossRate));
+  var effCost = effFood + material;
+  var costRate = price > 0 ? effCost / price : 0;
+  var unitMargin = price - effCost;
+  var marginRate = price > 0 ? unitMargin / price : 0;
+  var lossCost = effCost - cost - material;
+  var perGlassCost = bottles > 0 ? effCost / bottles : 0;
+  var glassMargin = (bottles > 0 && glassPrice > 0) ? glassPrice - perGlassCost : 0;
+  var glassMarginRate = (bottles > 0 && glassPrice > 0) ? glassMargin / glassPrice : 0;
+  var fee = Math.round(price * feeRate);
+  var contribution = price - effCost - fee;
+  var contributionRate = price > 0 ? contribution / price : 0;
+
+  var verdict;
+  if (price <= 0) verdict = 'wait';
+  else if (contribution >= 0) verdict = 'profit';
+  else verdict = 'loss';
+
+  return {
+    price: price, cost: cost, material: material, lossRate: lossRate, bottles: bottles,
+    glassPrice: glassPrice, feeRate: feeRate,
+    effFood: effFood, effCost: effCost, costRate: costRate, unitMargin: unitMargin,
+    marginRate: marginRate, lossCost: lossCost, perGlassCost: perGlassCost,
+    glassMargin: glassMargin, glassMarginRate: glassMarginRate, fee: fee,
+    contribution: contribution, contributionRate: contributionRate, verdict: verdict
+  };
+}
+
+/* C28 판매장부의 실매출·실효 원가·결제수수료·공헌이익을 재현하는 메뉴별 계산(단품) */
+function calcBarMenuPresets() {
+  var out = [];
+  for (var i = 0; i < BAR_AJO.length; i++) {
+    var a = BAR_AJO[i];
+    var r = calcBarItem({ price: a.price, cost: a.cost, material: a.material, lossRate: a.lossRate });
+    out.push({
+      code: a.code, kind: 'anju', name: a.name, group: a.group, price: a.price, cost: a.cost,
+      material: a.material, lossRate: a.lossRate, effCost: r.effCost, costRate: r.costRate,
+      unitMargin: r.unitMargin, marginRate: r.marginRate
+    });
+  }
+  for (var j = 0; j < BAR_JURYO.length; j++) {
+    var u = BAR_JURYO[j];
+    var q = calcBarItem({ price: u.price, cost: u.cost, material: 0, lossRate: u.lossRate, bottles: u.bottles, glassPrice: u.glassPrice });
+    out.push({
+      code: u.code, kind: 'juryo', name: u.name, group: u.group, unit: u.unit, price: u.price,
+      cost: u.cost, material: 0, lossRate: u.lossRate, effCost: q.effCost, costRate: q.costRate,
+      unitMargin: q.unitMargin, marginRate: q.marginRate, bottles: u.bottles,
+      perGlassCost: q.perGlassCost, glassPrice: u.glassPrice, glassMargin: q.glassMargin,
+      glassMarginRate: q.glassMarginRate
+    });
+  }
+  return out;
+}
+
+/* 가게 월 손익·테이블 회전율·손익분기 — C28 회전율분석·요약 규칙 재현
+   월 가용 테이블 수 = 보유 테이블 수 × 월 영업일수
+   일 회전율 = 월 테이블 수(영수증) ÷ 월 가용 테이블 수
+   월 실매출 = 월 테이블 수 × 평균 객단가
+   평균 원가율 = 안주 비중 × 안주 원가율 + 주류 비중 × 주류 원가율
+   월 공헌이익 = 월 실매출 − 월 실제 원가 − 월 결제수수료
+   월 영업이익 = 월 공헌이익 − 월 고정지출
+   손익분기 월매출 = 월 고정지출 ÷ 공헌이익률
+   손익분기 월 테이블 수 = 손익분기 월매출 ÷ 평균 객단가
+   손익분기 일 회전율 = 손익분기 월 테이블 수 ÷ 월 가용 테이블 수
+   안전여유율 = 1 − 손익분기 월매출 ÷ 월 실매출 */
+function calcBarMonthly(o) {
+  o = o || {};
+  var tables = Math.max(0, Number(o.tables) || 0);
+  var openDays = Math.max(1, Number(o.openDays) || 1);
+  var receipts = Math.max(0, Number(o.monthlyReceipts) || 0);
+  var avgTicket = Math.max(0, Number(o.avgTicket) || 0);
+  var feeRate = barClamp(Number(o.feeRate) || 0, 0, 0.5);
+  var anjuShare = barClamp(Number(o.anjuShare) || 0, 0, 1);
+  var anjuCostRate = barClamp(Number(o.anjuCostRate) || 0, 0, 1);
+  var juryoCostRate = barClamp(Number(o.juryoCostRate) || 0, 0, 1);
+  var monthlyFixed = Math.max(0, Number(o.monthlyFixed) || 0);
+  var targetTurnover = Math.max(0, Number(o.targetTurnover) || 0);
+
+  var capacity = tables * openDays;
+  var turnover = capacity > 0 ? receipts / capacity : 0;
+  var monthlyRevenue = receipts * avgTicket;
+  var blendedCostRate = anjuShare * anjuCostRate + (1 - anjuShare) * juryoCostRate;
+  var cost = Math.round(monthlyRevenue * blendedCostRate);
+  var fee = Math.round(monthlyRevenue * feeRate);
+  var contribution = monthlyRevenue - cost - fee;
+  var contributionRate = monthlyRevenue > 0 ? contribution / monthlyRevenue : 0;
+  var operating = contribution - monthlyFixed;
+  var operatingRate = monthlyRevenue > 0 ? operating / monthlyRevenue : 0;
+
+  var bepRevenue = contributionRate > 0 ? monthlyFixed / contributionRate : 0;
+  var bepTables = avgTicket > 0 ? bepRevenue / avgTicket : 0;
+  var bepTurnover = capacity > 0 ? bepTables / capacity : 0;
+  var safetyMargin = monthlyRevenue > 0 ? 1 - bepRevenue / monthlyRevenue : 0;
+
+  var targetTables = capacity * targetTurnover;
+  var targetRevenue = targetTables * avgTicket;
+  var targetContribution = targetRevenue * contributionRate;
+  var targetOperating = targetContribution - monthlyFixed;
+  var targetOperatingRate = targetRevenue > 0 ? targetOperating / targetRevenue : 0;
+  var targetMet = turnover >= targetTurnover;
+
+  var vat = Math.round(monthlyRevenue * BAR_RULES.VAT / (1 + BAR_RULES.VAT));
+  var incomeTax = Math.round(Math.max(0, operating) * BAR_RULES.INCOME_TAX_RESERVE);
+  var afterTax = operating - vat - incomeTax;
+
+  var verdict;
+  if (monthlyRevenue <= 0) verdict = 'wait';
+  else if (operating >= 0) verdict = 'profit';
+  else verdict = 'loss';
+
+  return {
+    tables: tables, openDays: openDays, monthlyReceipts: receipts, avgTicket: avgTicket,
+    feeRate: feeRate, anjuShare: anjuShare, anjuCostRate: anjuCostRate, juryoCostRate: juryoCostRate,
+    monthlyFixed: monthlyFixed, targetTurnover: targetTurnover,
+    capacity: capacity, turnover: turnover, monthlyRevenue: monthlyRevenue,
+    blendedCostRate: blendedCostRate, cost: cost, fee: fee, contribution: contribution,
+    contributionRate: contributionRate, operating: operating, operatingRate: operatingRate,
+    bepRevenue: bepRevenue, bepTables: bepTables, bepTurnover: bepTurnover, safetyMargin: safetyMargin,
+    targetTables: targetTables, targetRevenue: targetRevenue, targetOperating: targetOperating,
+    targetOperatingRate: targetOperatingRate, targetMet: targetMet,
+    vat: vat, incomeTax: incomeTax, afterTax: afterTax, verdict: verdict
+  };
+}
+
+/* 일 회전율 시나리오 — 0.6·0.75·0.9·1.0·1.2·1.4회 + 현재 회전율(목록에 없으면 자동 추가) */
+function calcBarTurnoverScenarios(o) {
+  var rates = [0.6, 0.75, 0.9, 1.0, 1.2, 1.4];
+  var base = calcBarMonthly(o);
+  var cur = base.turnover;
+  var found = false;
+  for (var i = 0; i < rates.length; i++) { if (Math.abs(rates[i] - cur) < 0.0005) found = true; }
+  if (!found) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var t = rates[j];
+    var receipts = base.capacity * t;
+    var rev = receipts * base.avgTicket;
+    var con = rev * base.contributionRate;
+    var op = con - base.monthlyFixed;
+    out.push({
+      turnover: t, monthlyReceipts: receipts, monthlyRevenue: rev, monthlyContribution: con,
+      monthlyOperating: op, operatingRate: rev > 0 ? op / rev : 0,
+      verdict: rev <= 0 ? 'wait' : (op >= 0 ? 'profit' : 'loss'),
+      isCurrent: Math.abs(t - cur) < 0.0005
+    });
+  }
+  return out;
+}
+
+/* 주류 매출 비중 시나리오 — 30·40·48·52·60·70% + 현재 비중(목록에 없으면 자동 추가) */
+function calcBarShareScenarios(o) {
+  var shares = [0.30, 0.40, 0.48, 0.52, 0.60, 0.70];
+  var base = calcBarMonthly(o);
+  var cur = base.anjuShare;  // 안주 비중 기준으로 목록 비교
+  var out = [];
+  var used = [];
+  for (var i = 0; i < shares.length; i++) used.push(shares[i]);
+  var hasCur = false;
+  for (var k = 0; k < used.length; k++) { if (Math.abs((1 - used[k]) - (1 - cur)) < 0.0005) hasCur = true; }
+  if (!hasCur) used.push(cur);
+  used.sort(function (a, b) { return a - b; });
+  for (var j = 0; j < used.length; j++) {
+    var share = used[j];
+    var o2 = {};
+    for (var key in o) { if (Object.prototype.hasOwnProperty.call(o, key)) o2[key] = o[key]; }
+    o2.anjuShare = share;
+    var r = calcBarMonthly(o2);
+    out.push({
+      anjuShare: share, juryoShare: 1 - share, blendedCostRate: r.blendedCostRate,
+      contributionRate: r.contributionRate, monthlyContribution: r.contribution,
+      monthlyOperating: r.operating, operatingRate: r.operatingRate,
+      isCurrent: Math.abs(share - cur) < 0.0005
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (Math.round(n * 1000 + 1e-7) / 10).toFixed(1) + '%'; };
+  var pct2 = function (n) { return (Math.round(n * 10000 + 1e-7) / 100).toFixed(2) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var num1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+  var num2 = function (n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR'); };
+  var num3 = function (n) { return (Math.round(n * 1000) / 1000).toLocaleString('ko-KR'); };
+
+  function applyItem(code) {
+    var hit = barItemBy(code);
+    var it = hit.item;
+    $('item').value = it.code;
+    $('price').value = it.price;
+    $('cost').value = it.cost;
+    $('material').value = hit.kind === 'anju' ? it.material : 0;
+    $('lossRate').value = Math.round(it.lossRate * 1000) / 10;
+    $('bottles').value = hit.kind === 'juryo' ? it.bottles : 0;
+    $('glassPrice').value = hit.kind === 'juryo' ? it.glassPrice : 0;
+  }
+
+  function readState() {
+    return {
+      price: num('price'), cost: num('cost'), material: num('material'), lossRate: num('lossRate') / 100,
+      bottles: num('bottles'), glassPrice: num('glassPrice'), feeRate: num('feeRate') / 100,
+      tables: num('tables'), openDays: Math.max(1, num('openDays') || 1), monthlyReceipts: num('monthlyReceipts'),
+      avgTicket: num('avgTicket'), anjuShare: num('anjuShare') / 100,
+      anjuCostRate: num('anjuCostRate') / 100, juryoCostRate: num('juryoCostRate') / 100,
+      monthlyFixed: num('monthlyFixed'), targetTurnover: num('targetTurnover')
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcBarItem(o);
+    var m = calcBarMonthly(o);
+    var hit = barItemBy($('item').value);
+    var it = hit.item;
+    var isAnju = hit.kind === 'anju';
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (m.verdict === 'wait') { badge.textContent = '매출·객단가를 입력하세요'; badge.className = 'badge'; }
+    else if (m.verdict === 'profit') { badge.textContent = '월 영업이익 흑자 — 영업이익률 ' + pct(m.operatingRate) + ' · 일 회전율 ' + num2(m.turnover) + '회'; badge.className = 'badge ok'; }
+    else { badge.textContent = '월 영업손실 — 손익분기 일 회전율 ' + num2(m.bepTurnover) + '회 필요'; badge.className = 'badge off'; }
+
+    $('sumItemCostRate').textContent = pct(r.costRate);
+    $('sumItemCostRate').className = 'v ' + (r.costRate > 0.5 ? 'warn' : 'teal');
+    $('sumItemCostRateSub').textContent = it.name + ' · 실효 원가 ' + won(r.effCost) + ' ÷ 판매가 ' + won(r.price);
+    $('sumItemMarginRate').textContent = pct(r.marginRate);
+    $('sumItemMarginRateSub').textContent = '단품 마진 ' + won(r.unitMargin) + (r.bottles > 0 && r.glassPrice > 0 ? ' · 잔 마진 ' + won(r.glassMargin) : '');
+    $('sumTurnover').textContent = num2(m.turnover) + '회';
+    $('sumTurnover').className = 'v ' + (m.targetMet ? 'teal' : 'warn');
+    $('sumTurnoverSub').textContent = '월 ' + num1(m.monthlyReceipts) + '건 ÷ 가용 ' + num1(m.capacity) + '건 (' + m.tables + '테이블 × ' + m.openDays + '일) · 목표 ' + num2(o.targetTurnover) + '회 ' + (m.targetMet ? '달성' : '미달');
+    $('sumRevenue').textContent = won(m.monthlyRevenue);
+    $('sumRevenueSub').textContent = '월 ' + num1(m.monthlyReceipts) + '건 × 객단가 ' + won(m.avgTicket);
+    $('sumContribution').textContent = won(m.contribution);
+    $('sumContribution').className = 'v ' + (m.contribution < 0 ? 'warn' : '');
+    $('sumContributionSub').textContent = '실매출 ' + won(m.monthlyRevenue) + ' − 원가 ' + won(m.cost) + ' − 수수료 ' + won(m.fee) + ' (' + pct(m.contributionRate) + ')';
+    $('sumOperating').textContent = won(m.operating);
+    $('sumOperating').className = 'v ' + (m.operating < 0 ? 'warn' : (m.verdict === 'profit' ? 'teal' : ''));
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(m.operatingRate) + ' · 월 공헌이익 ' + won(m.contribution) + ' − 고정 ' + won(m.monthlyFixed);
+    $('sumBepRevenue').textContent = m.contributionRate > 0 ? won(m.bepRevenue) : '—';
+    $('sumBepRevenueSub').textContent = '월 고정지출 ' + won(m.monthlyFixed) + ' ÷ 공헌이익률 ' + pct(m.contributionRate) + ' · 월 ' + num1(m.bepTables) + '건';
+    $('sumBepTurnover').textContent = m.contributionRate > 0 ? num2(m.bepTurnover) + '회' : '—';
+    $('sumBepTurnoverSub').textContent = '손익분기 월 테이블 수 ' + num1(m.bepTables) + '건 ÷ 월 가용 ' + num1(m.capacity) + '건 · 현재 대비 ' + (m.turnover - m.bepTurnover >= 0 ? '+' : '−') + Math.abs(m.turnover - m.bepTurnover).toFixed(2) + '회';
+
+    var note = it.name + ' (' + it.code + '): 판매가 ' + won(r.price) + ' · 로스율 ' + pct2(r.lossRate) + ' → 실효 원가 ' + won(r.effCost) + ' (' + pct(r.costRate) + ') · 단품 마진 ' + won(r.unitMargin) + ' (' + pct(r.marginRate) + ')' + (r.bottles > 0 && r.glassPrice > 0 ? ' · ' + r.bottles + '잔 → 잔당 원가 ' + won(r.perGlassCost) + ' · 잔 마진 ' + won(r.glassMargin) + ' (' + pct(r.glassMarginRate) + ')' : '') + '. ';
+    note += '월: ' + num1(m.monthlyReceipts) + '건 = 일 회전율 ' + num2(m.turnover) + '회 → 실매출 ' + won(m.monthlyRevenue) + ' − 원가 ' + won(m.cost) + ' (' + pct(m.blendedCostRate) + ') − 수수료 ' + won(m.fee) + ' = 공헌이익 ' + won(m.contribution) + ' (' + pct(m.contributionRate) + ') − 고정 ' + won(m.monthlyFixed) + ' = 영업이익 ' + won(m.operating) + ' (' + pct(m.operatingRate) + ').';
+    $('sumNote').textContent = note;
+
+    /* ---------- 입력 힌트 ---------- */
+    $('itemNote').textContent = it.name + ' — ' + (isAnju ? '안주·식사·사이드' : '주류 ' + it.unit + ' 판매') + ' · 판매가 ' + won(r.price) + ' · 원가 ' + won(r.cost) + (isAnju ? ' · 부자재 ' + won(r.material) : '') + ' · 로스율 ' + pct2(r.lossRate) + ' → 실효 원가 ' + won(r.effCost) + ' (원가율 ' + pct(r.costRate) + '). ' + (r.costRate > 0.5 ? '원가율이 50%를 넘는 메뉴입니다 — 판매가·구입 단가를 점검하세요.' : '원가율 50% 이하 메뉴입니다.');
+    $('fixedNote').textContent = '월 가용 테이블 ' + num1(m.capacity) + '건 (' + m.tables + '테이블 × ' + m.openDays + '일) · 월 영수증 ' + num1(m.monthlyReceipts) + '건 → 일 회전율 ' + num2(m.turnover) + '회. 월 실매출 ' + won(m.monthlyRevenue) + ' · 평균 원가율 ' + pct2(m.blendedCostRate) + ' (안주 ' + pct2(o.anjuShare) + ' × ' + pct2(o.anjuCostRate) + ' + 주류 ' + pct2(1 - o.anjuShare) + ' × ' + pct2(o.juryoCostRate) + ') → 월 영업이익 ' + won(m.operating) + ' (' + pct(m.operatingRate) + ').';
+
+    /* ---------- 메뉴 1개 ---------- */
+    $('u-price').textContent = won(r.price);
+    $('u-cost').textContent = r.cost > 0 ? '-' + won(r.cost) : '0원';
+    $('u-lossrate').textContent = pct2(r.lossRate);
+    $('u-efffood').textContent = won(r.effFood);
+    $('u-material').textContent = r.material > 0 ? '+' + won(r.material) : '0원';
+    $('u-effcost').textContent = won(r.effCost);
+    $('u-effcost').className = r.costRate > 0.5 ? 'neg' : '';
+    $('u-costrate').textContent = pct(r.costRate);
+    $('u-costrate').className = r.costRate > 0.5 ? 'neg' : 'pos';
+    $('u-margin').textContent = won(r.unitMargin);
+    $('u-margin').className = r.unitMargin < 0 ? 'neg' : 'pos';
+    $('u-marginrate').textContent = pct(r.marginRate);
+    $('u-bottles').textContent = r.bottles > 0 ? r.bottles + '잔' : '— (병 판매 주류 아님)';
+    $('u-perglass').textContent = r.bottles > 0 ? won(r.perGlassCost) : '—';
+    $('u-glassprice').textContent = r.glassPrice > 0 ? won(r.glassPrice) : '—';
+    $('u-glassmargin').textContent = (r.bottles > 0 && r.glassPrice > 0) ? won(r.glassMargin) : '—';
+    $('u-glassmargin').className = (r.bottles > 0 && r.glassPrice > 0) ? (r.glassMargin < 0 ? 'neg' : 'pos') : '';
+    $('u-glassrate').textContent = (r.bottles > 0 && r.glassPrice > 0) ? pct(r.glassMarginRate) : '—';
+    $('u-fee').textContent = r.fee > 0 ? '-' + won(r.fee) : '0원';
+    $('u-contribution').textContent = won(r.contribution);
+    $('u-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('u-contributionrate').textContent = pct(r.contributionRate);
+    $('itemTableNote').textContent = '실효 원가 = ROUND(' + won(r.cost) + ' ÷ (1 − ' + pct2(r.lossRate) + '), 0) = ' + won(r.effFood) + (r.material > 0 ? ' + 부자재 ' + won(r.material) + ' = ' + won(r.effCost) : '') + ' → 원가율 ' + pct(r.costRate) + ' · 단품 마진 ' + won(r.unitMargin) + ' (' + pct(r.marginRate) + '). ' + (r.bottles > 0 ? '병 ' + won(r.effCost) + ' ÷ ' + r.bottles + '잔 = 잔당 원가 ' + won(r.perGlassCost) + ' → 잔 판매가 ' + won(r.glassPrice) + ' − 잔당 원가 = 잔 마진 ' + won(r.glassMargin) + ' (' + pct(r.glassMarginRate) + '). ' : '') + '결제수수료 = ROUND(' + won(r.price) + ' × ' + pct2(r.feeRate) + ', 0) = ' + won(r.fee) + ' → 공헌이익(수수료 후) = ' + won(r.price) + ' − ' + won(r.effCost) + ' − ' + won(r.fee) + ' = ' + won(r.contribution) + '.';
+
+    /* ---------- 월 손익 ---------- */
+    $('m-tables').textContent = m.tables + '테이블';
+    $('m-days').textContent = m.openDays + '일';
+    $('m-avail').textContent = num1(m.capacity) + '건';
+    $('m-receipts').textContent = num1(m.monthlyReceipts) + '건';
+    $('m-turnover').textContent = num2(m.turnover) + '회';
+    $('m-turnover').className = m.targetMet ? 'pos' : 'neg';
+    $('m-targetmet').textContent = m.targetMet ? '달성 (목표 ' + num2(o.targetTurnover) + '회 이상)' : '미달 (목표 ' + num2(o.targetTurnover) + '회 — 예약·웨이팅·2차 유도 검토)';
+    $('m-targetmet').className = m.targetMet ? 'pos' : 'neg';
+    $('m-ticket').textContent = won(m.avgTicket);
+    $('m-revenue').textContent = won(m.monthlyRevenue);
+    $('m-costrate').textContent = pct2(m.blendedCostRate);
+    $('m-cost').textContent = m.cost > 0 ? '-' + won(m.cost) : '0원';
+    $('m-fee').textContent = m.fee > 0 ? '-' + won(m.fee) : '0원';
+    $('m-contribution').textContent = won(m.contribution);
+    $('m-contribution').className = m.contribution < 0 ? 'neg' : 'pos';
+    $('m-contributionrate').textContent = pct(m.contributionRate);
+    $('m-fixed').textContent = m.monthlyFixed > 0 ? '-' + won(m.monthlyFixed) : '0원';
+    $('m-operating').textContent = won(m.operating);
+    $('m-operating').className = m.operating < 0 ? 'neg' : 'pos';
+    $('m-operatingrate').textContent = m.monthlyRevenue > 0 ? pct(m.operatingRate) : '—';
+    $('m-operatingrate').className = m.operating < 0 ? 'neg' : 'pos';
+    $('m-beprevenue').textContent = m.contributionRate > 0 ? won(m.bepRevenue) : '—';
+    $('m-beptables').textContent = m.contributionRate > 0 ? num1(m.bepTables) + '건' : '—';
+    $('m-bepTurnover').textContent = m.contributionRate > 0 ? num2(m.bepTurnover) + '회' : '—';
+    $('m-bepTurnover').className = 'pos';
+    $('m-safety').textContent = pct(m.safetyMargin);
+    $('m-safety').className = m.safetyMargin < 0 ? 'neg' : 'pos';
+    $('m-targetop').textContent = won(m.targetRevenue) + ' · ' + won(m.targetOperating) + ' (' + pct(m.targetOperatingRate) + ')';
+    $('m-vat').textContent = won(m.vat) + ' (매출세액 기준 · 매입세액 미반영)';
+    $('m-tax').textContent = won(m.incomeTax);
+    $('m-aftertax').textContent = won(m.afterTax);
+    $('m-aftertax').className = m.afterTax < 0 ? 'neg' : 'pos';
+
+    var mnote = '일 회전율 = 월 ' + num1(m.monthlyReceipts) + '건 ÷ (' + m.tables + '테이블 × ' + m.openDays + '일 = ' + num1(m.capacity) + '건) = ' + num2(m.turnover) + '회. ';
+    mnote += '월 실매출 = ' + num1(m.monthlyReceipts) + '건 × ' + won(m.avgTicket) + ' = ' + won(m.monthlyRevenue) + ' → 평균 원가율 ' + pct2(m.blendedCostRate) + ' = ' + won(m.cost) + ', 결제수수료 ' + won(m.fee) + ' → 공헌이익 ' + won(m.contribution) + ' (' + pct(m.contributionRate) + ') − 고정지출 ' + won(m.monthlyFixed) + ' = 영업이익 ' + won(m.operating) + ' (' + pct(m.operatingRate) + '). ';
+    mnote += '손익분기 월매출 = ' + won(m.monthlyFixed) + ' ÷ ' + pct(m.contributionRate) + ' = ' + won(m.bepRevenue) + ' → ÷ 객단가 ' + won(m.avgTicket) + ' = ' + num1(m.bepTables) + '건 → ÷ 월 가용 ' + num1(m.capacity) + '건 = 손익분기 일 회전율 ' + num2(m.bepTurnover) + '회. ';
+    mnote += '부가세는 판매가가 부가세 포함이라고 보고 월 실매출 × 10 ÷ 110으로 계산한 매출세액이며, 매입세액·환급은 반영하지 않았습니다. 종합소득세 적립은 월 영업이익 × 15% 계획용 어림값입니다.';
+    $('monthTableNote').textContent = mnote;
+
+    /* ---------- 일 회전율 시나리오 ---------- */
+    var ts = calcBarTurnoverScenarios(o);
+    var th = '';
+    for (var i = 0; i < ts.length; i++) {
+      var t = ts[i];
+      var label = t.verdict === 'profit' ? '흑자' : (t.verdict === 'loss' ? '적자' : '—');
+      th += '<tr' + (t.isCurrent ? ' class="hi"' : '') + '><td>' + num2(t.turnover) + '회' + (t.isCurrent ? ' (현재)' : '') + '</td><td>' + num1(t.monthlyReceipts) + '건</td><td>' + won(t.monthlyRevenue) + '</td><td>' + won(t.monthlyContribution) + '</td><td' + (t.monthlyOperating < 0 ? ' class="neg"' : '') + '>' + won(t.monthlyOperating) + '</td><td>' + pct(t.operatingRate) + '</td><td' + (t.monthlyOperating < 0 ? ' class="neg"' : 'pos') + '>' + label + '</td></tr>';
+    }
+    $('turnoverRows').innerHTML = th;
+    $('turnoverNote').textContent = '같은 객단가 ' + won(m.avgTicket) + ' · 평균 원가율 ' + pct2(m.blendedCostRate) + ' · 결제수수료율 ' + pct2(m.feeRate) + ' · 보유 ' + m.tables + '테이블 · 월 ' + m.openDays + '일 · 고정지출 ' + won(m.monthlyFixed) + ' 기준으로 일 회전율만 바꾼 표입니다. 일 회전율이 0.1회 오르면 월 테이블 수가 ' + num1(m.capacity * 0.1) + '건 늘어 월 영업이익이 약 ' + won(m.capacity * 0.1 * m.avgTicket * m.contributionRate) + ' 늘어납니다.';
+
+    /* ---------- 주류 매출 비중 시나리오 ---------- */
+    var ss = calcBarShareScenarios(o);
+    var sh = '';
+    for (var j = 0; j < ss.length; j++) {
+      var s = ss[j];
+      sh += '<tr' + (s.isCurrent ? ' class="hi"' : '') + '><td>' + pct(1 - s.anjuShare) + (s.isCurrent ? ' (현재)' : '') + '</td><td>' + pct(s.anjuShare) + '</td><td>' + pct2(s.blendedCostRate) + '</td><td>' + pct(s.contributionRate) + '</td><td>' + won(s.monthlyContribution) + '</td><td' + (s.monthlyOperating < 0 ? ' class="neg"' : '') + '>' + won(s.monthlyOperating) + '</td><td>' + pct(s.operatingRate) + '</td></tr>';
+    }
+    $('shareRows').innerHTML = sh;
+    $('shareNote').textContent = '같은 월 실매출 ' + won(m.monthlyRevenue) + ' · 월 고정지출 ' + won(m.monthlyFixed) + ' 기준으로 안주·주류 매출 비중만 바꾼 표입니다. 안주 원가율 ' + pct2(o.anjuCostRate) + ' · 주류 원가율 ' + pct2(o.juryoCostRate) + ' 기준입니다. 이 가게는 주류 원가율이 안주보다 ' + ((o.juryoCostRate - o.anjuCostRate) * 100).toFixed(2) + '%p 높아, 주류 비중이 오르면 평균 원가율이 올라가고 공헌이익률이 내려갑니다.';
+  }
+
+  ['price', 'cost', 'material', 'lossRate', 'bottles', 'glassPrice', 'feeRate', 'tables', 'openDays',
+   'monthlyReceipts', 'avgTicket', 'anjuShare', 'anjuCostRate', 'juryoCostRate', 'monthlyFixed', 'targetTurnover'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('item').addEventListener('change', function () { applyItem($('item').value); render(); });
+
+  document.querySelectorAll('.quick button[data-item]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyItem(btn.getAttribute('data-item')); render(); });
+  });
+  document.querySelectorAll('.quick button[data-fee]').forEach(function (btn) {
+    btn.addEventListener('click', function () { $('feeRate').value = btn.getAttribute('data-fee'); render(); });
+  });
+  document.querySelectorAll('.quick button[data-receipts]').forEach(function (btn) {
+    btn.addEventListener('click', function () { $('monthlyReceipts').value = btn.getAttribute('data-receipts'); render(); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
