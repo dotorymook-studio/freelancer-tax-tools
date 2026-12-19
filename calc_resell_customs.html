@@ -669,7 +669,7 @@ function calcResellFxScenarios(o) {
     });
     $('fxRows').innerHTML = fh;
     var curF = fs[2], lowF = fs[0], highF = fs[4];
-    $('fxNote').textContent = '환율만 ±5% 움직였을 때입니다. 환율 −5%(' + fx(lowF.exchangeRate) + '원)면 순이익 ' + won(lowF.netProfit) + ' (' + pct(lowF.profitRate) + '), +5%(' + fx(highF.exchangeRate) + '원)면 순이익 ' + won(highF.netProfit) + ' (' + pct(highF.profitRate) + ') — 현재 ' + won(curF.netProfit) + ' 대비 ' + won(Math.abs(lowF.netProfit - curF.netProfit)) + '원 차이입니다.';
+    $('fxNote').textContent = '환율만 ±5% 움직였을 때입니다. 환율 −5%(' + fx(lowF.exchangeRate) + '원)면 순이익 ' + won(lowF.netProfit) + ' (' + pct(lowF.profitRate) + '), +5%(' + fx(highF.exchangeRate) + '원)면 순이익 ' + won(highF.netProfit) + ' (' + pct(highF.profitRate) + ')입니다. 현재 ' + won(curF.netProfit) + ' 대비 −5%는 ' + won(lowF.netProfit - curF.netProfit) + ' 증가, +5%는 ' + won(curF.netProfit - highF.netProfit) + ' 감소입니다.';
   }
 
   var ids = ['buyPrice', 'exchangeRate', 'usdRate', 'intlShipping', 'agentFee', 'otherCost', 'cardFeeRate',
