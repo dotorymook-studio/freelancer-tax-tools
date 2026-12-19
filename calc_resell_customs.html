@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외구매대행·리셀 관부가세·마진율 계산기 (2026)</title>
+<meta name="description" content="해외구매대행·리셀·중고거래 셀러용 무료 계산기. 해외 매입가(USD·JPY·CNY·EUR)와 환율, 현지배송비·배대지비, 판매가(원), 채널 수수료(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이), 품목별 관세율을 넣으면 면세 기준(USD 150) 판정, 예상 관세·부가세, 총 원가, 순이익·수익률을 계산합니다. 세무·통관 자문이 아닌 참고용 예시입니다.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_resell_customs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="해외구매대행·리셀 관부가세·마진율 계산기 (2026)">
+<meta property="og:description" content="해외 매입가(USD·JPY·CNY·EUR)·환율·현지배송비·배대지비·판매가·채널 수수료·품목별 관세율로 면세 기준(USD 150) 판정, 예상 관세·부가세, 총 원가, 순이익·수익률을 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_resell_customs.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"해외구매대행·리셀 관부가세·마진율 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_resell_customs.html","description":"해외구매대행·리셀·중고거래 셀러를 위한 무료 계산기. 해외 매입가(USD·JPY·CNY·EUR)와 환율, 현지배송비·배대지비, 판매가(원), 채널 수수료(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이), 품목별 관세율을 넣으면 면세 기준(USD 150) 판정, 예상 관세·부가세, 총 원가, 순이익·수익률을 계산합니다. 세무·통관 자문이 아닌 참고용 예시입니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Margin Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["해외 매입가(USD·JPY·CNY·EUR)와 환율(예시 기본값) 입력","현지배송비·배대지비·기타비용·해외결제 카드 수수료","USD 환산 물품가와 면세 기준(USD 150) 과세·면세 판정","품목별 관세율 프리셋(신발·의류 13%·화장품 6.5%·전자기기 8%)과 예상 관세·부가세","총 원가(매입원가 + 수수료 + 배송·배대지 + 관부가세) 계산","판매가·채널 수수료 6종(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)별 순이익·수익률","목표 순수익률 달성 여부·권장 판매가·손익분기 판매가","채널별·관세율별·환율 ±5% 민감도 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"면세 기준(USD 150)은 어떻게 판정하나요?","acceptedAnswer":{"@type":"Answer","text":"USD 환산 물품가 = 매입통화가 USD면 매입가 그대로, 아니면 매입원가(원) ÷ USD 환율(원/달러)입니다. 이 값이 면세 기준 USD 150을 넘으면 과세, 150 이하이면 면세(관세·부가세 0원)로 판정합니다. 예시(USD 199.99)는 USD 150을 49.99달러 초과해 과세이고, USD 118.00은 면세입니다. 실제 면세 한도는 통관 규정·물품·국가(미국발 200달러 등)에 따라 다를 수 있습니다."}},{"@type":"Question","name":"예상 관세와 부가세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"과세일 때 예상 관세 = ROUND((매입원가 + 현지배송비) × 관세율), 예상 부가세 = ROUND((매입원가 + 현지배송비 + 관세) × 10%)입니다. 관세율은 품목별 예시값(신발·의류 13%, 화장품 6.5%, 전자기기 8%)을 쓰고, 실제 세율은 직접 입력할 수 있습니다. 면세이면 관세·부가세 모두 0원입니다."}},{"@type":"Question","name":"총 원가에는 무엇이 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"총 원가 = 매입원가(원) + 해외결제 카드 수수료(매입원가 × 1.5%) + 현지배송비 + 배대지비 + 기타비용 + 예상 관세 + 예상 부가세입니다. 배대지비·기타비용은 국내에서 드는 비용이라 관세·부가세 계산 기준에는 넣지 않고 총 원가에만 더합니다."}},{"@type":"Question","name":"순이익과 수익률은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"채널 수수료 = ROUND(판매가 × 채널 수수료율), 순이익 = 판매가 − 채널 수수료 − 총 원가입니다. 수익률(순수익률) = 순이익 ÷ 판매가이고, 원가 대비 수익률 = 순이익 ÷ 총 원가입니다. 목표 순수익률을 넣으면 달성 여부와 목표 달성 권장 판매가(총 원가 ÷ (1 − 채널 수수료율 − 목표 순수익률), 1,000원 올림)를 보여 줍니다."}},{"@type":"Question","name":"채널 수수료율(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)은 예시인가요?","acceptedAnswer":{"@type":"Answer","text":"스마트스토어 5.0%, 크림(KREAM) 6.5%, 번개장터 4.0%, 중고나라 2.0%, 당근마켓 0%, 이베이 12.0%는 C18 해외구매대행·리셀 장부의 예시값입니다. 실제 요율은 상품·계약·결제수단·프로모션에 따라 다르므로 채널 수수료율 칸에 실제 정산 요율을 직접 넣으세요."}},{"@type":"Question","name":"품목별 관세율(신발·의류 13%·화장품 6.5%·전자기기 8%)은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"C18 장부에 들어 있는 예시 관세율입니다. 실제 관세율은 HS 코드·원산지·품목·용도·FTA 적용 여부에 따라 달라지므로, 신고 전에는 관세청(125) 또는 관세사가 확인한 세율을 직접 입력해야 합니다. 이 계산기는 통관 신고서가 아닌 계획용 근사치입니다."}},{"@type":"Question","name":"환율은 어떤 값을 넣나요?","acceptedAnswer":{"@type":"Answer","text":"예시 기본값은 USD 1,385원, JPY 9.20원, CNY 193원, EUR 1,500원(1통화 단위)입니다. 실제 카드 결제 환율·수수료·전신환 환율은 그날그날 다르므로 결제한 카드 명세서의 환율을 넣으면 더 정확합니다. 통화를 바꾸면 예시 환율이 자동으로 들어가고, USD 환율 칸은 USD 환산 물품가(면세 판정)에 쓰입니다."}},{"@type":"Question","name":"배대지비와 현지배송비는 관세 계산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"C18 장부 규칙처럼 현지배송비(국제배송비)는 예상 관세·부가세 계산 기준에 포함하고, 배대지비와 기타비용은 국내 비용으로 보고 총 원가에만 더합니다. 실제 과세가격 산정은 통관 방식·운임·보험료에 따라 달라질 수 있으므로 실제 고지서를 확인하세요."}},{"@type":"Question","name":"이 계산 결과로 세금 신고나 통관을 해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 계산기는 예시 관세율·예시 환율·예시 수수료율을 쓴 참고용 어림값이며 세무·통관 자문이 아닙니다. 실제 관세·부가세는 관세청(125) 또는 관세사에게, 부가세·종합소득세 신고는 국세청(126) 또는 세무사에게 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 매입가·환율·판매가 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+      <a href="calc_interior_margin.html">인테리어 견적</a>
+      <a href="calc_resell_customs.html" aria-current="page">관부가세·리셀</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>해외구매대행·리셀 관부가세·마진율 계산기</h1>
+  <p class="lead">해외구매대행·리셀·중고거래 셀러용 계산기입니다. <b>해외 매입가(USD·JPY·CNY·EUR)</b>와 <b>환율</b>, <b>현지배송비·배대지비</b>, <b>판매가(원)</b>, <b>채널 수수료(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)</b>, <b>품목별 관세율</b>을 넣으면 <b>면세 기준(USD 150) 판정</b>, <b>예상 관세·부가세</b>, <b>총 원가</b>, <b>순이익·수익률</b>을 계산합니다. <b>세무·통관 자문이 아닌 참고용 예시</b>입니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">면세 한도(USD 150) 판정</span>
+        <span class="v" id="sumTaxable">—</span>
+        <small id="sumTaxableSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">예상 관세 + 부가세</span>
+        <span class="v" id="sumDuty">0원</span>
+        <small id="sumDutySub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">총 원가 (1개)</span>
+        <span class="v" id="sumCost">0원</span>
+        <small id="sumCostSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">순이익</span>
+        <span class="v teal" id="sumProfit">0원</span>
+        <small id="sumProfitSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">수익률 (순이익 ÷ 판매가)</span>
+        <span class="v" id="sumRate">0.0%</span>
+        <small id="sumRateSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">목표 달성 권장 판매가</span>
+        <span class="v" id="sumRecPrice">0원</span>
+        <small id="sumRecPriceSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 해외 매입 정보 -->
+  <section class="card">
+    <h2>1. 해외 매입 정보 (관부가세 · 원가)</h2>
+    <div class="row">
+      <div>
+        <label for="currency">매입 통화</label>
+        <select id="currency">
+          <option value="USD" selected>USD — 미국 달러</option>
+          <option value="JPY">JPY — 일본 엔</option>
+          <option value="CNY">CNY — 중국 위안</option>
+          <option value="EUR">EUR — 유로</option>
+        </select>
+        <div class="hint">통화를 바꾸면 예시 환율이 자동 입력됩니다.</div>
+      </div>
+      <div>
+        <label for="buyPrice">해외 매입가 (외화, 1개)</label>
+        <input id="buyPrice" type="number" inputmode="decimal" value="199.99" min="0" step="0.01">
+        <div class="hint">C18 예시 SK-001: 뉴발란스 990v6 · USD 199.99</div>
+      </div>
+      <div>
+        <label for="exchangeRate">환율 (원 / 1통화)</label>
+        <input id="exchangeRate" type="number" inputmode="decimal" value="1385" min="0" step="0.01">
+        <div class="hint">예시 기본값 USD 1,385 · JPY 9.20 · CNY 193 · EUR 1,500</div>
+      </div>
+      <div>
+        <label for="usdRate">USD 환율 (원/달러 · USD 환산용)</label>
+        <input id="usdRate" type="number" inputmode="decimal" value="1385" min="0" step="1">
+        <div class="hint">USD 외 통화 매입원가 ÷ USD 환율 = USD 환산 물품가</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="dutyPreset">품목 (관세율 프리셋)</label>
+        <select id="dutyPreset">
+          <option value="13" selected>신발·의류 — 13%</option>
+          <option value="6.5">화장품 — 6.5%</option>
+          <option value="8">전자기기 — 8%</option>
+          <option value="custom">기타 — 직접 입력</option>
+        </select>
+        <div class="hint">C18 예시 관세율: 신발·의류 13% · 화장품 6.5% · 전자 8%</div>
+      </div>
+      <div>
+        <label for="dutyRate">관세율 (%)</label>
+        <input id="dutyRate" type="number" inputmode="decimal" value="13" min="0" max="100" step="0.1">
+        <div class="hint">품목에 맞게 직접 바꾸면 프리셋이 ‘기타’로 바뀝니다.</div>
+      </div>
+      <div>
+        <label for="intlShipping">현지배송비 (국제배송비, 원)</label>
+        <input id="intlShipping" type="number" inputmode="numeric" value="28000" min="0" step="1000">
+        <div class="hint">C18 예시 SK-001: 28,000원 (관세·부가세 기준에 포함)</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="agentFee">배대지비 (국내 배송·검수, 원)</label>
+        <input id="agentFee" type="number" inputmode="numeric" value="3500" min="0" step="500">
+        <div class="hint">C18 예시 SK-001 국내배송비 3,500원</div>
+      </div>
+      <div>
+        <label for="otherCost">기타비용 (원)</label>
+        <input id="otherCost" type="number" inputmode="numeric" value="2000" min="0" step="500">
+        <div class="hint">C18 예시 SK-001 기타비용 2,000원</div>
+      </div>
+      <div>
+        <label for="cardFeeRate">해외결제 카드 수수료율 (%)</label>
+        <input id="cardFeeRate" type="number" inputmode="decimal" value="1.5" min="0" max="100" step="0.1">
+        <div class="hint">C18 예시 1.5% (국내 매입이면 0)</div>
+      </div>
+      <div>
+        <label for="freeLimit">면세 기준 (USD)</label>
+        <input id="freeLimit" type="number" inputmode="decimal" value="150" min="0" step="10">
+        <div class="hint">예시 기본값 USD 150 (실제 기준은 통관 규정에 따라 다름)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 판매 정보 -->
+  <section class="card">
+    <h2>2. 판매 정보 (판매가 · 채널 수수료 · 목표)</h2>
+    <div class="row">
+      <div>
+        <label for="salesPrice">판매가 (원)</label>
+        <input id="salesPrice" type="number" inputmode="numeric" value="539000" min="0" step="1000">
+        <div class="hint">C18 예시 SK-001 권장 판매가 539,000원</div>
+      </div>
+      <div>
+        <label for="channel">판매 채널</label>
+        <select id="channel">
+          <option value="smartstore" selected>스마트스토어 — 5.0%</option>
+          <option value="kream">크림(KREAM) — 6.5%</option>
+          <option value="bunjang">번개장터 — 4.0%</option>
+          <option value="junggonara">중고나라 — 2.0%</option>
+          <option value="danggeun">당근마켓 — 0%</option>
+          <option value="ebay">이베이 — 12.0%</option>
+          <option value="custom">직접 입력</option>
+        </select>
+        <div class="hint">C18 예시 채널 수수료율 6종</div>
+      </div>
+      <div>
+        <label for="channelFeeRate">채널 수수료율 (%)</label>
+        <input id="channelFeeRate" type="number" inputmode="decimal" value="5" min="0" max="100" step="0.1">
+        <div class="hint">채널을 바꾸면 수수료율이 자동으로 들어갑니다.</div>
+      </div>
+      <div>
+        <label for="targetMargin">목표 순수익률 (%)</label>
+        <input id="targetMargin" type="number" inputmode="decimal" value="22" min="0" max="100" step="0.5">
+        <div class="hint">C18 예시 SK-001 목표 마진율 22%</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="빠른 선택">
+      <button type="button" id="fillRec">권장 판매가 넣기 (목표 순수익률 달성)</button>
+    </div>
+  </section>
+
+  <!-- 3. 관부가세·원가·순이익 계산표 -->
+  <section class="card">
+    <h2>3. 관부가세 · 총 원가 · 순이익 계산표</h2>
+    <table aria-label="관부가세·원가·순이익 계산표">
+      <tbody>
+        <tr><td>해외 매입가 (외화)</td><td id="t-buyforeign">—</td></tr>
+        <tr><td>× 환율 (원 / 1통화)</td><td id="t-rate">—</td></tr>
+        <tr><td>매입원가 (원) = ROUND(매입가 × 환율)</td><td id="t-buykrw">—</td></tr>
+        <tr><td>+ 해외결제 카드 수수료</td><td id="t-cardfee">—</td></tr>
+        <tr><td>USD 환산 물품가 (면세 판정 기준)</td><td id="t-usdvalue">—</td></tr>
+        <tr class="hi"><td>면세 기준(USD 150) 판정</td><td id="t-taxable">—</td></tr>
+        <tr><td>+ 예상 관세 ((매입원가 + 현지배송비) × 관세율)</td><td id="t-duty">—</td></tr>
+        <tr><td>+ 예상 부가세 ((매입원가 + 현지배송비 + 관세) × 10%)</td><td id="t-vat">—</td></tr>
+        <tr><td>+ 현지배송비 + 배대지비 + 기타비용</td><td id="t-etccost">—</td></tr>
+        <tr class="hi"><td>＝ 총 원가 (1개)</td><td id="t-totalcost">—</td></tr>
+        <tr><td>판매가</td><td id="t-price">—</td></tr>
+        <tr><td>− 채널 수수료</td><td id="t-channelfee">—</td></tr>
+        <tr><td>− 총 원가</td><td id="t-totalcost2">—</td></tr>
+        <tr class="hi"><td>＝ 순이익 (판매가 − 채널 수수료 − 총 원가)</td><td id="t-profit">—</td></tr>
+        <tr><td>수익률 (순이익 ÷ 판매가)</td><td id="t-profitrate">—</td></tr>
+        <tr><td>원가 대비 수익률 (순이익 ÷ 총 원가)</td><td id="t-costreturn">—</td></tr>
+        <tr><td>목표 순수익률 대비</td><td id="t-judge">—</td></tr>
+        <tr><td>목표 달성 권장 판매가 (총 원가 ÷ (1 − 수수료율 − 목표), 1,000원 올림)</td><td id="t-recprice">—</td></tr>
+        <tr><td>손익분기 판매가 (순이익 0, 100원 올림)</td><td id="t-bep">—</td></tr>
+        <tr><td>면세 한도 여유·초과 (USD 150 기준)</td><td id="t-headroom">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 4. 채널별 수수료 비교 -->
+  <section class="card">
+    <h2>4. 채널별 수수료 비교 (같은 판매가)</h2>
+    <table aria-label="채널별 수수료 비교">
+      <thead>
+        <tr><th>채널</th><th>수수료율</th><th>채널 수수료</th><th>순이익</th><th>수익률</th><th>목표 대비</th></tr>
+      </thead>
+      <tbody id="channelRows"></tbody>
+    </table>
+    <p class="note">판매가를 그대로 두고 채널만 바꿨을 때의 순이익입니다. 수수료율이 낮은 채널(당근마켓·중고나라·번개장터)이 순이익이 크지만, 노출·거래 안전·구매자 신뢰도를 함께 보고 고르세요.</p>
+  </section>
+
+  <!-- 5. 관세율 프리셋 비교 -->
+  <section class="card">
+    <h2>5. 품목별 관세율 비교 (같은 매입 조건)</h2>
+    <table aria-label="품목별 관세율 비교">
+      <thead>
+        <tr><th>품목 (관세율 예시)</th><th>예상 관세</th><th>예상 부가세</th><th>총 원가</th><th>순이익</th><th>수익률</th></tr>
+      </thead>
+      <tbody id="dutyRows"></tbody>
+    </table>
+    <p class="note">C18 예시 관세율(신발·의류 13% · 화장품 6.5% · 전자기기 8%)과 0%를 적용한 비교입니다. 실제 세율은 HS 코드·원산지·FTA에 따라 다르므로 관세청(125)·관세사 확인 후 직접 입력하세요.</p>
+  </section>
+
+  <!-- 6. 환율 민감도 -->
+  <section class="card">
+    <h2>6. 환율 ±5% 민감도 (같은 판매가·관세율)</h2>
+    <table aria-label="환율 민감도">
+      <thead>
+        <tr><th>환율 변동</th><th>적용 환율</th><th>매입원가</th><th>예상 관세</th><th>총 원가</th><th>순이익</th><th>수익률</th></tr>
+      </thead>
+      <tbody id="fxRows"></tbody>
+    </table>
+    <p class="note" id="fxNote">—</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>매입·환율·관부가세부터 판매 순이익·재고까지 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">해외구매대행·리셀·관부가세·순수익 정산 장부 — SKU 30종, 판매장부, 지출장부, 관부가세정산(예상 vs 실제), 상품정산, 재고현황·회전율, 환율현황·민감도, 월별현황을 한 줄씩 적으면 1개당 총원가·순이익률·재고금액까지 자동 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-resell">해외구매대행·리셀·관부가세·순수익 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>면세 기준(USD 150)은 어떻게 판정하나요?</summary>
+    <p><b>USD 환산 물품가</b> = 매입통화가 USD면 매입가 그대로, 아니면 <b>매입원가(원) ÷ USD 환율(원/달러)</b>입니다. 이 값이 면세 기준 <b>USD 150</b>을 넘으면 과세, 150 이하이면 면세(관세·부가세 0원)로 판정합니다. 예시(USD 199.99)는 USD 150을 49.99달러 초과해 과세이고, USD 118.00은 면세입니다. 실제 면세 한도는 통관 규정·물품·국가(미국발 200달러 등)에 따라 다를 수 있습니다.</p>
+  </details>
+  <details><summary>예상 관세와 부가세는 어떻게 계산하나요?</summary>
+    <p>과세일 때 <b>예상 관세 = ROUND((매입원가 + 현지배송비) × 관세율)</b>, <b>예상 부가세 = ROUND((매입원가 + 현지배송비 + 관세) × 10%)</b>입니다. 관세율은 품목별 예시값(신발·의류 13%, 화장품 6.5%, 전자기기 8%)을 쓰고, 실제 세율은 직접 입력할 수 있습니다. 면세이면 관세·부가세 모두 0원입니다.</p>
+  </details>
+  <details><summary>총 원가에는 무엇이 들어가나요?</summary>
+    <p><b>총 원가 = 매입원가(원) + 해외결제 카드 수수료(매입원가 × 1.5%) + 현지배송비 + 배대지비 + 기타비용 + 예상 관세 + 예상 부가세</b>입니다. 배대지비·기타비용은 국내에서 드는 비용이라 관세·부가세 계산 기준에는 넣지 않고 총 원가에만 더합니다.</p>
+  </details>
+  <details><summary>순이익과 수익률은 어떻게 계산하나요?</summary>
+    <p><b>채널 수수료 = ROUND(판매가 × 채널 수수료율)</b>, <b>순이익 = 판매가 − 채널 수수료 − 총 원가</b>입니다. <b>수익률(순수익률) = 순이익 ÷ 판매가</b>이고, 원가 대비 수익률 = 순이익 ÷ 총 원가입니다. 목표 순수익률을 넣으면 달성 여부와 목표 달성 권장 판매가(총 원가 ÷ (1 − 채널 수수료율 − 목표 순수익률), 1,000원 올림)를 보여 줍니다.</p>
+  </details>
+  <details><summary>채널 수수료율(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)은 예시인가요?</summary>
+    <p>스마트스토어 5.0%, 크림(KREAM) 6.5%, 번개장터 4.0%, 중고나라 2.0%, 당근마켓 0%, 이베이 12.0%는 C18 해외구매대행·리셀 장부의 <b>예시값</b>입니다. 실제 요율은 상품·계약·결제수단·프로모션에 따라 다르므로 채널 수수료율 칸에 실제 정산 요율을 직접 넣으세요.</p>
+  </details>
+  <details><summary>품목별 관세율(신발·의류 13%·화장품 6.5%·전자기기 8%)은 실제와 같은가요?</summary>
+    <p>C18 장부에 들어 있는 <b>예시 관세율</b>입니다. 실제 관세율은 HS 코드·원산지·품목·용도·FTA 적용 여부에 따라 달라지므로, 신고 전에는 관세청(125) 또는 관세사가 확인한 세율을 직접 입력해야 합니다. 이 계산기는 통관 신고서가 아닌 계획용 근사치입니다.</p>
+  </details>
+  <details><summary>환율은 어떤 값을 넣나요?</summary>
+    <p>예시 기본값은 <b>USD 1,385원, JPY 9.20원, CNY 193원, EUR 1,500원</b>(1통화 단위)입니다. 실제 카드 결제 환율·수수료·전신환 환율은 그날그날 다르므로 결제한 카드 명세서의 환율을 넣으면 더 정확합니다. 통화를 바꾸면 예시 환율이 자동으로 들어가고, USD 환율 칸은 USD 환산 물품가(면세 판정)에 쓰입니다.</p>
+  </details>
+  <details><summary>배대지비와 현지배송비는 관세 계산에 들어가나요?</summary>
+    <p>C18 장부 규칙처럼 <b>현지배송비(국제배송비)는 예상 관세·부가세 계산 기준에 포함</b>하고, <b>배대지비와 기타비용은 국내 비용으로 보고 총 원가에만 더합니다</b>. 실제 과세가격 산정은 통관 방식·운임·보험료에 따라 달라질 수 있으므로 실제 고지서를 확인하세요.</p>
+  </details>
+  <details><summary>이 계산 결과로 세금 신고나 통관을 해도 되나요?</summary>
+    <p>아니요. 이 계산기는 예시 관세율·예시 환율·예시 수수료율을 쓴 참고용 어림값이며 <b>세무·통관 자문이 아닙니다</b>. 실제 관세·부가세는 관세청(125) 또는 관세사에게, 부가세·종합소득세 신고는 국세청(126) 또는 세무사에게 확인하세요.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 매입가·환율·판매가 금액은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 해외구매대행·리셀·관부가세·순수익 정산 장부(2026)와 같은 계산 방식을 쓰는 <b>참고용 어림값</b>입니다. 관세율·환율·수수료율은 예시이며, 실제 통관 고지서·정산서와 다를 수 있습니다. 이 계산기는 <b>세무·통관 자문이 아닙니다</b> — 관세·통관은 관세청(125)·관세사, 부가세·종합소득세는 국세청(126)·세무사에게 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 18종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var RESELL_RULES = { VAT_RATE: 0.10, DEFAULT_USD_RATE: 1385 };
+/* C18 해외구매대행·리셀 장부 예시 환율 (원 / 1통화) */
+var RESELL_CURRENCIES = {
+  USD: { name: '미국 달러 (USD)', rate: 1385 },
+  JPY: { name: '일본 엔 (JPY)', rate: 9.20 },
+  CNY: { name: '중국 위안 (CNY)', rate: 193 },
+  EUR: { name: '유로 (EUR)', rate: 1500 }
+};
+/* C18 예시 판매채널 6종 수수료율 */
+var RESELL_CHANNELS = [
+  { key: 'smartstore', name: '스마트스토어', rate: 0.050 },
+  { key: 'kream', name: '크림(KREAM)', rate: 0.065 },
+  { key: 'bunjang', name: '번개장터', rate: 0.040 },
+  { key: 'junggonara', name: '중고나라', rate: 0.020 },
+  { key: 'danggeun', name: '당근마켓', rate: 0.000 },
+  { key: 'ebay', name: '이베이', rate: 0.120 }
+];
+/* C18 예시 품목별 관세율 (신발·의류 13% · 화장품 6.5% · 전자 8%) */
+var RESELL_DUTY_PRESETS = [
+  { key: 'shoes', name: '신발·의류', rate: 0.13 },
+  { key: 'cosmetic', name: '화장품', rate: 0.065 },
+  { key: 'electronics', name: '전자기기', rate: 0.08 },
+  { key: 'zero', name: '관세율 0% (면세·기타)', rate: 0.0 }
+];
+
+function resellClamp01(x) {
+  var v = Number(x) || 0;
+  if (v < 0) return 0;
+  if (v > 1) return 1;
+  return v;
+}
+function resellMerge(a, b) {
+  var out = {};
+  for (var k in (a || {})) { if (Object.prototype.hasOwnProperty.call(a, k)) out[k] = a[k]; }
+  for (var j in (b || {})) { if (Object.prototype.hasOwnProperty.call(b, j)) out[j] = b[j]; }
+  return out;
+}
+
+/* 관부가세·총 원가·순이익·수익률 (C18 상품·판매장부 규칙 재현)
+   매입원가(원) = ROUND(매입가(외화) × 환율)
+   해외결제 수수료 = ROUND(매입원가 × 카드 수수료율)
+   USD 환산 물품가 = USD면 매입가 그대로, 그 외 통화면 매입원가 ÷ USD 환율
+   과세 여부 = USD 환산 물품가 > 면세 기준(USD 150)
+   예상 관세 = 과세일 때 ROUND((매입원가 + 현지배송비) × 관세율), 아니면 0
+   예상 부가세 = 과세일 때 ROUND((매입원가 + 현지배송비 + 관세) × 10%), 아니면 0
+   총 원가 = 매입원가 + 해외결제 수수료 + 현지배송비 + 배대지비 + 기타비용 + 예상 관세 + 예상 부가세
+   채널 수수료 = ROUND(판매가 × 채널 수수료율) · 순이익 = 판매가 − 채널 수수료 − 총 원가
+   수익률 = 순이익 ÷ 판매가 · 원가 대비 수익률 = 순이익 ÷ 총 원가
+   목표 달성 권장 판매가 = ROUNDUP(총 원가 ÷ (1 − 채널 수수료율 − 목표 순수익률), 1,000)
+   손익분기 판매가 = ROUNDUP(총 원가 ÷ (1 − 채널 수수료율), 100) */
+function calcResellCustoms(o) {
+  var cur = (o && o.currency) || 'USD';
+  var buyForeign = Math.max(0, Number(o && o.buyPrice) || 0);
+  var rate = Math.max(0, Number(o && o.exchangeRate) || 0);
+  var usdRate = Math.max(0, Number(o && o.usdRate) || RESELL_RULES.DEFAULT_USD_RATE);
+  var intlShipping = Math.max(0, Number(o && o.intlShipping) || 0);
+  var agentFee = Math.max(0, Number(o && o.agentFee) || 0);
+  var otherCost = Math.max(0, Number(o && o.otherCost) || 0);
+  var cardFeeRate = resellClamp01(o && o.cardFeeRate);
+  var dutyRate = resellClamp01(o && o.dutyRate);
+  var freeLimit = Math.max(0, Number(o && o.freeLimit) || 150);
+  var salesPrice = Math.max(0, Number(o && o.salesPrice) || 0);
+  var channelFeeRate = resellClamp01(o && o.channelFeeRate);
+  var targetMargin = resellClamp01(o && o.targetMargin);
+
+  var buyKrw = Math.round(buyForeign * rate);
+  var cardFee = Math.round(buyKrw * cardFeeRate);
+  var usdValue = cur === 'USD' ? buyForeign : (usdRate > 0 ? buyKrw / usdRate : 0);
+  var taxable = usdValue > freeLimit;
+  var duty = taxable ? Math.round((buyKrw + intlShipping) * dutyRate) : 0;
+  var vat = taxable ? Math.round((buyKrw + intlShipping + duty) * RESELL_RULES.VAT_RATE) : 0;
+  var dutyVat = duty + vat;
+  var etcCost = intlShipping + agentFee + otherCost;
+  var totalCost = buyKrw + cardFee + intlShipping + agentFee + otherCost + duty + vat;
+  var channelFee = Math.round(salesPrice * channelFeeRate);
+  var netProfit = salesPrice - channelFee - totalCost;
+  var profitRate = salesPrice > 0 ? netProfit / salesPrice : 0;
+  var costReturnRate = totalCost > 0 ? netProfit / totalCost : 0;
+  var targetMet = salesPrice > 0 && totalCost > 0 && profitRate >= targetMargin;
+  var denom = 1 - channelFeeRate - targetMargin;
+  var recommendedPrice = (denom > 0 && totalCost > 0) ? Math.ceil(totalCost / denom / 1000) * 1000 : 0;
+  var bepPrice = (1 - channelFeeRate) > 0 && totalCost > 0
+    ? Math.ceil(totalCost / (1 - channelFeeRate) / 100) * 100 : 0;
+  var usdDiff = usdValue - freeLimit;
+
+  return {
+    currency: cur, buyForeign: buyForeign, exchangeRate: rate, usdRate: usdRate,
+    intlShipping: intlShipping, agentFee: agentFee, otherCost: otherCost,
+    cardFeeRate: cardFeeRate, dutyRate: dutyRate, freeLimit: freeLimit,
+    salesPrice: salesPrice, channelFeeRate: channelFeeRate, targetMargin: targetMargin,
+    buyKrw: buyKrw, cardFee: cardFee, usdValue: usdValue, taxable: taxable,
+    duty: duty, vat: vat, dutyVat: dutyVat, etcCost: etcCost, totalCost: totalCost,
+    channelFee: channelFee, netProfit: netProfit, profitRate: profitRate,
+    costReturnRate: costReturnRate, targetMet: targetMet,
+    recommendedPrice: recommendedPrice, bepPrice: bepPrice,
+    usdDiff: usdDiff, overBy: usdDiff > 0 ? usdDiff : 0, underBy: usdDiff < 0 ? -usdDiff : 0
+  };
+}
+
+/* 채널별 수수료 비교: 같은 판매가·조건에서 판매채널 6종 수수료율을 각각 적용 */
+function calcResellChannels(o) {
+  var out = [];
+  for (var i = 0; i < RESELL_CHANNELS.length; i++) {
+    var ch = RESELL_CHANNELS[i];
+    var r = calcResellCustoms(resellMerge(o, { channelFeeRate: ch.rate, channel: ch.key }));
+    out.push({
+      key: ch.key, name: ch.name, rate: ch.rate, isCurrent: (o && o.channel) === ch.key,
+      channelFee: r.channelFee, netProfit: r.netProfit, profitRate: r.profitRate, targetMet: r.targetMet
+    });
+  }
+  var cust = calcResellCustoms(o);
+  out.push({
+    key: 'current', name: '현재 입력 (직접 입력 포함)', rate: cust.channelFeeRate, isCurrent: true,
+    channelFee: cust.channelFee, netProfit: cust.netProfit, profitRate: cust.profitRate, targetMet: cust.targetMet
+  });
+  return out;
+}
+
+/* 품목별 관세율 비교: 신발·의류 13% · 화장품 6.5% · 전자기기 8% · 관세율 0% */
+function calcResellDutyCases(o) {
+  var out = [];
+  var baseRate = resellClamp01(o && o.dutyRate);
+  for (var i = 0; i < RESELL_DUTY_PRESETS.length; i++) {
+    var p = RESELL_DUTY_PRESETS[i];
+    var r = calcResellCustoms(resellMerge(o, { dutyRate: p.rate }));
+    out.push({
+      key: p.key, name: p.name, rate: p.rate,
+      duty: r.duty, vat: r.vat, totalCost: r.totalCost, netProfit: r.netProfit,
+      profitRate: r.profitRate, isCurrent: Math.abs(p.rate - baseRate) < 1e-9
+    });
+  }
+  return out;
+}
+
+/* 환율 ±5% 민감도: 환율만 −5%·−3%·현재·+3%·+5%로 바꿔 재계산 */
+function calcResellFxScenarios(o) {
+  var base = calcResellCustoms(o);
+  var factors = [0.95, 0.97, 1.00, 1.03, 1.05];
+  var labels = ['−5%', '−3%', '현재', '+3%', '+5%'];
+  var out = [];
+  for (var i = 0; i < factors.length; i++) {
+    var f = factors[i];
+    var r = calcResellCustoms(resellMerge(o, { exchangeRate: base.exchangeRate * f }));
+    out.push({
+      factor: f, label: labels[i], isCurrent: f === 1.00, exchangeRate: base.exchangeRate * f,
+      buyKrw: r.buyKrw, duty: r.duty, vat: r.vat, totalCost: r.totalCost,
+      netProfit: r.netProfit, profitRate: r.profitRate
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var usd = function (n) { return 'USD ' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fx = function (n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR'); };
+
+  var EX_RATES = { USD: 1385, JPY: 9.20, CNY: 193, EUR: 1500 };
+  var CH_RATES = { smartstore: 5, kream: 6.5, bunjang: 4, junggonara: 2, danggeun: 0, ebay: 12 };
+  var DUTY_RATES = { '13': 13, '6.5': 6.5, '8': 8 };
+
+  function readState() {
+    return {
+      currency: $('currency').value,
+      buyPrice: num('buyPrice'), exchangeRate: num('exchangeRate'), usdRate: num('usdRate'),
+      intlShipping: num('intlShipping'), agentFee: num('agentFee'), otherCost: num('otherCost'),
+      cardFeeRate: num('cardFeeRate') / 100, dutyRate: num('dutyRate') / 100,
+      freeLimit: num('freeLimit'), salesPrice: num('salesPrice'),
+      channel: $('channel').value, channelFeeRate: num('channelFeeRate') / 100,
+      targetMargin: num('targetMargin') / 100
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcResellCustoms(o);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.buyKrw <= 0 || r.salesPrice <= 0) { badge.textContent = '매입가·판매가를 입력하세요'; badge.className = 'badge'; }
+    else if (r.netProfit < 0) { badge.textContent = '적자 — 원가·수수료·판매가 점검'; badge.className = 'badge off'; }
+    else if (r.targetMet) { badge.textContent = '목표 순수익률 달성 · 흑자'; badge.className = 'badge ok'; }
+    else { badge.textContent = '흑자 · 목표 순수익률 미달'; badge.className = 'badge'; }
+
+    $('sumTaxable').textContent = r.taxable ? '과세' : '면세';
+    $('sumTaxable').className = 'v ' + (r.taxable ? 'warn' : 'teal');
+    $('sumTaxableSub').textContent = 'USD 환산 ' + usd(r.usdValue) + ' · 기준 ' + usd(r.freeLimit) + (r.taxable ? ' (' + usd(r.overBy) + ' 초과)' : ' 이하');
+    $('sumDuty').textContent = won(r.dutyVat);
+    $('sumDutySub').textContent = '관세 ' + won(r.duty) + ' + 부가세 ' + won(r.vat) + ' (' + pct(r.dutyRate) + ' · 10%)';
+    $('sumCost').textContent = won(r.totalCost);
+    $('sumCostSub').textContent = '매입원가 ' + won(r.buyKrw) + ' + 수수료·배송·관부가세';
+    $('sumProfit').textContent = won(r.netProfit);
+    $('sumProfit').className = 'v ' + (r.netProfit < 0 ? 'warn' : 'teal');
+    $('sumProfitSub').textContent = '판매가 ' + won(r.salesPrice) + ' − 채널 수수료 ' + won(r.channelFee);
+    $('sumRate').textContent = pct(r.profitRate);
+    $('sumRate').className = 'v ' + (r.targetMet ? 'teal' : 'warn');
+    $('sumRateSub').textContent = '목표 ' + pct(r.targetMargin) + ' · ' + (r.targetMet ? '달성' : '미달') + ' · 원가 대비 ' + pct(r.costReturnRate);
+    $('sumRecPrice').textContent = r.recommendedPrice > 0 ? won(r.recommendedPrice) : '—';
+    $('sumRecPriceSub').textContent = '손익분기 판매가 ' + (r.bepPrice > 0 ? won(r.bepPrice) : '—');
+
+    var note = (r.taxable ? '과세 — ' + usd(r.usdValue) + ' > ' + usd(r.freeLimit) + ' (예상 관세 ' + won(r.duty) + ' + 부가세 ' + won(r.vat) + ')' : '면세 — ' + usd(r.usdValue) + ' ≤ ' + usd(r.freeLimit) + ' (관세·부가세 0원)') + '. ';
+    note += '총 원가 ' + won(r.totalCost) + ' · 순이익 ' + won(r.netProfit) + ' (' + pct(r.profitRate) + ') · 목표 ' + pct(r.targetMargin) + ' ' + (r.targetMet ? '달성' : '미달') + '. ';
+    note += '예시 관세율·환율·수수료율을 쓴 참고용 어림값이며 세무·통관 자문이 아닙니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 계산표 ---------- */
+    $('t-buyforeign').textContent = fx(r.buyForeign) + ' ' + r.currency;
+    $('t-rate').textContent = fx(r.exchangeRate) + '원';
+    $('t-buykrw').textContent = won(r.buyKrw);
+    $('t-cardfee').textContent = '+' + won(r.cardFee) + ' (' + pct(r.cardFeeRate) + ')';
+    $('t-usdvalue').textContent = usd(r.usdValue);
+    $('t-taxable').textContent = r.taxable ? ('과세 — ' + usd(r.overBy) + ' 초과') : '면세 — 관세·부가세 0원';
+    $('t-taxable').className = r.taxable ? 'neg' : 'pos';
+    $('t-duty').textContent = won(r.duty) + ' (' + pct(r.dutyRate) + ')';
+    $('t-vat').textContent = won(r.vat) + ' (10%)';
+    $('t-etccost').textContent = '+' + won(r.etcCost) + ' (현지배송 ' + won(r.intlShipping) + ' · 배대지 ' + won(r.agentFee) + ' · 기타 ' + won(r.otherCost) + ')';
+    $('t-totalcost').textContent = won(r.totalCost);
+    $('t-price').textContent = won(r.salesPrice);
+    $('t-channelfee').textContent = '-' + won(r.channelFee) + ' (' + pct(r.channelFeeRate) + ')';
+    $('t-totalcost2').textContent = '-' + won(r.totalCost);
+    $('t-profit').textContent = won(r.netProfit);
+    $('t-profit').className = r.netProfit < 0 ? 'neg' : 'pos';
+    $('t-profitrate').textContent = pct(r.profitRate);
+    $('t-profitrate').className = r.targetMet ? 'pos' : 'neg';
+    $('t-costreturn').textContent = pct(r.costReturnRate);
+    $('t-judge').textContent = r.salesPrice > 0
+      ? (r.targetMet ? '달성 — 목표 이상' : '미달 — 권장 판매가 ' + won(r.recommendedPrice) + ' 이상')
+      : '—';
+    $('t-judge').className = r.targetMet ? 'pos' : 'neg';
+    $('t-recprice').textContent = r.recommendedPrice > 0 ? won(r.recommendedPrice) : '—';
+    $('t-bep').textContent = r.bepPrice > 0 ? won(r.bepPrice) : '—';
+    $('t-headroom').textContent = r.taxable
+      ? ('초과 ' + usd(r.overBy) + ' (' + usd(r.usdValue) + ' − ' + usd(r.freeLimit) + ')')
+      : ('여유 ' + usd(r.underBy) + ' (' + usd(r.freeLimit) + ' − ' + usd(r.usdValue) + ')');
+    $('t-headroom').className = r.taxable ? 'neg' : 'pos';
+
+    var tnote = '매입원가 = ROUND(' + fx(r.buyForeign) + ' ' + r.currency + ' × ' + fx(r.exchangeRate) + ') = ' + won(r.buyKrw) + ' → USD 환산 물품가 ' + usd(r.usdValue) + (r.taxable ? ' > ' : ' ≤ ') + usd(r.freeLimit) + ' → ' + (r.taxable ? '과세' : '면세') + '. ';
+    if (r.taxable) tnote += '관세 = ROUND((' + won(r.buyKrw) + ' + ' + won(r.intlShipping) + ') × ' + pct(r.dutyRate) + ') = ' + won(r.duty) + ', 부가세 = ROUND((' + won(r.buyKrw) + ' + ' + won(r.intlShipping) + ' + ' + won(r.duty) + ') × 10%) = ' + won(r.vat) + '. ';
+    tnote += '총 원가 = ' + won(r.buyKrw) + ' + 카드 수수료 ' + won(r.cardFee) + ' + 현지배송 ' + won(r.intlShipping) + ' + 배대지 ' + won(r.agentFee) + ' + 기타 ' + won(r.otherCost) + ' + 관부가세 ' + won(r.dutyVat) + ' = ' + won(r.totalCost) + '. ';
+    tnote += '순이익 = ' + won(r.salesPrice) + ' − ' + won(r.channelFee) + ' − ' + won(r.totalCost) + ' = ' + won(r.netProfit) + ' (' + pct(r.profitRate) + ').';
+    $('t-note').textContent = tnote;
+
+    /* ---------- 채널 비교 ---------- */
+    var chs = calcResellChannels(o);
+    var ch = '';
+    chs.forEach(function (c) {
+      ch += '<tr' + (c.isCurrent ? ' class="hi"' : '') + '><td>' + c.name + (c.isCurrent && c.key !== 'current' ? ' (선택)' : '') + '</td><td>' + pct(c.rate) + '</td><td>' + won(c.channelFee) + '</td><td' + (c.netProfit < 0 ? ' class="neg"' : '') + '>' + won(c.netProfit) + '</td><td>' + pct(c.profitRate) + '</td><td' + (c.targetMet ? ' class="pos"' : ' class="neg"') + '>' + (c.targetMet ? '달성' : '미달') + '</td></tr>';
+    });
+    $('channelRows').innerHTML = ch;
+
+    /* ---------- 관세율 비교 ---------- */
+    var ds = calcResellDutyCases(o);
+    var dh = '';
+    ds.forEach(function (d) {
+      dh += '<tr' + (d.isCurrent ? ' class="hi"' : '') + '><td>' + d.name + ' (' + pct(d.rate) + ')' + (d.isCurrent ? ' (현재)' : '') + '</td><td>' + won(d.duty) + '</td><td>' + won(d.vat) + '</td><td>' + won(d.totalCost) + '</td><td' + (d.netProfit < 0 ? ' class="neg"' : '') + '>' + won(d.netProfit) + '</td><td' + (d.targetMet ? ' class="pos"' : ' class="neg"') + '>' + pct(d.profitRate) + '</td></tr>';
+    });
+    $('dutyRows').innerHTML = dh;
+
+    /* ---------- 환율 민감도 ---------- */
+    var fs = calcResellFxScenarios(o);
+    var fh = '';
+    fs.forEach(function (f) {
+      fh += '<tr' + (f.isCurrent ? ' class="hi"' : '') + '><td>' + f.label + '</td><td>' + fx(f.exchangeRate) + '원</td><td>' + won(f.buyKrw) + '</td><td>' + won(f.duty) + '</td><td>' + won(f.totalCost) + '</td><td' + (f.netProfit < 0 ? ' class="neg"' : '') + '>' + won(f.netProfit) + '</td><td>' + pct(f.profitRate) + '</td></tr>';
+    });
+    $('fxRows').innerHTML = fh;
+    var curF = fs[2], lowF = fs[0], highF = fs[4];
+    $('fxNote').textContent = '환율만 ±5% 움직였을 때입니다. 환율 −5%(' + fx(lowF.exchangeRate) + '원)면 순이익 ' + won(lowF.netProfit) + ' (' + pct(lowF.profitRate) + '), +5%(' + fx(highF.exchangeRate) + '원)면 순이익 ' + won(highF.netProfit) + ' (' + pct(highF.profitRate) + ') — 현재 ' + won(curF.netProfit) + ' 대비 ' + won(Math.abs(lowF.netProfit - curF.netProfit)) + '원 차이입니다.';
+  }
+
+  var ids = ['buyPrice', 'exchangeRate', 'usdRate', 'intlShipping', 'agentFee', 'otherCost', 'cardFeeRate',
+    'dutyRate', 'freeLimit', 'salesPrice', 'channelFeeRate', 'targetMargin'];
+  ids.forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      if (id === 'dutyRate') {
+        var v = String(Number($('dutyRate').value));
+        $('dutyPreset').value = (v === '13' || v === '6.5' || v === '8') ? v : 'custom';
+      }
+      if (id === 'channelFeeRate') {
+        var cv = Number($('channelFeeRate').value);
+        var matched = 'custom';
+        Object.keys(CH_RATES).forEach(function (k) { if (CH_RATES[k] === cv) matched = k; });
+        $('channel').value = matched;
+      }
+      render();
+    });
+    $(id).addEventListener('change', render);
+  });
+  $('currency').addEventListener('change', function () {
+    $('exchangeRate').value = EX_RATES[$('currency').value];
+    render();
+  });
+  $('dutyPreset').addEventListener('change', function () {
+    var v = $('dutyPreset').value;
+    if (DUTY_RATES[v] !== undefined) $('dutyRate').value = DUTY_RATES[v];
+    render();
+  });
+  $('channel').addEventListener('change', function () {
+    var v = $('channel').value;
+    if (CH_RATES[v] !== undefined) $('channelFeeRate').value = CH_RATES[v];
+    render();
+  });
+  $('fillRec').addEventListener('click', function () {
+    var r = calcResellCustoms(readState());
+    if (r.recommendedPrice > 0) $('salesPrice').value = r.recommendedPrice;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
