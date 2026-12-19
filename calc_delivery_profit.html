@@ -783,7 +783,7 @@ function calcDeliveryLossScenarios(o) {
     for (var i = 0; i < list.length; i++) {
       var c = list[i];
       var cur = c.key === $('channel').value;
-      hh += '<tr' + (cur ? ' class="hi"' : '') + '><td>' + c.name + (cur ? ' (현재)' : '') + '</td><td>' + c.brokerRate.toFixed(1) + '%</td><td>' + c.cardRate.toFixed(1) + '%</td><td>' + c.deliveryFee.toLocaleString('ko-KR') + '원</td><td>' + won(c.payout) + '</td><td' + (c.contribution < 0 ? ' class="neg"' : '') + '>' + won(c.contribution) + '</td><td>' + pct(c.contributionRate) + '</td><td' + (c.operating < 0 ? ' class="neg"' : '') + '>' + won(c.operating) + '</td></tr>';
+      hh += '<tr' + (cur ? ' class="hi"' : '') + '><td>' + c.name + (cur ? ' (현재)' : '') + '</td><td>' + (c.brokerRate * 100).toFixed(1) + '%</td><td>' + (c.cardRate * 100).toFixed(1) + '%</td><td>' + c.deliveryFee.toLocaleString('ko-KR') + '원</td><td>' + won(c.payout) + '</td><td' + (c.contribution < 0 ? ' class="neg"' : '') + '>' + won(c.contribution) + '</td><td>' + pct(c.contributionRate) + '</td><td' + (c.operating < 0 ? ' class="neg"' : '') + '>' + won(c.operating) + '</td></tr>';
     }
     $('channelRows').innerHTML = hh;
     var best = list[0];
