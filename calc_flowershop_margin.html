@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꽃집·플라워샵 생화 로스율·마진·정기구독 수익 계산기 (2026)</title>
+<meta name="description" content="1인 꽃집·플라워샵 사장님용 무료 계산기. 판매가·생화 원가·부자재비·로스율(%)·월 제공횟수·결제수수료율·월 판매건수·월 고정지출을 넣으면 실효 원가(로스 반영), 원가율, 단품 마진, 공헌이익, 정기구독 월 원가, 월 영업이익, 손익분기 판매 건수, 로스율·판매가 시나리오를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_flowershop_margin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="꽃집·플라워샵 생화 로스율·마진·정기구독 수익 계산기 (2026)">
+<meta property="og:description" content="판매가·생화 원가·부자재비·로스율·월 제공횟수·결제수수료율·월 판매건수·고정지출로 실효 원가, 단품 마진, 공헌이익, 정기구독 월 원가, 월 영업이익, 손익분기 판매 건수를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_flowershop_margin.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"꽃집·플라워샵 생화 로스율·마진·정기구독 수익 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_flowershop_margin.html","description":"1인 꽃집·플라워샵 사장님을 위한 무료 계산기. 판매가·생화 원가·부자재비·로스율(%)·월 제공횟수·결제수수료율·월 판매건수·월 고정지출을 넣으면 실효 원가(로스 반영), 원가율, 단품 마진, 공헌이익, 정기구독 월 원가, 월 영업이익, 손익분기 판매 건수, 로스율·판매가 시나리오를 계산합니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Flower Shop Waste & Margin Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["판매가·생화 원가·부자재비·로스율 입력 — 실효 원가 = ROUND(생화 원가 ÷ (1 − 로스율), 0) + 부자재비", "원가율·단품 마진·단품 마진율(C25 기준)과 결제수수료 차감 후 공헌이익·공헌이익률", "월 제공횟수 입력 — 정기구독 월 원가(실효 원가 × 제공횟수)", "월 판매건수·월 고정지출 — 월 매출·월 공헌이익·월 영업이익·손익분기 판매 건수", "로스율 시나리오(0~25%) — 실효 원가·공헌이익·월 영업이익", "판매가 ±10% 시나리오", "로스 비용(개당·월) 계산", "C25 상품 20종 예시와 프리셋(꽃다발·바구니·화분·웨딩·행사·정기구독)"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"로스율을 반영한 실효 원가와 마진은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"실효 원가 = ROUND(생화 원가 ÷ (1 − 로스율), 0) + 부자재비입니다. 시그니처 꽃다발 (S)(판매가 25,000원 · 생화 8,000원 · 부자재 1,500원 · 로스율 15%)이면 8,000 ÷ 0.85 = 9,412 + 1,500 = 10,912원(원가율 43.6%, 단품 마진 14,088원, 마진율 56.4%)입니다. 기본값(판매가 69,692원 · 생화 24,630원 · 부자재 2,000원 · 로스율 13.3%)이면 실효 원가 30,408원(원가율 43.6%)이고, 결제수수료 1,045원(1.5%)을 빼면 공헌이익 38,239원(54.9%)입니다."}},{"@type":"Question","name":"단품 마진과 공헌이익은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"C25 상품원가 시트의 단품 마진 = 판매가 − 실효 원가(× 월 제공횟수), 마진율 = 단품 마진 ÷ 판매가로 결제수수료를 빼기 전 값입니다. 이 계산기는 여기서 결제수수료(ROUND(판매가 × 결제수수료율))까지 빼고 공헌이익·공헌이익률을 보여 줍니다. 기본값(결제수수료율 1.5%)이면 결제수수료 1,045원으로 단품 마진 39,284원(56.4%) → 공헌이익 38,239원(54.9%)입니다."}},{"@type":"Question","name":"정기구독의 월 원가와 수익은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"정기구독 상품의 생화 원가·부자재비는 1회 제공 기준이고, 월 원가 = 실효 원가 × 월 제공횟수 × 수량입니다. C25 예시 주1회 꽃다발 정기구독(월 4회 · 160,000원 · 생화 8,000원 · 부자재 1,500원 · 로스율 15%)이면 실효 원가 10,912원 × 4회 = 월 원가 43,648원(원가율 27.3%, 마진율 72.7%)입니다. 주1회 데스크 플라워(월 4회 · 200,000원 · 생화 9,000원 · 부자재 2,000원 · 로스율 15%)는 12,588원 × 4 = 50,352원(원가율 25.2%, 마진율 74.8%)입니다. C25 정기구독 57건 8,730,000원의 공헌이익률은 71.3%였습니다."}},{"@type":"Question","name":"로스율이 오르면 마진이 얼마나 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"기본값(판매가 69,692원 · 생화 24,630원 · 부자재 2,000원 · 월 50건 · 고정지출 1,350,833원)에서 로스율 0%면 실효 원가 26,630원 · 공헌이익 42,017원 · 월 영업이익 750,017원, 10%면 29,367원 · 39,280원 · 613,167원, 13.3%면 30,408원 · 38,239원 · 561,117원, 20%면 32,788원 · 35,859원 · 442,117원, 25%면 34,840원 · 33,807원 · 339,517원입니다. 로스율 13.3%에서 버려지는 로스 비용은 개당 3,778원, 월 188,900원입니다. 로스장부의 폐기금액은 점검용이고, 실효 원가에 이미 반영되어 있어 손익에서 다시 빼지 않습니다."}},{"@type":"Question","name":"월 영업이익과 손익분기 판매 건수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 영업이익 = 건당 공헌이익 × 월 판매건수 − 월 고정지출입니다. 기본값(건당 공헌이익 38,239원 · 월 50건 · 월 고정지출 1,350,833원)에서는 월 매출 3,484,600원, 월 공헌이익 1,911,950원, 월 영업이익 561,117원(16.1%)입니다. 손익분기 판매 건수 = 월 고정지출 ÷ 건당 공헌이익 = 35.3건입니다."}},{"@type":"Question","name":"C25 예시 꽃집의 매출과 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"C25 1인 꽃집·플라워샵 장부 예시(2026년 1~12월 · 판매 486건 · 예약 54건 · 정기구독 57건 · 상품 20종 · 지출 147건 · 폐기 61건)는 실매출 41,606,000원(판매 22,259,000 · 예약 10,617,000 · 정기구독 8,730,000), 실제 원가 18,151,920원(43.6%), 결제수수료 625,938원(1.50%), 공헌이익 22,828,142원(54.9%), 지출 16,210,000원 → 영업이익 6,618,142원(15.9%)입니다. 월평균 매출 3,467,167원, 월평균 영업이익 551,512원, 건당 평균 매출 69,692원입니다."}},{"@type":"Question","name":"시즌별 판매와 로스율은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"C25 시즌별 판매는 평시 287건 11,755,000원(공헌이익률 50.7%), 졸업식 70건 3,352,000원(50.3%), 어머니날 45건 2,428,000원(49.1%), 크리스마스 46건 2,526,000원(48.9%), 발렌타인 38건 2,198,000원(49.6%)이었습니다. 4개 시즌 매출 합계는 10,504,000원(47.2%)이고 시즌 건당 매출 52,784원은 평시 40,958원보다 11,826원 높았습니다. 로스(폐기)는 총 구입 10,898,000원 중 2,205,000원(기간 로스율 20.2%)이었고, 최대 폐기 품목은 튤립 585,000원(28.7%)입니다. 상품원가에 반영한 평균 로스율은 13.3%입니다."}},{"@type":"Question","name":"상품 20종 가운데 원가율이 높은 상품은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"C25 상품원가 예시에서 원가율 50% 초과 상품은 튤립 봄 꽃다발 50.8%, 꽃바구니 (대) 51.3%, 행운 화분 51.1%, 개업 축하 화분 (대형) 55.1% 4종입니다. 반대로 마진율이 가장 높은 상품은 주1회 데스크 플라워(월 4회) 74.8%, 주1회 꽃다발 정기구독 72.7%, 격주 꽃다발 정기구독 64.2%였습니다. 평균 원가율은 45.3%입니다."}},{"@type":"Question","name":"꽃집·플라워샵 장부(C25)와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 판매가·생화 원가·부자재비·로스율·월 제공횟수·결제수수료율·월 판매건수·고정지출을 넣으면 실효 원가, 원가율, 단품 마진, 공헌이익, 월 영업이익, 손익분기 판매 건수, 로스율·판매가 시나리오를 바로 계산하는 무료 계산기입니다. C25 1인 꽃집·플라워샵 생화 원가·로스율·예약 장부(12,000원)는 상품 20종·판매장부 520행·예약장부 120행·정기구독 100행·지출장부 160행·로스장부 100행과 시즌비교·세금적립·월별현황·요약까지 엑셀 12탭으로 판매·예약·구독·로스를 정리하는 유료 템플릿입니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·생화 원가·로스율·제공횟수·판매건수·고정지출은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+      <a href="calc_interior_margin.html">인테리어 견적</a>
+      <a href="calc_resell_customs.html">관부가세·리셀</a>
+      <a href="calc_pension_bep.html">펜션 손익분기</a>
+      <a href="calc_hairsalon_incentive.html">헤어샵 인센티브</a>
+      <a href="calc_petgroom_profit.html">반려동물 미용·호텔</a>
+      <a href="calc_realtor_fee.html">부동산 중개보수</a>
+      <a href="calc_beautyshop_profit.html">네일·왁싱 뷰티샵</a>
+      <a href="calc_delivery_profit.html">배달 수수료·원가</a>
+      <a href="calc_studycafe_bep.html">스터디카페 가동률</a>
+      <a href="calc_flowershop_margin.html" aria-current="page">꽃집 생화 마진</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>꽃집·플라워샵 생화 로스율·마진·정기구독 수익 계산기</h1>
+  <p class="lead">1인 꽃집·플라워샵(꽃다발·바구니·화분·웨딩·행사·정기구독) 사장님용 계산기입니다. <b>판매가</b>, <b>생화 원가</b>, <b>부자재비</b>, <b>로스율(%)</b>, <b>월 제공횟수</b>, <b>결제수수료율</b>, <b>월 판매건수</b>, <b>월 고정지출</b>을 넣으면 <b>실효 원가(로스 반영)</b>, <b>원가율</b>, <b>단품 마진</b>, <b>공헌이익</b>, <b>정기구독 월 원가</b>, <b>월 영업이익</b>, <b>손익분기 판매 건수</b>, <b>로스율·판매가 시나리오</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">실효 원가 (로스 반영)</span>
+        <span class="v" id="sumEffCost">0원</span>
+        <small id="sumEffCostSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">원가율 (월 제공횟수 반영)</span>
+        <span class="v" id="sumCostRate">0%</span>
+        <small id="sumCostRateSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">건당 공헌이익</span>
+        <span class="v teal" id="sumContribution">0원</span>
+        <small id="sumContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">단품 마진 (결제수수료 전)</span>
+        <span class="v" id="sumUnitMargin">0원</span>
+        <small id="sumUnitMarginSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 매출</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익 (추정)</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 판매 건수</span>
+        <span class="v" id="sumBep">0건</span>
+        <small id="sumBepSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">로스 비용 (개당 · 월)</span>
+        <span class="v warn" id="sumLossCost">0원</span>
+        <small id="sumLossCostSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 상품 1개 -->
+  <section class="card">
+    <h2>1. 상품 1개 — 판매가 · 생화 원가 · 부자재비 · 로스율 · 월 제공횟수</h2>
+    <div class="row">
+      <div>
+        <label for="price">판매가 (원)</label>
+        <input id="price" type="number" inputmode="numeric" value="69692" min="0" step="500">
+        <div class="hint">C25 예시 실매출 41,606,000원 ÷ 597건 = 69,692원</div>
+      </div>
+      <div>
+        <label for="flower">생화 원가 (1개, 원)</label>
+        <input id="flower" type="number" inputmode="numeric" value="24630" min="0" step="500">
+        <div class="hint">C25 실효 원가 평균 30,408원에서 로스 13.3%·부자재 2,000원을 되돌린 값</div>
+      </div>
+      <div>
+        <label for="material">부자재비 (1개, 원)</label>
+        <input id="material" type="number" inputmode="numeric" value="2000" min="0" step="500">
+        <div class="hint">포장지·리본·케이스 등 — C25 예시 평균 2,000원</div>
+      </div>
+      <div>
+        <label for="lossRate">로스율 (%)</label>
+        <input id="lossRate" type="number" inputmode="decimal" value="13.3" min="0" max="90" step="0.1">
+        <div class="hint">C25 상품 20종 평균 로스율 13.3% (8~20%)</div>
+      </div>
+      <div>
+        <label for="times">월 제공횟수 (회)</label>
+        <input id="times" type="number" inputmode="numeric" value="1" min="1" step="1">
+        <div class="hint">단품 판매 1 · 주1회 정기구독 4 · 격주 정기구독 2</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="C25 상품 프리셋">
+      <button type="button" data-item="25000|8000|1500|15|1">시그니처 꽃다발 (S) 25,000</button>
+      <button type="button" data-item="35000|12000|2000|15|1">시그니처 꽃다발 (M) 35,000</button>
+      <button type="button" data-item="45000|17000|2000|15|1">장미 20송이 꽃다발 45,000</button>
+      <button type="button" data-item="30000|11000|1500|20|1">튤립 봄 꽃다발 30,000 · 로스 20%</button>
+      <button type="button" data-item="90000|35000|5000|15|1">꽃바구니 (대) 90,000</button>
+      <button type="button" data-item="150000|60000|5000|10|1">장례 근조화환 (3단) 150,000</button>
+      <button type="button" data-item="160000|8000|1500|15|4">주1회 꽃다발 정기구독 160,000 · 월 4회</button>
+      <button type="button" data-item="90000|12000|2000|15|2">격주 꽃다발 정기구독 90,000 · 월 2회</button>
+      <button type="button" data-item="200000|9000|2000|15|4">주1회 데스크 플라워 200,000 · 월 4회</button>
+      <button type="button" data-item="69692|24630|2000|13.3|1">C25 평균 69,692 · 로스 13.3%</button>
+    </div>
+    <div class="quick" aria-label="결제수수료율 프리셋">
+      <button type="button" data-fee="2.0">카드 2.0%</button>
+      <button type="button" data-fee="2.2">간편결제 2.2%</button>
+      <button type="button" data-fee="1.50">C25 실효 1.50%</button>
+      <button type="button" data-fee="0">현금·계좌이체 0%</button>
+    </div>
+    <p class="note" id="itemNote">—</p>
+  </section>
+
+  <!-- 2. 결제수수료 · 월 판매 · 고정지출 -->
+  <section class="card">
+    <h2>2. 결제수수료율 · 월 판매건수 · 월 고정지출</h2>
+    <div class="row">
+      <div>
+        <label for="feeRate">결제수수료율 (%)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="1.50" min="0" max="30" step="0.01">
+        <div class="hint">C25 실효 1.50% (카드 2.0% · 간편결제 2.2% · 계좌이체·현금 0%)</div>
+      </div>
+      <div>
+        <label for="monthlyCount">월 판매건수 (건)</label>
+        <input id="monthlyCount" type="number" inputmode="numeric" value="50" min="0" step="1">
+        <div class="hint">C25 판매 486 + 예약 54 + 정기구독 57 = 597건 ÷ 12개월 = 49.75건 → 50건</div>
+      </div>
+      <div>
+        <label for="monthlyFixed">월 고정지출 (원)</label>
+        <input id="monthlyFixed" type="number" inputmode="numeric" value="1350833" min="0" step="10000">
+        <div class="hint">C25 지출 16,210,000원 ÷ 12개월 = 1,350,833원 (임차료·인건비(보조)·광고·보험·세금·전기·수도·배달·택배 등 12종)</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="월 판매건수 프리셋">
+      <button type="button" data-count="30">월 30건</button>
+      <button type="button" data-count="40">목표 40건</button>
+      <button type="button" data-count="50">C25 50건</button>
+      <button type="button" data-count="70">월 70건</button>
+      <button type="button" data-count="100">월 100건</button>
+    </div>
+    <p class="note" id="monthNote">—</p>
+  </section>
+
+  <!-- 3. 상품 1개 손익 -->
+  <section class="card">
+    <h2>3. 상품 1개 손익 계산표 (실효 원가 → 단품 마진 → 공헌이익)</h2>
+    <table aria-label="상품 1개 손익 계산표">
+      <tbody>
+        <tr><td>판매가</td><td id="u-price">—</td></tr>
+        <tr><td>생화 원가 (1개)</td><td id="u-flower">—</td></tr>
+        <tr><td>로스율</td><td id="u-lossrate">—</td></tr>
+        <tr><td>로스 반영 생화 원가 (ROUND(생화 원가 ÷ (1 − 로스율)))</td><td id="u-flowerloss">—</td></tr>
+        <tr><td>＋ 부자재비</td><td id="u-material">—</td></tr>
+        <tr class="hi"><td>＝ 실효 원가 (1회 제공)</td><td id="u-effcost">—</td></tr>
+        <tr><td>× 월 제공횟수</td><td id="u-times">—</td></tr>
+        <tr class="hi"><td>＝ 월 원가 (정기구독 제공횟수 반영)</td><td id="u-monthlycost">—</td></tr>
+        <tr><td>원가율 (월 원가 ÷ 판매가)</td><td id="u-costrate">—</td></tr>
+        <tr><td>단품 마진 (판매가 − 월 원가)</td><td id="u-unitmargin">—</td></tr>
+        <tr><td>단품 마진율 (C25 기준 · 결제수수료 전)</td><td id="u-unitmarginrate">—</td></tr>
+        <tr><td>− 결제수수료 (판매가 × 결제수수료율)</td><td id="u-fee">—</td></tr>
+        <tr class="hi"><td>＝ 건당 공헌이익</td><td id="u-contribution">—</td></tr>
+        <tr><td>공헌이익률 (결제수수료 후)</td><td id="u-contributionrate">—</td></tr>
+        <tr><td>로스 비용 (개당, 실효 원가 − 생화 − 부자재)</td><td id="u-losscost">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="itemTableNote">—</p>
+  </section>
+
+  <!-- 4. 월 손익·손익분기 -->
+  <section class="card">
+    <h2>4. 월 손익 · 손익분기 판매 건수</h2>
+    <table aria-label="월 손익·손익분기 계산표">
+      <tbody>
+        <tr><td>월 판매건수</td><td id="m-count">—</td></tr>
+        <tr><td>월 매출 (판매건수 × 판매가)</td><td id="m-revenue">—</td></tr>
+        <tr><td>− 월 실제 원가 (건수 × 월 원가)</td><td id="m-cost">—</td></tr>
+        <tr><td>원가율</td><td id="m-costrate">—</td></tr>
+        <tr><td>− 월 결제수수료</td><td id="m-fee">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="m-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="m-contributionrate">—</td></tr>
+        <tr><td>− 월 고정지출</td><td id="m-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (추정)</td><td id="m-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="m-operatingrate">—</td></tr>
+        <tr><td>손익분기 판매 건수 (고정지출 ÷ 건당 공헌이익)</td><td id="m-bep">—</td></tr>
+        <tr><td>손익분기 월매출</td><td id="m-beprevenue">—</td></tr>
+        <tr><td>현재 판매건수 대비 여유</td><td id="m-gap">—</td></tr>
+        <tr><td>월 로스 비용 (개당 × 건수)</td><td id="m-losscost">—</td></tr>
+        <tr><td>로스율 0%일 때 월 영업이익</td><td id="m-noloss">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="monthTableNote">—</p>
+  </section>
+
+  <!-- 5. 로스율 시나리오 -->
+  <section class="card">
+    <h2>5. 로스율 시나리오 (같은 판매가·생화 원가 기준)</h2>
+    <table aria-label="로스율 시나리오">
+      <thead>
+        <tr><th>로스율</th><th>실효 원가</th><th>원가율</th><th>건당 공헌이익</th><th>공헌이익률</th><th>월 영업이익</th><th>손익분기 건수</th></tr>
+      </thead>
+      <tbody id="lossRows"></tbody>
+    </table>
+    <p class="note" id="lossNote">—</p>
+  </section>
+
+  <!-- 6. 판매가 시나리오 -->
+  <section class="card">
+    <h2>6. 판매가 시나리오 (±10%)</h2>
+    <table aria-label="판매가 시나리오">
+      <thead>
+        <tr><th>판매가</th><th>실효 원가</th><th>원가율</th><th>건당 공헌이익</th><th>공헌이익률</th><th>월 영업이익</th><th>손익분기 건수</th></tr>
+      </thead>
+      <tbody id="priceRows"></tbody>
+    </table>
+    <p class="note" id="priceNote">—</p>
+  </section>
+
+  <!-- 7. C25 예시 -->
+  <section class="card">
+    <h2>7. C25 꽃집·플라워샵 장부 예시 — 2026년 1~12월 요약</h2>
+    <table aria-label="C25 상품 20종">
+      <thead>
+        <tr><th>상품</th><th>카테고리</th><th>판매가</th><th>생화 원가</th><th>부자재</th><th>로스율</th><th>실효 원가</th><th>원가율</th><th>마진율</th><th>제공횟수</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>시그니처 꽃다발 (S)</td><td>꽃다발</td><td>25,000원</td><td>8,000원</td><td>1,500원</td><td>15%</td><td>10,912원</td><td>43.6%</td><td>56.4%</td><td>1</td></tr>
+        <tr><td>시그니처 꽃다발 (M)</td><td>꽃다발</td><td>35,000원</td><td>12,000원</td><td>2,000원</td><td>15%</td><td>16,118원</td><td>46.1%</td><td>53.9%</td><td>1</td></tr>
+        <tr><td>프리미엄 꽃다발 (L)</td><td>꽃다발</td><td>55,000원</td><td>20,000원</td><td>2,500원</td><td>18%</td><td>26,890원</td><td>48.9%</td><td>51.1%</td><td>1</td></tr>
+        <tr><td>계절 생화 다발</td><td>꽃다발</td><td>18,000원</td><td>6,000원</td><td>1,000원</td><td>12%</td><td>7,818원</td><td>43.4%</td><td>56.6%</td><td>1</td></tr>
+        <tr><td>장미 20송이 꽃다발</td><td>꽃다발</td><td>45,000원</td><td>17,000원</td><td>2,000원</td><td>15%</td><td>22,000원</td><td>48.9%</td><td>51.1%</td><td>1</td></tr>
+        <tr><td>튤립 봄 꽃다발</td><td>꽃다발</td><td>30,000원</td><td>11,000원</td><td>1,500원</td><td>20%</td><td>15,250원</td><td>50.8%</td><td>49.2%</td><td>1</td></tr>
+        <tr><td>꽃바구니 (소)</td><td>바구니</td><td>40,000원</td><td>14,000원</td><td>3,000원</td><td>12%</td><td>18,909원</td><td>47.3%</td><td>52.7%</td><td>1</td></tr>
+        <tr><td>꽃바구니 (중)</td><td>바구니</td><td>60,000원</td><td>22,000원</td><td>4,000원</td><td>15%</td><td>29,882원</td><td>49.8%</td><td>50.2%</td><td>1</td></tr>
+        <tr><td>꽃바구니 (대)</td><td>바구니</td><td>90,000원</td><td>35,000원</td><td>5,000원</td><td>15%</td><td>46,176원</td><td>51.3%</td><td>48.7%</td><td>1</td></tr>
+        <tr><td>행운 화분 (스투키·관엽)</td><td>화분</td><td>25,000원</td><td>9,000원</td><td>3,000원</td><td>8%</td><td>12,783원</td><td>51.1%</td><td>48.9%</td><td>1</td></tr>
+        <tr><td>개업 축하 화분 (대형)</td><td>화분</td><td>80,000원</td><td>35,000원</td><td>6,000원</td><td>8%</td><td>44,043원</td><td>55.1%</td><td>44.9%</td><td>1</td></tr>
+        <tr><td>웨딩 부케·부토니어 세트</td><td>웨딩</td><td>180,000원</td><td>65,000원</td><td>8,000원</td><td>12%</td><td>81,864원</td><td>45.5%</td><td>54.5%</td><td>1</td></tr>
+        <tr><td>웨딩 테이블 플라워 (1테이블)</td><td>웨딩</td><td>85,000원</td><td>32,000원</td><td>4,000원</td><td>12%</td><td>40,364원</td><td>47.5%</td><td>52.5%</td><td>1</td></tr>
+        <tr><td>웨딩 아치·대형 장식</td><td>웨딩</td><td>650,000원</td><td>260,000원</td><td>20,000원</td><td>12%</td><td>315,455원</td><td>48.5%</td><td>51.5%</td><td>1</td></tr>
+        <tr><td>장례 근조화환 (3단)</td><td>행사</td><td>150,000원</td><td>60,000원</td><td>5,000원</td><td>10%</td><td>71,667원</td><td>47.8%</td><td>52.2%</td><td>1</td></tr>
+        <tr><td>개업 화환 (3단)</td><td>행사</td><td>120,000원</td><td>45,000원</td><td>5,000원</td><td>10%</td><td>55,000원</td><td>45.8%</td><td>54.2%</td><td>1</td></tr>
+        <tr><td>기업 행사 데스크 플라워</td><td>행사</td><td>45,000원</td><td>16,000원</td><td>2,500원</td><td>12%</td><td>20,682원</td><td>46.0%</td><td>54.0%</td><td>1</td></tr>
+        <tr><td>주1회 꽃다발 정기구독</td><td>정기구독</td><td>160,000원</td><td>8,000원</td><td>1,500원</td><td>15%</td><td>10,912원 (월 43,648원)</td><td>27.3%</td><td>72.7%</td><td>4</td></tr>
+        <tr><td>격주 꽃다발 정기구독</td><td>정기구독</td><td>90,000원</td><td>12,000원</td><td>2,000원</td><td>15%</td><td>16,118원 (월 32,236원)</td><td>35.8%</td><td>64.2%</td><td>2</td></tr>
+        <tr><td>주1회 데스크 플라워</td><td>정기구독</td><td>200,000원</td><td>9,000원</td><td>2,000원</td><td>15%</td><td>12,588원 (월 50,352원)</td><td>25.2%</td><td>74.8%</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <table aria-label="C25 시즌별 판매 비교">
+      <thead>
+        <tr><th>시즌</th><th>판매건수</th><th>실매출</th><th>공헌이익</th><th>공헌이익률</th><th>건당 매출</th><th>매출 비중</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>발렌타인</td><td>38건</td><td>2,198,000원</td><td>1,090,661원</td><td>49.6%</td><td>57,842원</td><td>9.9%</td></tr>
+        <tr><td>졸업식</td><td>70건</td><td>3,352,000원</td><td>1,687,731원</td><td>50.3%</td><td>47,886원</td><td>15.1%</td></tr>
+        <tr><td>어머니날</td><td>45건</td><td>2,428,000원</td><td>1,193,138원</td><td>49.1%</td><td>53,956원</td><td>10.9%</td></tr>
+        <tr><td>크리스마스</td><td>46건</td><td>2,526,000원</td><td>1,236,042원</td><td>48.9%</td><td>54,913원</td><td>11.3%</td></tr>
+        <tr><td>평시</td><td>287건</td><td>11,755,000원</td><td>5,958,695원</td><td>50.7%</td><td>40,958원</td><td>52.8%</td></tr>
+        <tr class="hi"><td>합계</td><td>486건</td><td>22,259,000원</td><td>11,166,267원</td><td>50.2%</td><td>45,800원</td><td>100.0%</td></tr>
+      </tbody>
+    </table>
+    <table aria-label="C25 손익·로스 요약">
+      <tbody>
+        <tr><td>판매 · 예약 · 정기구독</td><td>486건 · 54건(완료 50 · 진행 2 · 취소 2) · 57건(6개 구독처) → 실매출 41,606,000원 (판매 22,259,000 · 예약 10,617,000 · 구독 8,730,000)</td></tr>
+        <tr><td>실제 원가 · 결제수수료</td><td>18,151,920원 (43.6%) · 625,938원 (1.50%)</td></tr>
+        <tr class="hi"><td>공헌이익</td><td>22,828,142원 (54.9%)</td></tr>
+        <tr><td>지출 · 영업이익</td><td>16,210,000원 → 영업이익 6,618,142원 (15.9% ≥ 목표 10% 달성) · 월평균 매출 3,467,167원 · 월평균 영업이익 551,512원</td></tr>
+        <tr><td>로스(폐기)</td><td>총 구입 10,898,000원 → 폐기 2,205,000원 · 기간 로스율 20.2% · 최대 폐기 튤립 585,000원(28.7%) · 상품원가 반영 평균 로스율 13.3%</td></tr>
+        <tr><td>세금 적립</td><td>납부 예정 부가세 3,181,454원 · 종합소득세 적립 1,064,524원 → 총 4,245,978원</td></tr>
+        <tr><td>개선 시뮬레이션 후 영업이익</td><td>10,893,088원 (26.2%) · +4,274,946원 (정기구독 2곳 추가 +2,620,246원 등)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">C25 1인 꽃집·플라워샵 생화 원가·로스율·예약 장부(꽃뜰 플라워 · 2026년 1~12월 예시)의 실계산값입니다. 이 계산기의 기본값은 C25 실적을 월평균으로 옮긴 값(판매가 69,692원 · 생화 24,630원 · 부자재 2,000원 · 로스율 13.3% · 월 50건 · 고정지출 1,350,833원)이라 월 매출 3,484,600원, 월 영업이익 561,117원(16.1%)으로 C25 월평균(3,467,167원 · 551,512원 · 15.9%)과 거의 같습니다. C25 상품원가의 마진율은 결제수수료를 빼기 전 단품 마진 기준이고, 이 계산기의 공헌이익률은 결제수수료(1.5%)까지 뺀 값입니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>판매·예약·정기구독·로스까지 한 파일로, 생화 원가와 마진을 정확히 잡으세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">1인 꽃집·플라워샵 생화 원가·로스율·예약 장부 — 상품 20종, 판매장부 520행, 예약장부 120행, 정기구독 100행, 지출장부 160행, 로스장부 100행, 시즌비교(발렌타인·졸업식·어머니날·크리스마스·평시), 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 판매·예약·구독 한 줄씩 적으면 실효 원가(로스율 반영)·결제수수료·공헌이익·마진율이 자동 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-flowershop">1인 꽃집·플라워샵 생화 원가·로스율·예약 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>로스율을 반영한 실효 원가와 마진은 어떻게 계산하나요?</summary>
+    <p>실효 원가 = ROUND(생화 원가 ÷ (1 − 로스율), 0) + 부자재비입니다. 시그니처 꽃다발 (S)(판매가 25,000원 · 생화 8,000원 · 부자재 1,500원 · 로스율 15%)이면 8,000 ÷ 0.85 = 9,412 + 1,500 = 10,912원(원가율 43.6%, 단품 마진 14,088원, 마진율 56.4%)입니다. 기본값(판매가 69,692원 · 생화 24,630원 · 부자재 2,000원 · 로스율 13.3%)이면 실효 원가 30,408원(원가율 43.6%)이고, 결제수수료 1,045원(1.5%)을 빼면 공헌이익 38,239원(54.9%)입니다.</p>
+  </details>
+  <details><summary>단품 마진과 공헌이익은 어떻게 다른가요?</summary>
+    <p>C25 상품원가 시트의 단품 마진 = 판매가 − 실효 원가(× 월 제공횟수), 마진율 = 단품 마진 ÷ 판매가로 결제수수료를 빼기 전 값입니다. 이 계산기는 여기서 결제수수료(ROUND(판매가 × 결제수수료율))까지 빼고 공헌이익·공헌이익률을 보여 줍니다. 기본값(결제수수료율 1.5%)이면 결제수수료 1,045원으로 단품 마진 39,284원(56.4%) → 공헌이익 38,239원(54.9%)입니다.</p>
+  </details>
+  <details><summary>정기구독의 월 원가와 수익은 어떻게 계산하나요?</summary>
+    <p>정기구독 상품의 생화 원가·부자재비는 1회 제공 기준이고, 월 원가 = 실효 원가 × 월 제공횟수 × 수량입니다. C25 예시 주1회 꽃다발 정기구독(월 4회 · 160,000원 · 생화 8,000원 · 부자재 1,500원 · 로스율 15%)이면 실효 원가 10,912원 × 4회 = 월 원가 43,648원(원가율 27.3%, 마진율 72.7%)입니다. 주1회 데스크 플라워(월 4회 · 200,000원 · 생화 9,000원 · 부자재 2,000원 · 로스율 15%)는 12,588원 × 4 = 50,352원(원가율 25.2%, 마진율 74.8%)입니다. C25 정기구독 57건 8,730,000원의 공헌이익률은 71.3%였습니다.</p>
+  </details>
+  <details><summary>로스율이 오르면 마진이 얼마나 줄어드나요?</summary>
+    <p>기본값(판매가 69,692원 · 생화 24,630원 · 부자재 2,000원 · 월 50건 · 고정지출 1,350,833원)에서 로스율 0%면 실효 원가 26,630원 · 공헌이익 42,017원 · 월 영업이익 750,017원, 10%면 29,367원 · 39,280원 · 613,167원, 13.3%면 30,408원 · 38,239원 · 561,117원, 20%면 32,788원 · 35,859원 · 442,117원, 25%면 34,840원 · 33,807원 · 339,517원입니다. 로스율 13.3%에서 버려지는 로스 비용은 개당 3,778원, 월 188,900원입니다. 로스장부의 폐기금액은 점검용이고, 실효 원가에 이미 반영되어 있어 손익에서 다시 빼지 않습니다.</p>
+  </details>
+  <details><summary>월 영업이익과 손익분기 판매 건수는 어떻게 계산하나요?</summary>
+    <p>월 영업이익 = 건당 공헌이익 × 월 판매건수 − 월 고정지출입니다. 기본값(건당 공헌이익 38,239원 · 월 50건 · 월 고정지출 1,350,833원)에서는 월 매출 3,484,600원, 월 공헌이익 1,911,950원, 월 영업이익 561,117원(16.1%)입니다. 손익분기 판매 건수 = 월 고정지출 ÷ 건당 공헌이익 = 35.3건입니다.</p>
+  </details>
+  <details><summary>C25 예시 꽃집의 매출과 영업이익은 얼마인가요?</summary>
+    <p>C25 1인 꽃집·플라워샵 장부 예시(2026년 1~12월 · 판매 486건 · 예약 54건 · 정기구독 57건 · 상품 20종 · 지출 147건 · 폐기 61건)는 실매출 41,606,000원(판매 22,259,000 · 예약 10,617,000 · 정기구독 8,730,000), 실제 원가 18,151,920원(43.6%), 결제수수료 625,938원(1.50%), 공헌이익 22,828,142원(54.9%), 지출 16,210,000원 → 영업이익 6,618,142원(15.9%)입니다. 월평균 매출 3,467,167원, 월평균 영업이익 551,512원, 월평균 건당 매출 69,692원입니다.</p>
+  </details>
+  <details><summary>시즌별 판매와 로스율은 어떻게 다른가요?</summary>
+    <p>C25 시즌별 판매는 평시 287건 11,755,000원(공헌이익률 50.7%), 졸업식 70건 3,352,000원(50.3%), 어머니날 45건 2,428,000원(49.1%), 크리스마스 46건 2,526,000원(48.9%), 발렌타인 38건 2,198,000원(49.6%)이었습니다. 4개 시즌 매출 합계는 10,504,000원(47.2%)이고 시즌 건당 매출 52,784원은 평시 40,958원보다 11,826원 높았습니다. 로스(폐기)는 총 구입 10,898,000원 중 2,205,000원(기간 로스율 20.2%)이었고, 최대 폐기 품목은 튤립 585,000원(28.7%)입니다. 상품원가에 반영한 평균 로스율은 13.3%입니다.</p>
+  </details>
+  <details><summary>상품 20종 가운데 원가율이 높은 상품은 무엇인가요?</summary>
+    <p>C25 상품원가 예시에서 원가율 50% 초과 상품은 튤립 봄 꽃다발 50.8%, 꽃바구니 (대) 51.3%, 행운 화분 51.1%, 개업 축하 화분 (대형) 55.1% 4종입니다. 반대로 마진율이 가장 높은 상품은 주1회 데스크 플라워(월 4회) 74.8%, 주1회 꽃다발 정기구독 72.7%, 격주 꽃다발 정기구독 64.2%였습니다. 평균 원가율은 45.3%입니다.</p>
+  </details>
+  <details><summary>꽃집·플라워샵 장부(C25)와 무엇이 다른가요?</summary>
+    <p>이 계산기는 판매가·생화 원가·부자재비·로스율·월 제공횟수·결제수수료율·월 판매건수·고정지출을 넣으면 실효 원가, 원가율, 단품 마진, 공헌이익, 월 영업이익, 손익분기 판매 건수, 로스율·판매가 시나리오를 바로 계산하는 무료 계산기입니다. C25 1인 꽃집·플라워샵 생화 원가·로스율·예약 장부(12,000원)는 상품 20종·판매장부 520행·예약장부 120행·정기구독 100행·지출장부 160행·로스장부 100행과 시즌비교·세금적립·월별현황·요약까지 엑셀 12탭으로 판매·예약·구독·로스를 정리하는 유료 템플릿입니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·생화 원가·로스율·제공횟수·판매건수·고정지출은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 1인 꽃집·플라워샵 생화 원가·로스율·예약 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 판매가·생화 원가·로스율·수수료율·고정지출은 예시이고 실제 화훼 도매 단가·계절 시세와 다를 수 있으니 실제 금액으로 바꿔 확인하세요. 부가세·종합소득세·대표 인건비·이자·감가상각은 반영하지 않았으며, 세무 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 26종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var FLOWERSHOP_RULES = { DAYS_PER_MONTH: 30 };
+function flowerShopClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+/* 꽃집·플라워샵 생화 로스율·마진·정기구독 수익 — C25 장부 규칙 재현
+   실효 원가 = ROUND(생화 원가 ÷ (1 − 로스율), 0) + 부자재비
+   월 원가 = 실효 원가 × 월 제공횟수 (단품 판매는 1)
+   단품 마진 = 판매가 − 월 원가 · 단품 마진율 = 단품 마진 ÷ 판매가 (C25 기준 · 결제수수료 전)
+   결제수수료 = ROUND(판매가 × 결제수수료율)
+   건당 공헌이익 = 판매가 − 결제수수료 − 월 원가
+   월 영업이익 = 건당 공헌이익 × 월 판매건수 − 월 고정지출
+   손익분기 판매 건수 = 월 고정지출 ÷ 건당 공헌이익
+   로스 비용 = (실효 원가 − 생화 원가 − 부자재비) × 월 제공횟수 */
+function calcFlowerShop(o) {
+  o = o || {};
+  var price = Math.max(0, Number(o.price) || 0);
+  var flower = Math.max(0, Number(o.flower) || 0);
+  var material = Math.max(0, Number(o.material) || 0);
+  var lossRate = flowerShopClamp(Number(o.lossRate) || 0, 0, 0.9);
+  var times = Math.max(1, Math.round(Number(o.times) || 1));
+  var feeRate = flowerShopClamp(Number(o.feeRate) || 0, 0, 0.5);
+  var monthlyCount = Math.max(0, Number(o.monthlyCount) || 0);
+  var monthlyFixed = Math.max(0, Number(o.monthlyFixed) || 0);
+
+  var flowerLoss = Math.round(flower / (1 - lossRate));
+  var effCost = flowerLoss + material;
+  var monthlyCost = effCost * times;
+  var costRate = price > 0 ? monthlyCost / price : 0;
+  var unitMargin = price - monthlyCost;
+  var unitMarginRate = price > 0 ? unitMargin / price : 0;
+  var fee = Math.round(price * feeRate);
+  var contribution = price - fee - monthlyCost;
+  var contributionRate = price > 0 ? contribution / price : 0;
+  var lossCost = (effCost - flower - material) * times;
+
+  var monthlyRevenue = price * monthlyCount;
+  var monthlyFee = fee * monthlyCount;
+  var monthlyCostTotal = monthlyCost * monthlyCount;
+  var monthlyContribution = contribution * monthlyCount;
+  var monthlyOperating = monthlyContribution - monthlyFixed;
+  var operatingRate = monthlyRevenue > 0 ? monthlyOperating / monthlyRevenue : 0;
+  var bepCount = contribution > 0 ? monthlyFixed / contribution : 0;
+  var bepRevenue = bepCount * price;
+  var countGap = monthlyCount - bepCount;
+  var monthlyLossCost = lossCost * monthlyCount;
+
+  var zeroLossFlower = Math.round(flower);
+  var zeroLossEff = zeroLossFlower + material;
+  var zeroLossMonthlyCost = zeroLossEff * times;
+  var zeroLossContribution = price - fee - zeroLossMonthlyCost;
+  var noLossOperating = zeroLossContribution * monthlyCount - monthlyFixed;
+
+  var verdict;
+  if (price <= 0) verdict = 'wait';
+  else if (monthlyOperating >= 0) verdict = 'profit';
+  else verdict = 'loss';
+
+  return {
+    price: price, flower: flower, material: material, lossRate: lossRate, times: times,
+    feeRate: feeRate, monthlyCount: monthlyCount, monthlyFixed: monthlyFixed,
+    flowerLoss: flowerLoss, effCost: effCost, monthlyCost: monthlyCost, costRate: costRate,
+    unitMargin: unitMargin, unitMarginRate: unitMarginRate, fee: fee,
+    contribution: contribution, contributionRate: contributionRate, lossCost: lossCost,
+    monthlyRevenue: monthlyRevenue, monthlyFee: monthlyFee, monthlyCostTotal: monthlyCostTotal,
+    monthlyContribution: monthlyContribution, monthlyOperating: monthlyOperating,
+    operatingRate: operatingRate, bepCount: bepCount, bepRevenue: bepRevenue,
+    countGap: countGap, monthlyLossCost: monthlyLossCost,
+    zeroLossEff: zeroLossEff, zeroLossContribution: zeroLossContribution,
+    noLossOperating: noLossOperating, verdict: verdict
+  };
+}
+
+/* 로스율 시나리오 — 0·5·10·13.3·15·20·25% + 입력값(목록에 없으면 자동 추가) */
+function calcFlowerLossScenarios(o) {
+  var rates = [0, 0.05, 0.10, 0.133, 0.15, 0.20, 0.25];
+  var cur = flowerShopClamp(Number(o && o.lossRate) || 0, 0, 0.9);
+  var found = false;
+  for (var i = 0; i < rates.length; i++) { if (Math.abs(rates[i] - cur) < 1e-9) found = true; }
+  if (!found) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.lossRate = rates[j];
+    var r = calcFlowerShop(o2);
+    out.push({
+      rate: rates[j], effCost: r.effCost, costRate: r.costRate,
+      contribution: r.contribution, contributionRate: r.contributionRate,
+      monthlyOperating: r.monthlyOperating, bepCount: r.bepCount,
+      isCurrent: Math.abs(rates[j] - cur) < 1e-9
+    });
+  }
+  return out;
+}
+
+/* 판매가 시나리오 — −10% · −5% · 현재 · +5% · +10% */
+function calcFlowerPriceScenarios(o) {
+  var factors = [0.9, 0.95, 1.0, 1.05, 1.1];
+  var curPrice = Math.max(0, Number(o && o.price) || 0);
+  var out = [];
+  for (var i = 0; i < factors.length; i++) {
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.price = curPrice * factors[i];
+    var r = calcFlowerShop(o2);
+    out.push({
+      factor: factors[i], price: r.price, effCost: r.effCost, costRate: r.costRate,
+      contribution: r.contribution, contributionRate: r.contributionRate,
+      monthlyOperating: r.monthlyOperating, operatingRate: r.operatingRate, bepCount: r.bepCount,
+      isCurrent: Math.abs(factors[i] - 1) < 1e-9
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var pct2 = function (n) { return (n * 100).toFixed(2) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var num1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+
+  function readState() {
+    return {
+      price: num('price'), flower: num('flower'), material: num('material'),
+      lossRate: num('lossRate') / 100, times: Math.max(1, Math.round(num('times'))),
+      feeRate: num('feeRate') / 100, monthlyCount: num('monthlyCount'), monthlyFixed: num('monthlyFixed')
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcFlowerShop(o);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.verdict === 'wait') { badge.textContent = '판매가를 입력하세요'; badge.className = 'badge'; }
+    else if (r.verdict === 'profit') { badge.textContent = '월 영업이익 흑자 — 영업이익률 ' + pct(r.operatingRate); badge.className = 'badge ok'; }
+    else { badge.textContent = '월 영업손실 — 손익분기 ' + num1(r.bepCount) + '건 필요'; badge.className = 'badge off'; }
+
+    $('sumEffCost').textContent = won(r.effCost);
+    $('sumEffCost').className = 'v';
+    $('sumEffCostSub').textContent = 'ROUND(' + won(r.flower) + ' ÷ (1 − ' + pct2(r.lossRate) + '), 0) = ' + won(r.flowerLoss) + ' + 부자재 ' + won(r.material) + (r.times > 1 ? ' · ×' + r.times + '회 = ' + won(r.monthlyCost) : '');
+    $('sumCostRate').textContent = pct(r.costRate);
+    $('sumCostRate').className = 'v ' + (r.costRate > 0.5 ? 'warn' : '');
+    $('sumCostRateSub').textContent = '월 원가 ' + won(r.monthlyCost) + ' ÷ 판매가 ' + won(r.price) + (r.costRate > 0.5 ? ' · 원가율 50% 초과 주의' : ' · 원가율 50% 이하');
+    $('sumContribution').textContent = won(r.contribution);
+    $('sumContribution').className = 'v ' + (r.contribution < 0 ? 'warn' : 'teal');
+    $('sumContributionSub').textContent = '판매가 ' + won(r.price) + ' − 결제수수료 ' + won(r.fee) + ' − 월 원가 ' + won(r.monthlyCost) + ' (' + pct(r.contributionRate) + ')';
+    $('sumUnitMargin').textContent = won(r.unitMargin);
+    $('sumUnitMargin').className = 'v ' + (r.unitMargin < 0 ? 'warn' : '');
+    $('sumUnitMarginSub').textContent = '단품 마진율 ' + pct(r.unitMarginRate) + ' (C25 기준 · 결제수수료 ' + won(r.fee) + ' 차감 전)';
+    $('sumRevenue').textContent = won(r.monthlyRevenue);
+    $('sumRevenueSub').textContent = num1(r.monthlyCount) + '건 × ' + won(r.price) + ' · 월 원가 ' + won(r.monthlyCostTotal) + ' · 결제수수료 ' + won(r.monthlyFee);
+    $('sumOperating').textContent = won(r.monthlyOperating);
+    $('sumOperating').className = 'v ' + (r.monthlyOperating < 0 ? 'warn' : (r.verdict === 'profit' ? 'teal' : ''));
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 월 공헌이익 ' + won(r.monthlyContribution) + ' − 고정지출 ' + won(r.monthlyFixed);
+    $('sumBep').textContent = r.contribution > 0 ? num1(r.bepCount) + '건' : '—';
+    $('sumBep').className = 'v';
+    $('sumBepSub').textContent = r.contribution > 0 ? '월매출 ' + won(r.bepRevenue) + ' · 현재 ' + (r.countGap >= 0 ? '+' : '−') + num1(Math.abs(r.countGap)) + '건 여유' : '건당 공헌이익이 0 이하';
+    $('sumLossCost').textContent = won(r.lossCost) + (r.monthlyCount > 0 ? ' · ' + won(r.monthlyLossCost) : '');
+    $('sumLossCost').className = 'v ' + (r.lossCost > 0 ? 'warn' : '');
+    $('sumLossCostSub').textContent = '실효 원가 ' + won(r.effCost) + ' − 생화 ' + won(r.flower) + ' − 부자재 ' + won(r.material) + (r.times > 1 ? ' (×' + r.times + '회)' : '') + ' × 월 ' + num1(r.monthlyCount) + '건';
+
+    var note = '실효 원가: ROUND(' + won(r.flower) + ' ÷ (1 − ' + pct2(r.lossRate) + '), 0) = ' + won(r.flowerLoss) + ' + 부자재 ' + won(r.material) + ' = ' + won(r.effCost) + ' (1회 제공)' + (r.times > 1 ? ' × ' + r.times + '회 = 월 원가 ' + won(r.monthlyCost) : '') + '. ';
+    note += '단품 마진 ' + won(r.unitMargin) + ' (' + pct(r.unitMarginRate) + ') − 결제수수료 ' + won(r.fee) + ' = 건당 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + '). ';
+    note += '월: 매출 ' + won(r.monthlyRevenue) + ' − 원가 ' + won(r.monthlyCostTotal) + ' − 결제수수료 ' + won(r.monthlyFee) + ' = 공헌이익 ' + won(r.monthlyContribution) + ' − 고정지출 ' + won(r.monthlyFixed) + ' = 영업이익 ' + won(r.monthlyOperating) + ' (' + pct(r.operatingRate) + '). 부가세·소득세·감가상각은 반영하지 않았습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 입력 힌트 ---------- */
+    $('itemNote').textContent = '로스 반영 생화 원가 ' + won(r.flowerLoss) + ' (' + won(r.flower) + ' → +' + won(r.flowerLoss - r.flower) + ') + 부자재 ' + won(r.material) + ' = 실효 원가 ' + won(r.effCost) + ' · 원가율 ' + pct(r.costRate) + ' · 단품 마진 ' + won(r.unitMargin) + ' (' + pct(r.unitMarginRate) + ') · 결제수수료 ' + won(r.fee) + ' · 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + ').';
+    $('monthNote').textContent = '월 ' + num1(r.monthlyCount) + '건 → 매출 ' + won(r.monthlyRevenue) + ' · 공헌이익 ' + won(r.monthlyContribution) + ' · 고정지출 ' + won(r.monthlyFixed) + ' · 영업이익 ' + won(r.monthlyOperating) + ' (' + pct(r.operatingRate) + ') · 로스 비용 ' + won(r.monthlyLossCost) + '.';
+
+    /* ---------- 1개 손익 ---------- */
+    $('u-price').textContent = won(r.price);
+    $('u-flower').textContent = won(r.flower);
+    $('u-lossrate').textContent = pct2(r.lossRate);
+    $('u-flowerloss').textContent = won(r.flowerLoss);
+    $('u-material').textContent = won(r.material);
+    $('u-effcost').textContent = won(r.effCost);
+    $('u-times').textContent = '× ' + r.times + '회';
+    $('u-monthlycost').textContent = won(r.monthlyCost);
+    $('u-costrate').textContent = pct(r.costRate);
+    $('u-costrate').className = r.costRate > 0.5 ? 'neg' : '';
+    $('u-unitmargin').textContent = won(r.unitMargin);
+    $('u-unitmargin').className = r.unitMargin < 0 ? 'neg' : 'pos';
+    $('u-unitmarginrate').textContent = pct(r.unitMarginRate);
+    $('u-fee').textContent = r.fee > 0 ? '-' + won(r.fee) : '0원';
+    $('u-contribution').textContent = won(r.contribution);
+    $('u-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('u-contributionrate').textContent = pct(r.contributionRate);
+    $('u-losscost').textContent = won(r.lossCost) + ' (개당)';
+    $('itemTableNote').textContent = '실효 원가 = ROUND(' + won(r.flower) + ' ÷ (1 − ' + pct2(r.lossRate) + '), 0) + ' + won(r.material) + ' = ' + won(r.effCost) + '. ' + (r.times > 1 ? '월 제공횟수 ' + r.times + '회 → 월 원가 ' + won(r.monthlyCost) + ' (원가율 ' + pct(r.costRate) + '). ' : '') + '단품 마진 = ' + won(r.price) + ' − ' + won(r.monthlyCost) + ' = ' + won(r.unitMargin) + ' (' + pct(r.unitMarginRate) + ') · 결제수수료 = ' + won(r.price) + ' × ' + pct2(r.feeRate) + ' = ' + won(r.fee) + ' → 공헌이익 ' + won(r.contribution) + '.';
+
+    /* ---------- 월 손익 ---------- */
+    $('m-count').textContent = num1(r.monthlyCount) + '건';
+    $('m-revenue').textContent = won(r.monthlyRevenue);
+    $('m-cost').textContent = r.monthlyCostTotal > 0 ? '-' + won(r.monthlyCostTotal) : '0원';
+    $('m-costrate').textContent = pct(r.costRate);
+    $('m-fee').textContent = r.monthlyFee > 0 ? '-' + won(r.monthlyFee) : '0원';
+    $('m-contribution').textContent = won(r.monthlyContribution);
+    $('m-contribution').className = r.monthlyContribution < 0 ? 'neg' : 'pos';
+    $('m-contributionrate').textContent = pct(r.contributionRate);
+    $('m-fixed').textContent = r.monthlyFixed > 0 ? '-' + won(r.monthlyFixed) : '0원';
+    $('m-operating').textContent = won(r.monthlyOperating);
+    $('m-operating').className = r.monthlyOperating < 0 ? 'neg' : 'pos';
+    $('m-operatingrate').textContent = r.monthlyRevenue > 0 ? pct(r.operatingRate) : '—';
+    $('m-operatingrate').className = r.monthlyOperating < 0 ? 'neg' : 'pos';
+    $('m-bep').textContent = r.contribution > 0 ? num1(r.bepCount) + '건' : '—';
+    $('m-bep').className = 'pos';
+    $('m-beprevenue').textContent = r.contribution > 0 ? won(r.bepRevenue) : '—';
+    $('m-gap').textContent = r.contribution > 0 ? ((r.countGap >= 0 ? '+' : '−') + num1(Math.abs(r.countGap)) + '건 (' + (r.countGap >= 0 ? '흑자 구간' : '적자 구간') + ')') : '—';
+    $('m-gap').className = r.countGap >= 0 ? 'pos' : 'neg';
+    $('m-losscost').textContent = won(r.monthlyLossCost);
+    $('m-noloss').textContent = won(r.noLossOperating) + ' (' + ((r.noLossOperating - r.monthlyOperating) >= 0 ? '+' : '−') + won(Math.abs(r.noLossOperating - r.monthlyOperating)) + ') · 공헌이익 ' + won(r.zeroLossContribution) + ' (실효 원가 ' + won(r.zeroLossEff) + ')';
+
+    var mnote = '월 공헌이익 = ' + num1(r.monthlyCount) + '건 × ' + won(r.contribution) + ' = ' + won(r.monthlyContribution) + ' → − 고정지출 ' + won(r.monthlyFixed) + ' = 영업이익 ' + won(r.monthlyOperating) + ' (' + pct(r.operatingRate) + '). ';
+    mnote += '손익분기 판매 건수 = ' + won(r.monthlyFixed) + ' ÷ ' + won(r.contribution) + ' = ' + num1(r.bepCount) + '건 → 손익분기 월매출 ' + won(r.bepRevenue) + '. ';
+    mnote += '로스율이 0%가 되면 공헌이익이 ' + won(r.contribution) + ' → ' + won(r.zeroLossContribution) + '로 늘어 월 영업이익이 ' + won(r.noLossOperating) + '이 됩니다.';
+    $('monthTableNote').textContent = mnote;
+
+    /* ---------- 로스율 시나리오 ---------- */
+    var ls = calcFlowerLossScenarios(o);
+    var lh = '';
+    for (var i = 0; i < ls.length; i++) {
+      var s = ls[i];
+      lh += '<tr' + (s.isCurrent ? ' class="hi"' : '') + '><td>' + pct2(s.rate) + (s.isCurrent ? ' (현재)' : '') + '</td><td>' + won(s.effCost) + '</td><td' + (s.costRate > 0.5 ? ' class="neg"' : '') + '>' + pct(s.costRate) + '</td><td' + (s.contribution < 0 ? ' class="neg"' : '') + '>' + won(s.contribution) + '</td><td>' + pct(s.contributionRate) + '</td><td' + (s.monthlyOperating < 0 ? ' class="neg"' : '') + '>' + won(s.monthlyOperating) + '</td><td>' + (s.contribution > 0 ? num1(s.bepCount) + '건' : '—') + '</td></tr>';
+    }
+    $('lossRows').innerHTML = lh;
+    $('lossNote').textContent = '같은 판매가 ' + won(r.price) + ' · 생화 원가 ' + won(r.flower) + ' · 부자재 ' + won(r.material) + ' · 제공횟수 ' + r.times + '회 · 월 ' + num1(r.monthlyCount) + '건 · 고정지출 ' + won(r.monthlyFixed) + ' 기준으로 로스율만 바꾼 표입니다. 로스율이 1%p 오르면 실효 원가가 약 ' + won(r.flower / (1 - Math.min(0.9, r.lossRate + 0.01)) - r.flowerLoss) + ' 늘고 건당 공헌이익이 그만큼 줄어듭니다.';
+
+    /* ---------- 판매가 시나리오 ---------- */
+    var ps = calcFlowerPriceScenarios(o);
+    var ph = '';
+    for (var j = 0; j < ps.length; j++) {
+      var s2 = ps[j];
+      ph += '<tr' + (s2.isCurrent ? ' class="hi"' : '') + '><td>' + won(s2.price) + (s2.isCurrent ? ' (현재)' : (s2.factor > 1 ? ' (+' + Math.round((s2.factor - 1) * 100) + '%)' : ' (' + Math.round((s2.factor - 1) * 100) + '%)')) + '</td><td>' + won(s2.effCost) + '</td><td>' + pct(s2.costRate) + '</td><td' + (s2.contribution < 0 ? ' class="neg"' : '') + '>' + won(s2.contribution) + '</td><td>' + pct(s2.contributionRate) + '</td><td' + (s2.monthlyOperating < 0 ? ' class="neg"' : '') + '>' + won(s2.monthlyOperating) + '</td><td>' + (s2.contribution > 0 ? num1(s2.bepCount) + '건' : '—') + '</td></tr>';
+    }
+    $('priceRows').innerHTML = ph;
+    $('priceNote').textContent = '같은 생화 원가·부자재·로스율·제공횟수·결제수수료율·월 판매건수·고정지출 기준으로 판매가만 ±5%·±10% 바꾼 표입니다. 판매가를 10% 올리면(' + won(r.price) + ' → ' + won(ps[4].price) + ') 건당 공헌이익이 ' + won(r.contribution) + ' → ' + won(ps[4].contribution) + '으로 늘고 월 영업이익은 ' + won(ps[4].monthlyOperating) + ' (' + pct(ps[4].operatingRate) + ')이 됩니다.';
+  }
+
+  var ids = ['price', 'flower', 'material', 'lossRate', 'times', 'feeRate', 'monthlyCount', 'monthlyFixed'];
+  ids.forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('.quick button[data-item]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-item').split('|');
+      $('price').value = p[0];
+      $('flower').value = p[1];
+      $('material').value = p[2];
+      $('lossRate').value = p[3];
+      $('times').value = p[4];
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-fee]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('feeRate').value = btn.getAttribute('data-fee');
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-count]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('monthlyCount').value = btn.getAttribute('data-count');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
