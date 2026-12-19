@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠핑장·글램핑·카라반 사이트 가동률·성수기 요금·손익분기(BEP) 계산기 (2026)</title>
+<meta name="description" content="캠핑장·글램핑·카라반 사장님용 무료 계산기. 사이트 8종과 시즌(비수기·준성수기·성수기·주말)을 고르면 1박 요금·박수·할인·채널 수수료(직접예약·네이버예약·야놀자·여기어때·캠핑앱)·전기·수도·장작·청소 변동비로 실매출, 공헌이익, 월 영업이익, 사이트 가동률, 손익분기(BEP) 월매출·가동률, 안전여유율, 시즌별·채널별 비교, 가동률 시나리오를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_camping_bep.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="캠핑장·글램핑·카라반 사이트 가동률·성수기 요금·손익분기(BEP) 계산기 (2026)">
+<meta property="og:description" content="사이트 8종·시즌 4단계 요금과 채널 수수료·변동비로 1박 공헌이익, 월 영업이익, 가동률, 손익분기 월매출·손익분기 가동률, 안전여유율, 시즌별·채널별 비교를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_camping_bep.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"캠핑장·글램핑·카라반 사이트 가동률·성수기 요금·손익분기(BEP) 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_camping_bep.html","description":"캠핑장·글램핑·카라반 사장님을 위한 무료 계산기. 사이트 8종과 시즌(비수기·준성수기·성수기·주말)을 고르면 1박 요금·박수·할인·채널 수수료(직접예약·네이버예약·야놀자·여기어때·캠핑앱)·전기·수도·장작·청소 변동비로 실매출, 공헌이익, 월 영업이익, 사이트 가동률, 손익분기(BEP) 월매출·가동률, 안전여유율, 시즌별·채널별 비교, 가동률 시나리오를 계산합니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Camping Ground Occupancy & Break-even Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사이트 8종(데크·파쇄석·글램핑·카라반 13면) × 시즌 4단계(비수기·준성수기·성수기·주말) C27 요금표 프리셋", "1박 요금 × 박수 − 할인 = 실매출 · 채널 수수료 · 전기·수도·장작·청소·기타 변동비 · 공헌이익", "사이트 가동률 = 월 예약 박수 ÷ (보유 면수 × 월 운영일수)", "월 예약건수·월 고정지출 — 월 실매출·월 공헌이익·월 영업이익·영업이익률", "손익분기 월매출·손익분기 월 박수·손익분기 가동률·안전여유율", "목표 가동률 달성 여부와 목표 달성 시 월매출·영업이익", "시즌별 비교(4단계)·채널별 비교(6개)·가동률 시나리오(15~50%)", "C27 캠핑장 장부 요금표 8종·연간 예시 수치"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"캠핑장 가동률과 손익분기(BEP) 가동률은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"가동률 = 월 예약 박수 ÷ 월 가용 박수(보유 면수 × 월 운영일수)입니다. C27 예시는 보유 13면 × 365일 = 연간 가용 4,745박 중 1,592박을 팔아 평균 가동률 33.6%였습니다. 손익분기 월매출 = 월평균 고정지출 ÷ 공헌이익률, 손익분기 월 박수 = 손익분기 월매출 ÷ 박당 평균 실매출, 손익분기 가동률 = 손익분기 월 박수 ÷ 월평균 가용 박수입니다. C27 예시는 월평균 고정지출 8,278,333원 ÷ 공헌이익률 79.8% = 손익분기 월매출 10,370,747원, 손익분기 월 박수 76.5박, 손익분기 가동률 19.4%, 안전여유율 42.3%였습니다."}},{"@type":"Question","name":"예약 1건의 실매출·채널 수수료·변동비·공헌이익은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"실매출 = 1박 요금 × 박수 − 할인, 채널 수수료 = ROUND(실매출 × 채널 수수료율, 0), 변동비 = (전기·수도 + 장작 + 기타) × 박수 + 청소(1회, 예약당 1회), 공헌이익 = 실매출 − 채널 수수료 − 변동비입니다. C27 예약장부 1번(글램핑 A (2인) · 주말 · 2박 · 220,000원 · 직접예약(카드) 2.0%)이면 객실 요금 440,000원, 수수료 8,800원, 전기·수도 24,000원 · 장작 6,000원 · 청소 25,000원 · 기타 6,000원 = 변동비 61,000원 → 공헌이익 370,200원(84.1%)입니다. 기본값(글램핑 A · 비수기 120,000원 · 2박 · 직접예약(카드))은 실매출 240,000원, 수수료 4,800원, 변동비 61,000원 → 공헌이익 174,200원(72.6%)입니다."}},{"@type":"Question","name":"기본값(글램핑 A · 비수기 2박 · 월 66건)의 월 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"1박 요금 120,000원 · 2박 · 할인 0원 · 채널 직접예약(카드) 2.0% · 전기·수도 12,000원 · 장작 3,000원 · 청소 25,000원 · 기타 3,000원 · 총 보유 면수 13면 · 월 운영일수 30.4일 · 월 예약건수 66건 · 월 고정지출 8,278,333원이면 실매출 240,000원, 결제수수료 4,800원, 변동비 61,000원, 공헌이익 174,200원(72.6%), 1박 공헌이익 87,100원입니다. 월 박수 132박, 가동률 33.4%, 월 실매출 15,840,000원, 월 공헌이익 11,497,200원, 월 영업이익 3,218,867원(20.3%), 손익분기 월매출 11,405,281원, 손익분기 가동률 24.0%, 안전여유율 28.0%입니다."}},{"@type":"Question","name":"시즌별 단가 차이는 얼마나 되나요?","acceptedAnswer":{"@type":"Answer","text":"C27 요금표는 사이트마다 비수기·준성수기·성수기·주말 4단계 단가를 둡니다. C27 시즌분석에서 박당 평균 실매출은 비수기 92,163원 · 준성수기 102,710원 · 성수기 129,967원 · 주말 154,139원으로 주말과 비수기 차이가 61,976원이었습니다. 박수 비중은 주말 54.3%, 매출 비중은 주말 61.8% · 성수기 18.1% · 준성수기 18.2% · 비수기 1.8%입니다. 글램핑 A (2인)는 비수기 120,000원 → 주말 220,000원으로 100,000원 차이 납니다."}},{"@type":"Question","name":"C27 예시 캠핑장의 매출과 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"C27 캠핑장·글램핑·카라반 장부 예시(2026년 · 예약 907건 · 1,592박 · 지출 159건)는 실매출 215,751,000원, 변동비 31,772,000원, 채널 수수료 11,758,170원 → 공헌이익 172,220,830원(79.8%), 지출 99,340,000원 → 영업이익 72,880,830원(33.8% ≥ 목표 25%)입니다. 평균 가동률 33.6%(1,592박 ÷ 4,745박), 월평균 매출 17,979,250원, 월평균 영업이익 6,073,402원, 손익분기 월매출 10,370,747원, 손익분기 가동률 19.4%, 안전여유율 42.3%였습니다."}},{"@type":"Question","name":"채널별 수수료는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"C27 채널정산에서 직접예약(현장·계좌) 181건 41,115,000원 · 수수료 0원(0%), 직접예약(카드) 126건 32,660,000원 · 653,200원(2.0%), 네이버예약 115건 26,825,000원 · 804,750원(3.0%), 야놀자 208건 46,867,000원 · 4,452,365원(9.5%), 여기어때 179건 42,719,000원 · 4,058,305원(9.5%), 캠핑앱 98건 25,565,000원 · 1,789,550원(7.0%)이었습니다. 직접예약 합계 비중은 34.2%, 플랫폼 매출 비중은 65.8%, 플랫폼 수수료 합계는 11,104,970원, 평균 채널 수수료율은 5.45%입니다."}},{"@type":"Question","name":"사이트별 매출과 가동률은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"C27 사이트현황(사이트 8종 · 13면)에서 최고 매출 사이트는 글램핑 A (2인) 47,275,000원(244박 · 가동률 33.4%), 가동률 1위는 글램핑 B (4인) 35.3%(129박), 카라반 B (4인) 34.5%, 파쇄석 B (2인) 34.9%였습니다. 유형별 실매출은 글램핑 78,500,000원 · 카라반 56,295,000원 · 데크 48,570,000원 · 파쇄석 32,386,000원입니다. 유형별 공헌이익률은 카라반 82.9% · 데크 80.4% · 글램핑 78.3% · 파쇄석 77.3%입니다."}},{"@type":"Question","name":"1박 변동비에는 무엇이 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"C27 요금표 기준으로 전기·수도(1박), 장작(1박), 청소(1회, 예약당 1회), 기타(1박)입니다. 사이트별로 전기·수도 2,000~15,000원, 장작 3,000~5,000원, 청소 6,000~30,000원, 기타 1,000~3,000원이 들어가며, C27 예시의 1박 평균 변동비는 19,957원, 1박 평균 공헌이익은 108,179원, 박당 평균 실매출은 135,522원이었습니다. 기본 전기료·관리인 급여·시설 수리는 변동비에 넣지 말고 월 고정지출에 넣습니다."}},{"@type":"Question","name":"세금 적립과 개선 시뮬레이션은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"C27 예시는 매출세액 19,613,727원 − 매입세액 2,867,272원 = 납부 예정 부가세 16,746,455원, 종합소득세 적립 10,932,124원(월 영업이익 × 15%)으로 총 적립액이 27,678,579원, 영업이익 − 총 적립액 45,202,251원이었습니다. 개선 시뮬레이션은 성수기 단가 5% 인상 +1,956,000원 · 주말 단가 5% 인상 +6,666,500원 · 가동률 1%p 상승 +6,430,518원 · 장작·기타 변동비 10% 절감 +905,900원 · 광고·홍보 20% 절감 +1,200,000원 → 합계 +17,158,918원, 영업이익(추정) 90,039,748원(41.7%)이었습니다."}},{"@type":"Question","name":"캠핑장 장부(C27)와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 사이트 8종·시즌 4단계 프리셋으로 1박 공헌이익, 월 영업이익, 가동률, 손익분기 가동률, 안전여유율, 시즌별·채널별 비교를 바로 계산하는 무료 계산기입니다. C27 캠핑장·글램핑·카라반 사이트 가동률·성수기요금·정산 장부(12,000원)는 요금표 8종(사이트 × 시즌 32행), 예약장부 1,010행, 지출장부 210행, 사이트현황, 가동률BEP, 시즌분석, 채널정산, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 엑셀 12탭으로 정리하는 유료 템플릿입니다. 12월 23일 크몽 제출 예정입니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 요금·박수·할인·수수료율·변동비·보유 면수·예약건수·고정지출은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  .scroll{overflow-x:auto}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+      <a href="calc_interior_margin.html">인테리어 견적</a>
+      <a href="calc_resell_customs.html">관부가세·리셀</a>
+      <a href="calc_pension_bep.html">펜션 손익분기</a>
+      <a href="calc_hairsalon_incentive.html">헤어샵 인센티브</a>
+      <a href="calc_petgroom_profit.html">반려동물 미용·호텔</a>
+      <a href="calc_realtor_fee.html">부동산 중개보수</a>
+      <a href="calc_beautyshop_profit.html">네일·왁싱 뷰티샵</a>
+      <a href="calc_delivery_profit.html">배달 수수료·원가</a>
+      <a href="calc_studycafe_bep.html">스터디카페 가동률</a>
+      <a href="calc_flowershop_margin.html">꽃집 생화 마진</a>
+      <a href="calc_detailing_margin.html">디테일링 시급환산</a>
+      <a href="calc_camping_bep.html" aria-current="page">캠핑장 가동률</a>
+      <a href="calc_bar_turnover_profit.html">주점 원가·회전율</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>캠핑장·글램핑·카라반 사이트 가동률·성수기 요금·손익분기(BEP) 계산기</h1>
+  <p class="lead">캠핑장·글램핑·카라반 사장님용 계산기입니다. <b>사이트 8종</b>과 <b>시즌(비수기·준성수기·성수기·주말)</b>을 고르면 C27 요금표의 <b>1박 요금·변동비</b>가 채워지고, <b>박수·할인·채널 수수료율</b>로 <b>실매출</b>, <b>공헌이익</b>, <b>1박 공헌이익</b>, <b>가동률</b>, <b>월 영업이익</b>, <b>손익분기(BEP) 월매출·가동률</b>, <b>안전여유율</b>, <b>시즌별·채널별 비교</b>, <b>가동률 시나리오</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">사이트 가동률</span>
+        <span class="v teal" id="sumOccupancy">0%</span>
+        <small id="sumOccupancySub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익 (추정)</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">공헌이익률</span>
+        <span class="v" id="sumContributionRate">0%</span>
+        <small id="sumContributionRateSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 가동률</span>
+        <span class="v" id="sumBepOccupancy">0%</span>
+        <small id="sumBepOccupancySub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 월매출 (BEP)</span>
+        <span class="v" id="sumBepRevenue">0원</span>
+        <small id="sumBepRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">안전여유율</span>
+        <span class="v" id="sumSafety">0%</span>
+        <small id="sumSafetySub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실매출</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">1박 공헌이익</span>
+        <span class="v" id="sumPerNight">0원</span>
+        <small id="sumPerNightSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 사이트·시즌·요금 -->
+  <section class="card">
+    <h2>1. 사이트 · 시즌 · 1박 요금 · 박수</h2>
+    <div class="row">
+      <div>
+        <label for="site">사이트</label>
+        <select id="site">
+          <option value="C-01">데크 A (4인) · 비수기 55,000 ~ 주말 105,000</option>
+          <option value="C-02">데크 B (6인) · 비수기 65,000 ~ 주말 120,000</option>
+          <option value="C-03">파쇄석 A (4인) · 비수기 45,000 ~ 주말 80,000</option>
+          <option value="C-04">파쇄석 B (2인) · 비수기 38,000 ~ 주말 70,000</option>
+          <option value="C-05" selected>글램핑 A (2인) · 비수기 120,000 ~ 주말 220,000</option>
+          <option value="C-06">글램핑 B (4인) · 비수기 160,000 ~ 주말 280,000</option>
+          <option value="C-07">카라반 A (2인) · 비수기 130,000 ~ 주말 230,000</option>
+          <option value="C-08">카라반 B (4인) · 비수기 170,000 ~ 주말 290,000</option>
+        </select>
+        <div class="hint">C27 요금표 8종 (데크 4면 · 파쇄석 4면 · 글램핑 3면 · 카라반 2면 = 13면)</div>
+      </div>
+      <div>
+        <label for="season">시즌</label>
+        <select id="season">
+          <option value="off" selected>비수기</option>
+          <option value="near">준성수기</option>
+          <option value="peak">성수기 (7~8월 평일)</option>
+          <option value="weekend">주말 (금·토)</option>
+        </select>
+        <div class="hint">사이트·시즌을 바꾸면 1박 요금·변동비가 C27 값으로 채워집니다</div>
+      </div>
+      <div>
+        <label for="price">1박 요금 (원)</label>
+        <input id="price" type="number" inputmode="numeric" value="120000" min="0" step="1000">
+        <div class="hint">C27 글램핑 A (2인) 비수기 120,000원 (부가세 포함)</div>
+      </div>
+      <div>
+        <label for="nights">박수 (박)</label>
+        <input id="nights" type="number" inputmode="numeric" value="2" min="1" max="30" step="1">
+        <div class="hint">체크아웃 − 체크인. C27 평균 1.76박 (1,592박 ÷ 907건)</div>
+      </div>
+      <div>
+        <label for="discount">할인 (예약 1건, 원)</label>
+        <input id="discount" type="number" inputmode="numeric" value="0" min="0" step="1000">
+        <div class="hint">실매출 = 1박 요금 × 박수 − 할인</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="C27 사이트 프리셋">
+      <button type="button" data-site="C-01">데크 A</button>
+      <button type="button" data-site="C-02">데크 B</button>
+      <button type="button" data-site="C-03">파쇄석 A</button>
+      <button type="button" data-site="C-04">파쇄석 B</button>
+      <button type="button" data-site="C-05">글램핑 A</button>
+      <button type="button" data-site="C-06">글램핑 B</button>
+      <button type="button" data-site="C-07">카라반 A</button>
+      <button type="button" data-site="C-08">카라반 B</button>
+    </div>
+    <div class="quick" aria-label="시즌 프리셋">
+      <button type="button" data-season="off">비수기</button>
+      <button type="button" data-season="near">준성수기</button>
+      <button type="button" data-season="peak">성수기</button>
+      <button type="button" data-season="weekend">주말</button>
+    </div>
+    <p class="note" id="menuNote">—</p>
+  </section>
+
+  <!-- 2. 채널·변동비 -->
+  <section class="card">
+    <h2>2. 예약 채널 · 수수료율 · 1박 변동비</h2>
+    <div class="row">
+      <div>
+        <label for="channel">예약 채널</label>
+        <select id="channel">
+          <option value="direct_bank">직접예약(현장·계좌) · 수수료 0%</option>
+          <option value="direct_card" selected>직접예약(카드) · 2.0%</option>
+          <option value="naver">네이버예약 · 3.0%</option>
+          <option value="yanolja">야놀자 · 9.5%</option>
+          <option value="yeogi">여기어때 · 9.5%</option>
+          <option value="campapp">캠핑앱 · 7.0%</option>
+        </select>
+        <div class="hint">C27 설정 채널별 수수료율 (예시값 — 실제 계약 요율로 수정)</div>
+      </div>
+      <div>
+        <label for="feeRate">채널 수수료율 (%)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="2.0" min="0" max="50" step="0.1">
+        <div class="hint">C27 평균 채널 수수료율 5.45% (직접예약 34.2% · 플랫폼 65.8%)</div>
+      </div>
+      <div>
+        <label for="util">전기·수도 (1박, 원)</label>
+        <input id="util" type="number" inputmode="numeric" value="12000" min="0" step="500">
+        <div class="hint">C27 글램핑 A 12,000원 (데크 3,000~3,500 · 파쇄석 2,000~2,500 · 카라반 9,000~11,000)</div>
+      </div>
+      <div>
+        <label for="wood">장작 (1박, 원)</label>
+        <input id="wood" type="number" inputmode="numeric" value="3000" min="0" step="500">
+        <div class="hint">C27 글램핑·카라반 3,000원 · 데크·파쇄석 4,000~5,000원</div>
+      </div>
+      <div>
+        <label for="clean">청소 (1회, 예약당 1회, 원)</label>
+        <input id="clean" type="number" inputmode="numeric" value="25000" min="0" step="1000">
+        <div class="hint">C27 글램핑 A 25,000원 · 글램핑 B 30,000원 · 카라반 20,000~24,000원</div>
+      </div>
+      <div>
+        <label for="other">기타 변동비 (1박, 원)</label>
+        <input id="other" type="number" inputmode="numeric" value="3000" min="0" step="500">
+        <div class="hint">C27 기타 1,000~3,000원</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="채널 프리셋">
+      <button type="button" data-ch="direct_bank">직접예약(현장·계좌) 0%</button>
+      <button type="button" data-ch="direct_card">직접예약(카드) 2.0%</button>
+      <button type="button" data-ch="naver">네이버예약 3.0%</button>
+      <button type="button" data-ch="yanolja">야놀자 9.5%</button>
+      <button type="button" data-ch="yeogi">여기어때 9.5%</button>
+      <button type="button" data-ch="campapp">캠핑앱 7.0%</button>
+    </div>
+    <p class="note" id="varNote">—</p>
+  </section>
+
+  <!-- 3. 가동률·고정지출 -->
+  <section class="card">
+    <h2>3. 보유 면수 · 월 운영일수 · 월 예약건수 · 월 고정지출</h2>
+    <div class="row">
+      <div>
+        <label for="sites">총 보유 면수 (면)</label>
+        <input id="sites" type="number" inputmode="numeric" value="13" min="0" step="1">
+        <div class="hint">C27 요금표 보유 면수 합계 13면 (데크 4 · 파쇄석 4 · 글램핑 3 · 카라반 2)</div>
+      </div>
+      <div>
+        <label for="daysPerMonth">월 운영일수 (일)</label>
+        <input id="daysPerMonth" type="number" inputmode="decimal" value="30.4" min="1" max="31" step="0.1">
+        <div class="hint">C27 연간 가용 4,745박 ÷ 12개월 = 월평균 395.4박 (365 ÷ 12 = 30.4일)</div>
+      </div>
+      <div>
+        <label for="monthlyBookings">월 예약건수 (건)</label>
+        <input id="monthlyBookings" type="number" inputmode="numeric" value="66" min="0" step="1">
+        <div class="hint">C27 예약 907건 ÷ 12개월 = 월평균 75.6건, 평균 1.76박 → 133박. 2박 기준 66건 = 132박</div>
+      </div>
+      <div>
+        <label for="monthlyFixed">월 고정지출 (원)</label>
+        <input id="monthlyFixed" type="number" inputmode="numeric" value="8278333" min="0" step="10000">
+        <div class="hint">C27 지출 99,340,000원 ÷ 12개월 = 8,278,333원 (임차료·관리인 인건비·전기 기본료·광고 등 12종)</div>
+      </div>
+      <div>
+        <label for="targetOccupancy">목표 가동률 (%)</label>
+        <input id="targetOccupancy" type="number" inputmode="decimal" value="30" min="0" max="100" step="1">
+        <div class="hint">C27 설정 목표 가동률 30% (실제 평균 33.6% · 달성)</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="월 예약건수 프리셋">
+      <button type="button" data-bookings="50">월 50건</button>
+      <button type="button" data-bookings="60">월 60건</button>
+      <button type="button" data-bookings="66">월 66건 (132박)</button>
+      <button type="button" data-bookings="76">C27 76건</button>
+      <button type="button" data-bookings="90">월 90건</button>
+    </div>
+    <p class="note" id="fixedNote">—</p>
+  </section>
+
+  <!-- 4. 예약 1건 손익 -->
+  <section class="card">
+    <h2>4. 예약 1건 손익 계산표</h2>
+    <table aria-label="예약 1건 손익 계산표">
+      <tbody>
+        <tr><td>1박 요금</td><td id="u-price">—</td></tr>
+        <tr><td>× 박수</td><td id="u-nights">—</td></tr>
+        <tr><td>＝ 객실 요금</td><td id="u-room">—</td></tr>
+        <tr><td>− 할인</td><td id="u-discount">—</td></tr>
+        <tr class="hi"><td>＝ 실매출 (객실 요금 − 할인)</td><td id="u-revenue">—</td></tr>
+        <tr><td>박당 실매출 (실매출 ÷ 박수)</td><td id="u-pernight">—</td></tr>
+        <tr><td>− 채널 수수료 (실매출 × 채널 수수료율)</td><td id="u-fee">—</td></tr>
+        <tr><td>− 전기·수도 (1박 × 박수)</td><td id="u-util">—</td></tr>
+        <tr><td>− 장작 (1박 × 박수)</td><td id="u-wood">—</td></tr>
+        <tr><td>− 청소 (1회, 예약당 1회)</td><td id="u-clean">—</td></tr>
+        <tr><td>− 기타 변동비 (1박 × 박수)</td><td id="u-other">—</td></tr>
+        <tr><td>＝ 변동비 합계</td><td id="u-var">—</td></tr>
+        <tr><td>1박 변동비 (변동비 합계 ÷ 박수)</td><td id="u-pernightvar">—</td></tr>
+        <tr class="hi"><td>＝ 1건 공헌이익 (실매출 − 수수료 − 변동비)</td><td id="u-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="u-contributionrate">—</td></tr>
+        <tr><td>1박 공헌이익</td><td id="u-pernightcontrib">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="unitTableNote">—</p>
+  </section>
+
+  <!-- 5. 월 손익·가동률·손익분기 -->
+  <section class="card">
+    <h2>5. 월 손익 · 가동률 · 손익분기(BEP)</h2>
+    <table aria-label="월 손익·가동률·손익분기 계산표">
+      <tbody>
+        <tr><td>월 예약건수</td><td id="m-bookings">—</td></tr>
+        <tr><td>월 예약 박수 (예약건수 × 박수)</td><td id="m-nights">—</td></tr>
+        <tr><td>월 가용 박수 (보유 면수 × 월 운영일수)</td><td id="m-avail">—</td></tr>
+        <tr class="hi"><td>＝ 사이트 가동률 (월 예약 박수 ÷ 월 가용 박수)</td><td id="m-occupancy">—</td></tr>
+        <tr><td>목표 가동률 달성 여부</td><td id="m-targetmet">—</td></tr>
+        <tr><td>월 실매출 (예약건수 × 실매출)</td><td id="m-revenue">—</td></tr>
+        <tr><td>− 월 채널 수수료</td><td id="m-fee">—</td></tr>
+        <tr><td>− 월 변동비 (전기·수도·장작·청소·기타)</td><td id="m-var">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="m-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="m-contributionrate">—</td></tr>
+        <tr><td>− 월 고정지출</td><td id="m-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (추정)</td><td id="m-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="m-operatingrate">—</td></tr>
+        <tr><td>손익분기 월매출 (월 고정지출 ÷ 공헌이익률)</td><td id="m-beprevenue">—</td></tr>
+        <tr><td>손익분기 월 박수 (손익분기 월매출 ÷ 박당 실매출)</td><td id="m-bepnights">—</td></tr>
+        <tr class="hi"><td>손익분기 가동률 (손익분기 월 박수 ÷ 월 가용 박수)</td><td id="m-bepoccupancy">—</td></tr>
+        <tr><td>안전여유율 (1 − 손익분기 월매출 ÷ 월 실매출)</td><td id="m-safety">—</td></tr>
+        <tr><td>목표 가동률 달성 시 월매출 · 영업이익</td><td id="m-targetop">—</td></tr>
+        <tr><td>부가세 예상 (월 실매출 × 10 ÷ 110)</td><td id="m-vat">—</td></tr>
+        <tr><td>종합소득세 적립 (월 영업이익 × 15%)</td><td id="m-tax">—</td></tr>
+        <tr><td>세금 적립 후 남는 돈 (추정)</td><td id="m-aftertax">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="monthTableNote">—</p>
+  </section>
+
+  <!-- 6. 시즌별 비교 -->
+  <section class="card">
+    <h2>6. 같은 사이트, 시즌별 비교 (비수기·준성수기·성수기·주말)</h2>
+    <div class="scroll">
+      <table aria-label="시즌별 비교">
+        <thead>
+          <tr><th>시즌</th><th>1박 요금</th><th>실매출</th><th>수수료</th><th>변동비</th><th>공헌이익</th><th>공헌이익률</th><th>월 영업이익</th></tr>
+        </thead>
+        <tbody id="seasonRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="seasonNote">—</p>
+  </section>
+
+  <!-- 7. 채널별 비교 -->
+  <section class="card">
+    <h2>7. 같은 예약, 채널별 비교 (6개 채널)</h2>
+    <div class="scroll">
+      <table aria-label="채널별 비교">
+        <thead>
+          <tr><th>채널</th><th>수수료율</th><th>수수료</th><th>1건 공헌이익</th><th>공헌이익률</th><th>월 영업이익</th><th>손익분기 가동률</th></tr>
+        </thead>
+        <tbody id="channelRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="channelNote">—</p>
+  </section>
+
+  <!-- 8. 가동률 시나리오 -->
+  <section class="card">
+    <h2>8. 가동률 시나리오 (같은 1박 요금·변동비·고정지출 기준)</h2>
+    <div class="scroll">
+      <table aria-label="가동률 시나리오">
+        <thead>
+          <tr><th>가동률</th><th>월 예약 박수</th><th>월 실매출</th><th>월 공헌이익</th><th>월 영업이익</th><th>영업이익률</th><th>판정</th></tr>
+        </thead>
+        <tbody id="occRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="occNote">—</p>
+  </section>
+
+  <!-- 9. C27 예시 -->
+  <section class="card">
+    <h2>9. C27 캠핑장 장부 예시 — 사이트 8종 요금표 (1박, 부가세 포함)</h2>
+    <div class="scroll">
+      <table aria-label="C27 요금표 8종">
+        <thead>
+          <tr><th>사이트</th><th>유형</th><th>보유 면수</th><th>비수기</th><th>준성수기</th><th>성수기</th><th>주말</th><th>전기·수도</th><th>장작</th><th>청소(1회)</th><th>기타</th><th>1박 변동비</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>데크 A (4인)</td><td>데크</td><td>2면</td><td>55,000원</td><td>70,000원</td><td>90,000원</td><td>105,000원</td><td>3,000원</td><td>5,000원</td><td>8,000원</td><td>1,000원</td><td>9,000원</td></tr>
+          <tr><td>데크 B (6인)</td><td>데크</td><td>2면</td><td>65,000원</td><td>80,000원</td><td>105,000원</td><td>120,000원</td><td>3,500원</td><td>5,000원</td><td>8,000원</td><td>1,000원</td><td>9,500원</td></tr>
+          <tr><td>파쇄석 A (4인)</td><td>파쇄석</td><td>2면</td><td>45,000원</td><td>55,000원</td><td>70,000원</td><td>80,000원</td><td>2,500원</td><td>5,000원</td><td>7,000원</td><td>1,000원</td><td>8,500원</td></tr>
+          <tr><td>파쇄석 B (2인)</td><td>파쇄석</td><td>2면</td><td>38,000원</td><td>48,000원</td><td>60,000원</td><td>70,000원</td><td>2,000원</td><td>4,000원</td><td>6,000원</td><td>1,000원</td><td>7,000원</td></tr>
+          <tr class="hi"><td>글램핑 A (2인)</td><td>글램핑</td><td>2면</td><td>120,000원</td><td>150,000원</td><td>190,000원</td><td>220,000원</td><td>12,000원</td><td>3,000원</td><td>25,000원</td><td>3,000원</td><td>18,000원</td></tr>
+          <tr><td>글램핑 B (4인)</td><td>글램핑</td><td>1면</td><td>160,000원</td><td>190,000원</td><td>240,000원</td><td>280,000원</td><td>15,000원</td><td>3,000원</td><td>30,000원</td><td>3,000원</td><td>21,000원</td></tr>
+          <tr><td>카라반 A (2인)</td><td>카라반</td><td>1면</td><td>130,000원</td><td>160,000원</td><td>200,000원</td><td>230,000원</td><td>9,000원</td><td>3,000원</td><td>20,000원</td><td>2,000원</td><td>14,000원</td></tr>
+          <tr><td>카라반 B (4인)</td><td>카라반</td><td>1면</td><td>170,000원</td><td>200,000원</td><td>250,000원</td><td>290,000원</td><td>11,000원</td><td>3,000원</td><td>24,000원</td><td>2,000원</td><td>16,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <table aria-label="C27 연간 손익 요약">
+      <tbody>
+        <tr><td>예약 · 박수</td><td>예약 907건 · 1,592박 · 평균 가동률 33.6% (1,592박 ÷ 4,745박) · 건당 237,873원 · 박당 135,522원</td></tr>
+        <tr><td>실매출 · 변동비 · 수수료</td><td>215,751,000원 · 31,772,000원(14.7%) · 11,758,170원(5.45%) → 공헌이익 172,220,830원(79.8%)</td></tr>
+        <tr><td>지출 · 영업이익</td><td>99,340,000원 → 영업이익 72,880,830원 (33.8% ≥ 목표 25%)</td></tr>
+        <tr class="hi"><td>손익분기 (BEP)</td><td>월매출 10,370,747원 · 월 박수 76.5박 · 손익분기 가동률 19.4% · 안전여유율 42.3%</td></tr>
+        <tr><td>시즌</td><td>주말 484건 865박 133,330,000원(61.8%) · 준성수기 227건 383박 39,338,000원 · 성수기 153건 301박 39,120,000원 · 비수기 43건 43박 3,963,000원</td></tr>
+        <tr><td>세금 적립</td><td>납부 예정 부가세 16,746,455원 · 종합소득세 적립 10,932,124원 → 총 27,678,579원</td></tr>
+        <tr><td>개선 시뮬레이션</td><td>성수기 5% ↑ +1,956,000 · 주말 5% ↑ +6,666,500 · 가동률 1%p ↑ +6,430,518 · 장작·기타 변동비 10% ↓ +905,900 · 광고 20% ↓ +1,200,000 → 합계 +17,158,918원</td></tr>
+      </tbody>
+    </table>
+    <p class="note">C27 캠핑장·글램핑·카라반 사이트 가동률·성수기요금·정산 장부(별빛숲 캠핑장 · 2026년 예시)의 실계산값입니다. 이 계산기의 기본값(글램핑 A · 비수기 120,000원 · 2박 · 66건 · 보유 13면 · 고정지출 8,278,333원)은 C27 월평균 박수(132박)와 가동률(33.4%)은 맞추되 요금은 글램핑 A 비수기 단일 사이트로 계산한 값이라, 8개 사이트·4개 시즌이 섞인 C27의 월평균 실매출 17,979,250원·영업이익 6,073,402원(33.8%)과 차이가 있습니다. 주말 단가(220,000원)로 바꾸면 월 영업이익이 16,154,867원으로 올라갑니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>예약 한 줄로 가동률·성수기 요금·채널 수수료·손익분기까지, 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">캠핑장·글램핑·카라반 사이트 가동률·성수기요금·정산 장부 — 사이트 8종 13면 × 시즌 4단계 요금표 32행, 예약장부 1,010행, 지출장부 210행, 사이트현황, 가동률BEP, 시즌분석, 채널정산, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 한 줄씩 적으면 실매출·변동비·채널 수수료·공헌이익·가동률이 자동 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-camping">캠핑장 가동률·성수기요금·정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>캠핑장 가동률과 손익분기(BEP) 가동률은 어떻게 계산하나요?</summary>
+    <p>가동률 = 월 예약 박수 ÷ 월 가용 박수(보유 면수 × 월 운영일수)입니다. C27 예시는 보유 13면 × 365일 = 연간 가용 4,745박 중 1,592박을 팔아 평균 가동률 33.6%였습니다. 손익분기 월매출 = 월평균 고정지출 ÷ 공헌이익률, 손익분기 월 박수 = 손익분기 월매출 ÷ 박당 평균 실매출, 손익분기 가동률 = 손익분기 월 박수 ÷ 월평균 가용 박수입니다. C27 예시는 월평균 고정지출 8,278,333원 ÷ 공헌이익률 79.8% = 손익분기 월매출 10,370,747원, 손익분기 월 박수 76.5박, 손익분기 가동률 19.4%, 안전여유율 42.3%였습니다.</p>
+  </details>
+  <details><summary>예약 1건의 실매출·채널 수수료·변동비·공헌이익은 어떻게 계산하나요?</summary>
+    <p>실매출 = 1박 요금 × 박수 − 할인, 채널 수수료 = ROUND(실매출 × 채널 수수료율, 0), 변동비 = (전기·수도 + 장작 + 기타) × 박수 + 청소(1회, 예약당 1회), 공헌이익 = 실매출 − 채널 수수료 − 변동비입니다. C27 예약장부 1번(글램핑 A (2인) · 주말 · 2박 · 220,000원 · 직접예약(카드) 2.0%)이면 객실 요금 440,000원, 수수료 8,800원, 전기·수도 24,000원 · 장작 6,000원 · 청소 25,000원 · 기타 6,000원 = 변동비 61,000원 → 공헌이익 370,200원(84.1%)입니다. 기본값(글램핑 A · 비수기 120,000원 · 2박 · 직접예약(카드))은 실매출 240,000원, 수수료 4,800원, 변동비 61,000원 → 공헌이익 174,200원(72.6%)입니다.</p>
+  </details>
+  <details><summary>기본값(글램핑 A · 비수기 2박 · 월 66건)의 월 영업이익은 얼마인가요?</summary>
+    <p>1박 요금 120,000원 · 2박 · 할인 0원 · 채널 직접예약(카드) 2.0% · 전기·수도 12,000원 · 장작 3,000원 · 청소 25,000원 · 기타 3,000원 · 총 보유 면수 13면 · 월 운영일수 30.4일 · 월 예약건수 66건 · 월 고정지출 8,278,333원이면 실매출 240,000원, 결제수수료 4,800원, 변동비 61,000원, 공헌이익 174,200원(72.6%), 1박 공헌이익 87,100원입니다. 월 박수 132박, 가동률 33.4%, 월 실매출 15,840,000원, 월 공헌이익 11,497,200원, 월 영업이익 3,218,867원(20.3%), 손익분기 월매출 11,405,281원, 손익분기 가동률 24.0%, 안전여유율 28.0%입니다.</p>
+  </details>
+  <details><summary>시즌별 단가 차이는 얼마나 되나요?</summary>
+    <p>C27 요금표는 사이트마다 비수기·준성수기·성수기·주말 4단계 단가를 둡니다. C27 시즌분석에서 박당 평균 실매출은 비수기 92,163원 · 준성수기 102,710원 · 성수기 129,967원 · 주말 154,139원으로 주말과 비수기 차이가 61,976원이었습니다. 박수 비중은 주말 54.3%, 매출 비중은 주말 61.8% · 성수기 18.1% · 준성수기 18.2% · 비수기 1.8%입니다. 글램핑 A (2인)는 비수기 120,000원 → 주말 220,000원으로 100,000원 차이 납니다.</p>
+  </details>
+  <details><summary>C27 예시 캠핑장의 매출과 영업이익은 얼마인가요?</summary>
+    <p>C27 캠핑장·글램핑·카라반 장부 예시(2026년 · 예약 907건 · 1,592박 · 지출 159건)는 실매출 215,751,000원, 변동비 31,772,000원, 채널 수수료 11,758,170원 → 공헌이익 172,220,830원(79.8%), 지출 99,340,000원 → 영업이익 72,880,830원(33.8% ≥ 목표 25%)입니다. 평균 가동률 33.6%(1,592박 ÷ 4,745박), 월평균 매출 17,979,250원, 월평균 영업이익 6,073,402원, 손익분기 월매출 10,370,747원, 손익분기 가동률 19.4%, 안전여유율 42.3%였습니다.</p>
+  </details>
+  <details><summary>채널별 수수료는 어떻게 다른가요?</summary>
+    <p>C27 채널정산에서 직접예약(현장·계좌) 181건 41,115,000원 · 수수료 0원(0%), 직접예약(카드) 126건 32,660,000원 · 653,200원(2.0%), 네이버예약 115건 26,825,000원 · 804,750원(3.0%), 야놀자 208건 46,867,000원 · 4,452,365원(9.5%), 여기어때 179건 42,719,000원 · 4,058,305원(9.5%), 캠핑앱 98건 25,565,000원 · 1,789,550원(7.0%)이었습니다. 직접예약 합계 비중은 34.2%, 플랫폼 매출 비중은 65.8%, 플랫폼 수수료 합계는 11,104,970원, 평균 채널 수수료율은 5.45%입니다.</p>
+  </details>
+  <details><summary>사이트별 매출과 가동률은 어떻게 다른가요?</summary>
+    <p>C27 사이트현황(사이트 8종 · 13면)에서 최고 매출 사이트는 글램핑 A (2인) 47,275,000원(244박 · 가동률 33.4%), 가동률 1위는 글램핑 B (4인) 35.3%(129박), 카라반 B (4인) 34.5%, 파쇄석 B (2인) 34.9%였습니다. 유형별 실매출은 글램핑 78,500,000원 · 카라반 56,295,000원 · 데크 48,570,000원 · 파쇄석 32,386,000원입니다. 유형별 공헌이익률은 카라반 82.9% · 데크 80.4% · 글램핑 78.3% · 파쇄석 77.3%입니다.</p>
+  </details>
+  <details><summary>1박 변동비에는 무엇이 들어가나요?</summary>
+    <p>C27 요금표 기준으로 전기·수도(1박), 장작(1박), 청소(1회, 예약당 1회), 기타(1박)입니다. 사이트별로 전기·수도 2,000~15,000원, 장작 3,000~5,000원, 청소 6,000~30,000원, 기타 1,000~3,000원이 들어가며, C27 예시의 1박 평균 변동비는 19,957원, 1박 평균 공헌이익은 108,179원, 박당 평균 실매출은 135,522원이었습니다. 기본 전기료·관리인 급여·시설 수리는 변동비에 넣지 말고 월 고정지출에 넣습니다.</p>
+  </details>
+  <details><summary>세금 적립과 개선 시뮬레이션은 어떻게 되나요?</summary>
+    <p>C27 예시는 매출세액 19,613,727원 − 매입세액 2,867,272원 = 납부 예정 부가세 16,746,455원, 종합소득세 적립 10,932,124원(월 영업이익 × 15%)으로 총 적립액이 27,678,579원, 영업이익 − 총 적립액 45,202,251원이었습니다. 개선 시뮬레이션은 성수기 단가 5% 인상 +1,956,000원 · 주말 단가 5% 인상 +6,666,500원 · 가동률 1%p 상승 +6,430,518원 · 장작·기타 변동비 10% 절감 +905,900원 · 광고·홍보 20% 절감 +1,200,000원 → 합계 +17,158,918원, 영업이익(추정) 90,039,748원(41.7%)이었습니다.</p>
+  </details>
+  <details><summary>캠핑장 장부(C27)와 무엇이 다른가요?</summary>
+    <p>이 계산기는 사이트 8종·시즌 4단계 프리셋으로 1박 공헌이익, 월 영업이익, 가동률, 손익분기 가동률, 안전여유율, 시즌별·채널별 비교를 바로 계산하는 무료 계산기입니다. C27 캠핑장·글램핑·카라반 사이트 가동률·성수기요금·정산 장부(12,000원)는 요금표 8종(사이트 × 시즌 32행), 예약장부 1,010행, 지출장부 210행, 사이트현황, 가동률BEP, 시즌분석, 채널정산, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 엑셀 12탭으로 정리하는 유료 템플릿입니다. 12월 23일 크몽 제출 예정입니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 요금·박수·할인·수수료율·변동비·보유 면수·예약건수·고정지출은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 캠핑장·글램핑·카라반 사이트 가동률·성수기요금·정산 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 요금·변동비·수수료율·고정지출은 예시이고 실제 요금표·플랫폼 계약 요율과 다를 수 있으니 실제 금액으로 바꿔 확인하세요. 부가세·종합소득세·대표 인건비·이자·감가상각은 단순화했으며, 세무 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 29종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var CAMPING_RULES = { VAT: 0.10, INCOME_TAX_RESERVE: 0.15, DEFAULT_DAYS_PER_MONTH: 30.4 };
+
+function campingClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+/* C27 ‘요금표’ 8종 — 사이트명·유형·보유 면수·4단계 단가·1박 변동비(전기·수도/장작/청소 1회/기타) */
+var CAMPING_SITES = [
+  { code: 'C-01', name: '데크 A (4인)',   type: '데크',   sites: 2, off: 55000,  near: 70000,  peak: 90000,  weekend: 105000, util: 3000,  wood: 5000, clean: 8000,  other: 1000 },
+  { code: 'C-02', name: '데크 B (6인)',   type: '데크',   sites: 2, off: 65000,  near: 80000,  peak: 105000, weekend: 120000, util: 3500,  wood: 5000, clean: 8000,  other: 1000 },
+  { code: 'C-03', name: '파쇄석 A (4인)', type: '파쇄석', sites: 2, off: 45000,  near: 55000,  peak: 70000,  weekend: 80000,  util: 2500,  wood: 5000, clean: 7000,  other: 1000 },
+  { code: 'C-04', name: '파쇄석 B (2인)', type: '파쇄석', sites: 2, off: 38000,  near: 48000,  peak: 60000,  weekend: 70000,  util: 2000,  wood: 4000, clean: 6000,  other: 1000 },
+  { code: 'C-05', name: '글램핑 A (2인)', type: '글램핑', sites: 2, off: 120000, near: 150000, peak: 190000, weekend: 220000, util: 12000, wood: 3000, clean: 25000, other: 3000 },
+  { code: 'C-06', name: '글램핑 B (4인)', type: '글램핑', sites: 1, off: 160000, near: 190000, peak: 240000, weekend: 280000, util: 15000, wood: 3000, clean: 30000, other: 3000 },
+  { code: 'C-07', name: '카라반 A (2인)', type: '카라반', sites: 1, off: 130000, near: 160000, peak: 200000, weekend: 230000, util: 9000,  wood: 3000, clean: 20000, other: 2000 },
+  { code: 'C-08', name: '카라반 B (4인)', type: '카라반', sites: 1, off: 170000, near: 200000, peak: 250000, weekend: 290000, util: 11000, wood: 3000, clean: 24000, other: 2000 }
+];
+var CAMPING_SEASONS = [
+  { key: 'off', name: '비수기' },
+  { key: 'near', name: '준성수기' },
+  { key: 'peak', name: '성수기' },
+  { key: 'weekend', name: '주말' }
+];
+/* C27 ‘설정’ 채널별 수수료율 (예시값) */
+var CAMPING_CHANNELS = [
+  { key: 'direct_bank', name: '직접예약(현장·계좌)', rate: 0 },
+  { key: 'direct_card', name: '직접예약(카드)', rate: 0.02 },
+  { key: 'naver', name: '네이버예약', rate: 0.03 },
+  { key: 'yanolja', name: '야놀자', rate: 0.095 },
+  { key: 'yeogi', name: '여기어때', rate: 0.095 },
+  { key: 'campapp', name: '캠핑앱', rate: 0.07 }
+];
+
+function campingSiteBy(code) {
+  for (var i = 0; i < CAMPING_SITES.length; i++) {
+    if (CAMPING_SITES[i].code === code) return CAMPING_SITES[i];
+  }
+  return CAMPING_SITES[4];
+}
+
+/* 캠핑장 사이트 가동률·성수기 요금·손익분기(BEP) — C27 장부 규칙 재현
+   객실 요금 = 1박 요금 × 박수 · 실매출 = 객실 요금 − 할인
+   채널 수수료 = ROUND(실매출 × 채널 수수료율, 0)
+   변동비 = (전기·수도 + 장작 + 기타) × 박수 + 청소(1회, 예약당 1회)
+   공헌이익 = 실매출 − 채널 수수료 − 변동비
+   월 예약 박수 = 월 예약건수 × 박수 · 월 가용 박수 = 보유 면수 × 월 운영일수
+   가동률 = 월 예약 박수 ÷ 월 가용 박수
+   월 영업이익 = 월 공헌이익 − 월 고정지출
+   손익분기 월매출 = 월 고정지출 ÷ 공헌이익률
+   손익분기 월 박수 = 손익분기 월매출 ÷ 박당 평균 실매출
+   손익분기 가동률 = 손익분기 월 박수 ÷ 월 가용 박수
+   안전여유율 = 1 − 손익분기 월매출 ÷ 월 실매출 */
+function calcCampingBep(o) {
+  o = o || {};
+  var price = Math.max(0, Number(o.price) || 0);
+  var nights = Math.max(1, Math.round(Number(o.nights) || 1));
+  var room = price * nights;
+  var discount = campingClamp(Number(o.discount) || 0, 0, room);
+  var revenue = room - discount;
+  var feeRate = campingClamp(Number(o.feeRate) || 0, 0, 0.5);
+  var util = Math.max(0, Number(o.util) || 0);
+  var wood = Math.max(0, Number(o.wood) || 0);
+  var clean = Math.max(0, Number(o.clean) || 0);
+  var other = Math.max(0, Number(o.other) || 0);
+  var sites = Math.max(0, Number(o.sites) || 0);
+  var daysPerMonth = Math.max(1, Number(o.daysPerMonth) || CAMPING_RULES.DEFAULT_DAYS_PER_MONTH);
+  var bookings = Math.max(0, Number(o.monthlyBookings) || 0);
+  var fixed = Math.max(0, Number(o.monthlyFixed) || 0);
+  var targetOccupancy = campingClamp(Number(o.targetOccupancy) || 0, 0, 1);
+
+  var fee = Math.round(revenue * feeRate);
+  var utilTotal = util * nights;
+  var woodTotal = wood * nights;
+  var cleanTotal = clean;
+  var otherTotal = other * nights;
+  var varCost = utilTotal + woodTotal + cleanTotal + otherTotal;
+  var contribution = revenue - fee - varCost;
+  var contributionRate = revenue > 0 ? contribution / revenue : 0;
+  var perNightRevenue = nights > 0 ? revenue / nights : 0;
+  var perNightVar = nights > 0 ? varCost / nights : 0;
+  var perNightContribution = nights > 0 ? contribution / nights : 0;
+
+  var monthlyNights = bookings * nights;
+  var availNights = sites * daysPerMonth;
+  var occupancy = availNights > 0 ? monthlyNights / availNights : 0;
+  var monthlyRevenue = revenue * bookings;
+  var monthlyFee = fee * bookings;
+  var monthlyVar = varCost * bookings;
+  var monthlyContribution = contribution * bookings;
+  var monthlyContributionRate = monthlyRevenue > 0 ? monthlyContribution / monthlyRevenue : 0;
+  var operating = monthlyContribution - fixed;
+  var operatingRate = monthlyRevenue > 0 ? operating / monthlyRevenue : 0;
+
+  var bepMonthlyRevenue = contributionRate > 0 ? fixed / contributionRate : 0;
+  var bepMonthlyNights = perNightRevenue > 0 ? bepMonthlyRevenue / perNightRevenue : 0;
+  var bepOccupancy = availNights > 0 ? bepMonthlyNights / availNights : 0;
+  var safetyMargin = monthlyRevenue > 0 ? 1 - bepMonthlyRevenue / monthlyRevenue : 0;
+
+  var targetNights = availNights * targetOccupancy;
+  var targetRevenue = targetNights * perNightRevenue;
+  var targetContribution = targetRevenue * contributionRate;
+  var targetOperating = targetContribution - fixed;
+  var targetOperatingRate = targetRevenue > 0 ? targetOperating / targetRevenue : 0;
+  var targetMet = occupancy >= targetOccupancy;
+
+  var vat = Math.round(monthlyRevenue * CAMPING_RULES.VAT / (1 + CAMPING_RULES.VAT));
+  var incomeTax = Math.round(Math.max(0, operating) * CAMPING_RULES.INCOME_TAX_RESERVE);
+  var afterTax = operating - vat - incomeTax;
+
+  var verdict;
+  if (price <= 0 || revenue <= 0) verdict = 'wait';
+  else if (operating >= 0) verdict = 'profit';
+  else verdict = 'loss';
+
+  return {
+    price: price, nights: nights, room: room, discount: discount, revenue: revenue,
+    feeRate: feeRate, util: util, wood: wood, clean: clean, other: other,
+    sites: sites, daysPerMonth: daysPerMonth, monthlyBookings: bookings, monthlyFixed: fixed,
+    targetOccupancy: targetOccupancy,
+    fee: fee, utilTotal: utilTotal, woodTotal: woodTotal, cleanTotal: cleanTotal, otherTotal: otherTotal,
+    varCost: varCost, contribution: contribution, contributionRate: contributionRate,
+    perNightRevenue: perNightRevenue, perNightVar: perNightVar, perNightContribution: perNightContribution,
+    monthlyNights: monthlyNights, availNights: availNights, occupancy: occupancy,
+    monthlyRevenue: monthlyRevenue, monthlyFee: monthlyFee, monthlyVar: monthlyVar,
+    monthlyContribution: monthlyContribution, monthlyContributionRate: monthlyContributionRate,
+    operating: operating, operatingRate: operatingRate,
+    bepMonthlyRevenue: bepMonthlyRevenue, bepMonthlyNights: bepMonthlyNights, bepOccupancy: bepOccupancy,
+    safetyMargin: safetyMargin, targetNights: targetNights, targetRevenue: targetRevenue,
+    targetOperating: targetOperating, targetOperatingRate: targetOperatingRate, targetMet: targetMet,
+    vat: vat, incomeTax: incomeTax, afterTax: afterTax, verdict: verdict
+  };
+}
+
+/* 같은 사이트의 시즌별 비교 — 4단계 요금만 바꿈 */
+function calcCampingSeasons(siteCode, o) {
+  var site = campingSiteBy(siteCode);
+  var out = [];
+  for (var i = 0; i < CAMPING_SEASONS.length; i++) {
+    var s = CAMPING_SEASONS[i];
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.price = site[s.key];
+    o2.nights = Number(o.nights) || 1;
+    o2.discount = Math.min(Number(o.discount) || 0, o2.price * o2.nights);
+    var r = calcCampingBep(o2);
+    out.push({
+      key: s.key, name: s.name, price: site[s.key], revenue: r.revenue, fee: r.fee, varCost: r.varCost,
+      contribution: r.contribution, contributionRate: r.contributionRate,
+      perNightRevenue: r.perNightRevenue, monthlyOperating: r.operating,
+      bepOccupancy: r.bepOccupancy
+    });
+  }
+  return out;
+}
+
+/* 같은 예약을 6개 채널별로 비교 */
+function calcCampingChannels(o) {
+  var out = [];
+  for (var i = 0; i < CAMPING_CHANNELS.length; i++) {
+    var ch = CAMPING_CHANNELS[i];
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.feeRate = ch.rate;
+    var r = calcCampingBep(o2);
+    out.push({
+      key: ch.key, name: ch.name, rate: ch.rate, fee: r.fee, contribution: r.contribution,
+      contributionRate: r.contributionRate, monthlyOperating: r.operating,
+      bepOccupancy: r.bepOccupancy
+    });
+  }
+  return out;
+}
+
+/* 가동률 시나리오 — 15·20·25·30·33.6·40·50% + 현재 가동률(목록에 없으면 자동 추가) */
+function calcCampingOccupancyScenarios(o) {
+  var rates = [0.15, 0.20, 0.25, 0.30, 0.336, 0.40, 0.50];
+  var base = calcCampingBep(o);
+  var cur = base.occupancy;
+  var found = false;
+  for (var i = 0; i < rates.length; i++) { if (Math.abs(rates[i] - cur) < 0.0005) found = true; }
+  if (!found) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var occ = rates[j];
+    var nightsMonth = base.availNights * occ;
+    var rev = nightsMonth * base.perNightRevenue;
+    var con = rev * base.contributionRate;
+    var op = con - base.monthlyFixed;
+    var rate = rev > 0 ? op / rev : 0;
+    out.push({
+      occupancy: occ, monthlyNights: nightsMonth, monthlyRevenue: rev, monthlyContribution: con,
+      monthlyOperating: op, operatingRate: rate,
+      verdict: rev <= 0 ? 'wait' : (op >= 0 ? 'profit' : 'loss'),
+      isCurrent: Math.abs(occ - cur) < 0.0005
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (Math.round(n * 1000 + 1e-7) / 10).toFixed(1) + '%'; };
+  var pct2 = function (n) { return (Math.round(n * 10000 + 1e-7) / 100).toFixed(2) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var num1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+  var num2 = function (n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR'); };
+
+  function channelByKey(key) {
+    for (var i = 0; i < CAMPING_CHANNELS.length; i++) {
+      if (CAMPING_CHANNELS[i].key === key) return CAMPING_CHANNELS[i];
+    }
+    return CAMPING_CHANNELS[1];
+  }
+
+  function applySite() {
+    var site = campingSiteBy($('site').value);
+    var season = $('season').value;
+    $('price').value = site[season];
+    $('util').value = site.util;
+    $('wood').value = site.wood;
+    $('clean').value = site.clean;
+    $('other').value = site.other;
+  }
+
+  function applyChannel(key) {
+    var ch = channelByKey(key);
+    $('channel').value = ch.key;
+    $('feeRate').value = (ch.rate * 100).toFixed(1);
+  }
+
+  function readState() {
+    return {
+      price: num('price'), nights: Math.max(1, Math.round(num('nights') || 1)),
+      discount: num('discount'), feeRate: num('feeRate') / 100,
+      util: num('util'), wood: num('wood'), clean: num('clean'), other: num('other'),
+      sites: num('sites'), daysPerMonth: Math.max(1, num('daysPerMonth') || 30.4),
+      monthlyBookings: num('monthlyBookings'), monthlyFixed: num('monthlyFixed'),
+      targetOccupancy: num('targetOccupancy') / 100
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcCampingBep(o);
+    var site = campingSiteBy($('site').value);
+    var seasonKey = $('season').value;
+    var seasonName = '비수기';
+    for (var si = 0; si < CAMPING_SEASONS.length; si++) {
+      if (CAMPING_SEASONS[si].key === seasonKey) seasonName = CAMPING_SEASONS[si].name;
+    }
+    var ch = channelByKey($('channel').value);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.verdict === 'wait') { badge.textContent = '1박 요금을 입력하세요'; badge.className = 'badge'; }
+    else if (r.verdict === 'profit') { badge.textContent = '월 영업이익 흑자 — 영업이익률 ' + pct(r.operatingRate) + ' · 가동률 ' + pct(r.occupancy); badge.className = 'badge ok'; }
+    else { badge.textContent = '월 영업손실 — 손익분기 가동률 ' + pct(r.bepOccupancy) + ' 필요'; badge.className = 'badge off'; }
+
+    $('sumOccupancy').textContent = pct(r.occupancy);
+    $('sumOccupancy').className = 'v ' + (r.targetMet ? 'teal' : 'warn');
+    $('sumOccupancySub').textContent = '월 ' + num1(r.monthlyNights) + '박 ÷ 가용 ' + num1(r.availNights) + '박 (보유 ' + r.sites + '면 × ' + r.daysPerMonth + '일) · 목표 ' + pct(r.targetOccupancy) + (r.targetMet ? ' 달성' : ' 미달');
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : (r.verdict === 'profit' ? 'teal' : ''));
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 월 공헌이익 ' + won(r.monthlyContribution) + ' − 고정 ' + won(r.monthlyFixed);
+    $('sumContributionRate').textContent = pct(r.contributionRate);
+    $('sumContributionRateSub').textContent = '1건 공헌이익 ' + won(r.contribution) + ' ÷ 실매출 ' + won(r.revenue);
+    $('sumBepOccupancy').textContent = r.contribution > 0 ? pct(r.bepOccupancy) : '—';
+    $('sumBepOccupancySub').textContent = r.contribution > 0 ? '손익분기 월 박수 ' + num1(r.bepMonthlyNights) + '박 · 현재 가동률 대비 ' + (r.occupancy - r.bepOccupancy >= 0 ? '+' : '−') + (Math.abs(r.occupancy - r.bepOccupancy) * 100).toFixed(1) + '%p' : '공헌이익률이 0 이하';
+    $('sumBepRevenue').textContent = r.contribution > 0 ? won(r.bepMonthlyRevenue) : '—';
+    $('sumBepRevenueSub').textContent = '월 고정지출 ' + won(r.monthlyFixed) + ' ÷ 공헌이익률 ' + pct(r.contributionRate);
+    $('sumSafety').textContent = pct(r.safetyMargin);
+    $('sumSafety').className = 'v ' + (r.safetyMargin < 0 ? 'warn' : '');
+    $('sumSafetySub').textContent = '1 − 손익분기 월매출 ' + won(r.bepMonthlyRevenue) + ' ÷ 월 실매출 ' + won(r.monthlyRevenue);
+    $('sumRevenue').textContent = won(r.monthlyRevenue);
+    $('sumRevenueSub').textContent = '월 ' + num1(r.monthlyBookings) + '건 × ' + won(r.revenue) + ' · 객단가 ' + won(r.revenue);
+    $('sumPerNight').textContent = won(r.perNightContribution);
+    $('sumPerNight').className = 'v ' + (r.perNightContribution < 0 ? 'warn' : '');
+    $('sumPerNightSub').textContent = '박당 실매출 ' + won(r.perNightRevenue) + ' − 수수료·변동비 (박당 변동비 ' + won(r.perNightVar) + ')';
+
+    var note = site.name + ' · ' + seasonName + ' 기준: 1박 ' + won(r.price) + ' × ' + r.nights + '박 = ' + won(r.room) + ' − 할인 ' + won(r.discount) + ' = 실매출 ' + won(r.revenue) + '. ';
+    note += '채널 ' + ch.name + ' ' + pct2(r.feeRate) + ' → 수수료 ' + won(r.fee) + ', 변동비 ' + won(r.varCost) + ' (전기·수도 ' + won(r.utilTotal) + ' · 장작 ' + won(r.woodTotal) + ' · 청소 ' + won(r.cleanTotal) + ' · 기타 ' + won(r.otherTotal) + ') → 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + '). ';
+    note += '월: ' + num1(r.monthlyBookings) + '건 = ' + num1(r.monthlyNights) + '박 → 가동률 ' + pct(r.occupancy) + ' → 실매출 ' + won(r.monthlyRevenue) + ' · 공헌이익 ' + won(r.monthlyContribution) + ' − 고정 ' + won(r.monthlyFixed) + ' = 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + ').';
+    $('sumNote').textContent = note;
+
+    /* ---------- 입력 힌트 ---------- */
+    $('menuNote').textContent = '현재 ' + site.name + ' (' + site.type + ' · ' + site.code + ') · ' + seasonName + ': 1박 요금 ' + won(r.price) + ' · 박수 ' + r.nights + ' → 객실 요금 ' + won(r.room) + '. 같은 사이트 기준 시즌별 1박 요금은 비수기 ' + won(site.off) + ' · 준성수기 ' + won(site.near) + ' · 성수기 ' + won(site.peak) + ' · 주말 ' + won(site.weekend) + '입니다.';
+    $('varNote').textContent = '채널 ' + ch.name + ' — 수수료율 ' + pct2(r.feeRate) + ' → 수수료 ' + won(r.fee) + '. 1박 변동비 = 전기·수도 ' + won(r.util) + ' + 장작 ' + won(r.wood) + ' + 기타 ' + won(r.other) + ' = ' + won(r.util + r.wood + r.other) + ', 청소 ' + won(r.clean) + '은 예약당 1회 → 변동비 합계 ' + won(r.varCost) + ' (박당 ' + won(r.perNightVar) + ').';
+    $('fixedNote').textContent = '월 ' + num1(r.monthlyBookings) + '건 × ' + r.nights + '박 = ' + num1(r.monthlyNights) + '박 ÷ ' + r.sites + '면 × ' + r.daysPerMonth + '일(' + num1(r.availNights) + '박) = 가동률 ' + pct(r.occupancy) + '. 월 실매출 ' + won(r.monthlyRevenue) + ' · 월 공헌이익 ' + won(r.monthlyContribution) + ' − 고정 ' + won(r.monthlyFixed) + ' = 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + ').';
+
+    /* ---------- 1건 손익 ---------- */
+    $('u-price').textContent = won(r.price);
+    $('u-nights').textContent = r.nights + '박';
+    $('u-room').textContent = won(r.room);
+    $('u-discount').textContent = r.discount > 0 ? '-' + won(r.discount) : '0원';
+    $('u-revenue').textContent = won(r.revenue);
+    $('u-pernight').textContent = won(r.perNightRevenue);
+    $('u-fee').textContent = r.fee > 0 ? '-' + won(r.fee) : '0원';
+    $('u-util').textContent = r.utilTotal > 0 ? '-' + won(r.utilTotal) : '0원';
+    $('u-wood').textContent = r.woodTotal > 0 ? '-' + won(r.woodTotal) : '0원';
+    $('u-clean').textContent = r.cleanTotal > 0 ? '-' + won(r.cleanTotal) : '0원';
+    $('u-other').textContent = r.otherTotal > 0 ? '-' + won(r.otherTotal) : '0원';
+    $('u-var').textContent = won(r.varCost);
+    $('u-pernightvar').textContent = won(r.perNightVar);
+    $('u-contribution').textContent = won(r.contribution);
+    $('u-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('u-contributionrate').textContent = pct(r.contributionRate);
+    $('u-pernightcontrib').textContent = won(r.perNightContribution);
+    $('unitTableNote').textContent = '실매출 = ' + won(r.price) + ' × ' + r.nights + '박 − ' + won(r.discount) + ' = ' + won(r.revenue) + ' (박당 ' + won(r.perNightRevenue) + '). 채널 수수료 = ROUND(' + won(r.revenue) + ' × ' + pct2(r.feeRate) + ', 0) = ' + won(r.fee) + '. 변동비 = (' + won(r.util) + ' + ' + won(r.wood) + ' + ' + won(r.other) + ') × ' + r.nights + '박 + 청소 ' + won(r.clean) + ' = ' + won(r.varCost) + '. 공헌이익 = ' + won(r.revenue) + ' − ' + won(r.fee) + ' − ' + won(r.varCost) + ' = ' + won(r.contribution) + '.';
+
+    /* ---------- 월 손익 ---------- */
+    $('m-bookings').textContent = num1(r.monthlyBookings) + '건';
+    $('m-nights').textContent = num1(r.monthlyNights) + '박';
+    $('m-avail').textContent = num1(r.availNights) + '박 (' + r.sites + '면 × ' + r.daysPerMonth + '일)';
+    $('m-occupancy').textContent = pct(r.occupancy);
+    $('m-occupancy').className = r.targetMet ? 'pos' : 'neg';
+    $('m-targetmet').textContent = r.targetMet ? '달성 (목표 ' + pct(r.targetOccupancy) + ' 이상)' : '미달 (목표 ' + pct(r.targetOccupancy) + ' — 비수기 프로모션 검토)';
+    $('m-targetmet').className = r.targetMet ? 'pos' : 'neg';
+    $('m-revenue').textContent = won(r.monthlyRevenue);
+    $('m-fee').textContent = r.monthlyFee > 0 ? '-' + won(r.monthlyFee) : '0원';
+    $('m-var').textContent = r.monthlyVar > 0 ? '-' + won(r.monthlyVar) : '0원';
+    $('m-contribution').textContent = won(r.monthlyContribution);
+    $('m-contribution').className = r.monthlyContribution < 0 ? 'neg' : 'pos';
+    $('m-contributionrate').textContent = pct(r.monthlyContributionRate);
+    $('m-fixed').textContent = r.monthlyFixed > 0 ? '-' + won(r.monthlyFixed) : '0원';
+    $('m-operating').textContent = won(r.operating);
+    $('m-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('m-operatingrate').textContent = r.monthlyRevenue > 0 ? pct(r.operatingRate) : '—';
+    $('m-operatingrate').className = r.operating < 0 ? 'neg' : 'pos';
+    $('m-beprevenue').textContent = r.contribution > 0 ? won(r.bepMonthlyRevenue) : '—';
+    $('m-bepnights').textContent = r.contribution > 0 ? num1(r.bepMonthlyNights) + '박' : '—';
+    $('m-bepoccupancy').textContent = r.contribution > 0 ? pct(r.bepOccupancy) : '—';
+    $('m-bepoccupancy').className = 'pos';
+    $('m-safety').textContent = pct(r.safetyMargin);
+    $('m-safety').className = r.safetyMargin < 0 ? 'neg' : 'pos';
+    $('m-targetop').textContent = won(r.targetRevenue) + ' · ' + won(r.targetOperating) + ' (' + pct(r.targetOperatingRate) + ')';
+    $('m-vat').textContent = won(r.vat) + ' (매출세액 기준 · 매입세액 미반영)';
+    $('m-tax').textContent = won(r.incomeTax);
+    $('m-aftertax').textContent = won(r.afterTax);
+    $('m-aftertax').className = r.afterTax < 0 ? 'neg' : 'pos';
+
+    var mnote = '가동률 = ' + num1(r.monthlyBookings) + '건 × ' + r.nights + '박 = ' + num1(r.monthlyNights) + '박 ÷ (' + r.sites + '면 × ' + r.daysPerMonth + '일 = ' + num1(r.availNights) + '박) = ' + pct(r.occupancy) + '. ';
+    mnote += '월 영업이익 = ' + num1(r.monthlyBookings) + '건 × ' + won(r.contribution) + ' = ' + won(r.monthlyContribution) + ' − 고정지출 ' + won(r.monthlyFixed) + ' = ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    mnote += '손익분기 월매출 = ' + won(r.monthlyFixed) + ' ÷ ' + pct(r.contributionRate) + ' = ' + won(r.bepMonthlyRevenue) + ' → ÷ 박당 실매출 ' + won(r.perNightRevenue) + ' = ' + num1(r.bepMonthlyNights) + '박 → ÷ 월 가용 박수 ' + num1(r.availNights) + '박 = 손익분기 가동률 ' + pct(r.bepOccupancy) + '. ';
+    mnote += '부가세는 숙박 요금이 부가세 포함이라고 보고 월 실매출 × 10 ÷ 110으로 계산한 매출세액이며, 매입세액·환급은 반영하지 않았습니다. 종합소득세 적립은 월 영업이익 × 15% 계획용 어림값입니다.';
+    $('monthTableNote').textContent = mnote;
+
+    /* ---------- 시즌별 비교 ---------- */
+    var ss = calcCampingSeasons(site.code, o);
+    var sh = '';
+    var bestSeason = null;
+    for (var i = 0; i < ss.length; i++) {
+      var s = ss[i];
+      var cur = s.key === seasonKey;
+      if (!bestSeason || s.monthlyOperating > bestSeason.monthlyOperating) bestSeason = s;
+      sh += '<tr' + (cur ? ' class="hi"' : '') + '><td>' + s.name + (cur ? ' (현재)' : '') + '</td><td>' + won(s.price) + '</td><td>' + won(s.revenue) + '</td><td>' + won(s.fee) + '</td><td>' + won(s.varCost) + '</td><td>' + won(s.contribution) + '</td><td>' + pct(s.contributionRate) + '</td><td' + (s.monthlyOperating < 0 ? ' class="neg"' : '') + '>' + won(s.monthlyOperating) + '</td></tr>';
+    }
+    $('seasonRows').innerHTML = sh;
+    $('seasonNote').textContent = site.name + '의 4단계 시즌 요금을 같은 박수 ' + r.nights + '박 · 할인 ' + won(r.discount) + ' · 채널 ' + ch.name + ' ' + pct2(r.feeRate) + ' · 월 ' + num1(r.monthlyBookings) + '건 · 고정지출 ' + won(r.monthlyFixed) + ' 기준으로 비교했습니다. 월 영업이익이 가장 큰 시즌은 ' + (bestSeason ? bestSeason.name + ' (' + won(bestSeason.monthlyOperating) + ')' : '—') + ', 현재 시즌은 ' + seasonName + ' (' + won(r.operating) + ')입니다.';
+
+    /* ---------- 채널별 비교 ---------- */
+    var cs = calcCampingChannels(o);
+    var chh = '';
+    var bestCh = null;
+    for (var j = 0; j < cs.length; j++) {
+      var c = cs[j];
+      var curCh = c.key === ch.key;
+      if (!bestCh || c.contribution > bestCh.contribution) bestCh = c;
+      chh += '<tr' + (curCh ? ' class="hi"' : '') + '><td>' + c.name + (curCh ? ' (현재)' : '') + '</td><td>' + pct2(c.rate) + '</td><td>' + won(c.fee) + '</td><td' + (c.contribution < 0 ? ' class="neg"' : '') + '>' + won(c.contribution) + '</td><td>' + pct(c.contributionRate) + '</td><td' + (c.monthlyOperating < 0 ? ' class="neg"' : '') + '>' + won(c.monthlyOperating) + '</td><td>' + pct(c.bepOccupancy) + '</td></tr>';
+    }
+    $('channelRows').innerHTML = chh;
+    $('channelNote').textContent = '같은 예약(실매출 ' + won(r.revenue) + ' · 변동비 ' + won(r.varCost) + ' · 월 ' + num1(r.monthlyBookings) + '건 · 고정지출 ' + won(r.monthlyFixed) + ')에서 채널 수수료율만 바꾼 표입니다. 1건 공헌이익이 가장 큰 채널은 ' + (bestCh ? bestCh.name + ' (' + won(bestCh.contribution) + ')' : '—') + ', 현재 채널은 ' + ch.name + ' (' + won(r.contribution) + ')입니다. 야놀자·여기어때 9.5%는 예시 요율이니 실제 계약 요율로 바꿔 주세요.';
+
+    /* ---------- 가동률 시나리오 ---------- */
+    var os = calcCampingOccupancyScenarios(o);
+    var oh = '';
+    for (var k = 0; k < os.length; k++) {
+      var t = os[k];
+      var label = t.verdict === 'profit' ? '흑자' : (t.verdict === 'loss' ? '적자' : '—');
+      oh += '<tr' + (t.isCurrent ? ' class="hi"' : '') + '><td>' + pct(t.occupancy) + (t.isCurrent ? ' (현재)' : '') + '</td><td>' + num1(t.monthlyNights) + '박</td><td>' + won(t.monthlyRevenue) + '</td><td>' + won(t.monthlyContribution) + '</td><td' + (t.monthlyOperating < 0 ? ' class="neg"' : '') + '>' + won(t.monthlyOperating) + '</td><td>' + pct(t.operatingRate) + '</td><td' + (t.monthlyOperating < 0 ? ' class="neg"' : 'pos') + '>' + label + '</td></tr>';
+    }
+    $('occRows').innerHTML = oh;
+    var mid = Math.round(os.length / 2);
+    $('occNote').textContent = '같은 1박 요금 ' + won(r.price) + ' · ' + r.nights + '박 · 채널 ' + ch.name + ' · 변동비 · 보유 면수 ' + r.sites + '면 · 월 운영일수 ' + r.daysPerMonth + '일 · 고정지출 ' + won(r.monthlyFixed) + ' 기준으로 가동률만 바꾼 표입니다. 가동률 ' + pct(r.occupancy) + '에서 10%p 내려가면 월 영업이익이 ' + won(r.operating) + ' → ' + won(r.operating - r.monthlyRevenue * 0.1 * r.contributionRate) + '으로 ' + won(r.monthlyRevenue * 0.1 * r.contributionRate) + ' 줄어듭니다.';
+  }
+
+  ['price', 'nights', 'discount', 'feeRate', 'util', 'wood', 'clean', 'other', 'sites', 'daysPerMonth',
+   'monthlyBookings', 'monthlyFixed', 'targetOccupancy'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('site').addEventListener('change', function () { applySite(); render(); });
+  $('season').addEventListener('change', function () { applySite(); render(); });
+  $('channel').addEventListener('change', function () { applyChannel($('channel').value); render(); });
+
+  document.querySelectorAll('.quick button[data-site]').forEach(function (btn) {
+    btn.addEventListener('click', function () { $('site').value = btn.getAttribute('data-site'); applySite(); render(); });
+  });
+  document.querySelectorAll('.quick button[data-season]').forEach(function (btn) {
+    btn.addEventListener('click', function () { $('season').value = btn.getAttribute('data-season'); applySite(); render(); });
+  });
+  document.querySelectorAll('.quick button[data-ch]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyChannel(btn.getAttribute('data-ch')); render(); });
+  });
+  document.querySelectorAll('.quick button[data-bookings]').forEach(function (btn) {
+    btn.addEventListener('click', function () { $('monthlyBookings').value = btn.getAttribute('data-bookings'); render(); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
