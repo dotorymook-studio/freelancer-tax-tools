@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동차 디테일링·손세차·광택·코팅 차종별 시술 원가·시급환산 이익·노쇼 계산기 (2026)</title>
+<meta name="description" content="1인 자동차 디테일링·손세차·광택·코팅샵 사장님용 무료 계산기. 차종(경차·준중형·중형·SUV·수입대형)과 시공 메뉴(세차·유막제거·광택·유리막코팅)를 고르면 케미컬 원가·소요시간·기사 시급으로 실효 원가, 원가율, 건당 이익, 시급환산 이익(원/h), 결제수수료, 건당 공헌이익, 월 영업이익, 손익분기 시공건수, 노쇼 예약금 수익·미수 손실, 판매가 시나리오를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_detailing_margin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="자동차 디테일링·손세차·광택·코팅 차종별 시술 원가·시급환산 이익·노쇼 계산기 (2026)">
+<meta property="og:description" content="차종 5종 × 시공 메뉴 4종 20종의 케미컬 원가·소요시간·기사 시급으로 실효 원가·시급환산 이익·건당 공헌이익·월 영업이익·손익분기 시공건수·노쇼 손실을 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_detailing_margin.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"자동차 디테일링·손세차·광택·코팅 차종별 시술 원가·시급환산 이익·노쇼 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_detailing_margin.html","description":"1인 자동차 디테일링·손세차·광택·코팅샵 사장님을 위한 무료 계산기. 차종(경차·준중형·중형·SUV·수입대형)과 시공 메뉴(세차·유막제거·광택·유리막코팅)를 고르면 케미컬 원가·소요시간·기사 시급으로 실효 원가, 원가율, 건당 이익, 시급환산 이익(원/h), 결제수수료, 건당 공헌이익, 월 영업이익, 손익분기 시공건수, 노쇼 예약금 수익·미수 손실, 판매가 시나리오를 계산합니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Auto Detailing Cost & Hourly Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["차종 5종(경차·준중형·중형·SUV·수입대형) × 시공 메뉴 4종(세차·유막제거·광택·유리막코팅) 20종 프리셋", "인건비 원가 = ROUND(소요시간 × 기사 시급, 0) · 실효 원가 = 케미컬 원가 + 인건비 원가 · 원가율·건당 이익·시급환산 이익(원/h)·마진율", "할인·결제수수료율(카드 2.0%·간편결제 2.2%·계좌이체·현금 0%) — 실매출·결제수수료·건당 공헌이익", "월 시공건수·월 고정지출 — 월 실매출·월 공헌이익·월 영업이익·영업이익률", "손익분기 시공건수·손익분기 월매출·현재 건수 대비 여유", "예약금·노쇼율 — 월 노쇼 건수·노쇼 예약금 수익(몰수)·노쇼 미수 손실·노쇼 반영 월 영업이익", "같은 차종 4개 메뉴 비교 — 건당 공헌이익·시급환산 이익", "판매가 시나리오(±10%)·노쇼율 시나리오(0~15%)", "C26 자동차 디테일링 장부 시공메뉴 20종·연간 예시 수치"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"시급환산 이익은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"실효 원가 = 케미컬 원가 + ROUND(소요시간(h) × 기사 시급, 0)이고, 건당 이익 = 판매가 − 실효 원가, 시급환산 이익 = 건당 이익 ÷ 소요시간(h)입니다. C26 예시 준중형 · 유리막코팅은 케미컬 85,000원 + 인건비 6.0h × 16,000원 = 96,000원 → 실효 원가 181,000원(원가율 37.7%), 건당 이익 299,000원 → 시급환산 이익 49,833원/h입니다. 경차 · 손세차는 18,000원 − 10,400원 = 7,600원 ÷ 0.7h = 10,857원/h로 같은 1시간이어도 4.6배 차이가 납니다. 기본값(준중형 · 유리막코팅 · 카드 2%)은 결제수수료 9,600원을 빼면 건당 공헌이익 289,400원, 시간당 공헌이익 48,233원입니다."}},{"@type":"Question","name":"차종별·메뉴별 실효 원가는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"인건비 원가 = ROUND(소요시간 × 기사 시급, 0), 실효 원가 = 케미컬 원가 + 인건비 원가, 원가율 = 실효 원가 ÷ 판매가, 마진율 = 건당 이익 ÷ 판매가입니다. 경차 · 손세차(18,000원 · 케미컬 1,300원 · 0.7h · 시급 13,000원)는 인건비 9,100원 → 실효 원가 10,400원(57.8%), 준중형 · 광택(220,000원 · 12,000원 · 3.5h · 16,000원)은 12,000 + 56,000 = 68,000원(30.9%), 수입대형 · 유리막코팅(816,000원 · 145,000원 · 9.3h · 16,000원)은 145,000 + 148,800 = 293,800원(36.0%)입니다."}},{"@type":"Question","name":"기본값(준중형 · 유리막코팅)의 월 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"판매가 480,000원 · 케미컬 원가 85,000원 · 소요시간 6.0h · 기사 시급 16,000원 · 할인 0원 · 결제수수료율 2.0%(카드) · 월 시공건수 40건 · 월 고정지출 2,403,333원이면 실효 원가 181,000원(37.7%), 건당 이익 299,000원, 시급환산 이익 49,833원/h, 결제수수료 9,600원, 건당 공헌이익 289,400원(60.3%)입니다. 월 실매출 19,200,000원, 월 공헌이익 11,576,000원, 월 영업이익 9,172,667원(47.8%), 손익분기 시공건수 8.3건, 손익분기 월매출 3,986,178원입니다."}},{"@type":"Question","name":"노쇼율과 노쇼 손실은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"C26 노쇼관리처럼 노쇼율 = 노쇼 건수 ÷ (완료 + 노쇼)로 계산합니다. 상태가 ‘노쇼’면 예약금을 매출로 잡고(원가 0), ‘취소’면 매출 0(예약금 환불)입니다. 기본값(예약금 96,000원 · 결제수수료율 2.0% · 노쇼율 7.84% · 월 40건)에서는 노쇼 1건당 예약금 순수익 94,080원, 미수 손실 384,000원(실매출 480,000 − 예약금 96,000), 월 노쇼 3.4건 → 월 예약금 수익 320,133원, 월 미수 손실 1,306,667원, 노쇼 반영 월 영업이익 9,492,800원입니다."}},{"@type":"Question","name":"C26 예시 자동차 디테일링샵의 매출과 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"C26 1인 자동차 디테일링·손세차·광택·코팅샵 장부 예시(2026년 · 시공 480건 · 예약 60건 · 지출 145건 · 케미컬 71건)는 실매출 86,506,000원(시공 67,946,000 · 예약 18,560,000), 실제 원가 31,797,600원(36.8% — 케미컬 + 기사 시급 × 소요시간), 결제수수료 1,380,132원 → 공헌이익 53,328,268원(61.6%), 지출 28,840,000원 → 영업이익 24,488,268원(28.3% ≥ 목표 20%)입니다. 월평균 매출 7,208,833원, 월평균 영업이익 2,040,689원, 노쇼율 7.8%, 시간당 공헌이익 37,752원입니다."}},{"@type":"Question","name":"차종별·메뉴 구분별 시급환산 이익은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"C26 차종메뉴분석(시공장부 기준)에서 차종별 시급환산 이익은 경차 34,067원 · 준중형 34,615원 · 중형 35,226원 · SUV 36,770원 · 수입대형 37,747원이고, 메뉴 구분별로는 세차 12,891원/h · 유막제거 19,769원/h · 광택 43,363원/h · 유리막코팅 49,840원/h였습니다. 시공 매출 비중은 유리막코팅 45.6%, 광택 33.5%, 유막제거 12.8%, 세차 8.1%입니다. 시공 메뉴 20종 1위는 수입대형 · 유리막코팅 56,150.5원/h이고, 마진율 1위는 수입대형 · 광택 71.4%입니다."}},{"@type":"Question","name":"시공 메뉴 20종 가운데 원가율이 50%를 넘는 메뉴는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"C26 시공메뉴 20종에서 실효 원가율이 50%를 넘는 메뉴는 경차 · 손세차 57.8%, 준중형 · 손세차 54.1%, 중형 · 손세차 53.6%, 경차 · 유막제거 50.2% 4종입니다. SUV · 손세차는 50.0%입니다. 반대로 시급환산 이익이 높은 메뉴는 수입대형 · 유리막코팅 56,150.5원/h, 중형 · 유리막코팅 52,787.9원/h, SUV · 유리막코팅 52,333.3원/h, 수입대형 · 광택 49,481.5원/h 순입니다. 20종 판매가 합계 4,699,000원 · 케미컬 621,300원 · 인건비 1,075,600원 · 실효 원가 1,696,900원 · 평균 원가율 41.6% · 평균 시급환산 이익 32,387원/h입니다."}},{"@type":"Question","name":"예약금은 어느 정도로 잡아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"C26 예약장부 예시(예약 60건 · 완료 47 · 진행 6 · 취소 3 · 노쇼 4)는 약정금액 20,905,000원, 예약금 합계 3,930,000원(취소 제외), 평균 예약금 68,947원으로 약정금액 대비 예약금 비중 20.0%였습니다. 준중형 · 유리막코팅 480,000원의 예약금은 96,000원(20%)입니다. 노쇼 예약금 수익은 270,000원, 노쇼 손실(미수 매출)은 1,074,000원이었고, 월별로는 12월 노쇼율이 50.0%(10건 중 2건)로 가장 높았습니다."}},{"@type":"Question","name":"케미컬장부의 사용금액은 손익에서 또 빼나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 케미컬 원가는 시공메뉴의 표준원가(케미컬 원가)에 이미 반영되어 있어 손익에서 다시 빼지 않습니다. C26 예시 케미컬장부는 총 구입 8,671,000원 · 총 사용 7,725,000원 · 기간 사용률 89.1%였고, 최대 사용 품목은 9H 코팅액 4,200,000원, 시공메뉴에 반영한 평균 케미컬 원가율은 9.4%(최고 17.8%)입니다. 케미컬장부 사용금액은 실제 사용률 점검용으로 봅니다."}},{"@type":"Question","name":"자동차 디테일링 장부(C26)와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 차종·메뉴 20종 프리셋으로 실효 원가, 시급환산 이익, 건당 공헌이익, 월 영업이익, 손익분기 시공건수, 노쇼 손실, 판매가 시나리오를 바로 계산하는 무료 계산기입니다. C26 1인 자동차 디테일링·손세차·광택·코팅샵 시술 원가·예약 장부(12,000원)는 시공메뉴 20종, 시공장부 520행, 예약장부 120행, 케미컬장부 100행, 지출장부 160행, 차종메뉴분석, 노쇼관리, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 엑셀 12탭으로 정리하는 유료 템플릿입니다. 12월 23일 크몽 제출 예정입니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·케미컬 원가·소요시간·시급·할인·수수료율·예약금·노쇼율·시공건수·고정지출은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  .scroll{overflow-x:auto}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+      <a href="calc_interior_margin.html">인테리어 견적</a>
+      <a href="calc_resell_customs.html">관부가세·리셀</a>
+      <a href="calc_pension_bep.html">펜션 손익분기</a>
+      <a href="calc_hairsalon_incentive.html">헤어샵 인센티브</a>
+      <a href="calc_petgroom_profit.html">반려동물 미용·호텔</a>
+      <a href="calc_realtor_fee.html">부동산 중개보수</a>
+      <a href="calc_beautyshop_profit.html">네일·왁싱 뷰티샵</a>
+      <a href="calc_delivery_profit.html">배달 수수료·원가</a>
+      <a href="calc_studycafe_bep.html">스터디카페 가동률</a>
+      <a href="calc_flowershop_margin.html">꽃집 생화 마진</a>
+      <a href="calc_detailing_margin.html" aria-current="page">디테일링 시급환산</a>
+      <a href="calc_camping_bep.html">캠핑장 가동률</a>
+      <a href="calc_bar_turnover_profit.html">주점 원가·회전율</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>자동차 디테일링·손세차·광택·코팅 차종별 시술 원가·시급환산 이익·노쇼 계산기</h1>
+  <p class="lead">1인 자동차 디테일링·손세차·광택·코팅샵 사장님용 계산기입니다. <b>차종(경차·준중형·중형·SUV·수입대형)</b>과 <b>시공 메뉴(세차·유막제거·광택·유리막코팅)</b>를 고르면 C26 시공메뉴 20종의 <b>판매가·케미컬 원가·소요시간·기사 시급</b>이 채워지고, <b>실효 원가</b>, <b>원가율</b>, <b>건당 이익</b>, <b>시급환산 이익(원/h)</b>, <b>건당 공헌이익</b>, <b>월 영업이익</b>, <b>손익분기 시공건수</b>, <b>노쇼 예약금 수익·미수 손실</b>, <b>판매가 시나리오</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">시급환산 이익 (건당 이익 ÷ 소요시간)</span>
+        <span class="v teal" id="sumHourly">0원</span>
+        <small id="sumHourlySub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">건당 공헌이익 (수수료 후)</span>
+        <span class="v" id="sumContribution">0원</span>
+        <small id="sumContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">원가율 (실효 원가 ÷ 판매가)</span>
+        <span class="v" id="sumCostRate">0%</span>
+        <small id="sumCostRateSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실매출</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익 (추정)</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 시공건수</span>
+        <span class="v" id="sumBep">0건</span>
+        <small id="sumBepSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">노쇼율 (노쇼 ÷ (완료 + 노쇼))</span>
+        <span class="v" id="sumNoShow">0%</span>
+        <small id="sumNoShowSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 노쇼 미수 손실 (추정)</span>
+        <span class="v warn" id="sumNoShowLoss">0원</span>
+        <small id="sumNoShowLossSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 차종·시공 메뉴 -->
+  <section class="card">
+    <h2>1. 차종 · 시공 메뉴 — 판매가 · 케미컬 원가 · 소요시간 · 기사 시급</h2>
+    <div class="row">
+      <div>
+        <label for="carType">차종</label>
+        <select id="carType">
+          <option value="경차">경차 (모닝·캐스퍼 등)</option>
+          <option value="준중형" selected>준중형 (아반떼·K3 등)</option>
+          <option value="중형">중형 (쏘나타·K5 등)</option>
+          <option value="SUV">SUV (투싼·스포티지 등)</option>
+          <option value="수입대형">수입대형 (5시리즈·E클래스 등)</option>
+        </select>
+        <div class="hint">C26 시공메뉴: 차종 5종 × 시공 메뉴 4종 = 20종</div>
+      </div>
+      <div>
+        <label for="service">시공 메뉴</label>
+        <select id="service">
+          <option value="세차">세차 (손세차)</option>
+          <option value="유막제거">유막제거 (+발수)</option>
+          <option value="광택">광택 (1·2스텝)</option>
+          <option value="유리막코팅" selected>유리막코팅 (9H)</option>
+        </select>
+        <div class="hint">차종·메뉴를 바꾸면 아래 4개 값이 C26 프리셋으로 채워집니다</div>
+      </div>
+      <div>
+        <label for="price">판매가 (원)</label>
+        <input id="price" type="number" inputmode="numeric" value="480000" min="0" step="1000">
+        <div class="hint">준중형 · 유리막코팅 C26 판매가 480,000원</div>
+      </div>
+      <div>
+        <label for="chemical">케미컬 원가 (원)</label>
+        <input id="chemical" type="number" inputmode="numeric" value="85000" min="0" step="1000">
+        <div class="hint">C26 준중형 · 유리막코팅 케미컬 원가 85,000원</div>
+      </div>
+      <div>
+        <label for="hours">소요시간 (h)</label>
+        <input id="hours" type="number" inputmode="decimal" value="6" min="0" max="48" step="0.1">
+        <div class="hint">C26 준중형 · 유리막코팅 6.0h</div>
+      </div>
+      <div>
+        <label for="wage">기사 시급 (원/h)</label>
+        <input id="wage" type="number" inputmode="numeric" value="16000" min="0" step="500">
+        <div class="hint">C26 예시: 세차 13,000 · 유막제거 14,000 · 광택·코팅 16,000원</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="C26 대표 메뉴 프리셋">
+      <button type="button" data-menu="경차|세차">경차 · 손세차 18,000</button>
+      <button type="button" data-menu="준중형|광택">준중형 · 광택 220,000</button>
+      <button type="button" data-menu="준중형|유리막코팅">준중형 · 유리막코팅 480,000</button>
+      <button type="button" data-menu="중형|유리막코팅">중형 · 유리막코팅 552,000</button>
+      <button type="button" data-menu="SUV|유리막코팅">SUV · 유리막코팅 648,000</button>
+      <button type="button" data-menu="수입대형|광택">수입대형 · 광택 374,000</button>
+      <button type="button" data-menu="수입대형|유리막코팅">수입대형 · 유리막코팅 816,000</button>
+    </div>
+    <p class="note" id="menuNote">—</p>
+  </section>
+
+  <!-- 2. 할인·수수료·예약금·노쇼율 -->
+  <section class="card">
+    <h2>2. 할인 · 결제수수료율 · 예약금 · 노쇼율</h2>
+    <div class="row">
+      <div>
+        <label for="discount">할인 (건당, 원)</label>
+        <input id="discount" type="number" inputmode="numeric" value="0" min="0" step="1000">
+        <div class="hint">C26 예약 예시: 준중형 유막제거 55,000원 → 할인 5,000원</div>
+      </div>
+      <div>
+        <label for="feeRate">결제수수료율 (%, 부가세 포함)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="2.0" min="0" max="30" step="0.1">
+        <div class="hint">C26 설정: 카드 2.0% · 간편결제 2.2% · 계좌이체 0% · 현금 0%</div>
+      </div>
+      <div>
+        <label for="deposit">예약금 (건당, 원)</label>
+        <input id="deposit" type="number" inputmode="numeric" value="96000" min="0" step="1000">
+        <div class="hint">C26 예약 예시: 준중형 · 유리막코팅 480,000원 → 예약금 96,000원(20%)</div>
+      </div>
+      <div>
+        <label for="noShowRate">노쇼율 (%)</label>
+        <input id="noShowRate" type="number" inputmode="decimal" value="7.84" min="0" max="90" step="0.01">
+        <div class="hint">C26 예시: 노쇼 4건 ÷ (완료 47 + 노쇼 4) = 7.84%</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="결제수수료율 프리셋">
+      <button type="button" data-fee="2.0">카드 2.0%</button>
+      <button type="button" data-fee="2.2">간편결제 2.2%</button>
+      <button type="button" data-fee="0">계좌이체·현금 0%</button>
+    </div>
+    <div class="quick" aria-label="노쇼율 프리셋">
+      <button type="button" data-noshow="0">노쇼 0%</button>
+      <button type="button" data-noshow="3">3%</button>
+      <button type="button" data-noshow="5">5%</button>
+      <button type="button" data-noshow="7.84">C26 7.84%</button>
+      <button type="button" data-noshow="10">10%</button>
+      <button type="button" data-noshow="15">15%</button>
+    </div>
+    <p class="note" id="feeNote">—</p>
+  </section>
+
+  <!-- 3. 월 시공건수·고정지출 -->
+  <section class="card">
+    <h2>3. 월 시공건수 · 월 고정지출</h2>
+    <div class="row">
+      <div>
+        <label for="monthlyJobs">월 시공건수 (건)</label>
+        <input id="monthlyJobs" type="number" inputmode="numeric" value="40" min="0" step="1">
+        <div class="hint">C26 예시 시공 480건 ÷ 12개월 = 40건 (목표 월 시공건수 40건)</div>
+      </div>
+      <div>
+        <label for="monthlyFixed">월 고정지출 (원)</label>
+        <input id="monthlyFixed" type="number" inputmode="numeric" value="2403333" min="0" step="10000">
+        <div class="hint">C26 지출 28,840,000원 ÷ 12개월 = 2,403,333원 (임차료·광고·전기·수도·장비·보험 등 12종)</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="월 시공건수 프리셋">
+      <button type="button" data-jobs="20">월 20건</button>
+      <button type="button" data-jobs="30">월 30건</button>
+      <button type="button" data-jobs="40">C26 40건</button>
+      <button type="button" data-jobs="45">월 45건</button>
+      <button type="button" data-jobs="50">월 50건</button>
+    </div>
+    <p class="note" id="fixedNote">—</p>
+  </section>
+
+  <!-- 4. 시공 1건 손익 -->
+  <section class="card">
+    <h2>4. 시공 1건 손익 계산표</h2>
+    <table aria-label="시공 1건 손익 계산표">
+      <tbody>
+        <tr><td>판매가</td><td id="u-price">—</td></tr>
+        <tr><td>− 케미컬 원가</td><td id="u-chemical">—</td></tr>
+        <tr><td>− 인건비 원가 (ROUND(소요시간 × 기사 시급, 0))</td><td id="u-labor">—</td></tr>
+        <tr class="hi"><td>＝ 실효 원가 (케미컬 + 인건비)</td><td id="u-effcost">—</td></tr>
+        <tr><td>원가율 (실효 원가 ÷ 판매가)</td><td id="u-costrate">—</td></tr>
+        <tr><td>건당 이익 (판매가 − 실효 원가)</td><td id="u-unitprofit">—</td></tr>
+        <tr class="hi"><td>시급환산 이익 (건당 이익 ÷ 소요시간)</td><td id="u-hourly">—</td></tr>
+        <tr><td>마진율 (건당 이익 ÷ 판매가)</td><td id="u-marginrate">—</td></tr>
+        <tr><td>− 할인</td><td id="u-discount">—</td></tr>
+        <tr class="hi"><td>＝ 실매출 (판매가 − 할인)</td><td id="u-revenue">—</td></tr>
+        <tr><td>− 결제수수료 (실매출 × 결제수수료율)</td><td id="u-fee">—</td></tr>
+        <tr class="hi"><td>＝ 건당 공헌이익 (실매출 − 수수료 − 실효 원가)</td><td id="u-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="u-contributionrate">—</td></tr>
+        <tr><td>시간당 공헌이익 (건당 공헌이익 ÷ 소요시간)</td><td id="u-hourlycontrib">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="unitTableNote">—</p>
+  </section>
+
+  <!-- 5. 월 손익·손익분기 -->
+  <section class="card">
+    <h2>5. 월 손익 · 손익분기 시공건수</h2>
+    <table aria-label="월 손익·손익분기 계산표">
+      <tbody>
+        <tr><td>월 시공건수</td><td id="m-jobs">—</td></tr>
+        <tr><td>월 실매출 (시공건수 × 실매출)</td><td id="m-revenue">—</td></tr>
+        <tr><td>− 월 결제수수료</td><td id="m-fee">—</td></tr>
+        <tr><td>− 월 실효 원가 (케미컬 + 인건비)</td><td id="m-cost">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="m-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="m-contributionrate">—</td></tr>
+        <tr><td>− 월 고정지출</td><td id="m-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (추정)</td><td id="m-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="m-operatingrate">—</td></tr>
+        <tr><td>손익분기 시공건수 (월 고정지출 ÷ 건당 공헌이익)</td><td id="m-bepjobs">—</td></tr>
+        <tr class="hi"><td>손익분기 월매출</td><td id="m-beprevenue">—</td></tr>
+        <tr><td>현재 시공건수 대비 여유</td><td id="m-gap">—</td></tr>
+        <tr><td>부가세 예상 (월 실매출 × 10 ÷ 110)</td><td id="m-vat">—</td></tr>
+        <tr><td>종합소득세 적립 (월 영업이익 × 15%)</td><td id="m-tax">—</td></tr>
+        <tr><td>세금 적립 후 남는 돈 (추정)</td><td id="m-aftertax">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="monthTableNote">—</p>
+  </section>
+
+  <!-- 6. 노쇼 관리 -->
+  <section class="card">
+    <h2>6. 예약금 · 노쇼 관리</h2>
+    <table aria-label="예약금·노쇼 계산표">
+      <tbody>
+        <tr><td>예약금 비중 (예약금 ÷ 판매가)</td><td id="n-depositrate">—</td></tr>
+        <tr><td>노쇼율 (노쇼 ÷ (완료 + 노쇼))</td><td id="n-rate">—</td></tr>
+        <tr><td>월 노쇼 예상 건수 (월 시공건수 × 노쇼율 ÷ (1 − 노쇼율))</td><td id="n-count">—</td></tr>
+        <tr><td>노쇼 1건당 예약금 순수익 (예약금 − 결제수수료)</td><td id="n-depositnet">—</td></tr>
+        <tr class="hi"><td>월 노쇼 예약금 수익 (몰수 · 원가 0)</td><td id="n-monthlyrevenue">—</td></tr>
+        <tr><td>노쇼 1건당 미수 손실 (실매출 − 예약금)</td><td id="n-lossper">—</td></tr>
+        <tr><td>월 노쇼 미수 손실</td><td id="n-monthlyloss">—</td></tr>
+        <tr class="hi"><td>노쇼 반영 월 영업이익 (예약금 수익 더함)</td><td id="n-operatingwith">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="noShowNote">—</p>
+  </section>
+
+  <!-- 7. 같은 차종 4개 메뉴 비교 -->
+  <section class="card">
+    <h2>7. 같은 차종, 4개 시공 메뉴 비교</h2>
+    <div class="scroll">
+      <table aria-label="같은 차종 4개 메뉴 비교">
+        <thead>
+          <tr><th>시공 메뉴</th><th>판매가</th><th>실효 원가</th><th>원가율</th><th>건당 공헌이익</th><th>공헌이익률</th><th>시급환산 이익</th></tr>
+        </thead>
+        <tbody id="carServiceRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="carServiceNote">—</p>
+  </section>
+
+  <!-- 8. 판매가 시나리오 -->
+  <section class="card">
+    <h2>8. 판매가 시나리오 (±10%)</h2>
+    <div class="scroll">
+      <table aria-label="판매가 시나리오">
+        <thead>
+          <tr><th>판매가</th><th>실매출</th><th>건당 공헌이익</th><th>공헌이익률</th><th>시급환산 이익</th><th>월 영업이익</th><th>손익분기 건수</th></tr>
+        </thead>
+        <tbody id="priceRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="priceNote">—</p>
+  </section>
+
+  <!-- 9. 노쇼율 시나리오 -->
+  <section class="card">
+    <h2>9. 노쇼율 시나리오 (같은 판매가·예약금·월 시공건수 기준)</h2>
+    <div class="scroll">
+      <table aria-label="노쇼율 시나리오">
+        <thead>
+          <tr><th>노쇼율</th><th>월 노쇼 건수</th><th>월 예약금 수익</th><th>월 미수 손실</th><th>노쇼 반영 월 영업이익</th></tr>
+        </thead>
+        <tbody id="noShowRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="noShowTableNote">—</p>
+  </section>
+
+  <!-- 10. C26 예시 -->
+  <section class="card">
+    <h2>10. C26 자동차 디테일링 장부 예시 — 시공메뉴 20종</h2>
+    <div class="scroll">
+      <table aria-label="C26 시공메뉴 20종">
+        <thead>
+          <tr><th>시공 메뉴</th><th>판매가</th><th>케미컬 원가</th><th>소요시간</th><th>기사 시급</th><th>인건비 원가</th><th>실효 원가</th><th>원가율</th><th>건당 이익</th><th>시급환산 이익</th><th>마진율</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>경차 · 세차</td><td>18,000원</td><td>1,300원</td><td>0.7h</td><td>13,000원</td><td>9,100원</td><td>10,400원</td><td>57.8%</td><td>7,600원</td><td>10,857.1원</td><td>42.2%</td></tr>
+          <tr><td>경차 · 유막제거</td><td>46,000원</td><td>3,500원</td><td>1.4h</td><td>14,000원</td><td>19,600원</td><td>23,100원</td><td>50.2%</td><td>22,900원</td><td>16,357.1원</td><td>49.8%</td></tr>
+          <tr><td>경차 · 광택</td><td>187,000원</td><td>10,500원</td><td>3.2h</td><td>16,000원</td><td>51,200원</td><td>61,700원</td><td>33.0%</td><td>125,300원</td><td>39,156.2원</td><td>67.0%</td></tr>
+          <tr><td>경차 · 유리막코팅</td><td>408,000원</td><td>72,000원</td><td>5.4h</td><td>16,000원</td><td>86,400원</td><td>158,400원</td><td>38.8%</td><td>249,600원</td><td>46,222.2원</td><td>61.2%</td></tr>
+          <tr><td>준중형 · 세차</td><td>22,000원</td><td>1,500원</td><td>0.8h</td><td>13,000원</td><td>10,400원</td><td>11,900원</td><td>54.1%</td><td>10,100원</td><td>12,625.0원</td><td>45.9%</td></tr>
+          <tr><td>준중형 · 유막제거</td><td>55,000원</td><td>4,000원</td><td>1.5h</td><td>14,000원</td><td>21,000원</td><td>25,000원</td><td>45.5%</td><td>30,000원</td><td>20,000.0원</td><td>54.5%</td></tr>
+          <tr><td>준중형 · 광택</td><td>220,000원</td><td>12,000원</td><td>3.5h</td><td>16,000원</td><td>56,000원</td><td>68,000원</td><td>30.9%</td><td>152,000원</td><td>43,428.6원</td><td>69.1%</td></tr>
+          <tr class="hi"><td>준중형 · 유리막코팅</td><td>480,000원</td><td>85,000원</td><td>6.0h</td><td>16,000원</td><td>96,000원</td><td>181,000원</td><td>37.7%</td><td>299,000원</td><td>49,833.3원</td><td>62.3%</td></tr>
+          <tr><td>중형 · 세차</td><td>25,000원</td><td>1,700원</td><td>0.9h</td><td>13,000원</td><td>11,700원</td><td>13,400원</td><td>53.6%</td><td>11,600원</td><td>12,888.9원</td><td>46.4%</td></tr>
+          <tr><td>중형 · 유막제거</td><td>63,000원</td><td>4,600원</td><td>1.7h</td><td>14,000원</td><td>23,800원</td><td>28,400원</td><td>45.1%</td><td>34,600원</td><td>20,352.9원</td><td>54.9%</td></tr>
+          <tr><td>중형 · 광택</td><td>253,000원</td><td>13,800원</td><td>3.9h</td><td>16,000원</td><td>62,400원</td><td>76,200원</td><td>30.1%</td><td>176,800원</td><td>45,333.3원</td><td>69.9%</td></tr>
+          <tr><td>중형 · 유리막코팅</td><td>552,000원</td><td>98,000원</td><td>6.6h</td><td>16,000원</td><td>105,600원</td><td>203,600원</td><td>36.9%</td><td>348,400원</td><td>52,787.9원</td><td>63.1%</td></tr>
+          <tr><td>SUV · 세차</td><td>30,000원</td><td>2,000원</td><td>1.0h</td><td>13,000원</td><td>13,000원</td><td>15,000원</td><td>50.0%</td><td>15,000원</td><td>15,000.0원</td><td>50.0%</td></tr>
+          <tr><td>SUV · 유막제거</td><td>74,000원</td><td>5,400원</td><td>2.0h</td><td>14,000원</td><td>28,000원</td><td>33,400원</td><td>45.1%</td><td>40,600원</td><td>20,300.0원</td><td>54.9%</td></tr>
+          <tr><td>SUV · 광택</td><td>297,000원</td><td>16,200원</td><td>4.6h</td><td>16,000원</td><td>73,600원</td><td>89,800원</td><td>30.2%</td><td>207,200원</td><td>45,043.5원</td><td>69.8%</td></tr>
+          <tr><td>SUV · 유리막코팅</td><td>648,000원</td><td>115,000원</td><td>7.8h</td><td>16,000원</td><td>124,800원</td><td>239,800원</td><td>37.0%</td><td>408,200원</td><td>52,333.3원</td><td>63.0%</td></tr>
+          <tr><td>수입대형 · 세차</td><td>37,000원</td><td>2,600원</td><td>1.2h</td><td>13,000원</td><td>15,600원</td><td>18,200원</td><td>49.2%</td><td>18,800원</td><td>15,666.7원</td><td>50.8%</td></tr>
+          <tr><td>수입대형 · 유막제거</td><td>94,000원</td><td>6,800원</td><td>2.3h</td><td>14,000원</td><td>32,200원</td><td>39,000원</td><td>41.5%</td><td>55,000원</td><td>23,913.0원</td><td>58.5%</td></tr>
+          <tr><td>수입대형 · 광택</td><td>374,000원</td><td>20,400원</td><td>5.4h</td><td>16,000원</td><td>86,400원</td><td>106,800원</td><td>28.6%</td><td>267,200원</td><td>49,481.5원</td><td>71.4%</td></tr>
+          <tr><td>수입대형 · 유리막코팅</td><td>816,000원</td><td>145,000원</td><td>9.3h</td><td>16,000원</td><td>148,800원</td><td>293,800원</td><td>36.0%</td><td>522,200원</td><td>56,150.5원</td><td>64.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <table aria-label="C26 연간 손익 요약">
+      <tbody>
+        <tr><td>시공 · 예약</td><td>시공 480건 · 예약 60건(완료 47 · 진행 6 · 취소 3 · 노쇼 4) → 실매출 86,506,000원 (시공 67,946,000 · 예약 18,560,000)</td></tr>
+        <tr><td>실제 원가 · 결제수수료</td><td>31,797,600원(36.8%) · 1,380,132원 → 공헌이익 53,328,268원(61.6%)</td></tr>
+        <tr><td>지출 · 영업이익</td><td>28,840,000원 → 영업이익 24,488,268원 (28.3% ≥ 목표 20%)</td></tr>
+        <tr><td>월평균</td><td>매출 7,208,833원 · 영업이익 2,040,689원 · 시공건수 40건 · 시간당 공헌이익 37,752원</td></tr>
+        <tr class="hi"><td>노쇼</td><td>노쇼율 7.8% · 노쇼 예약금 수익 270,000원 · 노쇼 손실 1,074,000원 · 평균 예약금 68,947원</td></tr>
+        <tr><td>세금 적립</td><td>납부 예정 부가세 6,780,542원 · 종합소득세 적립 3,673,242원 → 총 10,453,784원</td></tr>
+        <tr><td>개선 시뮬레이션</td><td>유리막코팅 5% ↑ +1,549,900 · 광택 5% ↑ +1,138,950 · 케미컬 10% 절감 +772,500 · 손세차 1,000원 ↑ +209,000 · 광고 20% ↓ +520,000 → 합계 +4,190,350원</td></tr>
+      </tbody>
+    </table>
+    <p class="note">C26 1인 자동차 디테일링·손세차·광택·코팅샵 시술 원가·예약 장부(맑은차 디테일링 · 2026년 예시)의 실계산값입니다. 이 계산기의 기본값(준중형 · 유리막코팅 480,000원 · 월 40건 · 고정지출 2,403,333원)은 C26 예시의 대표 코팅 메뉴 하나를 월평균 건수에 적용한 값이라, 20종 메뉴가 섞인 C26의 월평균 영업이익 2,040,689원(28.3%)보다 높은 9,172,667원(47.8%)으로 계산됩니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>시공 한 줄로 차종별 원가·시급환산 이익·노쇼·세금 적립까지, 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">1인 자동차 디테일링·손세차·광택·코팅샵 시술 원가·예약 장부 — 차종 5종 × 시공 메뉴 4종 20종, 시공장부 520행, 예약장부 120행, 케미컬장부 100행, 지출장부 160행, 차종메뉴분석, 노쇼관리, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 한 줄씩 적으면 실효 원가·시급환산 이익·공헌이익이 자동 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-detailing">자동차 디테일링 시술 원가·예약 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>시급환산 이익은 어떻게 계산하나요?</summary>
+    <p>실효 원가 = 케미컬 원가 + ROUND(소요시간(h) × 기사 시급, 0)이고, 건당 이익 = 판매가 − 실효 원가, 시급환산 이익 = 건당 이익 ÷ 소요시간(h)입니다. C26 예시 준중형 · 유리막코팅은 케미컬 85,000원 + 인건비 6.0h × 16,000원 = 96,000원 → 실효 원가 181,000원(원가율 37.7%), 건당 이익 299,000원 → 시급환산 이익 49,833원/h입니다. 경차 · 손세차는 18,000원 − 10,400원 = 7,600원 ÷ 0.7h = 10,857원/h로 같은 1시간이어도 4.6배 차이가 납니다. 기본값(준중형 · 유리막코팅 · 카드 2%)은 결제수수료 9,600원을 빼면 건당 공헌이익 289,400원, 시간당 공헌이익 48,233원입니다.</p>
+  </details>
+  <details><summary>차종별·메뉴별 실효 원가는 어떻게 계산하나요?</summary>
+    <p>인건비 원가 = ROUND(소요시간 × 기사 시급, 0), 실효 원가 = 케미컬 원가 + 인건비 원가, 원가율 = 실효 원가 ÷ 판매가, 마진율 = 건당 이익 ÷ 판매가입니다. 경차 · 손세차(18,000원 · 케미컬 1,300원 · 0.7h · 시급 13,000원)는 인건비 9,100원 → 실효 원가 10,400원(57.8%), 준중형 · 광택(220,000원 · 12,000원 · 3.5h · 16,000원)은 12,000 + 56,000 = 68,000원(30.9%), 수입대형 · 유리막코팅(816,000원 · 145,000원 · 9.3h · 16,000원)은 145,000 + 148,800 = 293,800원(36.0%)입니다.</p>
+  </details>
+  <details><summary>기본값(준중형 · 유리막코팅)의 월 영업이익은 얼마인가요?</summary>
+    <p>판매가 480,000원 · 케미컬 원가 85,000원 · 소요시간 6.0h · 기사 시급 16,000원 · 할인 0원 · 결제수수료율 2.0%(카드) · 월 시공건수 40건 · 월 고정지출 2,403,333원이면 실효 원가 181,000원(37.7%), 건당 이익 299,000원, 시급환산 이익 49,833원/h, 결제수수료 9,600원, 건당 공헌이익 289,400원(60.3%)입니다. 월 실매출 19,200,000원, 월 공헌이익 11,576,000원, 월 영업이익 9,172,667원(47.8%), 손익분기 시공건수 8.3건, 손익분기 월매출 3,986,178원입니다.</p>
+  </details>
+  <details><summary>노쇼율과 노쇼 손실은 어떻게 계산하나요?</summary>
+    <p>C26 노쇼관리처럼 노쇼율 = 노쇼 건수 ÷ (완료 + 노쇼)로 계산합니다. 상태가 ‘노쇼’면 예약금을 매출로 잡고(원가 0), ‘취소’면 매출 0(예약금 환불)입니다. 기본값(예약금 96,000원 · 결제수수료율 2.0% · 노쇼율 7.84% · 월 40건)에서는 노쇼 1건당 예약금 순수익 94,080원, 미수 손실 384,000원(실매출 480,000 − 예약금 96,000), 월 노쇼 3.4건 → 월 예약금 수익 320,133원, 월 미수 손실 1,306,667원, 노쇼 반영 월 영업이익 9,492,800원입니다.</p>
+  </details>
+  <details><summary>C26 예시 자동차 디테일링샵의 매출과 영업이익은 얼마인가요?</summary>
+    <p>C26 1인 자동차 디테일링·손세차·광택·코팅샵 장부 예시(2026년 · 시공 480건 · 예약 60건 · 지출 145건 · 케미컬 71건)는 실매출 86,506,000원(시공 67,946,000 · 예약 18,560,000), 실제 원가 31,797,600원(36.8% — 케미컬 + 기사 시급 × 소요시간), 결제수수료 1,380,132원 → 공헌이익 53,328,268원(61.6%), 지출 28,840,000원 → 영업이익 24,488,268원(28.3% ≥ 목표 20%)입니다. 월평균 매출 7,208,833원, 월평균 영업이익 2,040,689원, 노쇼율 7.8%, 시간당 공헌이익 37,752원입니다.</p>
+  </details>
+  <details><summary>차종별·메뉴 구분별 시급환산 이익은 어떻게 다른가요?</summary>
+    <p>C26 차종메뉴분석(시공장부 기준)에서 차종별 시급환산 이익은 경차 34,067원 · 준중형 34,615원 · 중형 35,226원 · SUV 36,770원 · 수입대형 37,747원이고, 메뉴 구분별로는 세차 12,891원/h · 유막제거 19,769원/h · 광택 43,363원/h · 유리막코팅 49,840원/h였습니다. 시공 매출 비중은 유리막코팅 45.6%, 광택 33.5%, 유막제거 12.8%, 세차 8.1%입니다. 시공 메뉴 20종 1위는 수입대형 · 유리막코팅 56,150.5원/h이고, 마진율 1위는 수입대형 · 광택 71.4%입니다.</p>
+  </details>
+  <details><summary>시공 메뉴 20종 가운데 원가율이 50%를 넘는 메뉴는 무엇인가요?</summary>
+    <p>C26 시공메뉴 20종에서 실효 원가율이 50%를 넘는 메뉴는 경차 · 손세차 57.8%, 준중형 · 손세차 54.1%, 중형 · 손세차 53.6%, 경차 · 유막제거 50.2% 4종입니다. SUV · 손세차는 50.0%입니다. 반대로 시급환산 이익이 높은 메뉴는 수입대형 · 유리막코팅 56,150.5원/h, 중형 · 유리막코팅 52,787.9원/h, SUV · 유리막코팅 52,333.3원/h, 수입대형 · 광택 49,481.5원/h 순입니다. 20종 판매가 합계 4,699,000원 · 케미컬 621,300원 · 인건비 1,075,600원 · 실효 원가 1,696,900원 · 평균 원가율 41.6% · 평균 시급환산 이익 32,387원/h입니다.</p>
+  </details>
+  <details><summary>예약금은 어느 정도로 잡아야 하나요?</summary>
+    <p>C26 예약장부 예시(예약 60건 · 완료 47 · 진행 6 · 취소 3 · 노쇼 4)는 약정금액 20,905,000원, 예약금 합계 3,930,000원(취소 제외), 평균 예약금 68,947원으로 약정금액 대비 예약금 비중 20.0%였습니다. 준중형 · 유리막코팅 480,000원의 예약금은 96,000원(20%)입니다. 노쇼 예약금 수익은 270,000원, 노쇼 손실(미수 매출)은 1,074,000원이었고, 월별로는 12월 노쇼율이 50.0%(10건 중 2건)로 가장 높았습니다.</p>
+  </details>
+  <details><summary>케미컬장부의 사용금액은 손익에서 또 빼나요?</summary>
+    <p>아니요. 케미컬 원가는 시공메뉴의 표준원가(케미컬 원가)에 이미 반영되어 있어 손익에서 다시 빼지 않습니다. C26 예시 케미컬장부는 총 구입 8,671,000원 · 총 사용 7,725,000원 · 기간 사용률 89.1%였고, 최대 사용 품목은 9H 코팅액 4,200,000원, 시공메뉴에 반영한 평균 케미컬 원가율은 9.4%(최고 17.8%)입니다. 케미컬장부 사용금액은 실제 사용률 점검용으로 봅니다.</p>
+  </details>
+  <details><summary>자동차 디테일링 장부(C26)와 무엇이 다른가요?</summary>
+    <p>이 계산기는 차종·메뉴 20종 프리셋으로 실효 원가, 시급환산 이익, 건당 공헌이익, 월 영업이익, 손익분기 시공건수, 노쇼 손실, 판매가 시나리오를 바로 계산하는 무료 계산기입니다. C26 1인 자동차 디테일링·손세차·광택·코팅샵 시술 원가·예약 장부(12,000원)는 시공메뉴 20종, 시공장부 520행, 예약장부 120행, 케미컬장부 100행, 지출장부 160행, 차종메뉴분석, 노쇼관리, 세금적립, 월별현황, 개선 시뮬레이션 5가지까지 엑셀 12탭으로 정리하는 유료 템플릿입니다. 12월 23일 크몽 제출 예정입니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 판매가·케미컬 원가·소요시간·시급·할인·수수료율·예약금·노쇼율·시공건수·고정지출은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 자동차 디테일링·손세차·광택·코팅샵 시술 원가·예약 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 판매가·케미컬 원가·소요시간·기사 시급·수수료율·예약금·노쇼율·고정지출은 예시이고 실제 단가표·시급과 다를 수 있으니 실제 금액으로 바꿔 확인하세요. 부가세·종합소득세·대표 인건비·이자·감가상각은 단순화했으며, 세무 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 29종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var DETAILING_RULES = { VAT: 0.10, INCOME_TAX_RESERVE: 0.15, WARN_COST_RATE: 0.50 };
+
+function detailingClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+/* C26 ‘시공메뉴’ 20종 — 차종 5종 × 시공 메뉴 4종 (판매가·케미컬 원가·소요시간(h)·기사 시급) */
+var DETAILING_MENUS = [
+  { no: 1,  car: '경차',     service: '세차',       price: 18000,  chemical: 1300,   hours: 0.7, wage: 13000 },
+  { no: 2,  car: '경차',     service: '유막제거',   price: 46000,  chemical: 3500,   hours: 1.4, wage: 14000 },
+  { no: 3,  car: '경차',     service: '광택',       price: 187000, chemical: 10500,  hours: 3.2, wage: 16000 },
+  { no: 4,  car: '경차',     service: '유리막코팅', price: 408000, chemical: 72000,  hours: 5.4, wage: 16000 },
+  { no: 5,  car: '준중형',   service: '세차',       price: 22000,  chemical: 1500,   hours: 0.8, wage: 13000 },
+  { no: 6,  car: '준중형',   service: '유막제거',   price: 55000,  chemical: 4000,   hours: 1.5, wage: 14000 },
+  { no: 7,  car: '준중형',   service: '광택',       price: 220000, chemical: 12000,  hours: 3.5, wage: 16000 },
+  { no: 8,  car: '준중형',   service: '유리막코팅', price: 480000, chemical: 85000,  hours: 6.0, wage: 16000 },
+  { no: 9,  car: '중형',     service: '세차',       price: 25000,  chemical: 1700,   hours: 0.9, wage: 13000 },
+  { no: 10, car: '중형',     service: '유막제거',   price: 63000,  chemical: 4600,   hours: 1.7, wage: 14000 },
+  { no: 11, car: '중형',     service: '광택',       price: 253000, chemical: 13800,  hours: 3.9, wage: 16000 },
+  { no: 12, car: '중형',     service: '유리막코팅', price: 552000, chemical: 98000,  hours: 6.6, wage: 16000 },
+  { no: 13, car: 'SUV',      service: '세차',       price: 30000,  chemical: 2000,   hours: 1.0, wage: 13000 },
+  { no: 14, car: 'SUV',      service: '유막제거',   price: 74000,  chemical: 5400,   hours: 2.0, wage: 14000 },
+  { no: 15, car: 'SUV',      service: '광택',       price: 297000, chemical: 16200,  hours: 4.6, wage: 16000 },
+  { no: 16, car: 'SUV',      service: '유리막코팅', price: 648000, chemical: 115000, hours: 7.8, wage: 16000 },
+  { no: 17, car: '수입대형', service: '세차',       price: 37000,  chemical: 2600,   hours: 1.2, wage: 13000 },
+  { no: 18, car: '수입대형', service: '유막제거',   price: 94000,  chemical: 6800,   hours: 2.3, wage: 14000 },
+  { no: 19, car: '수입대형', service: '광택',       price: 374000, chemical: 20400,  hours: 5.4, wage: 16000 },
+  { no: 20, car: '수입대형', service: '유리막코팅', price: 816000, chemical: 145000, hours: 9.3, wage: 16000 }
+];
+var DETAILING_CARS = ['경차', '준중형', '중형', 'SUV', '수입대형'];
+var DETAILING_SERVICES = ['세차', '유막제거', '광택', '유리막코팅'];
+
+function detailingMenuBy(car, service) {
+  for (var i = 0; i < DETAILING_MENUS.length; i++) {
+    if (DETAILING_MENUS[i].car === car && DETAILING_MENUS[i].service === service) return DETAILING_MENUS[i];
+  }
+  return null;
+}
+
+/* 자동차 디테일링 시술 원가·시급환산 이익·노쇼 — C26 장부 규칙 재현
+   인건비 원가 = ROUND(소요시간 × 기사 시급, 0)
+   실효 원가 = 케미컬 원가 + 인건비 원가
+   원가율 = 실효 원가 ÷ 판매가 · 건당 이익 = 판매가 − 실효 원가
+   시급환산 이익 = 건당 이익 ÷ 소요시간(h) · 마진율 = 건당 이익 ÷ 판매가
+   실매출 = 판매가 − 할인 · 결제수수료 = ROUND(실매출 × 결제수수료율)
+   건당 공헌이익 = 실매출 − 결제수수료 − 실효 원가
+   월 영업이익 = 건당 공헌이익 × 월 시공건수 − 월 고정지출
+   손익분기 시공건수 = 월 고정지출 ÷ 건당 공헌이익
+   노쇼율 = 노쇼 ÷ (완료 + 노쇼) → 월 노쇼 건수 = 월 시공건수 × 노쇼율 ÷ (1 − 노쇼율)
+   노쇼 예약금 수익 = 예약금 − ROUND(예약금 × 수수료율) (노쇼는 원가 0)
+   노쇼 미수 손실 = 실매출 − 예약금 */
+function calcDetailingJob(o) {
+  o = o || {};
+  var price = Math.max(0, Number(o.price) || 0);
+  var chemical = Math.max(0, Number(o.chemical) || 0);
+  var hours = Math.max(0, Number(o.hours) || 0);
+  var wage = Math.max(0, Number(o.wage) || 0);
+  var discount = detailingClamp(Number(o.discount) || 0, 0, price);
+  var feeRate = detailingClamp(Number(o.feeRate) || 0, 0, 0.5);
+  var deposit = Math.max(0, Number(o.deposit) || 0);
+  var noShowRate = detailingClamp(Number(o.noShowRate) || 0, 0, 0.9);
+  var monthlyJobs = Math.max(0, Number(o.monthlyJobs) || 0);
+  var monthlyFixed = Math.max(0, Number(o.monthlyFixed) || 0);
+
+  var labor = Math.round(hours * wage);
+  var effCost = chemical + labor;
+  var costRate = price > 0 ? effCost / price : 0;
+  var unitProfit = price - effCost;
+  var hourlyProfit = hours > 0 ? unitProfit / hours : 0;
+  var marginRate = price > 0 ? unitProfit / price : 0;
+  var revenue = price - discount;
+  var fee = Math.round(revenue * feeRate);
+  var contribution = revenue - fee - effCost;
+  var contributionRate = revenue > 0 ? contribution / revenue : 0;
+  var hourlyContribution = hours > 0 ? contribution / hours : 0;
+
+  var monthlyRevenue = revenue * monthlyJobs;
+  var monthlyFee = fee * monthlyJobs;
+  var monthlyCost = effCost * monthlyJobs;
+  var monthlyContribution = contribution * monthlyJobs;
+  var monthlyContributionRate = monthlyRevenue > 0 ? monthlyContribution / monthlyRevenue : 0;
+  var operating = monthlyContribution - monthlyFixed;
+  var operatingRate = monthlyRevenue > 0 ? operating / monthlyRevenue : 0;
+  var bepJobs = contribution > 0 ? monthlyFixed / contribution : 0;
+  var bepRevenue = bepJobs * revenue;
+  var jobGap = monthlyJobs - bepJobs;
+
+  var depositRate = price > 0 ? Math.min(1, deposit / price) : 0;
+  var monthlyNoShow = monthlyJobs * noShowRate / (1 - noShowRate);
+  var depositFee = Math.round(deposit * feeRate);
+  var depositNet = deposit - depositFee;
+  var monthlyNoShowRevenue = monthlyNoShow * depositNet;
+  var lossPer = Math.max(0, revenue - deposit);
+  var monthlyNoShowLoss = monthlyNoShow * lossPer;
+  var operatingWithNoShow = operating + monthlyNoShowRevenue;
+
+  var vat = Math.round(monthlyRevenue * DETAILING_RULES.VAT / (1 + DETAILING_RULES.VAT));
+  var incomeTax = Math.round(Math.max(0, operating) * DETAILING_RULES.INCOME_TAX_RESERVE);
+  var afterTax = operating - vat - incomeTax;
+
+  var verdict;
+  if (price <= 0 || revenue <= 0 || hours <= 0) verdict = 'wait';
+  else if (operating >= 0) verdict = 'profit';
+  else verdict = 'loss';
+
+  return {
+    price: price, chemical: chemical, hours: hours, wage: wage, discount: discount,
+    feeRate: feeRate, deposit: deposit, noShowRate: noShowRate,
+    monthlyJobs: monthlyJobs, monthlyFixed: monthlyFixed,
+    labor: labor, effCost: effCost, costRate: costRate, unitProfit: unitProfit,
+    hourlyProfit: hourlyProfit, marginRate: marginRate,
+    revenue: revenue, fee: fee, contribution: contribution, contributionRate: contributionRate,
+    hourlyContribution: hourlyContribution,
+    monthlyRevenue: monthlyRevenue, monthlyFee: monthlyFee, monthlyCost: monthlyCost,
+    monthlyContribution: monthlyContribution, monthlyContributionRate: monthlyContributionRate,
+    operating: operating, operatingRate: operatingRate, bepJobs: bepJobs, bepRevenue: bepRevenue,
+    jobGap: jobGap, depositRate: depositRate, monthlyNoShow: monthlyNoShow,
+    depositFee: depositFee, depositNet: depositNet, monthlyNoShowRevenue: monthlyNoShowRevenue,
+    lossPer: lossPer, monthlyNoShowLoss: monthlyNoShowLoss, operatingWithNoShow: operatingWithNoShow,
+    vat: vat, incomeTax: incomeTax, afterTax: afterTax, verdict: verdict,
+    costWarn: costRate > DETAILING_RULES.WARN_COST_RATE
+  };
+}
+
+/* 같은 차종의 4개 시공 메뉴 비교 — 현재 할인·수수료율·월 시공건수·고정지출은 그대로 두고 메뉴만 바꿈 */
+function calcDetailingCarServices(car, o) {
+  o = o || {};
+  var out = [];
+  for (var i = 0; i < DETAILING_SERVICES.length; i++) {
+    var m = detailingMenuBy(car, DETAILING_SERVICES[i]);
+    if (!m) continue;
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.price = m.price; o2.chemical = m.chemical; o2.hours = m.hours; o2.wage = m.wage;
+    o2.discount = Math.min(Number(o.discount) || 0, m.price);
+    o2.deposit = Math.min(Number(o.deposit) || 0, m.price);
+    var r = calcDetailingJob(o2);
+    out.push({
+      car: car, service: m.service, price: m.price, chemical: m.chemical, hours: m.hours, wage: m.wage,
+      effCost: r.effCost, costRate: r.costRate, contribution: r.contribution,
+      contributionRate: r.contributionRate, hourlyProfit: r.hourlyProfit,
+      hourlyContribution: r.hourlyContribution, operating: r.operating, costWarn: r.costWarn
+    });
+  }
+  return out;
+}
+
+/* C26 시공메뉴 20종 파생값 — 실효 원가·원가율·건당 이익·시급환산 이익·마진율 */
+function calcDetailingMenus() {
+  var out = [];
+  for (var i = 0; i < DETAILING_MENUS.length; i++) {
+    var m = DETAILING_MENUS[i];
+    var r = calcDetailingJob({ price: m.price, chemical: m.chemical, hours: m.hours, wage: m.wage });
+    out.push({
+      no: m.no, car: m.car, service: m.service, price: m.price, chemical: m.chemical,
+      hours: m.hours, wage: m.wage, labor: r.labor, effCost: r.effCost, costRate: r.costRate,
+      unitProfit: r.unitProfit, hourlyProfit: r.hourlyProfit, marginRate: r.marginRate,
+      chemicalRate: m.price > 0 ? m.chemical / m.price : 0, costWarn: r.costWarn
+    });
+  }
+  return out;
+}
+
+/* 판매가 시나리오 — −10% · −5% · 현재 · +5% · +10% */
+function calcDetailingPriceScenarios(o) {
+  var factors = [0.9, 0.95, 1.0, 1.05, 1.1];
+  var cur = Math.max(0, Number(o && o.price) || 0);
+  var out = [];
+  for (var i = 0; i < factors.length; i++) {
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.price = Math.round(cur * factors[i]);
+    o2.discount = Math.min(Number(o.discount) || 0, o2.price);
+    o2.deposit = Math.min(Number(o.deposit) || 0, o2.price);
+    var r = calcDetailingJob(o2);
+    out.push({
+      factor: factors[i], price: o2.price, revenue: r.revenue, contribution: r.contribution,
+      contributionRate: r.contributionRate, hourlyProfit: r.hourlyProfit,
+      operating: r.operating, operatingRate: r.operatingRate, bepJobs: r.bepJobs,
+      isCurrent: factors[i] === 1.0
+    });
+  }
+  return out;
+}
+
+/* 노쇼율 시나리오 — 0·3·5·7.84·10·15% + 입력값(목록에 없으면 자동 추가) */
+function calcDetailingNoShowScenarios(o) {
+  var rates = [0, 0.03, 0.05, 0.0784, 0.10, 0.15];
+  var cur = detailingClamp(Number(o && o.noShowRate) || 0, 0, 0.9);
+  var found = false;
+  for (var i = 0; i < rates.length; i++) { if (Math.abs(rates[i] - cur) < 1e-9) found = true; }
+  if (!found) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.noShowRate = rates[j];
+    var r = calcDetailingJob(o2);
+    out.push({
+      rate: rates[j], monthlyNoShow: r.monthlyNoShow, monthlyNoShowRevenue: r.monthlyNoShowRevenue,
+      monthlyNoShowLoss: r.monthlyNoShowLoss, operatingWithNoShow: r.operatingWithNoShow,
+      isCurrent: Math.abs(rates[j] - cur) < 1e-9
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (Math.round(n * 1000 + 1e-7) / 10).toFixed(1) + '%'; };
+  var pct2 = function (n) { return (Math.round(n * 10000 + 1e-7) / 100).toFixed(2) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var num1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+
+  function applyMenu(car, service) {
+    var m = detailingMenuBy(car, service);
+    if (!m) return;
+    $('carType').value = m.car;
+    $('service').value = m.service;
+    $('price').value = m.price;
+    $('chemical').value = m.chemical;
+    $('hours').value = m.hours;
+    $('wage').value = m.wage;
+  }
+
+  function readState() {
+    return {
+      price: num('price'), chemical: num('chemical'), hours: num('hours'), wage: num('wage'),
+      discount: num('discount'), feeRate: num('feeRate') / 100,
+      deposit: num('deposit'), noShowRate: num('noShowRate') / 100,
+      monthlyJobs: num('monthlyJobs'), monthlyFixed: num('monthlyFixed')
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcDetailingJob(o);
+    var car = $('carType').value;
+    var svc = $('service').value;
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.verdict === 'wait') { badge.textContent = '판매가·소요시간을 입력하세요'; badge.className = 'badge'; }
+    else if (r.verdict === 'profit') { badge.textContent = '월 영업이익 흑자 — 영업이익률 ' + pct(r.operatingRate); badge.className = 'badge ok'; }
+    else { badge.textContent = '월 영업손실 — 손익분기 ' + num1(r.bepJobs) + '건 필요'; badge.className = 'badge off'; }
+
+    $('sumHourly').textContent = won(r.hourlyProfit);
+    $('sumHourly').className = 'v ' + (r.hourlyProfit < 0 ? 'warn' : 'teal');
+    $('sumHourlySub').textContent = '건당 이익 ' + won(r.unitProfit) + ' ÷ ' + r.hours + 'h · 마진율 ' + pct(r.marginRate);
+    $('sumContribution').textContent = won(r.contribution);
+    $('sumContribution').className = 'v ' + (r.contribution < 0 ? 'warn' : '');
+    $('sumContributionSub').textContent = '실매출 ' + won(r.revenue) + ' − 수수료 ' + won(r.fee) + ' − 실효 원가 ' + won(r.effCost);
+    $('sumCostRate').textContent = pct(r.costRate);
+    $('sumCostRate').className = 'v ' + (r.costWarn ? 'warn' : '');
+    $('sumCostRateSub').textContent = '실효 원가 ' + won(r.effCost) + ' (' + car + ' · ' + svc + ') ÷ 판매가 ' + won(r.price);
+    $('sumRevenue').textContent = won(r.monthlyRevenue);
+    $('sumRevenueSub').textContent = '월 ' + num1(r.monthlyJobs) + '건 × ' + won(r.revenue);
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : (r.verdict === 'profit' ? 'teal' : ''));
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 월 공헌이익 ' + won(r.monthlyContribution) + ' − 고정 ' + won(r.monthlyFixed);
+    $('sumBep').textContent = r.contribution > 0 ? num1(r.bepJobs) + '건' : '—';
+    $('sumBepSub').textContent = r.contribution > 0 ? '월매출 ' + won(r.bepRevenue) + ' · 현재 ' + (r.jobGap >= 0 ? '+' : '−') + num1(Math.abs(r.jobGap)) + '건 여유' : '건당 공헌이익이 0 이하';
+    $('sumNoShow').textContent = pct2(r.noShowRate);
+    $('sumNoShowSub').textContent = '월 노쇼 ' + num1(r.monthlyNoShow) + '건 · 예약금 수익 ' + won(r.monthlyNoShowRevenue);
+    $('sumNoShowLoss').textContent = won(r.monthlyNoShowLoss);
+    $('sumNoShowLoss').className = 'v ' + (r.monthlyNoShowLoss > 0 ? 'warn' : '');
+    $('sumNoShowLossSub').textContent = '노쇼 1건당 ' + won(r.lossPer) + ' (실매출 − 예약금) × ' + num1(r.monthlyNoShow) + '건';
+
+    var note = car + ' · ' + svc + ' 기준: 판매가 ' + won(r.price) + ' − 케미컬 ' + won(r.chemical) + ' − 인건비 ' + won(r.labor) + ' (' + r.hours + 'h × ' + won(r.wage) + ') = 실효 원가 ' + won(r.effCost) + ' (' + pct(r.costRate) + ') → 건당 이익 ' + won(r.unitProfit) + ' → 시급환산 이익 ' + won(r.hourlyProfit) + '/h. ';
+    note += '실매출 ' + won(r.revenue) + ' − 결제수수료 ' + won(r.fee) + ' − 실효 원가 ' + won(r.effCost) + ' = 건당 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + '). ';
+    note += '월: 실매출 ' + won(r.monthlyRevenue) + ' · 공헌이익 ' + won(r.monthlyContribution) + ' − 고정 ' + won(r.monthlyFixed) + ' = 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). 부가세·종합소득세·대표 인건비·감가상각은 단순화했습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 입력 힌트 ---------- */
+    $('menuNote').textContent = '현재 ' + car + ' · ' + svc + ': 판매가 ' + won(r.price) + ' · 케미컬 원가 ' + won(r.chemical) + ' (케미컬 원가율 ' + pct(r.price > 0 ? r.chemical / r.price : 0) + ') · 소요시간 ' + r.hours + 'h · 기사 시급 ' + won(r.wage) + ' → 인건비 원가 ' + won(r.labor) + '. ' + (r.costWarn ? '실효 원가율이 50%를 넘는 메뉴입니다 — 판매가·소요시간·시급을 점검하세요.' : '원가율 50% 이하 메뉴입니다.');
+    $('feeNote').textContent = '실매출 ' + won(r.revenue) + ' (' + won(r.price) + ' − 할인 ' + won(r.discount) + ') × 수수료율 ' + pct2(r.feeRate) + ' = 결제수수료 ' + won(r.fee) + '. 예약금 ' + won(r.deposit) + ' (' + pct(r.depositRate) + ')은 노쇼 시 ' + won(r.depositNet) + ' (수수료 ' + won(r.depositFee) + ' 차감)이 예약금 수익으로 남습니다.';
+    $('fixedNote').textContent = '월 ' + num1(r.monthlyJobs) + '건 → 월 실매출 ' + won(r.monthlyRevenue) + ' · 월 공헌이익 ' + won(r.monthlyContribution) + ' · 월 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). 손익분기 ' + (r.contribution > 0 ? num1(r.bepJobs) + '건' : '—') + '.';
+
+    /* ---------- 1건 손익 ---------- */
+    $('u-price').textContent = won(r.price);
+    $('u-chemical').textContent = r.chemical > 0 ? '-' + won(r.chemical) : '0원';
+    $('u-labor').textContent = r.labor > 0 ? '-' + won(r.labor) : '0원';
+    $('u-effcost').textContent = won(r.effCost);
+    $('u-effcost').className = r.costWarn ? 'neg' : '';
+    $('u-costrate').textContent = pct(r.costRate);
+    $('u-costrate').className = r.costWarn ? 'neg' : 'pos';
+    $('u-unitprofit').textContent = won(r.unitProfit);
+    $('u-unitprofit').className = r.unitProfit < 0 ? 'neg' : 'pos';
+    $('u-hourly').textContent = won(r.hourlyProfit) + '/h';
+    $('u-hourly').className = r.hourlyProfit < 0 ? 'neg' : 'pos';
+    $('u-marginrate').textContent = pct(r.marginRate);
+    $('u-discount').textContent = r.discount > 0 ? '-' + won(r.discount) : '0원';
+    $('u-revenue').textContent = won(r.revenue);
+    $('u-fee').textContent = r.fee > 0 ? '-' + won(r.fee) : '0원';
+    $('u-contribution').textContent = won(r.contribution);
+    $('u-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('u-contributionrate').textContent = pct(r.contributionRate);
+    $('u-hourlycontrib').textContent = won(r.hourlyContribution) + '/h';
+    $('unitTableNote').textContent = '인건비 원가 = ROUND(' + r.hours + 'h × ' + won(r.wage) + ', 0) = ' + won(r.labor) + ' → 실효 원가 = ' + won(r.chemical) + ' + ' + won(r.labor) + ' = ' + won(r.effCost) + ' (판매가의 ' + pct(r.costRate) + '). 건당 이익 = ' + won(r.price) + ' − ' + won(r.effCost) + ' = ' + won(r.unitProfit) + ' → 시급환산 이익 = ' + won(r.unitProfit) + ' ÷ ' + r.hours + 'h = ' + won(r.hourlyProfit) + '/h. 결제수수료 = ROUND(' + won(r.revenue) + ' × ' + pct2(r.feeRate) + ', 0) = ' + won(r.fee) + '. 공헌이익 = ' + won(r.revenue) + ' − ' + won(r.fee) + ' − ' + won(r.effCost) + ' = ' + won(r.contribution) + '.';
+
+    /* ---------- 월 손익 ---------- */
+    $('m-jobs').textContent = num1(r.monthlyJobs) + '건';
+    $('m-revenue').textContent = won(r.monthlyRevenue);
+    $('m-fee').textContent = r.monthlyFee > 0 ? '-' + won(r.monthlyFee) : '0원';
+    $('m-cost').textContent = r.monthlyCost > 0 ? '-' + won(r.monthlyCost) : '0원';
+    $('m-contribution').textContent = won(r.monthlyContribution);
+    $('m-contribution').className = r.monthlyContribution < 0 ? 'neg' : 'pos';
+    $('m-contributionrate').textContent = pct(r.monthlyContributionRate);
+    $('m-fixed').textContent = r.monthlyFixed > 0 ? '-' + won(r.monthlyFixed) : '0원';
+    $('m-operating').textContent = won(r.operating);
+    $('m-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('m-operatingrate').textContent = r.monthlyRevenue > 0 ? pct(r.operatingRate) : '—';
+    $('m-operatingrate').className = r.operating < 0 ? 'neg' : 'pos';
+    $('m-bepjobs').textContent = r.contribution > 0 ? num1(r.bepJobs) + '건' : '—';
+    $('m-bepjobs').className = 'pos';
+    $('m-beprevenue').textContent = r.contribution > 0 ? won(r.bepRevenue) : '—';
+    $('m-gap').textContent = r.contribution > 0 ? ((r.jobGap >= 0 ? '+' : '−') + num1(Math.abs(r.jobGap)) + '건 (' + (r.jobGap >= 0 ? '흑자 구간' : '적자 구간') + ')') : '—';
+    $('m-gap').className = r.jobGap >= 0 ? 'pos' : 'neg';
+    $('m-vat').textContent = won(r.vat) + ' (매출세액 기준 · 매입세액 미반영)';
+    $('m-tax').textContent = won(r.incomeTax);
+    $('m-aftertax').textContent = won(r.afterTax);
+    $('m-aftertax').className = r.afterTax < 0 ? 'neg' : 'pos';
+
+    var mnote = '월 공헌이익 = ' + num1(r.monthlyJobs) + '건 × ' + won(r.contribution) + ' = ' + won(r.monthlyContribution) + ' → − 고정지출 ' + won(r.monthlyFixed) + ' = 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    mnote += '손익분기 시공건수 = ' + won(r.monthlyFixed) + ' ÷ ' + won(r.contribution) + ' = ' + num1(r.bepJobs) + '건 → 손익분기 월매출 ' + won(r.bepRevenue) + '. ';
+    mnote += '부가세는 판매가가 부가세 포함이라고 보고 월 실매출 × 10 ÷ 110으로 계산한 매출세액이며, 매입세액·환급은 반영하지 않았습니다. 종합소득세 적립은 월 영업이익 × 15% 계획용 어림값입니다.';
+    $('monthTableNote').textContent = mnote;
+
+    /* ---------- 노쇼 관리 ---------- */
+    $('n-depositrate').textContent = pct(r.depositRate);
+    $('n-rate').textContent = pct2(r.noShowRate);
+    $('n-count').textContent = num1(r.monthlyNoShow) + '건';
+    $('n-depositnet').textContent = won(r.depositNet) + ' (예약금 ' + won(r.deposit) + ' − 수수료 ' + won(r.depositFee) + ')';
+    $('n-monthlyrevenue').textContent = won(r.monthlyNoShowRevenue);
+    $('n-lossper').textContent = won(r.lossPer);
+    $('n-monthlyloss').textContent = won(r.monthlyNoShowLoss);
+    $('n-monthlyloss').className = r.monthlyNoShowLoss > 0 ? 'neg' : '';
+    $('n-operatingwith').textContent = won(r.operatingWithNoShow);
+    $('n-operatingwith').className = r.operatingWithNoShow < 0 ? 'neg' : 'pos';
+    $('noShowNote').textContent = 'C26 노쇼관리 규칙: 노쇼율 = 노쇼 ÷ (완료 + 노쇼)이므로 월 노쇼 건수 = 월 시공(완료)건수 ' + num1(r.monthlyJobs) + '건 × ' + pct2(r.noShowRate) + ' ÷ (1 − ' + pct2(r.noShowRate) + ') = ' + num1(r.monthlyNoShow) + '건. 노쇼는 예약금만 매출(원가 0)로 잡고, 미수 손실 = 실매출 ' + won(r.revenue) + ' − 예약금 ' + won(r.deposit) + ' = ' + won(r.lossPer) + '입니다. 취소는 예약금 환불로 매출 0입니다.';
+
+    /* ---------- 같은 차종 4개 메뉴 ---------- */
+    var list = calcDetailingCarServices(car, o);
+    var hh = '';
+    var bestSvc = null;
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var cur = c.service === svc;
+      if (!bestSvc || c.hourlyProfit > bestSvc.hourlyProfit) bestSvc = c;
+      hh += '<tr' + (cur ? ' class="hi"' : '') + '><td>' + c.service + (cur ? ' (현재)' : '') + '</td><td>' + won(c.price) + '</td><td>' + won(c.effCost) + '</td><td' + (c.costWarn ? ' class="neg"' : '') + '>' + pct(c.costRate) + '</td><td' + (c.contribution < 0 ? ' class="neg"' : '') + '>' + won(c.contribution) + '</td><td>' + pct(c.contributionRate) + '</td><td>' + won(c.hourlyProfit) + '/h</td></tr>';
+    }
+    $('carServiceRows').innerHTML = hh;
+    $('carServiceNote').textContent = car + ' 차종의 4개 메뉴를 같은 할인 ' + won(r.discount) + ' · 수수료율 ' + pct2(r.feeRate) + ' · 월 ' + num1(r.monthlyJobs) + '건 · 고정지출 ' + won(r.monthlyFixed) + ' 기준으로 비교했습니다. 이 차종에서 시급환산 이익이 가장 큰 메뉴는 ' + (bestSvc ? bestSvc.service + ' (' + won(bestSvc.hourlyProfit) + '/h)' : '—') + '이고, 현재 메뉴는 ' + svc + ' (' + won(r.hourlyProfit) + '/h)입니다.';
+
+    /* ---------- 판매가 시나리오 ---------- */
+    var ps = calcDetailingPriceScenarios(o);
+    var ph = '';
+    for (var j = 0; j < ps.length; j++) {
+      var s = ps[j];
+      ph += '<tr' + (s.isCurrent ? ' class="hi"' : '') + '><td>' + won(s.price) + (s.isCurrent ? ' (현재)' : ' (' + (s.factor > 1 ? '+' : '') + Math.round((s.factor - 1) * 100) + '%)') + '</td><td>' + won(s.revenue) + '</td><td' + (s.contribution < 0 ? ' class="neg"' : '') + '>' + won(s.contribution) + '</td><td>' + pct(s.contributionRate) + '</td><td' + (s.hourlyProfit < 0 ? ' class="neg"' : '') + '>' + won(s.hourlyProfit) + '/h</td><td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + won(s.operating) + '</td><td>' + (s.bepJobs > 0 && s.contribution > 0 ? num1(s.bepJobs) + '건' : '—') + '</td></tr>';
+    }
+    $('priceRows').innerHTML = ph;
+    var p10 = ps[ps.length - 1];
+    $('priceNote').textContent = '같은 케미컬 원가 ' + won(r.chemical) + ' · 소요시간 ' + r.hours + 'h · 시급 ' + won(r.wage) + ' · 할인 ' + won(r.discount) + ' · 수수료율 ' + pct2(r.feeRate) + ' · 월 ' + num1(r.monthlyJobs) + '건 · 고정지출 ' + won(r.monthlyFixed) + ' 기준으로 판매가만 바꾼 표입니다. 판매가를 10% 올리면 월 영업이익이 ' + won(r.operating) + ' → ' + won(p10.operating) + '으로 ' + won(p10.operating - r.operating) + ' 늘고, 손익분기 건수는 ' + num1(r.bepJobs) + '건 → ' + num1(p10.bepJobs) + '건이 됩니다.';
+
+    /* ---------- 노쇼율 시나리오 ---------- */
+    var ns = calcDetailingNoShowScenarios(o);
+    var nh = '';
+    for (var k = 0; k < ns.length; k++) {
+      var t = ns[k];
+      nh += '<tr' + (t.isCurrent ? ' class="hi"' : '') + '><td>' + pct2(t.rate) + (t.isCurrent ? ' (현재)' : '') + '</td><td>' + num1(t.monthlyNoShow) + '건</td><td>' + won(t.monthlyNoShowRevenue) + '</td><td' + (t.monthlyNoShowLoss > 0 ? ' class="neg"' : '') + '>' + won(t.monthlyNoShowLoss) + '</td><td' + (t.operatingWithNoShow < 0 ? ' class="neg"' : '') + '>' + won(t.operatingWithNoShow) + '</td></tr>';
+    }
+    $('noShowRows').innerHTML = nh;
+    $('noShowTableNote').textContent = '같은 판매가 ' + won(r.price) + ' · 예약금 ' + won(r.deposit) + ' · 수수료율 ' + pct2(r.feeRate) + ' · 월 시공건수 ' + num1(r.monthlyJobs) + '건 · 고정지출 ' + won(r.monthlyFixed) + ' 기준으로 노쇼율만 바꾼 표입니다. 노쇼가 늘면 예약금 수익도 조금 늘지만, 미수 손실이 훨씬 커서 노쇼율을 낮추는 것이 유리합니다.';
+
+    /* 선택값이 바뀌면 차종·메뉴 안내만 갱신 */
+    $('carServiceRows').setAttribute('data-car', car);
+  }
+
+  ['price', 'chemical', 'hours', 'wage', 'discount', 'feeRate', 'deposit', 'noShowRate', 'monthlyJobs', 'monthlyFixed'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('carType').addEventListener('change', function () {
+    applyMenu($('carType').value, $('service').value);
+    render();
+  });
+  $('service').addEventListener('change', function () {
+    applyMenu($('carType').value, $('service').value);
+    render();
+  });
+
+  document.querySelectorAll('.quick button[data-menu]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-menu').split('|');
+      applyMenu(p[0], p[1]);
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-fee]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('feeRate').value = btn.getAttribute('data-fee');
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-noshow]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('noShowRate').value = btn.getAttribute('data-noshow');
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-jobs]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('monthlyJobs').value = btn.getAttribute('data-jobs');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
