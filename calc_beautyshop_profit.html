@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1인 네일·속눈썹·왁싱 뷰티샵 시술 원가·시간당 실수익·노쇼 손실 계산기 (2026)</title>
+<meta name="description" content="1인 네일·속눈썹·왁싱 뷰티샵 원장님용 무료 계산기. 시술가·재료원가·소요시간(분)·카드수수료율·월 예약건수·노쇼/취소율·월 고정지출을 넣으면 건당 공헌이익, 시간당 매출·시간당 실수익, 월 시술완료 건수·월 매출·월 영업이익, 월 노쇼 기회손실·잃은 시간, 손익분기 시술 건수를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_beautyshop_profit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="1인 네일·속눈썹·왁싱 뷰티샵 시술 원가·시간당 실수익·노쇼 손실 계산기 (2026)">
+<meta property="og:description" content="시술가·재료원가·소요시간·카드수수료율·월 예약건수·노쇼/취소율·월 고정지출로 건당 공헌이익, 시간당 실수익, 월 노쇼 기회손실, 손익분기 시술 건수를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_beautyshop_profit.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"1인 네일·속눈썹·왁싱 뷰티샵 시술 원가·시간당 실수익·노쇼 손실 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_beautyshop_profit.html","description":"1인 네일·속눈썹·왁싱 뷰티샵 원장님을 위한 무료 계산기. 시술가·재료원가·소요시간(분)·카드수수료율·월 예약건수·노쇼/취소율·월 고정지출을 넣으면 건당 공헌이익, 시간당 매출·시간당 실수익, 월 시술완료 건수·월 매출·월 영업이익, 월 노쇼 기회손실·잃은 시간, 손익분기 시술 건수를 계산합니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Beauty Shop Pricing & No-show Loss Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["시술가·재료원가(1회)·소요시간(분)·카드수수료율 입력 — 건당 공헌이익·공헌이익률","시간당 매출·시간당 실수익 계산 — 어떤 시술이 시간당 돈이 되는지 비교","월 예약건수·노쇼/취소율(%) 입력 — 시술완료 건수·월 매출·월 공헌이익·월 영업이익","월 노쇼·취소 기회손실(정가 기준)·놓친 공헌이익·잃은 시간(분) 계산","손익분기 시술완료 건수·예약건수·월매출·일 건수","C22 시술 20종 프리셋(네일 8·속눈썹 5·왁싱 7 — 정가·재료원가·소요시간)","카드수수료율 프리셋(카드 2.0%·간편결제 2.2%·C22 혼합 0.96%)","노쇼/취소율 시나리오·시술가 ±10% 시나리오","C22 뷰티샵 장부 연간 예시(예약 938건·회원권 60매) 요약"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"네일·속눈썹·왁싱 시술 1건 공헌이익은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"건당 공헌이익 = 시술가 − 카드수수료(시술가 × 카드수수료율) − 재료원가(1회)입니다. C22 평균(시술가 44,383원 · 재료원가 3,422원 · 카드수수료율 0.96%)에서는 카드수수료 426원, 공헌이익 40,535원(공헌이익률 91.3%)입니다. C22 예시 1번(시술가 55,000원 · 재료 5,000원 · 카드 2.0%)이면 수수료 1,100원, 공헌이익 48,900원입니다."}},{"@type":"Question","name":"시간당 실수익은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"시간당 실수익 = 건당 공헌이익 ÷ 소요시간(분) × 60입니다. 시간당 매출은 시술가 ÷ 소요시간(분) × 60입니다. C22 평균(시술가 44,383원 · 공헌이익 40,535원 · 65.5분)에서는 시간당 매출 40,656원, 시간당 실수익 37,131원입니다. 시간당 실수익이 높은 시술은 인중·입술 왁싱 74,933원 · 겨드랑이 왁싱 70,665원 · 비키니 왁싱 66,405원이고, 낮은 시술은 손톱 연장(팁) 28,134원 · 젤네일 아트(2손) 29,848원입니다."}},{"@type":"Question","name":"월 노쇼·취소 기회손실은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 노쇼·취소 건수 = 월 예약건수 × 노쇼/취소율이고, 월 노쇼 기회손실 = 노쇼·취소 건수 × 시술가(정가), 잃은 시간 = 노쇼·취소 건수 × 소요시간(분)입니다. 기본값(월 예약 78건 · 노쇼/취소율 5.0% · 시술가 44,383원 · 65.5분)에서는 월 3.9건, 기회손실 173,094원, 잃은 시간 255.5분, 놓친 공헌이익 158,086원입니다. C22 연간 예시는 노쇼 25건·취소 22건(5.0%)으로 기회손실 2,140,000원, 잃은 시간 3,195분이었습니다."}},{"@type":"Question","name":"월 영업이익과 손익분기 시술 건수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 시술완료 건수 = 월 예약건수 × (1 − 노쇼/취소율), 월 공헌이익 = 시술완료 건수 × 건당 공헌이익, 월 영업이익 = 월 공헌이익 − 월 고정지출입니다. 기본값에서는 시술완료 74.1건, 월 매출 3,288,780원, 월 공헌이익 3,003,638원, 월 고정지출 2,140,000원을 빼 월 영업이익 863,638원(26.3%)입니다. 손익분기 시술완료 건수 = 월 고정지출 ÷ 건당 공헌이익 = 52.8건, 예약건수로는 55.6건입니다."}},{"@type":"Question","name":"노쇼/취소율이 오르면 월 영업이익이 얼마나 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"노쇼·취소 1건이 놓치는 공헌이익은 건당 공헌이익 40,535원입니다. 기본값(월 예약 78건 · 시술가 44,383원 · 65.5분 · 고정지출 2,140,000원)에서 노쇼/취소율이 5%면 월 영업이익 863,638원, 8%면 768,786원, 10%면 705,552원, 15%면 547,465원입니다. 노쇼·취소율 0%면 월 영업이익 1,021,724원으로 158,086원 늘어납니다."}},{"@type":"Question","name":"C22 예시 뷰티샵의 월 매출과 영업이익은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"C22 1인 네일·속눈썹·왁싱 뷰티샵 장부 예시(2026년 1~12월 · 예약 938건 · 시술완료 891건 · 노쇼 25건 · 취소 22건 · 회원권 60매 · 지출 103건)는 실매출 39,545,000원, 결제수수료 380,260원(0.96%), 재료원가 3,049,300원(7.7%), 공헌이익 36,115,440원(91.3%), 시간당 실수익 37,124원, 지출 25,680,000원, 영업이익 10,435,440원(26.4%)입니다. 월평균 매출 3,295,417원, 월평균 영업이익 869,620원, 월평균 74.25건입니다."}},{"@type":"Question","name":"카드수수료율은 어떤 값을 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"C22 장부의 예시 요율은 카드 2.0%, 간편결제 2.2%, 현금·계좌이체 0%이고, 회원권 차감(매출 인식)은 결제수수료가 없습니다. 결제수단이 섞인 실효 수수료율은 0.96%(380,260원 ÷ 39,545,000원)입니다. 매출 대부분이 카드면 2.0%, 간편결제 비중이 크면 2.2%를 넣고 실제 가맹점 수수료율이 있으면 직접 입력하세요."}},{"@type":"Question","name":"C22 시술 20종의 시간당 실수익은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"C22 시술현황 예시에서 시간당 실수익이 높은 시술은 인중·입술 왁싱 74,933원, 겨드랑이 왁싱 70,665원, 비키니 왁싱 66,405원, 눈썹 왁싱 66,369원, 팔 전체 왁싱 63,733원이고, 낮은 시술은 손톱 연장(팁) 28,134원, 젤네일 아트(2손) 29,848원, 속눈썹 연장(볼륨) 31,439원, 속눈썹 연장(자연눈썹) 31,810원, 젤네일 아트(포인트) 31,919원입니다. 카테고리별로는 왁싱 62,295원, 네일 34,038원, 속눈썹 33,639원이었습니다."}},{"@type":"Question","name":"1인 네일·속눈썹·왁싱 뷰티샵 장부(C22)와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 시술가·재료원가·소요시간·카드수수료율·월 예약건수·노쇼/취소율·월 고정지출로 건당 공헌이익, 시간당 실수익, 월 영업이익, 월 노쇼 기회손실, 손익분기 시술 건수를 빠르게 확인하는 무료 계산기입니다. C22 1인 네일·속눈썹·왁싱 뷰티샵 매출·시술 장부(12,000원)는 시술 20종·회원권 6종·시술장부 1,000행·회원권판매 200행·지출장부 140행·회원권현황(사용률·잔여부채)·시술현황(카테고리별·시술별·결제방법별·노쇼율)·세금적립·월별현황·요약까지 엑셀 12탭으로 1년치를 정리하는 유료 템플릿입니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 시술가·재료원가·소요시간·카드수수료율·예약건수·노쇼율·고정지출은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+      <a href="calc_interior_margin.html">인테리어 견적</a>
+      <a href="calc_resell_customs.html">관부가세·리셀</a>
+      <a href="calc_pension_bep.html">펜션 손익분기</a>
+      <a href="calc_hairsalon_incentive.html">헤어샵 인센티브</a>
+      <a href="calc_petgroom_profit.html">반려동물 미용·호텔</a>
+      <a href="calc_realtor_fee.html">부동산 중개보수</a>
+      <a href="calc_beautyshop_profit.html" aria-current="page">네일·왁싱 뷰티샵</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>1인 네일·속눈썹·왁싱 뷰티샵 시술 원가·시간당 실수익·노쇼 손실 계산기</h1>
+  <p class="lead">1인 네일·속눈썹·왁싱 뷰티샵(스튜디오) 원장님용 계산기입니다. <b>시술가</b>, <b>재료원가(1회)</b>, <b>소요시간(분)</b>, <b>카드수수료율</b>, <b>월 예약건수</b>, <b>노쇼/취소율(%)</b>, <b>월 고정지출</b>을 넣으면 <b>건당 공헌이익</b>, <b>시간당 매출·시간당 실수익</b>, <b>월 시술완료 건수·월 매출·월 영업이익</b>, <b>월 노쇼 기회손실</b>, <b>손익분기 시술 건수</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">건당 공헌이익</span>
+        <span class="v teal" id="sumContribution">0원</span>
+        <small id="sumContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">시간당 실수익</span>
+        <span class="v teal" id="sumHourlyProfit">0원</span>
+        <small id="sumHourlyProfitSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 시술완료 건수</span>
+        <span class="v" id="sumCompleted">0건</span>
+        <small id="sumCompletedSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 매출</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 공헌이익</span>
+        <span class="v" id="sumMonthlyContribution">0원</span>
+        <small id="sumMonthlyContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 영업이익 (추정)</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 노쇼·취소 기회손실</span>
+        <span class="v warn" id="sumLoss">0원</span>
+        <small id="sumLossSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">손익분기 시술완료 건수</span>
+        <span class="v" id="sumBep">0건</span>
+        <small id="sumBepSub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 시술 1건 -->
+  <section class="card">
+    <h2>1. 시술 1건 — 시술가 · 재료원가 · 소요시간 · 카드수수료율</h2>
+    <div class="row">
+      <div>
+        <label for="price">시술가 (원)</label>
+        <input id="price" type="number" inputmode="numeric" value="44383" min="0" step="100">
+        <div class="hint">C22 예시 시술 실매출 39,545,000원 ÷ 891건 = 44,383원</div>
+      </div>
+      <div>
+        <label for="material">재료원가 (1회, 원)</label>
+        <input id="material" type="number" inputmode="numeric" value="3422" min="0" step="50">
+        <div class="hint">C22 예시 재료원가 3,049,300원 ÷ 891건 = 3,422원 (7.7%)</div>
+      </div>
+      <div>
+        <label for="minutes">소요시간 (분)</label>
+        <input id="minutes" type="number" inputmode="decimal" value="65.5" min="1" step="5">
+        <div class="hint">C22 예시 총 소요시간 58,370분 ÷ 891건 = 65.5분</div>
+      </div>
+      <div>
+        <label for="feeRate">카드수수료율 (%)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="0.96" min="0" max="30" step="0.01">
+        <div class="hint">C22 실효 0.96% (카드 2.0% · 간편결제 2.2% · 회원권 차감·현금 0%)</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="C22 시술 프리셋">
+      <button type="button" data-menu="45000|3500|70">젤네일 원컬러 45,000 · 70분</button>
+      <button type="button" data-menu="50000|4000|80">젤네일 아트(포인트) 50,000 · 80분</button>
+      <button type="button" data-menu="65000|6000|110">손톱 연장(팁) 65,000 · 110분</button>
+      <button type="button" data-menu="60000|5000|100">속눈썹 연장 60,000 · 100분</button>
+      <button type="button" data-menu="10000|500|10">인중·입술 왁싱 10,000 · 10분</button>
+      <button type="button" data-menu="55000|4000|45">비키니 왁싱 55,000 · 45분</button>
+      <button type="button" data-menu="44383|3422|65.5">C22 평균 44,383 · 65.5분</button>
+    </div>
+    <div class="quick" aria-label="카드수수료율 프리셋">
+      <button type="button" data-fee="2.0">카드 2.0%</button>
+      <button type="button" data-fee="2.2">간편결제 2.2%</button>
+      <button type="button" data-fee="0">회원권 차감·현금 0%</button>
+      <button type="button" data-fee="0.96">C22 혼합 0.96%</button>
+    </div>
+    <p class="note" id="unitNote">—</p>
+  </section>
+
+  <!-- 2. 월 예약·노쇼·고정지출 -->
+  <section class="card">
+    <h2>2. 월 예약건수 · 노쇼/취소율 · 월 고정지출</h2>
+    <div class="row">
+      <div>
+        <label for="bookings">월 예약건수 (건)</label>
+        <input id="bookings" type="number" inputmode="numeric" value="78" min="0" step="1">
+        <div class="hint">C22 예시 연 938건 ÷ 12개월 = 78.2건 (시술완료 891 · 노쇼 25 · 취소 22)</div>
+      </div>
+      <div>
+        <label for="noShowRate">노쇼/취소율 (%)</label>
+        <input id="noShowRate" type="number" inputmode="decimal" value="5" min="0" max="100" step="0.1">
+        <div class="hint">C22 예시 (25 + 22) ÷ 938 = 5.0% · 목표 6% 이내</div>
+      </div>
+      <div>
+        <label for="fixedCost">월 고정지출 (원)</label>
+        <input id="fixedCost" type="number" inputmode="numeric" value="2140000" min="0" step="10000">
+        <div class="hint">C22 예시 지출 25,680,000원 ÷ 12개월 = 2,140,000원 (임대료·광고·인건비(보조)·공과금·소모품 등)</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="노쇼/취소율 프리셋">
+      <button type="button" data-noshow="0">노쇼 0%</button>
+      <button type="button" data-noshow="2">2%</button>
+      <button type="button" data-noshow="5">C22 5.0%</button>
+      <button type="button" data-noshow="6">목표 6%</button>
+      <button type="button" data-noshow="8">8%</button>
+      <button type="button" data-noshow="10">10%</button>
+      <button type="button" data-noshow="15">15%</button>
+    </div>
+    <p class="note" id="monthNote">—</p>
+  </section>
+
+  <!-- 3. 시술 1건 손익 계산표 -->
+  <section class="card">
+    <h2>3. 시술 1건 손익 계산표</h2>
+    <table aria-label="시술 1건 손익 계산표">
+      <tbody>
+        <tr><td>시술가</td><td id="u-price">—</td></tr>
+        <tr><td>− 카드수수료 (시술가 × 카드수수료율)</td><td id="u-fee">—</td></tr>
+        <tr><td>− 재료원가 (1회)</td><td id="u-material">—</td></tr>
+        <tr class="hi"><td>＝ 건당 공헌이익</td><td id="u-contribution">—</td></tr>
+        <tr><td>공헌이익률</td><td id="u-contributionrate">—</td></tr>
+        <tr><td>소요시간</td><td id="u-minutes">—</td></tr>
+        <tr><td>시간당 매출 (시술가 ÷ 소요시간 × 60)</td><td id="u-hourlyrevenue">—</td></tr>
+        <tr class="hi"><td>＝ 시간당 실수익 (공헌이익 ÷ 소요시간 × 60)</td><td id="u-hourlyprofit">—</td></tr>
+        <tr><td>재료원가율</td><td id="u-materialrate">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="unitTableNote">—</p>
+  </section>
+
+  <!-- 4. 월 손익·노쇼 손실·손익분기 -->
+  <section class="card">
+    <h2>4. 월 손익 · 노쇼 손실 · 손익분기 시술 건수</h2>
+    <table aria-label="월 손익·노쇼 손실 계산표">
+      <tbody>
+        <tr><td>월 예약건수</td><td id="m-bookings">—</td></tr>
+        <tr><td>노쇼·취소 건수 (예약 × 노쇼/취소율)</td><td id="m-lost">—</td></tr>
+        <tr><td>월 시술완료 건수</td><td id="m-completed">—</td></tr>
+        <tr><td>월 매출 (시술완료 × 시술가)</td><td id="m-revenue">—</td></tr>
+        <tr><td>− 월 결제수수료</td><td id="m-fee">—</td></tr>
+        <tr><td>− 월 재료원가</td><td id="m-material">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="m-contribution">—</td></tr>
+        <tr><td>− 월 고정지출</td><td id="m-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (추정)</td><td id="m-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="m-operatingrate">—</td></tr>
+        <tr><td>월 노쇼·취소 기회손실 (노쇼·취소 건수 × 시술가)</td><td id="m-loss">—</td></tr>
+        <tr><td>놓친 공헌이익 (노쇼·취소 건수 × 건당 공헌이익)</td><td id="m-lostcontribution">—</td></tr>
+        <tr><td>잃은 시간 (노쇼·취소 건수 × 소요시간)</td><td id="m-lostminutes">—</td></tr>
+        <tr><td>손익분기 시술완료 건수 (월 고정지출 ÷ 건당 공헌이익)</td><td id="m-bepcompleted">—</td></tr>
+        <tr class="hi"><td>손익분기 예약건수 (손익분기 완료 ÷ (1 − 노쇼율))</td><td id="m-bepbookings">—</td></tr>
+        <tr><td>손익분기 월매출 · 하루 필요 건수 (월 30일)</td><td id="m-beprevenue">—</td></tr>
+        <tr><td>현재 완료 건수 대비 여유</td><td id="m-gap">—</td></tr>
+        <tr><td>노쇼·취소율 0%일 때 월 영업이익</td><td id="m-zeronoshow">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="monthTableNote">—</p>
+  </section>
+
+  <!-- 5. 노쇼/취소율 시나리오 -->
+  <section class="card">
+    <h2>5. 노쇼/취소율 시나리오 (같은 시술가·같은 비용 기준)</h2>
+    <table aria-label="노쇼/취소율 시나리오">
+      <thead>
+        <tr><th>노쇼/취소율</th><th>노쇼·취소 건수</th><th>시술완료</th><th>월 매출</th><th>월 영업이익</th><th>영업이익률</th><th>기회손실</th><th>잃은 시간</th></tr>
+      </thead>
+      <tbody id="noshowRows"></tbody>
+    </table>
+    <p class="note" id="noshowNote">—</p>
+  </section>
+
+  <!-- 6. 시술가 시나리오 -->
+  <section class="card">
+    <h2>6. 시술가 시나리오 (±10%)</h2>
+    <table aria-label="시술가 시나리오">
+      <thead>
+        <tr><th>시술가</th><th>건당 공헌이익</th><th>시간당 실수익</th><th>월 공헌이익</th><th>월 영업이익</th><th>영업이익률</th></tr>
+      </thead>
+      <tbody id="priceRows"></tbody>
+    </table>
+    <p class="note" id="priceNote">—</p>
+  </section>
+
+  <!-- 7. C22 예시 -->
+  <section class="card">
+    <h2>7. C22 뷰티샵 장부 예시 — 2026년 1~12월 요약</h2>
+    <table aria-label="C22 카테고리별 정산">
+      <thead>
+        <tr><th>카테고리</th><th>시술건수</th><th>실매출</th><th>매출 비중</th><th>재료원가</th><th>공헌이익</th><th>공헌이익률</th><th>시간당 실수익</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>네일</td><td>435건</td><td>18,175,000원</td><td>46.0%</td><td>1,375,000원</td><td>16,650,160원</td><td>91.6%</td><td>34,038원</td></tr>
+        <tr><td>속눈썹</td><td>253건</td><td>13,810,000원</td><td>34.9%</td><td>1,137,000원</td><td>12,519,420원</td><td>90.7%</td><td>33,639원</td></tr>
+        <tr><td>왁싱</td><td>203건</td><td>7,560,000원</td><td>19.1%</td><td>537,300원</td><td>6,945,860원</td><td>91.9%</td><td>62,295원</td></tr>
+        <tr class="hi"><td>합계</td><td>891건</td><td>39,545,000원</td><td>100.0%</td><td>3,049,300원</td><td>36,115,440원</td><td>91.3%</td><td>37,124원</td></tr>
+      </tbody>
+    </table>
+    <table aria-label="C22 시간당 실수익 상위·하위 시술">
+      <thead>
+        <tr><th>구분</th><th>시술</th><th>시간당 실수익 (C22 실적)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="5">높은 시술</td><td>인중·입술 왁싱</td><td>74,933원</td></tr>
+        <tr><td>겨드랑이 왁싱</td><td>70,665원</td></tr>
+        <tr><td>비키니 왁싱</td><td>66,405원</td></tr>
+        <tr><td>눈썹 왁싱</td><td>66,369원</td></tr>
+        <tr><td>팔 전체 왁싱</td><td>63,733원</td></tr>
+        <tr><td rowspan="5">낮은 시술</td><td>손톱 연장(팁)</td><td>28,134원</td></tr>
+        <tr><td>젤네일 아트(2손)</td><td>29,848원</td></tr>
+        <tr><td>속눈썹 연장(볼륨)</td><td>31,439원</td></tr>
+        <tr><td>속눈썹 연장(자연눈썹)</td><td>31,810원</td></tr>
+        <tr><td>젤네일 아트(포인트)</td><td>31,919원</td></tr>
+      </tbody>
+    </table>
+    <table aria-label="C22 회원권·노쇼·세금 요약">
+      <tbody>
+        <tr><td>연간 예약 · 시술완료</td><td>938건 · 891건 (노쇼 25건 · 취소 22건 → 노쇼·취소율 5.0%)</td></tr>
+        <tr><td>실매출 · 객단가</td><td>39,545,000원 · 44,383원 (회원권 차감 220건 9,828,000원 포함)</td></tr>
+        <tr><td>결제수수료 · 재료원가</td><td>380,260원 (0.96%) · 3,049,300원 (7.7%)</td></tr>
+        <tr class="hi"><td>공헌이익 · 시간당 실수익</td><td>36,115,440원 (91.3%) · 37,124원</td></tr>
+        <tr><td>지출 · 영업이익</td><td>25,680,000원 · 10,435,440원 (26.4%)</td></tr>
+        <tr><td>회원권 판매 · 매출 인식 · 잔여부채</td><td>60매 16,900,000원 · 220회 9,828,000원 · 7,072,000원 (41.9%) · 사용률 58.2%</td></tr>
+        <tr><td>노쇼·취소 기회손실 · 잃은 시간</td><td>2,140,000원 (노쇼 1,080,000 + 취소 1,060,000) · 3,195분</td></tr>
+        <tr><td>세금 적립</td><td>부가세 납부 예정 2,755,003원 · 종합소득세 적립 1,565,316원</td></tr>
+        <tr><td>개선 시뮬레이션 후 영업이익</td><td>15,722,475원 (39.8%) · +5,287,035원</td></tr>
+      </tbody>
+    </table>
+    <p class="note">C22 1인 네일·속눈썹·왁싱 뷰티샵 매출·시술 장부(글로우 네일&amp;래시 · 2026년 1~12월 예시)의 실계산값입니다. C22 예시 요약은 연간 합계를 그대로 옮긴 값이고, 이 계산기의 기본값은 연간 실적을 월평균(44,383원 · 3,422원 · 65.5분 · 0.96% · 78건 · 5.0% · 2,140,000원)으로 반올림해 넣은 값이라 월 영업이익이 863,638원(26.3%)으로 C22 월평균 869,620원(26.4%)과 5,982원 차이가 납니다.</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>시술 한 줄로 시간당 실수익·회원권 잔여부채·노쇼까지, 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">1인 네일·속눈썹·왁싱 뷰티샵 매출·시술 장부 — 시술 메뉴 20종, 회원권 6종, 시술장부 1,000행, 회원권판매 200행, 지출장부 140행, 회원권현황(사용률·잔여부채), 시술현황(카테고리별·시술별·결제방법별·노쇼율), 세금적립, 월별현황, 개선 시뮬레이션까지 시술 한 줄씩 적으면 결제수수료·재료원가·공헌이익·시간당 실수익이 자동 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-beautyshop">네일·속눈썹·왁싱 뷰티샵 매출·시술 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>네일·속눈썹·왁싱 시술 1건 공헌이익은 어떻게 계산하나요?</summary>
+    <p>건당 공헌이익 = 시술가 − 카드수수료(시술가 × 카드수수료율) − 재료원가(1회)입니다. C22 평균(시술가 44,383원 · 재료원가 3,422원 · 카드수수료율 0.96%)에서는 카드수수료 426원, 공헌이익 40,535원(공헌이익률 91.3%)입니다. C22 예시 1번(시술가 55,000원 · 재료 5,000원 · 카드 2.0%)이면 수수료 1,100원, 공헌이익 48,900원입니다.</p>
+  </details>
+  <details><summary>시간당 실수익은 어떻게 계산하나요?</summary>
+    <p>시간당 실수익 = 건당 공헌이익 ÷ 소요시간(분) × 60입니다. 시간당 매출은 시술가 ÷ 소요시간(분) × 60입니다. C22 평균(시술가 44,383원 · 공헌이익 40,535원 · 65.5분)에서는 시간당 매출 40,656원, 시간당 실수익 37,131원입니다. 시간당 실수익이 높은 시술은 인중·입술 왁싱 74,933원 · 겨드랑이 왁싱 70,665원 · 비키니 왁싱 66,405원이고, 낮은 시술은 손톱 연장(팁) 28,134원 · 젤네일 아트(2손) 29,848원입니다.</p>
+  </details>
+  <details><summary>월 노쇼·취소 기회손실은 어떻게 계산하나요?</summary>
+    <p>월 노쇼·취소 건수 = 월 예약건수 × 노쇼/취소율이고, 월 노쇼 기회손실 = 노쇼·취소 건수 × 시술가(정가), 잃은 시간 = 노쇼·취소 건수 × 소요시간(분)입니다. 기본값(월 예약 78건 · 노쇼/취소율 5.0% · 시술가 44,383원 · 65.5분)에서는 월 3.9건, 기회손실 173,094원, 잃은 시간 255.5분, 놓친 공헌이익 158,086원입니다. C22 연간 예시는 노쇼 25건·취소 22건(5.0%)으로 기회손실 2,140,000원, 잃은 시간 3,195분이었습니다.</p>
+  </details>
+  <details><summary>월 영업이익과 손익분기 시술 건수는 어떻게 계산하나요?</summary>
+    <p>월 시술완료 건수 = 월 예약건수 × (1 − 노쇼/취소율), 월 공헌이익 = 시술완료 건수 × 건당 공헌이익, 월 영업이익 = 월 공헌이익 − 월 고정지출입니다. 기본값에서는 시술완료 74.1건, 월 매출 3,288,780원, 월 공헌이익 3,003,638원, 월 고정지출 2,140,000원을 빼 월 영업이익 863,638원(26.3%)입니다. 손익분기 시술완료 건수 = 월 고정지출 ÷ 건당 공헌이익 = 52.8건, 예약건수로는 55.6건입니다.</p>
+  </details>
+  <details><summary>노쇼/취소율이 오르면 월 영업이익이 얼마나 줄어드나요?</summary>
+    <p>노쇼·취소 1건이 놓치는 공헌이익은 건당 공헌이익 40,535원입니다. 기본값(월 예약 78건 · 시술가 44,383원 · 65.5분 · 고정지출 2,140,000원)에서 노쇼/취소율이 5%면 월 영업이익 863,638원, 8%면 768,786원, 10%면 705,552원, 15%면 547,465원입니다. 노쇼·취소율 0%면 월 영업이익 1,021,724원으로 158,086원 늘어납니다.</p>
+  </details>
+  <details><summary>C22 예시 뷰티샵의 월 매출과 영업이익은 얼마인가요?</summary>
+    <p>C22 1인 네일·속눈썹·왁싱 뷰티샵 장부 예시(2026년 1~12월 · 예약 938건 · 시술완료 891건 · 노쇼 25건 · 취소 22건 · 회원권 60매 · 지출 103건)는 실매출 39,545,000원, 결제수수료 380,260원(0.96%), 재료원가 3,049,300원(7.7%), 공헌이익 36,115,440원(91.3%), 시간당 실수익 37,124원, 지출 25,680,000원, 영업이익 10,435,440원(26.4%)입니다. 월평균 매출 3,295,417원, 월평균 영업이익 869,620원, 월평균 74.25건입니다.</p>
+  </details>
+  <details><summary>카드수수료율은 어떤 값을 넣어야 하나요?</summary>
+    <p>C22 장부의 예시 요율은 카드 2.0%, 간편결제 2.2%, 현금·계좌이체 0%이고, 회원권 차감(매출 인식)은 결제수수료가 없습니다. 결제수단이 섞인 실효 수수료율은 0.96%(380,260원 ÷ 39,545,000원)입니다. 매출 대부분이 카드면 2.0%, 간편결제 비중이 크면 2.2%를 넣고 실제 가맹점 수수료율이 있으면 직접 입력하세요.</p>
+  </details>
+  <details><summary>C22 시술 20종의 시간당 실수익은 어떻게 다른가요?</summary>
+    <p>C22 시술현황 예시에서 시간당 실수익이 높은 시술은 인중·입술 왁싱 74,933원, 겨드랑이 왁싱 70,665원, 비키니 왁싱 66,405원, 눈썹 왁싱 66,369원, 팔 전체 왁싱 63,733원이고, 낮은 시술은 손톱 연장(팁) 28,134원, 젤네일 아트(2손) 29,848원, 속눈썹 연장(볼륨) 31,439원, 속눈썹 연장(자연눈썹) 31,810원, 젤네일 아트(포인트) 31,919원입니다. 카테고리별로는 왁싱 62,295원, 네일 34,038원, 속눈썹 33,639원이었습니다.</p>
+  </details>
+  <details><summary>1인 네일·속눈썹·왁싱 뷰티샵 장부(C22)와 무엇이 다른가요?</summary>
+    <p>이 계산기는 시술가·재료원가·소요시간·카드수수료율·월 예약건수·노쇼/취소율·월 고정지출로 건당 공헌이익, 시간당 실수익, 월 영업이익, 월 노쇼 기회손실, 손익분기 시술 건수를 빠르게 확인하는 무료 계산기입니다. C22 1인 네일·속눈썹·왁싱 뷰티샵 매출·시술 장부(12,000원)는 시술 20종·회원권 6종·시술장부 1,000행·회원권판매 200행·지출장부 140행·회원권현황(사용률·잔여부채)·시술현황(카테고리별·시술별·결제방법별·노쇼율)·세금적립·월별현황·요약까지 엑셀 12탭으로 1년치를 정리하는 유료 템플릿입니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 시술가·재료원가·소요시간·카드수수료율·예약건수·노쇼율·고정지출은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 1인 네일·속눈썹·왁싱 뷰티샵 매출·시술 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 시술가·재료원가·소요시간·카드수수료율·예약건수·노쇼율·고정지출은 샵과 가격표에 따라 다를 수 있으니 실제 금액으로 바꿔 확인하세요. 부가세·종합소득세·대표 인건비·이자·감가상각은 반영하지 않았으며, 세무 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 23종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var BEAUTY_RULES = { DAYS_PER_MONTH: 30 };
+function beautyClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+/* 1인 네일·속눈썹·왁싱 뷰티샵 시술 원가·시간당 실수익·노쇼 손실 — C22 장부 규칙 재현
+   카드수수료 = 시술가 × 카드수수료율
+   건당 공헌이익 = 시술가 − 카드수수료 − 재료원가(1회)
+   시간당 매출 = 시술가 ÷ 소요시간(분) × 60
+   시간당 실수익 = 건당 공헌이익 ÷ 소요시간(분) × 60
+   노쇼·취소 건수 = 월 예약건수 × 노쇼/취소율
+   월 시술완료 건수 = 월 예약건수 − 노쇼·취소 건수
+   월 매출 = 시술완료 건수 × 시술가
+   월 공헌이익 = 시술완료 건수 × 건당 공헌이익
+   월 영업이익 = 월 공헌이익 − 월 고정지출
+   월 노쇼·취소 기회손실 = 노쇼·취소 건수 × 시술가 (C22: 정가 합계 기준)
+   놓친 공헌이익 = 노쇼·취소 건수 × 건당 공헌이익 · 잃은 시간 = 노쇼·취소 건수 × 소요시간(분)
+   손익분기 시술완료 건수 = 월 고정지출 ÷ 건당 공헌이익
+   손익분기 예약건수 = 손익분기 시술완료 건수 ÷ (1 − 노쇼/취소율) */
+function calcBeautyShop(o) {
+  o = o || {};
+  var price = Math.max(0, Number(o.price) || 0);
+  var material = Math.max(0, Number(o.material) || 0);
+  var minutes = (o.minutes != null && Number(o.minutes) > 0) ? Number(o.minutes) : 60;
+  var feeRate = beautyClamp(Number(o.feeRate) || 0, 0, 0.5);
+  var bookings = Math.max(0, Number(o.bookings) || 0);
+  var noShowRate = beautyClamp(Number(o.noShowRate) || 0, 0, 1);
+  var fixedCost = Math.max(0, Number(o.fixedCost) || 0);
+
+  var fee = price * feeRate;
+  var contribution = price - fee - material;
+  var contributionRate = price > 0 ? contribution / price : 0;
+  var materialRate = price > 0 ? material / price : 0;
+  var hourlyRevenue = price / minutes * 60;
+  var hourlyProfit = contribution / minutes * 60;
+
+  var lostBookings = bookings * noShowRate;
+  var completed = bookings - lostBookings;
+  var monthlyRevenue = completed * price;
+  var monthlyFee = completed * fee;
+  var monthlyMaterial = completed * material;
+  var monthlyContribution = completed * contribution;
+  var monthlyLoss = lostBookings * price;
+  var lostContribution = lostBookings * contribution;
+  var lostMinutes = lostBookings * minutes;
+  var operating = monthlyContribution - fixedCost;
+  var operatingRate = monthlyRevenue > 0 ? operating / monthlyRevenue : 0;
+
+  var bepCompleted = contribution > 0 ? fixedCost / contribution : 0;
+  var bepBookings = (1 - noShowRate) > 0 ? bepCompleted / (1 - noShowRate) : 0;
+  var bepMonthlyRevenue = bepCompleted * price;
+  var bepDailyCompleted = bepCompleted / BEAUTY_RULES.DAYS_PER_MONTH;
+  var countGap = completed - bepCompleted;
+
+  var zeroNoShowContribution = bookings * contribution;
+  var zeroNoShowOperating = zeroNoShowContribution - fixedCost;
+  var zeroNoShowRate = bookings * price > 0 ? zeroNoShowOperating / (bookings * price) : 0;
+
+  var verdict;
+  if (price <= 0 || bookings <= 0) verdict = 'wait';
+  else if (operating >= 0) verdict = 'profit';
+  else verdict = 'loss';
+
+  return {
+    price: price, material: material, minutes: minutes, feeRate: feeRate,
+    bookings: bookings, noShowRate: noShowRate, fixedCost: fixedCost,
+    fee: fee, contribution: contribution, contributionRate: contributionRate, materialRate: materialRate,
+    hourlyRevenue: hourlyRevenue, hourlyProfit: hourlyProfit,
+    lostBookings: lostBookings, completed: completed,
+    monthlyRevenue: monthlyRevenue, monthlyFee: monthlyFee, monthlyMaterial: monthlyMaterial,
+    monthlyContribution: monthlyContribution, monthlyLoss: monthlyLoss,
+    lostContribution: lostContribution, lostMinutes: lostMinutes,
+    operating: operating, operatingRate: operatingRate,
+    bepCompleted: bepCompleted, bepBookings: bepBookings, bepMonthlyRevenue: bepMonthlyRevenue,
+    bepDailyCompleted: bepDailyCompleted, countGap: countGap,
+    zeroNoShowContribution: zeroNoShowContribution, zeroNoShowOperating: zeroNoShowOperating,
+    zeroNoShowRate: zeroNoShowRate, verdict: verdict
+  };
+}
+
+/* 노쇼/취소율 시나리오 — 0·2·4·5·6·8·10·12·15% + 입력값(목록에 없으면 자동 추가) */
+function calcBeautyNoShowScenarios(o) {
+  var rates = [0, 0.02, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12, 0.15];
+  var cur = beautyClamp(Number(o && o.noShowRate) || 0, 0, 1);
+  var found = false;
+  for (var i = 0; i < rates.length; i++) { if (Math.abs(rates[i] - cur) < 1e-9) found = true; }
+  if (!found) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.noShowRate = rates[j];
+    var r = calcBeautyShop(o2);
+    out.push({
+      rate: rates[j], lostBookings: r.lostBookings, completed: r.completed,
+      monthlyRevenue: r.monthlyRevenue, monthlyContribution: r.monthlyContribution,
+      operating: r.operating, operatingRate: r.operatingRate,
+      monthlyLoss: r.monthlyLoss, lostMinutes: r.lostMinutes,
+      isCurrent: Math.abs(rates[j] - cur) < 1e-9
+    });
+  }
+  return out;
+}
+
+/* 시술가 시나리오 — −10% · −5% · 현재 · +5% · +10% */
+function calcBeautyPriceScenarios(o) {
+  var factors = [0.9, 0.95, 1.0, 1.05, 1.1];
+  var curPrice = Math.max(0, Number(o && o.price) || 0);
+  var out = [];
+  for (var i = 0; i < factors.length; i++) {
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.price = curPrice * factors[i];
+    var r = calcBeautyShop(o2);
+    out.push({
+      factor: factors[i], price: r.price, contribution: r.contribution,
+      hourlyProfit: r.hourlyProfit, monthlyContribution: r.monthlyContribution,
+      operating: r.operating, operatingRate: r.operatingRate,
+      isCurrent: Math.abs(factors[i] - 1) < 1e-9
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var pct2 = function (n) { return (n * 100).toFixed(2) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var num1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+  var num2 = function (n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR'); };
+
+  function readState() {
+    return {
+      price: num('price'), material: num('material'), minutes: num('minutes'),
+      feeRate: num('feeRate') / 100, bookings: num('bookings'),
+      noShowRate: num('noShowRate') / 100, fixedCost: num('fixedCost')
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcBeautyShop(o);
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.verdict === 'wait') { badge.textContent = '시술가·예약건수를 입력하세요'; badge.className = 'badge'; }
+    else if (r.verdict === 'profit') { badge.textContent = '월 영업이익 흑자 — 영업이익률 ' + pct(r.operatingRate); badge.className = 'badge ok'; }
+    else { badge.textContent = '월 영업손실 — 손익분기 ' + num1(r.bepCompleted) + '건 미달'; badge.className = 'badge off'; }
+
+    $('sumContribution').textContent = won(r.contribution);
+    $('sumContribution').className = 'v ' + (r.contribution < 0 ? 'warn' : 'teal');
+    $('sumContributionSub').textContent = '공헌이익률 ' + pct(r.contributionRate) + ' · 카드수수료 ' + won(r.fee) + ' (' + pct2(r.feeRate) + ') · 재료 ' + won(r.material);
+    $('sumHourlyProfit').textContent = won(r.hourlyProfit);
+    $('sumHourlyProfit').className = 'v ' + (r.hourlyProfit < 0 ? 'warn' : 'teal');
+    $('sumHourlyProfitSub').textContent = '시간당 매출 ' + won(r.hourlyRevenue) + ' · ' + num1(r.minutes) + '분 기준';
+    $('sumCompleted').textContent = num1(r.completed) + '건';
+    $('sumCompletedSub').textContent = '월 예약 ' + num1(r.bookings) + '건 × (1 − ' + pct(r.noShowRate) + ') · 노쇼·취소 ' + num1(r.lostBookings) + '건';
+    $('sumRevenue').textContent = won(r.monthlyRevenue);
+    $('sumRevenueSub').textContent = num1(r.completed) + '건 × ' + won(r.price) + ' · 결제수수료 ' + won(r.monthlyFee) + ' · 재료 ' + won(r.monthlyMaterial);
+    $('sumMonthlyContribution').textContent = won(r.monthlyContribution);
+    $('sumMonthlyContribution').className = 'v ' + (r.monthlyContribution < 0 ? 'warn' : '');
+    $('sumMonthlyContributionSub').textContent = num1(r.completed) + '건 × ' + won(r.contribution) + ' (' + pct(r.contributionRate) + ')';
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : (r.verdict === 'profit' ? 'teal' : ''));
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 월 고정지출 ' + won(r.fixedCost);
+    $('sumLoss').textContent = won(r.monthlyLoss);
+    $('sumLoss').className = 'v ' + (r.monthlyLoss > 0 ? 'warn' : '');
+    $('sumLossSub').textContent = '월 ' + num1(r.lostBookings) + '건 · 잃은 시간 ' + num1(r.lostMinutes) + '분 · 놓친 공헌이익 ' + won(r.lostContribution);
+    $('sumBep').textContent = r.contribution > 0 ? num1(r.bepCompleted) + '건' : '—';
+    $('sumBepSub').textContent = r.contribution > 0 ? '예약 ' + num1(r.bepBookings) + '건 · 월매출 ' + won(r.bepMonthlyRevenue) + ' · 현재 ' + (r.countGap >= 0 ? '+' : '−') + num1(Math.abs(r.countGap)) + '건' : '건당 공헌이익이 0 이하';
+
+    var note = '시술 1건: ' + won(r.price) + ' − 카드수수료 ' + won(r.fee) + ' − 재료 ' + won(r.material) + ' = 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + ') · ' + num1(r.minutes) + '분 → 시간당 실수익 ' + won(r.hourlyProfit) + '. ';
+    note += '월: 예약 ' + num1(r.bookings) + '건 × (1 − ' + pct(r.noShowRate) + ') = 시술완료 ' + num1(r.completed) + '건 → 매출 ' + won(r.monthlyRevenue) + ' · 공헌이익 ' + won(r.monthlyContribution) + ' − 고정지출 ' + won(r.fixedCost) + ' = 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    note += '노쇼·취소 ' + num1(r.lostBookings) + '건 → 기회손실 ' + won(r.monthlyLoss) + ' · 잃은 시간 ' + num1(r.lostMinutes) + '분. 부가세·소득세·대표 인건비·감가상각은 반영하지 않았습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 입력 힌트 ---------- */
+    $('unitNote').textContent = '카드수수료 ' + won(r.fee) + ' (' + pct2(r.feeRate) + ') · 재료원가율 ' + pct(r.materialRate) + ' · 건당 공헌이익 ' + won(r.contribution) + ' (' + pct(r.contributionRate) + ') · 시간당 매출 ' + won(r.hourlyRevenue) + ' · 시간당 실수익 ' + won(r.hourlyProfit) + '.';
+    $('monthNote').textContent = '월 예약 ' + num1(r.bookings) + '건 · 노쇼/취소율 ' + pct(r.noShowRate) + ' → 노쇼·취소 ' + num1(r.lostBookings) + '건, 시술완료 ' + num1(r.completed) + '건. 월 고정지출 ' + won(r.fixedCost) + ' (연 ' + won(r.fixedCost * 12) + ').';
+
+    /* ---------- 1건 손익 ---------- */
+    $('u-price').textContent = won(r.price);
+    $('u-fee').textContent = '-' + won(r.fee);
+    $('u-material').textContent = '-' + won(r.material);
+    $('u-contribution').textContent = won(r.contribution);
+    $('u-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('u-contributionrate').textContent = pct(r.contributionRate);
+    $('u-minutes').textContent = num1(r.minutes) + '분';
+    $('u-hourlyrevenue').textContent = won(r.hourlyRevenue);
+    $('u-hourlyprofit').textContent = won(r.hourlyProfit);
+    $('u-hourlyprofit').className = r.hourlyProfit < 0 ? 'neg' : 'pos';
+    $('u-materialrate').textContent = pct(r.materialRate);
+    $('unitTableNote').textContent = '건당 공헌이익 = ' + won(r.price) + ' − 카드수수료 ' + won(r.fee) + ' − 재료 ' + won(r.material) + ' = ' + won(r.contribution) + '. 시간당 실수익 = ' + won(r.contribution) + ' ÷ ' + num1(r.minutes) + '분 × 60 = ' + won(r.hourlyProfit) + '. 시술가 10%를 올리면(+' + won(r.price * 0.1) + ') 건당 공헌이익은 ' + won(r.contribution + r.price * 0.1 * (1 - r.feeRate)) + '으로 늘어납니다.';
+
+    /* ---------- 월 손익 ---------- */
+    $('m-bookings').textContent = num1(r.bookings) + '건';
+    $('m-lost').textContent = num1(r.lostBookings) + '건 (' + pct(r.noShowRate) + ')';
+    $('m-completed').textContent = num1(r.completed) + '건';
+    $('m-revenue').textContent = won(r.monthlyRevenue);
+    $('m-fee').textContent = '-' + won(r.monthlyFee);
+    $('m-material').textContent = '-' + won(r.monthlyMaterial);
+    $('m-contribution').textContent = won(r.monthlyContribution);
+    $('m-contribution').className = r.monthlyContribution < 0 ? 'neg' : 'pos';
+    $('m-fixed').textContent = r.fixedCost > 0 ? '-' + won(r.fixedCost) : '0원';
+    $('m-operating').textContent = won(r.operating);
+    $('m-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('m-operatingrate').textContent = r.monthlyRevenue > 0 ? pct(r.operatingRate) : '—';
+    $('m-operatingrate').className = r.operating < 0 ? 'neg' : 'pos';
+    $('m-loss').textContent = won(r.monthlyLoss);
+    $('m-loss').className = r.monthlyLoss > 0 ? 'neg' : '';
+    $('m-lostcontribution').textContent = won(r.lostContribution);
+    $('m-lostminutes').textContent = num1(r.lostMinutes) + '분';
+    $('m-bepcompleted').textContent = r.contribution > 0 ? num1(r.bepCompleted) + '건' : '—';
+    $('m-bepbookings').textContent = r.contribution > 0 ? num1(r.bepBookings) + '건' : '—';
+    $('m-bepbookings').className = 'pos';
+    $('m-beprevenue').textContent = r.contribution > 0 ? won(r.bepMonthlyRevenue) + ' · 일 ' + num1(r.bepDailyCompleted) + '건' : '—';
+    $('m-gap').textContent = r.contribution > 0 ? ((r.countGap >= 0 ? '+' : '−') + num1(Math.abs(r.countGap)) + '건 (' + (r.countGap >= 0 ? '흑자 구간' : '적자 구간') + ')') : '—';
+    $('m-gap').className = r.countGap >= 0 ? 'pos' : 'neg';
+    $('m-zeronoshow').textContent = won(r.zeroNoShowOperating) + ' (' + pct(r.zeroNoShowRate) + ') · ' + ((r.zeroNoShowOperating - r.operating) >= 0 ? '+' : '−') + won(Math.abs(r.zeroNoShowOperating - r.operating));
+
+    var mnote = '월 매출 = ' + num1(r.completed) + '건 × ' + won(r.price) + ' = ' + won(r.monthlyRevenue) + ' → 공헌이익 ' + won(r.monthlyContribution) + ' (' + pct(r.contributionRate) + ') − 고정지출 ' + won(r.fixedCost) + ' = 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + '). ';
+    mnote += '손익분기 시술완료 건수 = ' + won(r.fixedCost) + ' ÷ ' + won(r.contribution) + ' = ' + num1(r.bepCompleted) + '건 → 예약건수 ' + num1(r.bepBookings) + '건 (' + (1 - r.noShowRate) > 0 ? '노쇼/취소율 ' + pct(r.noShowRate) + ' 반영' : '') + '). ';
+    mnote += '노쇼·취소 ' + num1(r.lostBookings) + '건은 정가 기준 기회손실 ' + won(r.monthlyLoss) + ', 놓친 공헌이익 ' + won(r.lostContribution) + ', 잃은 시간 ' + num1(r.lostMinutes) + '분입니다.';
+    $('monthTableNote').textContent = mnote;
+
+    /* ---------- 노쇼/취소율 시나리오 ---------- */
+    var ns = calcBeautyNoShowScenarios(o);
+    var nh = '';
+    ns.forEach(function (s) {
+      nh += '<tr' + (s.isCurrent ? ' class="hi"' : '') + '><td>' + pct(s.rate) + (s.isCurrent ? ' (현재)' : '') + '</td><td>' + num1(s.lostBookings) + '건</td><td>' + num1(s.completed) + '건</td><td>' + won(s.monthlyRevenue) + '</td><td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + won(s.operating) + '</td><td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + pct(s.operatingRate) + '</td><td>' + won(s.monthlyLoss) + '</td><td>' + num1(s.lostMinutes) + '분</td></tr>';
+    });
+    $('noshowRows').innerHTML = nh;
+    $('noshowNote').textContent = '같은 시술가 ' + won(r.price) + ' · 같은 비용 · 같은 예약건수 ' + num1(r.bookings) + '건 기준으로 노쇼/취소율만 바꾼 표입니다. 노쇼·취소율이 1%p 오르면 월 영업이익이 약 ' + won(r.contribution * r.bookings * 0.01) + ' 줄어듭니다. 손익분기 시술완료 건수는 ' + num1(r.bepCompleted) + '건입니다.';
+
+    /* ---------- 시술가 시나리오 ---------- */
+    var ps = calcBeautyPriceScenarios(o);
+    var ph = '';
+    ps.forEach(function (s) {
+      ph += '<tr' + (s.isCurrent ? ' class="hi"' : '') + '><td>' + won(s.price) + (s.isCurrent ? ' (현재)' : (s.factor > 1 ? ' (+' + Math.round((s.factor - 1) * 100) + '%)' : ' (' + Math.round((s.factor - 1) * 100) + '%)')) + '</td><td>' + won(s.contribution) + '</td><td>' + won(s.hourlyProfit) + '</td><td>' + won(s.monthlyContribution) + '</td><td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + won(s.operating) + '</td><td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + pct(s.operatingRate) + '</td></tr>';
+    });
+    $('priceRows').innerHTML = ph;
+    $('priceNote').textContent = '같은 재료원가·소요시간·카드수수료율·예약건수·노쇼율·고정지출 기준으로 시술가만 ±5%·±10% 바꾼 표입니다. C22 개선 시뮬레이션에서는 시술 가격 5% 인상이 연간 +1,937,705원을 더했습니다.';
+
+    /* 톱 색상 */
+    $('sumContribution').className = 'v ' + (r.contribution < 0 ? 'warn' : 'teal');
+    $('sumHourlyProfit').className = 'v ' + (r.hourlyProfit < 0 ? 'warn' : 'teal');
+    $('sumCompleted').className = 'v';
+    $('sumRevenue').className = 'v';
+    $('sumMonthlyContribution').className = 'v ' + (r.monthlyContribution < 0 ? 'warn' : '');
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : (r.verdict === 'profit' ? 'teal' : ''));
+    $('sumLoss').className = 'v ' + (r.monthlyLoss > 0 ? 'warn' : '');
+    $('sumBep').className = 'v';
+  }
+
+  var ids = ['price', 'material', 'minutes', 'feeRate', 'bookings', 'noShowRate', 'fixedCost'];
+  ids.forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  document.querySelectorAll('.quick button[data-menu]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-menu').split('|');
+      $('price').value = p[0];
+      $('material').value = p[1];
+      $('minutes').value = p[2];
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-fee]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('feeRate').value = btn.getAttribute('data-fee');
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-noshow]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('noShowRate').value = btn.getAttribute('data-noshow');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
