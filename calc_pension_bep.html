@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>펜션·풀빌라·독채 예약률·손익분기(BEP)·수수료 계산기 (2026)</title>
+<meta name="description" content="펜션·풀빌라·독채·숙소 사장님용 무료 계산기. 객실 수, 평균 객실요금(ADR), 예약률, 채널 수수료율(직접 2.2%·야놀자 11.5%·여기어때 11%·에어비앤비 15%·부킹닷컴 15.5%), 박당 청소비·어메니티비, 월 고정비, 목표 예약률 55%를 넣으면 손익분기 예약률(BEP)·박수·매출, 월 공헌이익·영업이익, RevPAR, 안전여유율, 목표 대비 달성 판정과 채널별 수수료 비교표를 계산합니다. 설치 없음, 2026년 기준.">
+<link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pension_bep.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서 계산소">
+<meta property="og:title" content="펜션·풀빌라·독채 예약률·손익분기(BEP)·수수료 계산기 (2026)">
+<meta property="og:description" content="객실 수·ADR·예약률·채널 수수료율·박당 청소비·어메니티비·월 고정비로 손익분기 예약률(BEP)·박수·매출, 공헌이익·영업이익, RevPAR, 안전여유율, 목표 대비 달성 여부와 채널별 수수료 비교표를 계산합니다.">
+<meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pension_bep.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"펜션·풀빌라·독채 예약률·손익분기(BEP)·수수료 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_pension_bep.html","description":"펜션·풀빌라·독채·숙소 사장님을 위한 무료 계산기. 객실 수, 평균 객실요금(ADR), 예약률, 채널 수수료율(직접 2.2%·야놀자 11.5%·여기어때 11%·에어비앤비 15%·부킹닷컴 15.5%), 박당 청소비·어메니티비, 월 고정비, 목표 예약률을 넣으면 손익분기 예약률(BEP)·박수·매출, 월 공헌이익·영업이익, RevPAR, 안전여유율, 목표 대비 달성 판정과 채널별 수수료 비교표를 계산합니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Break-even & Occupancy Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["객실 수·월 일수로 월 가용 박수 자동 계산(객실 수 × 30일)","평균 객실요금(ADR)·예상 예약률·목표 예약률 입력","채널 수수료율 프리셋(직접예약 2.2%·야놀자 11.5%·여기어때 11.0%·에어비앤비 15.0%·부킹닷컴 15.5%)·직접 입력","박당 청소비·박당 어메니티비","월 고정비 9개 항목(임차료·전기수도가스·인건비·세탁린넨·광고·세금보험·통신·수리청소조경·기타)","월 손익분기 예약률(BEP)·숙박 박수·월매출·일매출","월 공헌이익·영업이익·영업이익률","RevPAR·안전여유율·목표 예약률 대비 달성 판정","채널별 수수료 비교표(수수료·공헌이익·영업이익·손익분기 예약률)","예약률 시나리오(30~65%)"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"펜션·독채 손익분기 예약률(BEP)은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"공헌이익률 = 1 − 채널 수수료율 − (박당 청소비 + 박당 어메니티비) ÷ ADR입니다. 손익분기 월매출 = 월 고정비 ÷ 공헌이익률, 손익분기 월 숙박 박수 = 손익분기 월매출 ÷ ADR, 손익분기 예약률 = 손익분기 박수 ÷ 월 가용 박수(객실 수 × 30일)입니다. 예시(7실·ADR 213,751원·예약률 50%·고정비 10,471,083원·수수료 9.26%·청소 40,493원·어메니티 4,854원)에서는 공헌이익률 69.5%, 손익분기 월매출 15,060,861원, 월 70.5박, 손익분기 예약률 33.6%입니다."}},{"@type":"Question","name":"월 가용 박수와 RevPAR는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 가용 박수 = 객실 수 × 월 일수(기본 30일)입니다. 7실이면 210박이고, 예약 박수 = 월 가용 박수 × 예약률(50%면 105박)입니다. RevPAR(객실당 가용 1박 매출) = ADR × 예약률로 213,751원 × 50% = 106,876원이며, 월 실매출 ÷ 월 가용 박수와 같습니다."}},{"@type":"Question","name":"공헌이익과 영업이익은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"월 실매출 = 예약 박수 × ADR입니다. 여기서 채널 수수료(실매출 × 수수료율), 청소비(예약 박수 × 박당 청소비), 어메니티비(예약 박수 × 박당 어메니티비)를 빼면 월 공헌이익이고, 월 고정비(임차료·공과금·인건비 등)를 빼면 월 영업이익입니다. 예시에서는 실매출 22,443,855원 − 수수료 2,078,301원 − 청소비 4,251,765원 − 어메니티비 509,670원 = 공헌이익 15,604,119원(69.5%)이고, 고정비 10,471,083원을 빼면 영업이익 5,133,036원(22.9%)입니다."}},{"@type":"Question","name":"안전여유율과 목표 예약률 달성 판정은 어떻게 보나요?","acceptedAnswer":{"@type":"Answer","text":"안전여유율 = 1 − 손익분기 월매출 ÷ 현재 월 실매출입니다. 예시는 1 − 15,060,861원 ÷ 22,443,855원 = 32.9%로, 매출이 32.9% 줄어도 본전이라는 뜻입니다. 목표 예약률 55%와 비교해 현재 예약률 50%면 −5.0%p 미달이고, 목표 55%(115.5박)를 달성하면 영업이익은 6,693,448원(27.1%)까지 올라갑니다. 예약률이 30%(63박)로 떨어지면 영업손실 −1,108,612원(−8.2%)이 납니다."}},{"@type":"Question","name":"채널 수수료율은 어떤 값을 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"직접예약(네이버·전화) 2.2%, 야놀자 11.5%, 여기어때 11.0%, 에어비앤비 15.0%, 부킹닷컴 15.5%는 C17 장부의 예시 요율입니다. 실제 예약이 여러 채널에 섞이면 매출 비중으로 가중평균한 실효 수수료율(예시 9.26%)을 넣거나, 프리셋 버튼으로 대표 채널을 골라 비교하세요. 실제 정산서 요율이 있으면 직접 입력하세요."}},{"@type":"Question","name":"박당 청소비와 어메니티비는 어떻게 정하나요?","acceptedAnswer":{"@type":"Answer","text":"청소비는 예약 1건당 1회(연박은 1회)로 드는 금액을 평균 숙박일수로 나눈 박당 금액입니다. C17 예시 연간 청소비 51,700,000원 ÷ 1,277박 = 40,486원, 어메니티·소모품비 6,198,000원 ÷ 1,277박 = 4,853원 수준이며, 계산기 기본값은 청소비 40,493원·어메니티비 4,854원입니다. 외주 청소 단가와 어메니티 구입 단가를 넣으세요."}},{"@type":"Question","name":"월 고정비에는 무엇을 넣나요?","acceptedAnswer":{"@type":"Answer","text":"임차료, 전기·수도·가스, 인건비(관리·파트타임), 세탁·린넨, 광고·프로모션, 세금·수수료·보험료, 통신·인터넷·TV, 수리·청소용품·조경, 기타 고정비입니다. C17 예시 월 고정비 10,471,083원(연 125,653,000원 ÷ 12개월)을 같은 항목으로 나눠 넣었습니다. 부가세·소득세·대표 인건비·이자·감가상각은 반영하지 않았습니다."}},{"@type":"Question","name":"채널별 수수료 비교표는 무엇을 보여 주나요?","acceptedAnswer":{"@type":"Answer","text":"같은 매출과 같은 비용에서 채널 수수료율만 직접예약 2.2%·야놀자 11.5%·여기어때 11.0%·에어비앤비 15.0%·부킹닷컴 15.5%로 바꿔 월 수수료·공헌이익·영업이익·손익분기 예약률을 비교합니다. 예시 매출 22,443,855원 기준 직접예약이면 수수료 493,765원·영업이익 6,717,572원(29.9%), 야놀자면 2,581,043원·4,630,294원(20.6%), 부킹닷컴이면 3,478,798원·3,732,539원(16.6%)입니다."}},{"@type":"Question","name":"펜션·풀빌라·독채 정산 장부(C17)와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 객실 수·ADR·예약률·수수료율·박당 청소비·어메니티비·월 고정비로 손익분기 예약률과 월 영업이익을 빠르게 확인하는 무료 계산기입니다. C17 펜션·풀빌라·독채 예약률·청소비·수수료·순수익 정산 장부(12,000원)는 객실 8실·요금표 24줄·예약장부 1,196행·지출장부·객실정산·월별현황·예약률현황·손익분기·요약까지 엑셀 11탭으로 1년치를 정리하는 유료 템플릿입니다."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 객실 수·요금·비용·예약률은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2F8F8B; --ink:#1A2430; --muted:#5A6B7B;
+    --line:#D8E0E8; --bg:#F5F8FA; --card:#fff; --warn:#B3261E; --ok:#1E6B4F;
+    --input:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:12px 18px}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:-0.2px;font-size:16px}
+  .tag{opacity:.7;font-weight:400;font-size:13px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.10)}
+  header nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 4px;letter-spacing:-0.5px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-0.3px}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);
+       border-radius:10px;background:var(--input);color:var(--ink);font-family:inherit}
+  input[type=number]:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 170px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{padding:6px 10px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+       color:var(--navy);cursor:pointer;font-family:inherit;font-weight:600}
+  .quick button:hover{border-color:var(--teal)}
+  .summary{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#F7FAFC 100%)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .summary-head h2{margin:0}
+  .badge{font-size:12px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .badge.ok{background:#E6F4F1;color:var(--teal);border-color:#BFE3DD}
+  .badge.off{background:#FBEAE8;color:var(--warn);border-color:#F0C9C4}
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sum-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .sum-item .k{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .sum-item .v{display:block;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--navy);margin:2px 0}
+  .sum-item .v.teal{color:var(--teal)}
+  .sum-item .v.warn{color:var(--warn)}
+  .sum-item small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}
+  th{font-size:12.5px;color:var(--muted);font-weight:600}
+  tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:none}
+  tr.hi td{background:#E6F4F1;font-weight:700}
+  .neg{color:var(--warn)}
+  .pos{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);background:#fff;border-left:3px solid var(--teal);
+        padding:10px 12px;border-radius:6px;margin-top:14px}
+  .note.warn{border-left-color:var(--warn);color:#5B201C}
+  .ad-slot{border:1px dashed #C5D2DE;border-radius:12px;background:#fff;color:#8A99A8;font-size:12px;
+       padding:14px;text-align:center;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ad-slot span{font-weight:800;letter-spacing:1px;border:1px solid #C5D2DE;border-radius:4px;padding:1px 6px}
+  .ad-slot em{font-style:normal}
+  .cta{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px}
+  .cta a{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13.5px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
+  @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="./">프리랜서 계산소</a><span class="tag">돈 계산, 3초</span>
+    <nav aria-label="도구 목록">
+      <a href="./">홈</a>
+      <a href="calc_33.html">3.3% 원천징수</a>
+      <a href="calc_vat_income.html">부가세·종합소득세</a>
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험</a>
+      <a href="calc_severance.html">퇴직금·실업급여</a>
+      <a href="calc_year_end.html">연말정산·월세</a>
+      <a href="calc_health_pension.html">건보료·국민연금</a>
+      <a href="calc_delivery_margin.html">배달앱 순수익</a>
+      <a href="calc_beauty_incentive.html">뷰티샵 정산</a>
+      <a href="calc_academy_tuition.html">학원 수강료</a>
+      <a href="calc_rental_tax.html">임대소득 세금</a>
+      <a href="calc_creator_tax.html">크리에이터 세금</a>
+      <a href="calc_seller_roas.html">셀러 ROAS</a>
+      <a href="calc_workshop_profit.html">공방 클래스 수익</a>
+      <a href="calc_unmanned_roi.html">무인매장 ROI</a>
+      <a href="calc_pilates_studio.html">필라테스 회원권</a>
+      <a href="calc_cafe_recipe.html">카페 원가율</a>
+      <a href="calc_interior_margin.html">인테리어 견적</a>
+      <a href="calc_resell_customs.html">관부가세·리셀</a>
+      <a href="calc_pension_bep.html" aria-current="page">펜션 손익분기</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>펜션·풀빌라·독채 예약률·손익분기(BEP)·수수료 계산기</h1>
+  <p class="lead">펜션·풀빌라·독채·민박·게스트하우스 사장님용 계산기입니다. <b>객실 수</b>, <b>평균 객실요금(ADR)</b>, <b>예약률</b>, <b>채널 수수료율(직접예약·야놀자·여기어때·에어비앤비·부킹닷컴)</b>, <b>박당 청소비·어메니티비</b>, <b>월 고정비(임차료·공과금·인건비 등)</b>, <b>목표 예약률</b>을 넣으면 <b>손익분기 예약률(BEP)·박수·매출</b>, <b>월 공헌이익·영업이익</b>, <b>RevPAR</b>, <b>안전여유율</b>, <b>목표 대비 달성 판정</b>, <b>채널별 수수료 비교표</b>를 계산합니다.</p>
+
+  <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <section class="card summary" aria-live="polite">
+    <div class="summary-head">
+      <h2>한눈에 보기</h2>
+      <span class="badge" id="statusBadge">계산 중…</span>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <span class="k">손익분기 예약률 (BEP)</span>
+        <span class="v teal" id="sumBepOcc">0.0%</span>
+        <small id="sumBepOccSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 예상 영업이익</span>
+        <span class="v" id="sumOperating">0원</span>
+        <small id="sumOperatingSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 공헌이익</span>
+        <span class="v" id="sumContribution">0원</span>
+        <small id="sumContributionSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">월 실매출 (예약률 반영)</span>
+        <span class="v" id="sumRevenue">0원</span>
+        <small id="sumRevenueSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">RevPAR (객실당 가용 1박 매출)</span>
+        <span class="v" id="sumRevpar">0원</span>
+        <small id="sumRevparSub">—</small>
+      </div>
+      <div class="sum-item">
+        <span class="k">안전여유율</span>
+        <span class="v" id="sumSafety">0.0%</span>
+        <small id="sumSafetySub">—</small>
+      </div>
+    </div>
+    <p class="note" id="sumNote">—</p>
+  </section>
+
+  <!-- 1. 객실·요금 기본 정보 -->
+  <section class="card">
+    <h2>1. 객실·요금 기본 정보</h2>
+    <div class="row">
+      <div>
+        <label for="rooms">객실 수 (실)</label>
+        <input id="rooms" type="number" inputmode="numeric" value="7" min="0" step="1">
+        <div class="hint">C17 예시: 7실 (본관 5실 + 독채 + 풀빌라)</div>
+      </div>
+      <div>
+        <label for="daysPerMonth">월 일수 (일)</label>
+        <input id="daysPerMonth" type="number" inputmode="numeric" value="30" min="1" max="31" step="1">
+        <div class="hint" id="availHint">월 가용 박수 = 객실 수 × 월 일수 = 210박 (자동)</div>
+      </div>
+      <div>
+        <label for="adr">평균 객실요금 (ADR, 원)</label>
+        <input id="adr" type="number" inputmode="numeric" value="213751" min="0" step="1000">
+        <div class="hint">C17 예시: 연 실매출 272,960,000원 ÷ 1,277박 = 213,751원</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="occupancy">예상 예약률 (현재, %)</label>
+        <input id="occupancy" type="number" inputmode="decimal" value="50" min="0" max="100" step="0.5">
+        <div class="hint">C17 예시: 연간 예약률 50.0% (1,277박 ÷ 가용 2,555박)</div>
+      </div>
+      <div>
+        <label for="targetOccupancy">목표 예약률 (%)</label>
+        <input id="targetOccupancy" type="number" inputmode="decimal" value="55" min="0" max="100" step="0.5">
+        <div class="hint">C17 설정 예시: 목표 예약률 55%</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="예약률 빠른 선택">
+      <button type="button" data-occ="40">예약률 40%</button>
+      <button type="button" data-occ="45">예약률 45%</button>
+      <button type="button" data-occ="50">예약률 50% (C17 예시)</button>
+      <button type="button" data-occ="55">예약률 55% (목표)</button>
+      <button type="button" data-occ="60">예약률 60%</button>
+    </div>
+  </section>
+
+  <!-- 2. 변동비 — 채널 수수료·청소비·어메니티비 -->
+  <section class="card">
+    <h2>2. 변동비 — 채널 수수료율 · 박당 청소비 · 어메니티비</h2>
+    <div class="row">
+      <div>
+        <label for="feeRate">채널 수수료율 (%)</label>
+        <input id="feeRate" type="number" inputmode="decimal" value="9.26" min="0" max="50" step="0.01">
+        <div class="hint">C17 예시 채널 혼합 실효 수수료율 9.26% (직접예약 32.3% · 야놀자 25.8% · 여기어때 18.8% · 에어비앤비 13.8% · 부킹닷컴 9.3%)</div>
+      </div>
+      <div>
+        <label for="cleaning">박당 청소비 (원)</label>
+        <input id="cleaning" type="number" inputmode="numeric" value="40493" min="0" step="1000">
+        <div class="hint">C17 예시: 연간 청소비 51,700,000원 ÷ 1,277박 ≈ 40,486원 (박당 환산)</div>
+      </div>
+      <div>
+        <label for="amenity">박당 어메니티비 (원)</label>
+        <input id="amenity" type="number" inputmode="numeric" value="4854" min="0" step="100">
+        <div class="hint">C17 예시: 연간 어메니티·소모품비 6,198,000원 ÷ 1,277박 = 4,854원</div>
+      </div>
+    </div>
+    <div class="quick" aria-label="채널 수수료율 프리셋">
+      <button type="button" data-fee="2.2">직접예약 2.2%</button>
+      <button type="button" data-fee="11.5">야놀자 11.5%</button>
+      <button type="button" data-fee="11">여기어때 11.0%</button>
+      <button type="button" data-fee="15">에어비앤비 15.0%</button>
+      <button type="button" data-fee="15.5">부킹닷컴 15.5%</button>
+      <button type="button" data-fee="9.26">C17 혼합 9.26%</button>
+    </div>
+    <p class="note" id="varHint">—</p>
+  </section>
+
+  <!-- 3. 월 고정비 -->
+  <section class="card">
+    <h2>3. 월 고정비 (임차료 · 공과금 · 인건비 등)</h2>
+    <div class="row">
+      <div>
+        <label for="rent">임차료 (원)</label>
+        <input id="rent" type="number" inputmode="numeric" value="7000000" min="0" step="10000">
+        <div class="hint">C17 예시 연 84,000,000원 ÷ 12 = 7,000,000원</div>
+      </div>
+      <div>
+        <label for="utility">전기·수도·가스 (원)</label>
+        <input id="utility" type="number" inputmode="numeric" value="581667" min="0" step="1000">
+        <div class="hint">C17 예시 연 6,980,000원 ÷ 12 = 581,667원</div>
+      </div>
+      <div>
+        <label for="labor">인건비(관리·파트타임) (원)</label>
+        <input id="labor" type="number" inputmode="numeric" value="900000" min="0" step="10000">
+        <div class="hint">C17 예시 연 10,800,000원 ÷ 12 = 900,000원</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="laundry">세탁·린넨 (원)</label>
+        <input id="laundry" type="number" inputmode="numeric" value="904417" min="0" step="1000">
+        <div class="hint">C17 예시 연 10,853,000원 ÷ 12 = 904,417원</div>
+      </div>
+      <div>
+        <label for="ads">광고·프로모션 (원)</label>
+        <input id="ads" type="number" inputmode="numeric" value="350000" min="0" step="10000">
+        <div class="hint">C17 예시 연 4,200,000원 ÷ 12 = 350,000원</div>
+      </div>
+      <div>
+        <label for="taxIns">세금·수수료·보험료 (원)</label>
+        <input id="taxIns" type="number" inputmode="numeric" value="327500" min="0" step="1000">
+        <div class="hint">C17 예시 세금·수수료 2,610,000 + 보험료 1,320,000 → 월 327,500원</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="telecom">통신·인터넷·TV (원)</label>
+        <input id="telecom" type="number" inputmode="numeric" value="120000" min="0" step="1000">
+        <div class="hint">C17 예시 연 1,440,000원 ÷ 12 = 120,000원</div>
+      </div>
+      <div>
+        <label for="repair">수리·청소용품·조경 (원)</label>
+        <input id="repair" type="number" inputmode="numeric" value="237499" min="0" step="1000">
+        <div class="hint">C17 예시 수리 1,040,000 + 청소용품 1,080,000 + 조경·제설 730,000 → 월 237,499원</div>
+      </div>
+      <div>
+        <label for="other">기타 고정비 (원)</label>
+        <input id="other" type="number" inputmode="numeric" value="50000" min="0" step="1000">
+        <div class="hint">C17 예시 연 600,000원 ÷ 12 = 50,000원</div>
+      </div>
+    </div>
+    <p class="note" id="fixedHint">—</p>
+  </section>
+
+  <!-- 4. 손익분기 계산표 -->
+  <section class="card">
+    <h2>4. 손익분기(BEP) · 월 손익 계산표</h2>
+    <table aria-label="손익분기 계산표">
+      <tbody>
+        <tr><td>객실 수 × 월 일수 = 월 가용 박수</td><td id="t-avail">—</td></tr>
+        <tr><td>예약 박수 (월 가용 박수 × 예약률)</td><td id="t-nights">—</td></tr>
+        <tr><td>평균 객실요금 (ADR)</td><td id="t-adr">—</td></tr>
+        <tr class="hi"><td>월 실매출 (예약 박수 × ADR)</td><td id="t-revenue">—</td></tr>
+        <tr><td>− 채널 수수료 (월 실매출 × 수수료율)</td><td id="t-fee">—</td></tr>
+        <tr><td>− 청소비 (예약 박수 × 박당 청소비)</td><td id="t-cleaning">—</td></tr>
+        <tr><td>− 어메니티비 (예약 박수 × 박당 어메니티비)</td><td id="t-amenity">—</td></tr>
+        <tr class="hi"><td>＝ 월 공헌이익</td><td id="t-contribution">—</td></tr>
+        <tr><td>공헌이익률 (1 − 수수료율 − (청소비+어메니티비) ÷ ADR)</td><td id="t-cmrate">—</td></tr>
+        <tr><td>− 월 고정비</td><td id="t-fixed">—</td></tr>
+        <tr class="hi"><td>＝ 월 영업이익 (추정)</td><td id="t-operating">—</td></tr>
+        <tr><td>영업이익률</td><td id="t-operatingrate">—</td></tr>
+        <tr><td>손익분기 월매출 (월 고정비 ÷ 공헌이익률)</td><td id="t-beprevenue">—</td></tr>
+        <tr><td>손익분기 일매출 (÷ 월 일수)</td><td id="t-bepdaily">—</td></tr>
+        <tr><td>손익분기 월 숙박 박수 (÷ ADR)</td><td id="t-bepnights">—</td></tr>
+        <tr class="hi"><td>손익분기 예약률 (손익분기 박수 ÷ 월 가용 박수)</td><td id="t-bepocc">—</td></tr>
+        <tr><td>현재 예약률 · 목표 예약률</td><td id="t-target">—</td></tr>
+        <tr><td>목표 대비 (현재 − 목표, %p)</td><td id="t-gap">—</td></tr>
+        <tr><td>목표 예약률 달성 시 월매출 · 영업이익</td><td id="t-targetop">—</td></tr>
+        <tr><td>RevPAR (ADR × 예약률, 월 실매출 ÷ 월 가용 박수)</td><td id="t-revpar">—</td></tr>
+        <tr><td>안전여유율 (1 − 손익분기 월매출 ÷ 월 실매출)</td><td id="t-safety">—</td></tr>
+        <tr><td>손익분기 대비 여유 (현재 예약률 − 손익분기 예약률)</td><td id="t-bepgap">—</td></tr>
+        <tr><td>BEP 검증 (손익분기 월매출 × 공헌이익률 − 월 고정비)</td><td id="t-bepcheck">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="t-note">—</p>
+  </section>
+
+  <!-- 5. 고정비 구성 비중 -->
+  <section class="card">
+    <h2>5. 월 고정비 구성 비중</h2>
+    <table aria-label="고정비 구성 비중">
+      <thead>
+        <tr><th>항목</th><th>월 금액</th><th>비중</th><th>연간 환산</th></tr>
+      </thead>
+      <tbody id="fixedRows"></tbody>
+    </table>
+    <p class="note" id="fixedNote">—</p>
+  </section>
+
+  <!-- 6. 채널별 수수료 비교표 -->
+  <section class="card">
+    <h2>6. 채널별 수수료 비교표 (같은 매출 · 같은 원가 기준)</h2>
+    <table aria-label="채널별 수수료 비교표">
+      <thead>
+        <tr><th>채널</th><th>수수료율</th><th>월 수수료</th><th>월 공헌이익</th><th>월 영업이익</th><th>손익분기 예약률</th></tr>
+      </thead>
+      <tbody id="channelRows"></tbody>
+    </table>
+    <p class="note" id="channelNote">—</p>
+  </section>
+
+  <!-- 7. 예약률 시나리오 -->
+  <section class="card">
+    <h2>7. 예약률 시나리오 (같은 요금 · 같은 비용 기준)</h2>
+    <table aria-label="예약률 시나리오">
+      <thead>
+        <tr><th>예약률</th><th>예약 박수</th><th>월 실매출</th><th>월 공헌이익</th><th>월 영업이익</th><th>영업이익률</th><th>판정</th></tr>
+      </thead>
+      <tbody id="occRows"></tbody>
+    </table>
+    <p class="note" id="occNote">—</p>
+  </section>
+
+  <!-- 애드센스 슬롯 (본문 하단) -->
+  <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
+
+  <div class="cta">
+    <b>예약 한 줄로 예약률·청소비·채널 수수료·순수익까지 엑셀 한 파일로 정리하세요</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">펜션·풀빌라·독채 예약률·청소비·수수료·순수익 정산 장부 — 객실 8실, 요금표 24줄, 예약장부 1,196행, 지출장부, 객실정산, 월별현황, 예약률현황(ADR·RevPAR), 손익분기 예약률, 개선 시뮬레이션까지 한 줄씩 적으면 수수료·청소비·공헌이익·영업이익이 자동 계산되는 엑셀 템플릿입니다. 12,000원.</span><br>
+    <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
+    <a href="#" id="ctaLink" data-cta="kmong-pension">펜션·풀빌라·독채 예약률·청소비·수수료·순수익 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
+  </div>
+
+  <h2 style="margin-top:26px">자주 묻는 질문</h2>
+  <details open><summary>펜션·독채 손익분기 예약률(BEP)은 어떻게 계산하나요?</summary>
+    <p><b>공헌이익률 = 1 − 채널 수수료율 − (박당 청소비 + 박당 어메니티비) ÷ ADR</b>입니다. <b>손익분기 월매출 = 월 고정비 ÷ 공헌이익률</b>, <b>손익분기 월 숙박 박수 = 손익분기 월매출 ÷ ADR</b>, <b>손익분기 예약률 = 손익분기 박수 ÷ 월 가용 박수(객실 수 × 30일)</b>입니다. 예시(7실·ADR 213,751원·예약률 50%·고정비 10,471,083원·수수료 9.26%·청소 40,493원·어메니티 4,854원)에서는 공헌이익률 69.5%, 손익분기 월매출 15,060,861원, 월 70.5박, 손익분기 예약률 33.6%입니다.</p>
+  </details>
+  <details><summary>월 가용 박수와 RevPAR는 어떻게 계산하나요?</summary>
+    <p><b>월 가용 박수 = 객실 수 × 월 일수(기본 30일)</b>입니다. 7실이면 210박이고, <b>예약 박수 = 월 가용 박수 × 예약률</b>(50%면 105박)입니다. <b>RevPAR(객실당 가용 1박 매출) = ADR × 예약률</b>로 213,751원 × 50% = 106,876원이며, 월 실매출 ÷ 월 가용 박수와 같습니다.</p>
+  </details>
+  <details><summary>공헌이익과 영업이익은 어떻게 계산하나요?</summary>
+    <p><b>월 실매출 = 예약 박수 × ADR</b>입니다. 여기서 <b>채널 수수료</b>(실매출 × 수수료율), <b>청소비</b>(예약 박수 × 박당 청소비), <b>어메니티비</b>(예약 박수 × 박당 어메니티비)를 빼면 월 공헌이익이고, <b>월 고정비</b>(임차료·공과금·인건비 등)를 빼면 월 영업이익입니다. 예시에서는 실매출 22,443,855원 − 수수료 2,078,301원 − 청소비 4,251,765원 − 어메니티비 509,670원 = 공헌이익 15,604,119원(69.5%)이고, 고정비 10,471,083원을 빼면 영업이익 5,133,036원(22.9%)입니다.</p>
+  </details>
+  <details><summary>안전여유율과 목표 예약률 달성 판정은 어떻게 보나요?</summary>
+    <p><b>안전여유율 = 1 − 손익분기 월매출 ÷ 현재 월 실매출</b>입니다. 예시는 1 − 15,060,861원 ÷ 22,443,855원 = 32.9%로, 매출이 32.9% 줄어도 본전이라는 뜻입니다. 목표 예약률 55%와 비교해 현재 예약률 50%면 −5.0%p 미달이고, 목표 55%(115.5박)를 달성하면 영업이익은 6,693,448원(27.1%)까지 올라갑니다. 예약률이 30%(63박)로 떨어지면 영업손실 −1,108,612원(−8.2%)이 납니다.</p>
+  </details>
+  <details><summary>채널 수수료율은 어떤 값을 넣어야 하나요?</summary>
+    <p>직접예약(네이버·전화) 2.2%, 야놀자 11.5%, 여기어때 11.0%, 에어비앤비 15.0%, 부킹닷컴 15.5%는 C17 장부의 예시 요율입니다. 실제 예약이 여러 채널에 섞이면 매출 비중으로 가중평균한 실효 수수료율(예시 9.26%)을 넣거나, 프리셋 버튼으로 대표 채널을 골라 비교하세요. 실제 정산서 요율이 있으면 직접 입력하세요.</p>
+  </details>
+  <details><summary>박당 청소비와 어메니티비는 어떻게 정하나요?</summary>
+    <p>청소비는 예약 1건당 1회(연박은 1회)로 드는 금액을 평균 숙박일수로 나눈 박당 금액입니다. C17 예시 연간 청소비 51,700,000원 ÷ 1,277박 = 40,486원, 어메니티·소모품비 6,198,000원 ÷ 1,277박 = 4,853원 수준이며, 계산기 기본값은 청소비 40,493원·어메니티비 4,854원입니다. 외주 청소 단가와 어메니티 구입 단가를 넣으세요.</p>
+  </details>
+  <details><summary>월 고정비에는 무엇을 넣나요?</summary>
+    <p>임차료, 전기·수도·가스, 인건비(관리·파트타임), 세탁·린넨, 광고·프로모션, 세금·수수료·보험료, 통신·인터넷·TV, 수리·청소용품·조경, 기타 고정비입니다. C17 예시 월 고정비 10,471,083원(연 125,653,000원 ÷ 12개월)을 같은 항목으로 나눠 넣었습니다. 부가세·소득세·대표 인건비·이자·감가상각은 반영하지 않았습니다.</p>
+  </details>
+  <details><summary>채널별 수수료 비교표는 무엇을 보여 주나요?</summary>
+    <p>같은 매출과 같은 비용에서 채널 수수료율만 직접예약 2.2%·야놀자 11.5%·여기어때 11.0%·에어비앤비 15.0%·부킹닷컴 15.5%로 바꿔 월 수수료·공헌이익·영업이익·손익분기 예약률을 비교합니다. 예시 매출 22,443,855원 기준 직접예약이면 수수료 493,765원·영업이익 6,717,572원(29.9%), 야놀자면 2,581,043원·4,630,294원(20.6%), 부킹닷컴이면 3,478,798원·3,732,539원(16.6%)입니다.</p>
+  </details>
+  <details><summary>펜션·풀빌라·독채 정산 장부(C17)와 무엇이 다른가요?</summary>
+    <p>이 계산기는 객실 수·ADR·예약률·수수료율·박당 청소비·어메니티비·월 고정비로 손익분기 예약률과 월 영업이익을 빠르게 확인하는 무료 계산기입니다. C17 펜션·풀빌라·독채 예약률·청소비·수수료·순수익 정산 장부(12,000원)는 객실 8실·요금표 24줄·예약장부 1,196행·지출장부·객실정산·월별현황·예약률현황·손익분기·요약까지 엑셀 11탭으로 1년치를 정리하는 유료 템플릿입니다.</p>
+  </details>
+  <details><summary>개인정보를 수집하지 않습니다</summary>
+    <p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 객실 수·요금·비용·예약률은 서버로 전송되지 않고 저장되지 않습니다.</p>
+  </details>
+
+  <p class="note">이 계산기는 펜션·풀빌라·독채 예약률·청소비·수수료·순수익 정산 장부(2026)와 같은 계산 방식을 쓰는 참고용 어림값입니다. 요금·청소비·어메니티비·수수료율·고정비는 숙소와 정산서에 따라 다를 수 있으니 실제 금액으로 바꿔 확인하세요. 부가세·소득세·감가상각은 반영하지 않았으며, 세무 신고는 세무사 또는 국세청(126)에 확인하세요.</p>
+</main>
+<footer>
+  <p>© 2026 프리랜서 계산소 · 무료 계산기 19종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
+</footer>
+<script>
+/* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
+var PENSION_RULES = { DAYS_PER_MONTH: 30, MAX_RATE: 0.99 };
+/* C17 장부의 판매채널별 수수료율 예시 */
+var PENSION_CHANNELS = {
+  direct:  { name: '직접예약(네이버·전화)', rate: 0.022 },
+  yanolja: { name: '야놀자', rate: 0.115 },
+  yeogi:   { name: '여기어때', rate: 0.110 },
+  airbnb:  { name: '에어비앤비', rate: 0.150 },
+  booking: { name: '부킹닷컴', rate: 0.155 }
+};
+
+function pensionClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+/* 펜션·풀빌라·독채 손익분기(BEP) — C17 손익분기 시트 규칙 재현
+   월 가용 박수 = 객실 수 × 월 일수(30일) · 예약 박수 = 월 가용 박수 × 예약률
+   월 실매출 = 예약 박수 × ADR
+   공헌이익 = 실매출 − 채널 수수료(실매출 × 수수료율) − 청소비(예약 박수 × 박당 청소비) − 어메니티비(예약 박수 × 박당 어메니티비)
+   공헌이익률 = 1 − 수수료율 − (청소비 + 어메니티비) ÷ ADR
+   영업이익 = 공헌이익 − 월 고정비
+   손익분기 월매출 = 월 고정비 ÷ 공헌이익률 · 일매출 = ÷ 월 일수 · 숙박 박수 = ÷ ADR
+   손익분기 예약률 = 손익분기 박수 ÷ 월 가용 박수
+   RevPAR = ADR × 예약률 · 안전여유율 = 1 − 손익분기 월매출 ÷ 월 실매출 */
+function calcPensionBep(o) {
+  var rooms = Math.max(0, Number(o && o.rooms) || 0);
+  var days = (o && o.daysPerMonth != null && Number(o.daysPerMonth) > 0) ? Number(o.daysPerMonth) : PENSION_RULES.DAYS_PER_MONTH;
+  var availNights = rooms * days;
+  var adr = Math.max(0, Number(o && o.adr) || 0);
+  var occ = pensionClamp(Number(o && o.occupancy) || 0, 0, 1);
+  var target = pensionClamp(Number(o && o.targetOccupancy) || 0, 0, 1);
+  var feeRate = pensionClamp(Number(o && o.feeRate) || 0, 0, PENSION_RULES.MAX_RATE);
+  var cleaning = Math.max(0, Number(o && o.cleaning) || 0);
+  var amenity = Math.max(0, Number(o && o.amenity) || 0);
+
+  var fixedItems = [];
+  var fixedSum = 0;
+  if (o && o.fixedItems && o.fixedItems.length) {
+    for (var i = 0; i < o.fixedItems.length; i++) {
+      var it = o.fixedItems[i] || {};
+      var amt = Math.max(0, Number(it.amount) || 0);
+      fixedItems.push({ key: it.key || '', name: it.name || '', amount: amt });
+      fixedSum += amt;
+    }
+  }
+  var fixed = (o && o.fixed != null) ? Math.max(0, Number(o.fixed) || 0) : fixedSum;
+  if (!fixedItems.length && fixed > 0) fixedItems.push({ key: 'total', name: '월 고정비 합계', amount: fixed });
+  for (var j = 0; j < fixedItems.length; j++) {
+    fixedItems[j].share = fixedSum > 0 ? fixedItems[j].amount / fixedSum : 0;
+  }
+
+  var varPerNight = cleaning + amenity;
+  var contributionPerNight = adr > 0 ? adr * (1 - feeRate) - varPerNight : 0;
+  var cmRate = adr > 0 ? contributionPerNight / adr : 0;
+  var bookedNights = availNights * occ;
+  var revenue = bookedNights * adr;
+  var fee = revenue * feeRate;
+  var cleaningCost = bookedNights * cleaning;
+  var amenityCost = bookedNights * amenity;
+  var contribution = revenue - fee - cleaningCost - amenityCost;
+  var operating = contribution - fixed;
+  var operatingRate = revenue > 0 ? operating / revenue : 0;
+  var bepRevenue = cmRate > 0 ? fixed / cmRate : 0;
+  var bepDaily = bepRevenue / (days > 0 ? days : PENSION_RULES.DAYS_PER_MONTH);
+  var bepNights = adr > 0 ? bepRevenue / adr : 0;
+  var bepOccupancy = availNights > 0 ? bepNights / availNights : 0;
+  var revPAR = adr * occ;
+  var safetyMargin = revenue > 0 ? 1 - bepRevenue / revenue : 0;
+  var targetMet = occ > 0 && occ >= target;
+  var targetNights = availNights * target;
+  var targetRevenue = targetNights * adr;
+  var targetContribution = targetNights * contributionPerNight;
+  var targetOperating = targetContribution - fixed;
+  var targetOperatingRate = targetRevenue > 0 ? targetOperating / targetRevenue : 0;
+  var gapPp = (occ - target) * 100;
+  var bepGapPp = (occ - bepOccupancy) * 100;
+  var breakEven = revenue > 0 && operating >= 0;
+  var bepCheck = bepRevenue * cmRate - fixed;
+  var verdict;
+  if (adr <= 0 || rooms <= 0 || occ <= 0) verdict = 'wait';
+  else if (targetMet && operating >= 0) verdict = 'target_ok';
+  else if (targetMet && operating < 0) verdict = 'target_loss';
+  else if (operating >= 0) verdict = 'below_target_profit';
+  else verdict = 'loss';
+
+  return {
+    rooms: rooms, daysPerMonth: days, availNights: availNights,
+    adr: adr, occupancy: occ, targetOccupancy: target,
+    feeRate: feeRate, cleaning: cleaning, amenity: amenity, varPerNight: varPerNight,
+    contributionPerNight: contributionPerNight, cmRate: cmRate,
+    bookedNights: bookedNights, revenue: revenue, fee: fee,
+    cleaningCost: cleaningCost, amenityCost: amenityCost,
+    contribution: contribution, operating: operating, operatingRate: operatingRate,
+    fixed: fixed, fixedItems: fixedItems,
+    bepRevenue: bepRevenue, bepDaily: bepDaily, bepNights: bepNights, bepOccupancy: bepOccupancy,
+    revPAR: revPAR, safetyMargin: safetyMargin,
+    targetMet: targetMet, targetNights: targetNights, targetRevenue: targetRevenue,
+    targetContribution: targetContribution, targetOperating: targetOperating,
+    targetOperatingRate: targetOperatingRate,
+    gapPp: gapPp, bepGapPp: bepGapPp, breakEven: breakEven, bepCheck: bepCheck, verdict: verdict
+  };
+}
+
+/* 채널별 수수료 비교 — 직접예약·야놀자·여기어때·에어비앤비·부킹닷컴 + 현재 입력(가중 실효) */
+function calcPensionChannels(o) {
+  var base = calcPensionBep(o);
+  var keys = ['direct', 'yanolja', 'yeogi', 'airbnb', 'booking'];
+  var out = [];
+  var o2 = {};
+  for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+  for (var i = 0; i < keys.length; i++) {
+    var ch = PENSION_CHANNELS[keys[i]];
+    o2.feeRate = ch.rate;
+    var r = calcPensionBep(o2);
+    out.push({
+      key: keys[i], name: ch.name, rate: ch.rate,
+      fee: r.fee, contribution: r.contribution, operating: r.operating,
+      operatingRate: r.operatingRate, cmRate: r.cmRate,
+      bepRevenue: r.bepRevenue, bepNights: r.bepNights, bepOccupancy: r.bepOccupancy,
+      isCurrent: Math.abs(base.feeRate - ch.rate) < 1e-9, isWeighted: false
+    });
+  }
+  out.push({
+    key: 'current', name: '현재 입력(가중 실효)', rate: base.feeRate,
+    fee: base.fee, contribution: base.contribution, operating: base.operating,
+    operatingRate: base.operatingRate, cmRate: base.cmRate,
+    bepRevenue: base.bepRevenue, bepNights: base.bepNights, bepOccupancy: base.bepOccupancy,
+    isCurrent: false, isWeighted: true
+  });
+  return out;
+}
+
+/* 예약률 시나리오 — 30·35·40·45·50·55·60·65% + 입력 예약률(범위 밖이면 자동 추가) */
+function calcPensionScenarios(o) {
+  var rates = [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65];
+  var cur = pensionClamp(Number(o && o.occupancy) || 0, 0, 1);
+  var tgt = pensionClamp(Number(o && o.targetOccupancy) || 0, 0, 1);
+  var found = false;
+  for (var i = 0; i < rates.length; i++) {
+    if (Math.abs(rates[i] - cur) < 1e-9) found = true;
+  }
+  if (!found && cur > 0) rates.push(cur);
+  rates.sort(function (a, b) { return a - b; });
+  var out = [];
+  for (var j = 0; j < rates.length; j++) {
+    var r = rates[j];
+    var o2 = {};
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) o2[k] = o[k]; }
+    o2.occupancy = r;
+    var res = calcPensionBep(o2);
+    out.push({
+      rate: r, nights: res.bookedNights, revenue: res.revenue,
+      contribution: res.contribution, operating: res.operating,
+      operatingRate: res.operatingRate, breakEven: res.breakEven,
+      isCurrent: Math.abs(r - cur) < 1e-9, isTarget: Math.abs(r - tgt) < 1e-9
+    });
+  }
+  return out;
+}
+/* ==CALC-END== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    var v = Math.round(Math.abs(n));
+    return (n < 0 ? '-' : '') + v.toLocaleString('ko-KR') + '원';
+  };
+  var pct = function (n) { return (n * 100).toFixed(1) + '%'; };
+  var pct2 = function (n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; };
+  var num = function (id) { return Math.max(0, Number($(id).value) || 0); };
+  var num1 = function (n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); };
+
+  var FIXED_FIELDS = [
+    { id: 'rent', key: 'rent', name: '임차료' },
+    { id: 'utility', key: 'utility', name: '전기·수도·가스' },
+    { id: 'labor', key: 'labor', name: '인건비(관리·파트타임)' },
+    { id: 'laundry', key: 'laundry', name: '세탁·린넨' },
+    { id: 'ads', key: 'ads', name: '광고·프로모션' },
+    { id: 'taxIns', key: 'taxIns', name: '세금·수수료·보험료' },
+    { id: 'telecom', key: 'telecom', name: '통신·인터넷·TV' },
+    { id: 'repair', key: 'repair', name: '수리·청소용품·조경' },
+    { id: 'other', key: 'other', name: '기타 고정비' }
+  ];
+
+  function readState() {
+    var fixedItems = [];
+    FIXED_FIELDS.forEach(function (f) {
+      fixedItems.push({ key: f.key, name: f.name, amount: num(f.id) });
+    });
+    return {
+      rooms: num('rooms'), daysPerMonth: num('daysPerMonth'), adr: num('adr'),
+      occupancy: num('occupancy') / 100, targetOccupancy: num('targetOccupancy') / 100,
+      feeRate: num('feeRate') / 100, cleaning: num('cleaning'), amenity: num('amenity'),
+      fixedItems: fixedItems
+    };
+  }
+
+  function render() {
+    var o = readState();
+    var r = calcPensionBep(o);
+
+    $('availHint').textContent = '월 가용 박수 = 객실 수 × 월 일수 = ' + num1(r.availNights) + '박 (자동)';
+
+    /* ---------- summary ---------- */
+    var badge = $('statusBadge');
+    if (r.verdict === 'wait') { badge.textContent = '객실 수·요금·예약률을 입력하세요'; badge.className = 'badge'; }
+    else if (r.verdict === 'target_ok') { badge.textContent = '목표 달성 — 영업이익 흑자'; badge.className = 'badge ok'; }
+    else if (r.verdict === 'target_loss') { badge.textContent = '목표 달성 — 단, 손익분기 미달'; badge.className = 'badge off'; }
+    else if (r.verdict === 'below_target_profit') { badge.textContent = '목표 미달 — 영업이익 흑자 (손익분기 초과)'; badge.className = 'badge'; }
+    else { badge.textContent = '손익분기 미달 — 적자 구간'; badge.className = 'badge off'; }
+
+    $('sumBepOcc').textContent = pct(r.bepOccupancy);
+    $('sumBepOccSub').textContent = '손익분기 ' + num1(r.bepNights) + '박/월 · ' + won(r.bepRevenue) + '/월';
+    $('sumOperating').textContent = won(r.operating);
+    $('sumOperating').className = 'v ' + (r.operating < 0 ? 'warn' : (r.verdict === 'target_ok' ? 'teal' : ''));
+    $('sumOperatingSub').textContent = '영업이익률 ' + pct(r.operatingRate) + ' · 고정비 ' + won(r.fixed);
+    $('sumContribution').textContent = won(r.contribution);
+    $('sumContribution').className = 'v ' + (r.contribution < 0 ? 'warn' : 'teal');
+    $('sumContributionSub').textContent = '공헌이익률 ' + pct(r.cmRate) + ' · 박당 ' + won(r.contributionPerNight);
+    $('sumRevenue').textContent = won(r.revenue);
+    $('sumRevenueSub').textContent = num1(r.bookedNights) + '박 × ADR ' + won(r.adr);
+    $('sumRevpar').textContent = won(r.revPAR);
+    $('sumRevparSub').textContent = 'ADR × 예약률 ' + pct(r.occupancy) + ' (월 매출 ÷ 가용 ' + num1(r.availNights) + '박)';
+    $('sumSafety').textContent = pct(r.safetyMargin);
+    $('sumSafety').className = 'v ' + (r.safetyMargin < 0 ? 'warn' : 'teal');
+    $('sumSafetySub').textContent = '1 − 손익분기 월매출 ÷ 월 실매출';
+
+    var note = '손익분기 예약률 ' + pct(r.bepOccupancy) + ' (월 ' + num1(r.bepNights) + '박 · ' + won(r.bepRevenue) + ') · 현재 예약률 ' + pct(r.occupancy) + ' (목표 ' + pct(r.targetOccupancy) + ' ' + (r.targetMet ? '달성' : '미달 ' + (r.gapPp >= 0 ? '+' : '−') + Math.abs(r.gapPp).toFixed(1) + '%p') + ') · 월 영업이익 ' + won(r.operating) + ' (' + pct(r.operatingRate) + ') · 안전여유율 ' + pct(r.safetyMargin) + '. ';
+    if (r.verdict === 'below_target_profit') note += '손익분기 예약률보다 ' + Math.abs(r.bepGapPp).toFixed(1) + '%p 높아 영업이익은 흑자이지만, 목표 예약률보다 ' + Math.abs(r.gapPp).toFixed(1) + '%p 낮습니다. ';
+    if (r.verdict === 'loss' && r.revenue > 0) note += '현재 예약률이 손익분기 예약률보다 ' + Math.abs(r.bepGapPp).toFixed(1) + '%p 낮아 영업손실이 납니다. ';
+    if (r.verdict === 'target_ok') note += '목표 예약률을 넘어 영업이익 흑자 구간입니다. ';
+    note += '부가세·소득세·감가상각은 반영하지 않았습니다.';
+    $('sumNote').textContent = note;
+
+    /* ---------- 변동비 ---------- */
+    $('varHint').textContent = '박당 기여이익 = ADR ' + won(r.adr) + ' × (1 − 수수료율 ' + pct2(r.feeRate * 100) + ') − 청소비 ' + won(r.cleaning) + ' − 어메니티비 ' + won(r.amenity) + ' = ' + won(r.contributionPerNight) + ' · 공헌이익률 ' + pct(r.cmRate) + '.';
+
+    /* ---------- 고정비 ---------- */
+    $('fixedHint').textContent = '월 고정비 합계 ' + won(r.fixed) + ' · 연간 환산 ' + won(r.fixed * 12) + ' · 객실 1실당 월 ' + won(r.rooms > 0 ? r.fixed / r.rooms : 0) + ' · 실매출 대비 ' + pct(r.revenue > 0 ? r.fixed / r.revenue : 0);
+
+    /* ---------- 계산표 ---------- */
+    $('t-avail').textContent = r.rooms + '실 × ' + r.daysPerMonth + '일 = ' + num1(r.availNights) + '박';
+    $('t-nights').textContent = num1(r.bookedNights) + '박 (' + pct(r.occupancy) + ')';
+    $('t-adr').textContent = won(r.adr);
+    $('t-revenue').textContent = won(r.revenue);
+    $('t-fee').textContent = r.revenue > 0 ? '-' + won(r.fee) : '0원';
+    $('t-cleaning').textContent = r.revenue > 0 ? '-' + won(r.cleaningCost) : '0원';
+    $('t-amenity').textContent = r.revenue > 0 ? '-' + won(r.amenityCost) : '0원';
+    $('t-contribution').textContent = won(r.contribution);
+    $('t-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
+    $('t-cmrate').textContent = pct(r.cmRate);
+    $('t-cmrate').className = r.cmRate < 0 ? 'neg' : 'pos';
+    $('t-fixed').textContent = r.fixed > 0 ? '-' + won(r.fixed) : '0원';
+    $('t-operating').textContent = won(r.operating);
+    $('t-operating').className = r.operating < 0 ? 'neg' : 'pos';
+    $('t-operatingrate').textContent = r.revenue > 0 ? pct(r.operatingRate) : '—';
+    $('t-operatingrate').className = r.operating < 0 ? 'neg' : 'pos';
+    $('t-beprevenue').textContent = won(r.bepRevenue);
+    $('t-bepdaily').textContent = won(r.bepDaily);
+    $('t-bepnights').textContent = num1(r.bepNights) + '박';
+    $('t-bepocc').textContent = pct(r.bepOccupancy);
+    $('t-target').textContent = pct(r.occupancy) + ' · ' + pct(r.targetOccupancy);
+    $('t-gap').textContent = (r.gapPp >= 0 ? '+' : '−') + Math.abs(r.gapPp).toFixed(1) + '%p (' + (r.targetMet ? '달성' : '미달') + ')';
+    $('t-gap').className = r.targetMet ? 'pos' : 'neg';
+    $('t-targetop').textContent = r.targetMet || r.availNights <= 0 ? '—' : num1(r.targetNights) + '박 · ' + won(r.targetRevenue) + ' → ' + won(r.targetOperating) + ' (' + pct(r.targetOperatingRate) + ')';
+    $('t-revpar').textContent = won(r.revPAR);
+    $('t-safety').textContent = r.revenue > 0 ? pct(r.safetyMargin) : '—';
+    $('t-safety').className = r.safetyMargin < 0 ? 'neg' : 'pos';
+    $('t-bepgap').textContent = (r.bepGapPp >= 0 ? '+' : '−') + Math.abs(r.bepGapPp).toFixed(1) + '%p (' + (r.breakEven ? '손익분기 초과' : '손익분기 미달') + ')';
+    $('t-bepgap').className = r.breakEven ? 'pos' : 'neg';
+    $('t-bepcheck').textContent = won(Math.round(r.bepCheck));
+
+    var tnote = '월 가용 박수 = ' + r.rooms + '실 × ' + r.daysPerMonth + '일 = ' + num1(r.availNights) + '박 → 예약 ' + pct(r.occupancy) + '면 ' + num1(r.bookedNights) + '박 × ADR ' + won(r.adr) + ' = ' + won(r.revenue) + '. ';
+    tnote += '공헌이익률 = 1 − ' + pct2(r.feeRate * 100) + ' − (' + won(r.cleaning) + ' + ' + won(r.amenity) + ') ÷ ' + won(r.adr) + ' = ' + pct(r.cmRate) + '. ';
+    tnote += '손익분기 월매출 = ' + won(r.fixed) + ' ÷ ' + pct(r.cmRate) + ' = ' + won(r.bepRevenue) + ' → ' + won(r.bepDaily) + '/일 · ' + num1(r.bepNights) + '박 · 예약률 ' + pct(r.bepOccupancy) + '.';
+    $('t-note').textContent = tnote;
+
+    /* ---------- 고정비 비중 ---------- */
+    var fh = '';
+    r.fixedItems.forEach(function (it) {
+      fh += '<tr><td>' + it.name + '</td><td>' + won(it.amount) + '</td><td>' + pct(it.share) + '</td><td>' + won(it.amount * 12) + '</td></tr>';
+    });
+    fh += '<tr class="hi"><td>합계</td><td>' + won(r.fixed) + '</td><td>100.0%</td><td>' + won(r.fixed * 12) + '</td></tr>';
+    $('fixedRows').innerHTML = fh;
+    $('fixedNote').textContent = 'C17 지출장부 구분(임차료·전기수도가스·인건비·세탁린넨·광고·세금수수료·통신·수리청소용품조경·기타)을 월평균(연간 ÷ 12)으로 정리한 금액입니다. 임차료와 인건비처럼 비중이 큰 항목부터 줄이거나 절감 효과를 점검하세요.';
+
+    /* ---------- 채널별 비교 ---------- */
+    var chs = calcPensionChannels(o);
+    var chh = '';
+    chs.forEach(function (c) {
+      var cls = c.isWeighted ? ' class="hi"' : (c.isCurrent ? ' class="hi"' : '');
+      chh += '<tr' + cls + '><td>' + c.name + (c.isWeighted ? ' (현재)' : (c.isCurrent ? ' (적용 중)' : '')) + '</td><td>' + pct2(c.rate * 100) + '</td><td>' + won(c.fee) + '</td><td>' + won(c.contribution) + '</td><td' + (c.operating < 0 ? ' class="neg"' : '') + '>' + won(c.operating) + '</td><td>' + pct(c.bepOccupancy) + '</td></tr>';
+    });
+    $('channelRows').innerHTML = chh;
+    $('channelNote').textContent = '월 실매출 ' + won(r.revenue) + '을 유지한다고 가정하고 채널 수수료율만 바꾼 비교입니다. 직접예약(2.2%)과 부킹닷컴(15.5%)의 영업이익 차이는 ' + won(Math.abs(chs[0].operating - chs[4].operating)) + '. 실제 예약은 채널이 섞이므로 매출 비중 가중 실효 수수료율을 입력하세요.';
+
+    /* ---------- 예약률 시나리오 ---------- */
+    var scs = calcPensionScenarios(o);
+    var oh = '';
+    scs.forEach(function (s) {
+      var cls = s.isCurrent ? ' class="hi"' : '';
+      var label = pct(s.rate) + (s.isCurrent ? ' (현재)' : '') + (s.isTarget ? ' (목표)' : '');
+      var verdict = s.operating >= 0 ? (s.rate >= r.targetOccupancy ? '목표 달성' : '흑자 (목표 미달)') : '적자 (BEP 미달)';
+      oh += '<tr' + cls + '><td>' + label + '</td><td>' + num1(s.nights) + '박</td><td>' + won(s.revenue) + '</td><td>' + won(s.contribution) + '</td><td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + won(s.operating) + '</td><td' + (s.operating < 0 ? ' class="neg"' : '') + '>' + pct(s.operatingRate) + '</td><td' + (s.operating < 0 ? ' class="neg"' : ' class="pos"') + '>' + verdict + '</td></tr>';
+    });
+    $('occRows').innerHTML = oh;
+    $('occNote').textContent = '같은 ADR ' + won(r.adr) + '·같은 비용 기준으로 예약률만 5%p씩 바꾼 표입니다. 손익분기 예약률은 ' + pct(r.bepOccupancy) + '이므로 그 아래 구간(예약률 30%)은 적자입니다.';
+  }
+
+  var ids = ['rooms', 'daysPerMonth', 'adr', 'occupancy', 'targetOccupancy', 'feeRate', 'cleaning', 'amenity',
+             'rent', 'utility', 'labor', 'laundry', 'ads', 'taxIns', 'telecom', 'repair', 'other'];
+  ids.forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('.quick button[data-occ]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('occupancy').value = btn.getAttribute('data-occ');
+      render();
+    });
+  });
+  document.querySelectorAll('.quick button[data-fee]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('feeRate').value = btn.getAttribute('data-fee');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
