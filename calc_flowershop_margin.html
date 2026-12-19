@@ -669,7 +669,7 @@ function calcFlowerPriceScenarios(o) {
 
     var mnote = '월 공헌이익 = ' + num1(r.monthlyCount) + '건 × ' + won(r.contribution) + ' = ' + won(r.monthlyContribution) + ' → − 고정지출 ' + won(r.monthlyFixed) + ' = 영업이익 ' + won(r.monthlyOperating) + ' (' + pct(r.operatingRate) + '). ';
     mnote += '손익분기 판매 건수 = ' + won(r.monthlyFixed) + ' ÷ ' + won(r.contribution) + ' = ' + num1(r.bepCount) + '건 → 손익분기 월매출 ' + won(r.bepRevenue) + '. ';
-    mnote += '로스율이 0%가 되면 공헌이익이 ' + won(r.contribution) + ' → ' + won(r.zeroLossContribution) + '로 늘어 월 영업이익이 ' + won(r.noLossOperating) + '이 됩니다.';
+    mnote += '로스율이 0%가 되면 공헌이익이 ' + won(r.contribution) + '에서 ' + won(r.zeroLossContribution) + '으로 늘어 월 영업이익이 ' + won(r.noLossOperating) + '이 됩니다.';
     $('monthTableNote').textContent = mnote;
 
     /* ---------- 로스율 시나리오 ---------- */
