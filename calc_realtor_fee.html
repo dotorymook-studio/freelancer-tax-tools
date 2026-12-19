@@ -752,12 +752,12 @@ function calcRealtorStaffScenarios(o) {
     $('c-sides').textContent = r.sides + '측 (' + (r.sides === 2 ? '쌍방 각각' : '한쪽만') + ')';
     $('c-total').textContent = won(r.total);
     $('c-share').textContent = pct(r.share);
-    $('c-partner').textContent = (r.partner > 0 ? '-' : '') + won(r.partner);
+    $('c-partner').textContent = r.partner > 0 ? '-' + won(r.partner) : '0원';
     $('c-ourshare').textContent = won(r.ourShare);
-    $('c-vat').textContent = '+' + won(r.vat);
+    $('c-vat').textContent = r.vat > 0 ? '+' + won(r.vat) : '0원';
     $('c-withvat').textContent = won(r.totalWithVat);
-    $('c-fee').textContent = '-' + won(r.fee);
-    $('c-incentive').textContent = '-' + won(r.incentive);
+    $('c-fee').textContent = r.fee > 0 ? '-' + won(r.fee) : '0원';
+    $('c-incentive').textContent = r.incentive > 0 ? '-' + won(r.incentive) : '0원';
     $('c-contribution').textContent = won(r.contribution);
     $('c-contribution').className = r.contribution < 0 ? 'neg' : 'pos';
     $('c-contributionrate').textContent = pct(r.contributionRate);
