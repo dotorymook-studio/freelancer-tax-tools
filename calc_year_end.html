@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>연말정산 계산기 · 2026 월세 세액공제·인적공제 환급 시뮬레이터</title>
-<meta name="description" content="2026년 귀속 연말정산 계산기. 연간 총급여와 부양가족(인적공제) 수, 월세액을 넣으면 근로소득공제·기본공제 150만원·추가공제(경로우대·장애인·한부모)·근로소득세액공제·월세 세액공제(17%·15%, 연 1,000만원 한도)를 반영해 예상 환급액 또는 추가 납부액을 계산합니다. 무료, 설치 없음.">
+<title>연말정산 계산기 (무료) · 2026 월세 세액공제 환급 계산</title>
+<meta name="description" content="2026년 귀속 무료 연말정산 계산기. 총급여·부양가족·월세액을 넣으면 근로소득공제, 기본공제 150만 원, 근로소득세액공제, 월세 세액공제(17%·15%)를 반영해 예상 환급액과 추가 납부액을 계산합니다.">
 <link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="프리랜서 계산소">
-<meta property="og:title" content="연말정산 계산기 · 2026 월세 세액공제·인적공제 환급 시뮬레이터">
-<meta property="og:description" content="총급여·인적공제·월세액을 넣으면 2026년 연말정산 예상 환급액을 계산합니다. 월세 세액공제 17%·15%(연 1,000만원 한도), 기본공제 1명당 150만원, 경로우대·장애인·한부모 추가공제 반영.">
+<meta property="og:title" content="연말정산 계산기 (무료) · 2026 월세 세액공제 환급 계산">
+<meta property="og:description" content="2026년 귀속 무료 연말정산 계산기. 총급여·부양가족·월세액을 넣으면 근로소득공제, 기본공제 150만 원, 근로소득세액공제, 월세 세액공제(17%·15%)를 반영해 예상 환급액과 추가 납부액을 계산합니다.">
 <meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="연말정산 계산기 (무료) · 2026 월세 세액공제 환급 계산">
+<meta name="twitter:description" content="2026년 귀속 무료 연말정산 계산기. 총급여·부양가족·월세액을 넣으면 근로소득공제, 기본공제 150만 원, 근로소득세액공제, 월세 세액공제(17%·15%)를 반영해 예상 환급액과 추가 납부액을 계산합니다.">
 <meta name="robots" content="index,follow">
 <style>
   :root{
@@ -105,6 +107,18 @@
   .kb-hint{font-size:12px;color:var(--muted);flex:1 1 220px}
   .kb-soon{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
   @media (max-width:640px){ header nav,.hwrap nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;margin-left:0;padding-bottom:2px;scrollbar-width:none} header nav::-webkit-scrollbar,.hwrap nav::-webkit-scrollbar{display:none} header nav a,.hwrap nav a{flex:0 0 auto;white-space:nowrap} }
+  /* ==SCENARIO-175== */ 소·중·대 실전 예시 표 (Track B 175차)
+  .scenario-sec{margin-top:26px}
+  .scenario-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 0}
+  table.scenario{min-width:760px;margin-top:0;font-size:13px}
+  table.scenario caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 0 8px}
+  table.scenario th{font-size:12px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);white-space:nowrap;text-align:right}
+  table.scenario th:first-child{text-align:left}
+  table.scenario td{white-space:nowrap;vertical-align:top}
+  table.scenario td:first-child{color:var(--navy);font-weight:700}
+  table.scenario td:nth-child(2){white-space:normal;text-align:left;font-size:12.5px;color:var(--muted);min-width:210px}
+  table.scenario thead th{background:#F5F8FA}
+  @media print{.scenario-wrap{overflow:visible}table.scenario{min-width:0}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"2026 연말정산·월세 세액공제 환급 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html","description":"2026년 귀속 연말정산 계산기. 연간 총급여와 부양가족(인적공제) 수, 월세액을 넣으면 근로소득공제·기본공제 150만원·추가공제(경로우대·장애인·한부모)·근로소득세액공제·월세 세액공제(17%·15%, 연 1,000만원 한도)를 반영해 예상 환급액 또는 추가 납부액을 계산합니다. 무료, 설치 없음.","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["2026 연말정산·인적공제","월세 세액공제 17%·15%","기납부 대비 환급액"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
@@ -328,6 +342,27 @@
     <a href="guides/year-end-tax-settlement-refund-guide.html">무료 가이드: 연말정산 환급 계산법 →</a>
     <br><span class="kb-soon">엑셀 장부 출시 예정 — 판매 링크 없음</span>
   </div>
+
+  <!-- ==SCENARIO-175-START== -->
+  <section class="scenario-sec" aria-labelledby="scenarios-h">
+    <h2 id="scenarios-h">연말정산 환급금은 얼마? 소·중·대 총급여 실전 예시</h2>
+    <p class="hint">이 계산기 실제 출력 예시 — 시장 평균이나 추정치가 아니라 위 계산기에 아래 예시 숫자를 그대로 입력했을 때 화면에 나오는 결과입니다. 같은 숫자를 넣으면 같은 값이 나옵니다.</p>
+    <div class="scenario-wrap">
+      <table class="scenario">
+        <caption>이 계산기 실제 출력 예시 — 소·중·대 총급여·부양가족 시나리오</caption>
+        <thead>
+          <tr><th>시나리오</th><th>예시 상황</th><th>근로소득공제</th><th>인적공제</th><th>과세표준</th><th>산출세액</th><th>근로소득세액공제</th><th>월세 세액공제</th><th>결정세액(지방세 포함)</th><th>예상 환급 / 추가 납부</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>소</b></td><td>총급여 3,000만 · 부양가족 1명 · 월세 50만(연 600만) · 기납부 소득세 30만</td><td>9,750,000원</td><td>1,500,000원</td><td>18,750,000원</td><td>1,552,500원</td><td>740,000원</td><td>1,020,000원 (17%)</td><td>0원</td><td>330,000원 환급</td></tr>
+          <tr><td><b>중</b></td><td>총급여 5,000만 · 부양가족 2명 · 월세 70만(연 840만) · 기납부 소득세 150만</td><td>12,250,000원</td><td>3,000,000원</td><td>34,750,000원</td><td>3,952,500원</td><td>660,000원</td><td>1,428,000원 (17%)</td><td>2,050,950원</td><td>400,950원 추가 납부</td></tr>
+          <tr><td><b>대</b></td><td>총급여 9,000만 · 부양가족 3명 + 경로우대 1명 · 월세 100만(연 1,200만) · 기납부 소득세 550만</td><td>14,250,000원</td><td>5,500,000원</td><td>70,250,000원</td><td>11,100,000원</td><td>500,000원</td><td>0원 (대상 아님: 총급여 8,000만원 초과)</td><td>11,660,000원</td><td>5,610,000원 추가 납부</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">이 계산기 실제 출력 예시. 과세표준 = (총급여 − 근로소득공제) − 인적공제(기본공제 1명당 150만 원 + 경로우대 100만 원)이고, 산출세액은 6~45% 누진세율, 근로소득세액공제는 산출세액 130만 원 기준 55%·30%(총급여별 한도)로 계산합니다. 월세 세액공제는 총급여 5,500만 원·종합소득금액 4,500만 원 이하 17%, 총급여 8,000만 원·종합소득금액 7,000만 원 이하 15%(연 1,000만 원 한도)이고, 총급여 8,000만 원을 넘으면 대상이 아닙니다(대 시나리오). 결정세액(지방세 포함) = 산출세액 − 세액공제 + 지방소득세 10%, 기납부액(지방소득세 포함)에서 결정세액을 빼면 환급(+) 또는 추가 납부(−)입니다. 계산법은 무료 가이드 <a href="guides/year-end-tax-settlement-refund-guide.html">연말정산 환급 계산법 2026</a>을 보세요.</p>
+  </section>
+  <!-- ==SCENARIO-175-END== -->
 
   <h2 style="margin-top:26px">자주 묻는 질문</h2>
   <details open><summary>2026년 귀속 연말정산에서 달라진 점은?</summary>
