@@ -80,11 +80,29 @@
   .guide-banner p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
   .guide-banner a.cta{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:700;font-size:14px}
   footer a{color:inherit}
-  @media (max-width:640px){ .tool-grid{grid-template-columns:1fr} h1{font-size:23px} .gbwrap{padding:8px 12px} }
+  .hero .trustline{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.92)}
+  .top5{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+  .top5-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .top5-head .kicker{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.4px}
+  .top5-head a{font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none}
+  .top5-list{list-style:none;margin:0;padding:0}
+  .top5-list li a{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+  .top5-list li:first-child a{border-top:none}
+  .top5-list .n{flex:0 0 24px;height:24px;border-radius:999px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .top5-list .t{flex:1;min-width:0}
+  .top5-list .t b{display:block;font-size:14.5px;color:var(--navy);letter-spacing:-0.2px}
+  .top5-list .t small{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .top5-list .go2{color:var(--teal);font-weight:800}
+  .kb-share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .kb-sharebtn{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:600;border-radius:8px;padding:7px 11px;cursor:pointer}
+  .kb-sharebtn:active{background:#EEF3F7}
+  .kb-hint{font-size:12px;color:var(--muted);flex:1 1 220px}
+  .soonbadge{display:inline-block;margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  @media (max-width:640px){ .tool-grid{grid-template-columns:1fr} h1{font-size:23px} .gbwrap{padding:8px 12px} header nav,.hwrap nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;margin-left:0;padding-bottom:2px;scrollbar-width:none} header nav::-webkit-scrollbar,.hwrap nav::-webkit-scrollbar{display:none} header nav a,.hwrap nav a{flex:0 0 auto;white-space:nowrap} }
   @media print{ header, .ad-slot, .guidebar{display:none} body{background:#fff} }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/","description":"프리랜서·1인 사업자·자영업자·소상공인을 위한 무료 한국어 세금·원가·손익 계산기 31종과 실무 가이드 31편을 발행하는 독립 사이트."},{"@type":"WebSite","@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#website","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/","inLanguage":"ko-KR","description":"프리랜서·알바·1인 사업자·자영업자·소상공인을 위한 무료 한국어 돈 계산기 31종과 실무 가이드 31편. 3.3% 원천징수, 부가세, 종합소득세, 4대보험, 퇴직금, 연말정산, 임대소득, 배달앱 수수료, 뷰티샵·학원·카페·인테리어·펜션·사진관·상담 등 업종별 원가·손익분기 계산.","datePublished":"2026-12-18","dateModified":"2026-12-20","publisher":{"@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#organization"}},{"@type":"FAQPage","@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#faq","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/","name":"프리랜서 계산소 — 자주 묻는 질문","inLanguage":"ko-KR","mainEntity":[{"@type":"Question","name":"계산 결과는 참고용입니다","acceptedAnswer":{"@type":"Answer","text":"세율·보험료율은 2026년 기준 공개 자료를 바탕으로 했지만, 실제 세액과 보험료는 소득공제·세액공제·감면, 전년도 소득, 재산 점수, 부양가족 등에 따라 달라집니다. 신고 전 국세청(126), 국민건강보험공단(1577-1000), 국민연금공단(1355) 또는 세무사에게 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 숫자는 서버로 전송되지 않고 저장되지 않습니다."}},{"@type":"Question","name":"모바일에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 화면 크기에 맞춰 자동으로 배치되며, 링크를 홈 화면에 추가해 두면 앱처럼 열 수 있습니다."}},{"@type":"Question","name":"어떤 기준으로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 기준 공개된 세법·보험료율·법정 요금(국세청 종합소득세·부가세, 4대보험료율, 건강보험료·국민연금, 실업급여 상·하한 등)을 각 계산기의 공식에 대입합니다. 가이드마다 같은 공식의 예시 숫자와 표를 함께 실었습니다."}},{"@type":"Question","name":"계산기와 가이드는 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 계산기 31종과 실무 가이드 31편 모두 로그인·결제 없이 무료입니다. 선택 상품인 크몽 엑셀 장부 템플릿은 유료이며, 무료 계산기 이용에는 필요하지 않습니다."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/","description":"프리랜서·1인 사업자·자영업자·소상공인을 위한 무료 한국어 세금·원가·손익 계산기 31종과 실무 가이드 31편을 발행하는 독립 사이트."},{"@type":"WebSite","@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#website","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/","inLanguage":"ko-KR","description":"프리랜서·알바·1인 사업자·자영업자·소상공인을 위한 무료 한국어 돈 계산기 31종과 실무 가이드 31편. 3.3% 원천징수, 부가세, 종합소득세, 4대보험, 퇴직금, 연말정산, 임대소득, 배달앱 수수료, 뷰티샵·학원·카페·인테리어·펜션·사진관·상담 등 업종별 원가·손익분기 계산.","datePublished":"2026-12-18","dateModified":"2026-12-21","publisher":{"@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#organization"}},{"@type":"FAQPage","@id":"https://dotorymook-studio.github.io/freelancer-tax-tools/#faq","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/","name":"프리랜서 계산소 — 자주 묻는 질문","inLanguage":"ko-KR","mainEntity":[{"@type":"Question","name":"계산 결과는 참고용입니다","acceptedAnswer":{"@type":"Answer","text":"세율·보험료율은 2026년 기준 공개 자료를 바탕으로 했지만, 실제 세액과 보험료는 소득공제·세액공제·감면, 전년도 소득, 재산 점수, 부양가족 등에 따라 달라집니다. 신고 전 국세청(126), 국민건강보험공단(1577-1000), 국민연금공단(1355) 또는 세무사에게 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 숫자는 서버로 전송되지 않고 저장되지 않습니다."}},{"@type":"Question","name":"모바일에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 화면 크기에 맞춰 자동으로 배치되며, 링크를 홈 화면에 추가해 두면 앱처럼 열 수 있습니다."}},{"@type":"Question","name":"어떤 기준으로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 기준 공개된 세법·보험료율·법정 요금(국세청 종합소득세·부가세, 4대보험료율, 건강보험료·국민연금, 실업급여 상·하한 등)을 각 계산기의 공식에 대입합니다. 가이드마다 같은 공식의 예시 숫자와 표를 함께 실었습니다."}},{"@type":"Question","name":"계산기와 가이드는 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 계산기 31종과 실무 가이드 31편 모두 로그인·결제 없이 무료입니다. 엑셀 장부 템플릿은 출시를 준비 중이며(현재 판매 없음), 무료 계산기 이용에는 필요하지 않습니다."}}]}]}
 </script>
 </head>
 <body>
@@ -142,6 +160,24 @@
       <div><b>31종</b>무료 계산기</div>
       <div><b>2026</b>세법·보험료·요금 기준</div>
       <div><b>0원</b>가입·결제 없음</div>
+      <div><b>0건</b>서버 전송</div>
+    </div>
+    <p class="trustline">2026년 기준 공개 세법·보험료율·요금 · 로그인 없음 · 입력한 숫자는 서버로 전송·저장되지 않습니다(브라우저에서만 계산) · 설치 없음</p>
+  </section>
+
+  <section class="top5" id="top5" aria-label="많이 찾는 계산기 TOP 5">
+    <div class="top5-head"><span class="kicker">많이 찾는 계산기 TOP 5</span><a href="#all-tools">31종 전체 보기 ↓</a></div>
+    <ol class="top5-list">
+      <li><a href="calc_33.html"><span class="n">1</span><span class="t"><b>3.3% 원천징수 계산기</b><small>거래처가 3.3% 떼고 입금했을 때 — 실수령액·역산·5월 종합소득세 참고액</small></span><span class="go2">→</span></a></li>
+      <li><a href="calc_vat_income.html"><span class="n">2</span><span class="t"><b>부가세·종합소득세 시뮬레이터</b><small>연 매출·경비로 일반 vs 간이과세, 종합소득세, 건보료·국민연금, 절세 효과</small></span><span class="go2">→</span></a></li>
+      <li><a href="calc_weekly_holiday.html"><span class="n">3</span><span class="t"><b>주휴수당·4대보험 계산기</b><small>2026 최저시급 10,320원 기준 실수령액과 3.3% 프리랜서 비교</small></span><span class="go2">→</span></a></li>
+      <li><a href="calc_severance.html"><span class="n">4</span><span class="t"><b>퇴직금·실업급여 계산기</b><small>평균임금 퇴직금 + 2026년 상한 68,100원·하한 66,048원 실업급여</small></span><span class="go2">→</span></a></li>
+      <li><a href="calc_year_end.html"><span class="n">5</span><span class="t"><b>2026 연말정산·월세 세액공제</b><small>총급여·부양가족·월세액으로 예상 환급액과 절세 효과</small></span><span class="go2">→</span></a></li>
+    </ol>
+    <div class="kb-share">
+      <button type="button" class="kb-sharebtn" id="shareBtn">이 페이지 공유하기</button>
+      <button type="button" class="kb-sharebtn" id="copyBtn">링크 복사</button>
+      <span class="kb-hint">즐겨찾기(북마크)에 추가하거나 휴대폰 ‘홈 화면에 추가’를 해 두면 다음에 바로 열 수 있어요.</span>
     </div>
   </section>
 
@@ -155,7 +191,7 @@
     <a class="cta" href="guides/">실무 가이드 31편 보기 →</a>
   </section>
 
-  <h2>무료 계산기</h2>
+  <h2 id="all-tools">무료 계산기</h2>
   <div class="tool-grid">
     <a class="tool" href="calc_33.html">
       <div class="kicker">원천징수 · 실수령액</div>
@@ -384,17 +420,16 @@
 
   <!-- 크몽 템플릿 연결 배너 (상품 주소 확정 후 href 교체) -->
   <section class="banner" id="templateBanner">
-    <div class="kicker">장부 정리, 엑셀로 10분에 끝내기</div>
-    <h3>프리랜서 3.3% 원천징수 간편장부 엑셀</h3>
-    <p>계산만으로는 5월이 편해지지 않습니다. 매달 한 줄씩 적으면 원천징수·실수령액·월별 차액·연간 요약이 자동으로 맞춰지는 엑셀 장부를 준비했습니다.</p>
+    <div class="kicker">출시 예정 · 무료 가이드 먼저 보기</div>
+    <h3>프리랜서 3.3% 원천징수 간편장부 엑셀 (준비 중)</h3>
+    <p>계산만으로는 5월이 편해지지 않습니다. 매달 한 줄씩 적으면 원천징수·실수령액·월별 차액·연간 요약이 자동으로 맞춰지는 엑셀 장부 템플릿을 준비하고 있습니다. 아직 판매는 열리지 않았고, 공개되면 이 자리에서 안내합니다.</p>
     <ul>
       <li>수입·경비를 한 줄 적으면 <b>원천징수 3.3%와 실수령액이 자동 계산</b></li>
       <li>12개월 매출·경비·차액과 연간 합계, 원천징수 누계를 한 화면에</li>
-      <li>엑셀 2016 이상 / 구글 스프레드시트(무료)에서 바로 열립니다. 매크로 없음</li>
+      <li>엑셀 2016 이상 / 구글 스프레드시트(무료)에서 바로 열 수 있게 준비 중 · 매크로 없음</li>
     </ul>
-    <!-- 크몽 상품 주소 확정 후 href 교체 -->
-    <a class="cta" href="#" data-cta="kmong-ledger">크몽에서 장부 템플릿 보기 →</a>
-    <span class="price">크몽 자료·템플릿 · 9,000원</span>
+    <span class="soonbadge">엑셀 장부 출시 예정 — 지금은 무료 가이드로 먼저 확인하세요</span><br>
+    <a class="cta" href="guides/freelancer-33-withholding-refund.html">무료 가이드: 3.3% 원천징수·환급 계산법 →</a>
   </section>
 
   <!-- 애드센스 슬롯 (본문 하단) -->
@@ -408,7 +443,7 @@
     <p><b>계산 공식.</b> 각 계산기는 2026년 기준 공개 자료의 세율·보험료율·법정 요율을 입력값에 대입해 결과를 계산합니다. 예: 3.3% 원천징수 = 지급액 × 3%(소득세) + 지방소득세 0.3%; 종합소득세 = 과세표준 × 누진세율 − 누진공제; 부가세 = 매출세액 − 매입세액(일반과세) 또는 과세표준 × 부가가치율 × 10%(간이과세); 4대보험 = 각 요율 × 기준소득; 손익분기(BEP) = 고정비 ÷ 1건당 공헌이익. 계산기마다 입력 항목과 공식을 화면에 함께 표시합니다.</p>
     <p><b>기준 출처.</b> 국세청(126) 세법·신고 안내, 국민건강보험공단(1577-1000), 국민연금공단(1355), 고용노동부·최저임금위원회, 각 플랫폼 공개 수수료표 등 2026년 기준 공개 자료를 바탕으로 합니다. 세율·요율·요금은 바뀔 수 있으므로 신고·계약 전에 해당 기관이나 세무사에게 최신 기준을 확인하세요.</p>
     <p><b>편집 원칙.</b> 가이드 31편은 각 계산기와 같은 공식으로 예시 숫자를 다시 계산해 공식·표·체크리스트·FAQ로 정리했으며, 계산기와 가이드는 서로 연결되어 있습니다. 모든 결과는 계획용 어림값이며 세무·법률 자문이 아닙니다. 유료 선택 상품은 명확히 표시합니다.</p>
-    <p class="note">최근 업데이트: <time datetime="2026-12-20">2026년 12월 20일</time> · 무료 계산기 31종 · 실무 가이드 31편</p>
+    <p class="note">최근 업데이트: <time datetime="2026-12-21">2026년 12월 21일</time> · 무료 계산기 31종 · 실무 가이드 31편</p>
   </section>
 
   <h2>이용 전에 알아 두세요</h2>
@@ -416,12 +451,20 @@
   <details><summary>개인정보를 수집하지 않습니다</summary><p>모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 숫자는 서버로 전송되지 않고 저장되지 않습니다.</p></details>
   <details><summary>모바일에서도 쓸 수 있나요?</summary><p>네. 화면 크기에 맞춰 자동으로 배치되며, 링크를 홈 화면에 추가해 두면 앱처럼 열 수 있습니다.</p></details>
   <details><summary>어떤 기준으로 계산하나요?</summary><p>2026년 기준 공개된 세법·보험료율·법정 요금(국세청 종합소득세·부가세, 4대보험료율, 건강보험료·국민연금, 실업급여 상·하한 등)을 각 계산기의 공식에 대입합니다. 가이드마다 같은 공식의 예시 숫자와 표를 함께 실었습니다.</p></details>
-  <details><summary>계산기와 가이드는 무료인가요?</summary><p>네. 계산기 31종과 실무 가이드 31편 모두 로그인·결제 없이 무료입니다. 선택 상품인 크몽 엑셀 장부 템플릿은 유료이며, 무료 계산기 이용에는 필요하지 않습니다.</p></details>
+  <details><summary>계산기와 가이드는 무료인가요?</summary><p>네. 계산기 31종과 실무 가이드 31편 모두 로그인·결제 없이 무료입니다. 엑셀 장부 템플릿은 출시를 준비 중이며(현재 판매 없음), 무료 계산기 이용에는 필요하지 않습니다.</p></details>
 
   <p class="note">세금·법률 판단은 국세청(126) 또는 세무 전문가 확인을 권합니다. 이 사이트의 계산기는 계획용 어림값을 제공합니다.</p>
 </main>
 <footer>
   <p>© 2026 프리랜서 계산소 · 무료 계산기 31종 · <a href="guides/">실무 가이드 31편</a> · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
 </footer>
+<script>
+(function(){
+  var U='https://dotorymook-studio.github.io/freelancer-tax-tools/';
+  function copy(btn){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(U).then(function(){ var t=btn.textContent; btn.textContent='복사됨 ✓'; setTimeout(function(){ btn.textContent=t; },1600); }); } else { window.prompt('주소를 복사하세요', U); } }
+  var c=document.getElementById('copyBtn'); if(c) c.addEventListener('click', function(){ copy(c); });
+  var s=document.getElementById('shareBtn'); if(s) s.addEventListener('click', function(){ if(navigator.share){ navigator.share({title:document.title, url:U}).catch(function(){}); } else { copy(s); } });
+})();
+</script>
 </body>
 </html>
