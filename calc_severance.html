@@ -90,9 +90,26 @@
   .sect{margin-top:6px;padding-top:2px;border-top:1px dashed var(--line)}
   @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} }
   @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+  .kb-trust{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;padding:8px 12px;margin:0 0 14px}
+  .kb-rel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+  .kb-rel h2{font-size:15px;margin:0 0 6px}
+  .kb-rel ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+  .kb-rel li{margin:4px 0}
+  .kb-rel a{color:var(--navy);font-weight:600}
+  .kb-relcalc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .kb-relcalc a{font-size:12.5px;font-weight:600;color:var(--navy);text-decoration:none;background:#EEF3F7;border-radius:999px;padding:6px 11px}
+  .kb-share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .kb-sharebtn{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:600;border-radius:8px;padding:7px 11px;cursor:pointer}
+  .kb-sharebtn:active{background:#EEF3F7}
+  .kb-hint{font-size:12px;color:var(--muted);flex:1 1 220px}
+  .kb-soon{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  @media (max-width:640px){ header nav,.hwrap nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;margin-left:0;padding-bottom:2px;scrollbar-width:none} header nav::-webkit-scrollbar,.hwrap nav::-webkit-scrollbar{display:none} header nav a,.hwrap nav a{flex:0 0 auto;white-space:nowrap} }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"퇴직금·실업급여 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_severance.html","description":"입사일·퇴사일·최근 3개월 급여로 퇴직금(1일 평균임금·통상임금 비교)을 계산하고, 나이·고용보험 가입기간·1일 소정근로시간으로 2026년 실업급여(구직급여) 1일 상한 68,100원·하한 66,048원 적용 예상 수령액과 소정급여일수를 계산합니다. 무료, 설치 없음.","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["퇴직금 평균임금·통상임금 비교","2026 실업급여 상한·하한","소정급여일수"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실업급여는 아무나 받는 것이 아닙니다", "acceptedAnswer": {"@type": "Answer", "text": "구직급여는 ① 이직일 이전 18개월 동안 피보험 단위기간이 180일 이상이고 ② 비자발적 사유(권고사직·계약만료·해고 등)로 이직했으며 ③ 근로 의사와 능력이 있음에도 취업하지 못한 상태일 때 지급됩니다. 자발적 퇴사는 원칙적으로 대상이 아니며(정당한 사유 예외), 이 계산기는 금액과 일수만 계산합니다."}}, {"@type": "Question", "name": "대기기간·신청 기한·조기재취업수당", "acceptedAnswer": {"@type": "Answer", "text": "수급자격을 인정받으면 7일의 대기기간이 지난 뒤부터 급여가 지급됩니다(대기기간은 소정급여일수에 포함되지 않음). 신청은 이직일 다음 날부터 12개월 이내에 고용24 또는 관할 고용센터에서 하세요. 잔여 소정급여일수가 1/2 이상 남은 상태에서 재취업해 12개월 이상 계속 근무하면 잔여일수의 1/2을 조기재취업수당으로 받을 수 있습니다."}}, {"@type": "Question", "name": "퇴직금 지급 기한과 계산 기준", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금은 퇴직일로부터 14일 이내에 지급하는 것이 원칙입니다(당사자 합의로 연장 가능). 1주 평균 15시간 이상, 1년 이상 계속 근로한 근로자가 대상이며, 1일 평균임금이 1일 통상임금보다 적으면 통상임금으로 계산합니다. 이 계산기는 고용노동부 공개 기준(1일 평균임금 × 30일 × 재직일수 ÷ 365일)을 따릅니다."}}, {"@type": "Question", "name": "계산 결과는 참고용입니다", "acceptedAnswer": {"@type": "Answer", "text": "2026년 기준 최저시급 10,320원, 실업급여 1일 상한 68,100원(기초일액 상한 113,500원의 60%)·하한 66,048원(8시간 기준)을 반영했습니다. 실제 수급 자격과 금액은 이직 사유, 이직확인서의 임금 내역, 고용센터 심사에 따라 달라집니다. 정확한 금액은 고용24 모의계산이나 관할 고용센터·고용노동부(1350)에서 확인하세요."}}, {"@type": "Question", "name": "개인정보를 수집하지 않습니다", "acceptedAnswer": {"@type": "Answer", "text": "모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 날짜와 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
 </script>
 </head>
 <body>
@@ -138,6 +155,7 @@
 <main>
   <h1>퇴직금·실업급여 계산기</h1>
   <p class="lead">입사일·마지막 근무일·최근 3개월 급여로 <b>퇴직금</b>을, 퇴직 당시 나이·고용보험 가입기간·1일 소정근로시간으로 <b>2026년 실업급여(구직급여)</b>를 계산합니다. 2026년 기준, 설치 없이 브라우저에서 바로.</p>
+  <p class="kb-trust">2026년 기준 세법·보험료율·요금 · 로그인 없음 · 입력한 숫자는 서버로 전송·저장되지 않습니다(브라우저에서만 계산) · 설치 없음</p>
 
   <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
   <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
@@ -321,6 +339,22 @@
   </details>
 
   <p class="note">세금·법률 판단은 고용노동부(1350) 또는 전문가 확인을 권합니다. 이 사이트의 계산기는 계획용 어림값을 제공합니다.</p>
+  <section class="kb-rel" aria-label="관련 가이드와 계산기">
+    <h2>같이 보면 좋은 가이드·계산기</h2>
+    <ul>
+      <li><a href="guides/severance-pay-unemployment-benefit-guide.html">퇴직금·실업급여 2026 계산법 — 퇴직금 1,272만 원과 실업급여 상한 68,100원 기준</a></li>
+    </ul>
+    <div class="kb-relcalc">
+      <a href="calc_weekly_holiday.html">주휴수당·4대보험 계산기 →</a>
+      <a href="calc_year_end.html">연말정산·월세 세액공제 →</a>
+      <a href="calc_33.html">3.3% 원천징수 계산기 →</a>
+    </div>
+    <div class="kb-share">
+      <button type="button" class="kb-sharebtn" data-share="1">이 계산기 공유하기</button>
+      <button type="button" class="kb-sharebtn" data-copy="1">링크 복사</button>
+      <span class="kb-hint">즐겨찾기(북마크)에 추가해 두면 다음에 바로 열 수 있어요.</span>
+    </div>
+  </section>
 </main>
 <footer>
   <p>© 2026 프리랜서 계산소 · 무료 계산기 31종 · 애드센스 승인 후 광고가 표시될 수 있습니다.</p>
@@ -587,6 +621,14 @@ function calcAll(o) {
   $('disabled').addEventListener('change', render);
 
   render();
+})();
+</script>
+<script>
+(function(){
+  var u=location.href.split('#')[0];
+  function cp(b){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ var t=b.textContent; b.textContent='복사됨 ✓'; setTimeout(function(){ b.textContent=t; },1600); }); } else { window.prompt('주소를 복사하세요', u); } }
+  var c=document.querySelector('[data-copy]'); if(c) c.addEventListener('click', function(){ cp(c); });
+  var s=document.querySelector('[data-share]'); if(s) s.addEventListener('click', function(){ if(navigator.share){ navigator.share({title:document.title, url:u}).catch(function(){}); } else { cp(s); } });
 })();
 </script>
 </body>
