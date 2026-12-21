@@ -8,10 +8,12 @@
 - 가이드 허브: https://dotorymook-studio.github.io/freelancer-tax-tools/guides/
 - 무료 계산기 31종 · 실무 가이드 31편 (계산기와 가이드는 1:1 연결)
 - 비용: 전부 무료. 로그인·회원가입·결제 없음, 광고 없음, 입력값 서버 전송·저장 없음
+- 개인정보처리방침: https://dotorymook-studio.github.io/freelancer-tax-tools/privacy.html — 로그인·쿠키·분석/추적 스크립트 없음, 계산은 100% 브라우저 안에서 실행되고 입력값은 서버로 전송·저장되지 않습니다
 - 언어·시장: 한국어 (ko-KR) · 대한민국 · 기준연도 2026
 - 발행: 프리랜서 계산소 (LedgerKitDesign)
+- 스튜디오 전체: 무료 계산기 69종(한국어 31 + 영문 38) · 무료 가이드 68편(한국어 31 + 영문 37) — 영문 허브: https://dotorymook-studio.github.io/small-biz-pricing-tools/
 - 선택 유료 상품: 프리랜서·자영업자용 엑셀 장부 템플릿은 출시 준비 중(현재 판매 없음). 무료 계산기 이용에는 필요 없음
-- 사이트맵: https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml (64 URL) · robots.txt 크롤링 허용 · 구조화 데이터: Organization, WebSite, CollectionPage, ItemList, FAQPage, Article
+- 사이트맵: https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml (65 URL) · robots.txt 크롤링 허용 · 구조화 데이터: Organization, WebSite, CollectionPage, ItemList, FAQPage, Article
 
 ## 계산기 (31종)
 
