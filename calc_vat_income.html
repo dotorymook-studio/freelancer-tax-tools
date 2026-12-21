@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>부가세·종합소득세 계산기 · 프리랜서 세금 시뮬레이터 (2026)</title>
-<meta name="description" content="프리랜서·1인 사업자용 부가세·종합소득세·건강보험료·국민연금 계산기. 연 매출과 경비를 넣으면 종합소득세, 부가세(일반·간이 비교), 4대보험, 노란우산·연금저축 절세 효과까지 한 번에 계산합니다. (2026년 기준)">
+<title>부가세·종합소득세 계산기 (무료) · 2026 프리랜서 세금 계산</title>
+<meta name="description" content="2026년 기준 무료 부가세·종합소득세 계산기. 연 매출과 경비를 넣으면 종합소득세, 일반·간이과세 비교, 건강보험료·국민연금, 노란우산·연금저축 절세 효과를 한 번에 계산합니다.">
 <link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_income.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="프리랜서 계산소">
-<meta property="og:title" content="부가세·종합소득세 계산기 · 프리랜서 세금 시뮬레이터 (2026)">
-<meta property="og:description" content="프리랜서·1인 사업자용 부가세·종합소득세·건강보험료·국민연금 계산기. 연 매출과 경비를 넣으면 종합소득세, 부가세(일반·간이 비교), 4대보험, 노란우산·연금저축 절세 효과까지 한 번에 계산합니다. (2026년 기준)">
+<meta property="og:title" content="부가세·종합소득세 계산기 (무료) · 2026 프리랜서 세금 계산">
+<meta property="og:description" content="2026년 기준 무료 부가세·종합소득세 계산기. 연 매출과 경비를 넣으면 종합소득세, 일반·간이과세 비교, 건강보험료·국민연금, 노란우산·연금저축 절세 효과를 한 번에 계산합니다.">
 <meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_income.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="부가세·종합소득세 계산기 (무료) · 2026 프리랜서 세금 계산">
+<meta name="twitter:description" content="2026년 기준 무료 부가세·종합소득세 계산기. 연 매출과 경비를 넣으면 종합소득세, 일반·간이과세 비교, 건강보험료·국민연금, 노란우산·연금저축 절세 효과를 한 번에 계산합니다.">
 <meta name="robots" content="index,follow">
 <style>
   :root{
@@ -110,6 +112,18 @@
   .kb-hint{font-size:12px;color:var(--muted);flex:1 1 220px}
   .kb-soon{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
   @media (max-width:640px){ header nav,.hwrap nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;margin-left:0;padding-bottom:2px;scrollbar-width:none} header nav::-webkit-scrollbar,.hwrap nav::-webkit-scrollbar{display:none} header nav a,.hwrap nav a{flex:0 0 auto;white-space:nowrap} }
+  /* ==SCENARIO-175== */ 소·중·대 실전 예시 표 (Track B 175차)
+  .scenario-sec{margin-top:26px}
+  .scenario-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 0}
+  table.scenario{min-width:760px;margin-top:0;font-size:13px}
+  table.scenario caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 0 8px}
+  table.scenario th{font-size:12px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);white-space:nowrap;text-align:right}
+  table.scenario th:first-child{text-align:left}
+  table.scenario td{white-space:nowrap;vertical-align:top}
+  table.scenario td:first-child{color:var(--navy);font-weight:700}
+  table.scenario td:nth-child(2){white-space:normal;text-align:left;font-size:12.5px;color:var(--muted);min-width:210px}
+  table.scenario thead th{background:#F5F8FA}
+  @media print{.scenario-wrap{overflow:visible}table.scenario{min-width:0}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"부가세·종합소득세·4대보험 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_income.html","description":"프리랜서·1인 사업자용 부가세·종합소득세·건강보험료·국민연금 계산기. 연 매출과 경비를 넣으면 종합소득세, 부가세(일반·간이 비교), 4대보험, 노란우산·연금저축 절세 효과까지 한 번에 계산합니다. (2026년 기준)","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["일반·간이 부가세 비교","종합소득세 5월 정산","건강보험료·국민연금","노란우산·연금저축 절세 효과"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
@@ -377,6 +391,27 @@
     <a href="guides/vat-expected-tax-checklist.html">무료 가이드: 부가세 신고 예상세액·일반 vs 간이 →</a>
     <br><span class="kb-soon">엑셀 장부 출시 예정 — 판매 링크 없음</span>
   </div>
+
+  <!-- ==SCENARIO-175-START== -->
+  <section class="scenario-sec" aria-labelledby="scenarios-h">
+    <h2 id="scenarios-h">매출이 오르면 세금은 얼마나 늘까? 소·중·대 매출 실전 예시</h2>
+    <p class="hint">이 계산기 실제 출력 예시 — 시장 평균이나 추정치가 아니라 위 계산기에 아래 예시 숫자를 그대로 입력했을 때 화면에 나오는 결과입니다. 같은 숫자를 넣으면 같은 값이 나옵니다.</p>
+    <div class="scenario-wrap">
+      <table class="scenario">
+        <caption>이 계산기 실제 출력 예시 — 소·중·대 프리랜서 매출 시나리오</caption>
+        <thead>
+          <tr><th>시나리오</th><th>예시 상황</th><th>사업소득금액</th><th>과세표준</th><th>종합소득세+지방소득세</th><th>3.3% 기납부</th><th>5월 정산</th><th>건보료+국민연금(연)</th><th>세금·보험료 차감 후</th><th>부가세 일반과세</th><th>부가세 간이과세</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>소</b></td><td>연 매출 2,400만 · 경비 600만(25%) · 부양가족 0명 · 연 매입 300만 · 인적용역 프리랜서(3.3%)</td><td>18,000,000원</td><td>14,790,000원</td><td>1,054,350원</td><td>792,000원</td><td>262,350원 더 냄</td><td>3,174,264원</td><td>13,771,386원</td><td>2,100,000원</td><td>0원 (납부의무 면제)</td></tr>
+          <tr><td><b>중</b></td><td>연 매출 4,800만 · 경비 1,200만(25%) · 부양가족 1명 · 연 매입 600만 · 인적용역 프리랜서(3.3%)</td><td>36,000,000원</td><td>29,580,000원</td><td>3,494,700원</td><td>1,584,000원</td><td>1,910,700원 더 냄</td><td>6,348,528원</td><td>26,156,772원</td><td>4,200,000원</td><td>1,551,000원</td></tr>
+          <tr><td><b>대</b></td><td>연 매출 1억 2,000만 · 경비 3,600만(30%) · 부양가족 2명 · 연 매입 1,800만 · 인적용역 프리랜서(3.3%)</td><td>84,000,000원</td><td>71,987,400원</td><td>12,668,674원</td><td>3,960,000원</td><td>8,708,674원 더 냄</td><td>14,345,832원</td><td>56,985,494원</td><td>10,200,000원</td><td>3,861,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">이 계산기 실제 출력 예시. 사업소득금액 = 연 매출 − 필요경비, 부양가족 수만큼 기본공제 150만 원, 국민연금 지역가입자 보험료(기준소득월액 × 9.5%) 소득공제 후 6~45% 세율로 종합소득세를 계산하고 지방소득세 10%를 더합니다. 3.3% 기납부 = 연 매출 × 3.3%, 5월 정산 = 결정 세액 − 기납부 세액. 건보료+국민연금은 지역가입자(재산점수 0) 기준 연간 금액입니다. 부가세 일반·간이 열은 ‘부가세’ 탭의 참고값(인적용역 프리랜서는 보통 부가세 과세 대상이 아니므로 과세사업자로 전환했을 때의 비교값)입니다. 계산법은 무료 가이드 <a href="guides/vat-expected-tax-checklist.html">개인사업자 부가세 신고 예상세액 계산법</a>에서 확인하세요.</p>
+  </section>
+  <!-- ==SCENARIO-175-END== -->
 
   <h2 style="margin-top:26px">자주 묻는 질문</h2>
   <details><summary>2026년 세율·보험료 기준이 맞나요?</summary><p>종합소득세 세율(6~45%, 8단계)과 누진공제는 2023년 귀속 이후 그대로입니다. 건강보험료율 7.19%, 장기요양 0.9448%, 재산 부과점수당 211.5원은 2026년 기준입니다. 국민연금은 2026년 7월부터 보험료율 9.5%(기준소득월액 41만~659만 원)가 적용됩니다.</p></details>
