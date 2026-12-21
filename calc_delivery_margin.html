@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>배달앱 수수료·식자재 원가 순수익 계산기 · 주문당 실수령액 (2026)</title>
-<meta name="description" content="배달의민족·쿠팡이츠·요기요·땡겨요 등 배달앱 수수료와 식자재 원가를 넣어 주문당 실수령액과 순수익률을 계산하는 무료 계산기. 중개이용료(부가세 별도 ×1.1)·결제수수료·가게부담 배달비·포장비를 빼고 채널별 순수익을 비교합니다. 2026년 공개 요금 기준, 설치 없음.">
+<title>배달앱 수수료 계산기 (무료) · 2026 배민·쿠팡이츠 주문당 순수익</title>
+<meta name="description" content="2026년 기준 무료 배달앱 수수료 계산기. 배민·쿠팡이츠·요기요 등 채널별 중개이용료·결제수수료·배달비와 식자재 원가·포장비를 넣으면 주문당 실수령액과 순수익률을 계산합니다.">
 <link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_delivery_margin.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="프리랜서 계산소">
-<meta property="og:title" content="배달앱 수수료·식자재 원가 순수익 계산기 · 주문당 실수령액 (2026)">
-<meta property="og:description" content="판매가와 채널을 고르면 중개이용료(부가세 별도 ×1.1)·결제수수료·가게부담 배달비·식자재 원가·포장비를 빼고 주문당 순수익과 순수익률, 채널별 순수익을 바로 계산합니다.">
+<meta property="og:title" content="배달앱 수수료 계산기 (무료) · 2026 배민·쿠팡이츠 주문당 순수익">
+<meta property="og:description" content="2026년 기준 무료 배달앱 수수료 계산기. 배민·쿠팡이츠·요기요 등 채널별 중개이용료·결제수수료·배달비와 식자재 원가·포장비를 넣으면 주문당 실수령액과 순수익률을 계산합니다.">
 <meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_delivery_margin.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="배달앱 수수료 계산기 (무료) · 2026 배민·쿠팡이츠 주문당 순수익">
+<meta name="twitter:description" content="2026년 기준 무료 배달앱 수수료 계산기. 배민·쿠팡이츠·요기요 등 채널별 중개이용료·결제수수료·배달비와 식자재 원가·포장비를 넣으면 주문당 실수령액과 순수익률을 계산합니다.">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"배달앱 수수료·식자재 원가 순수익 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_delivery_margin.html","description":"배달의민족·쿠팡이츠·요기요·땡겨요 등 배달앱의 중개이용료(부가세 별도 ×1.1)·결제수수료·가게부담 배달비·식자재 원가·포장비를 넣어 주문당 실수령액과 순수익률을 계산하고 채널별 순수익을 비교하는 무료 계산기.","applicationCategory":"BusinessApplication","applicationSubCategory":"Profit Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["주문당 순수익(실수령액)과 순수익률","중개이용료 부가세 별도 ×1.1 반영","결제수수료·가게부담 배달비·별도 배달비","식자재 원가율·포장비","배민배달·배민가게배달·쿠팡이츠·요기배달·땡겨요 등 채널별 순수익 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
@@ -93,6 +95,18 @@
   footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
   @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
   @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+  /* ==SCENARIO-176== */ 소·중·대 실전 예시 표 (Track B 176차)
+  .scenario-sec{margin-top:26px}
+  .scenario-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 0}
+  table.scenario{min-width:760px;margin-top:0;font-size:13px}
+  table.scenario caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 0 8px}
+  table.scenario th{font-size:12px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);white-space:nowrap;text-align:right}
+  table.scenario th:first-child{text-align:left}
+  table.scenario td{white-space:nowrap;vertical-align:top}
+  table.scenario td:first-child{color:var(--navy);font-weight:700}
+  table.scenario td:nth-child(2){white-space:normal;text-align:left;font-size:12.5px;color:var(--muted);min-width:210px}
+  table.scenario thead th{background:#F5F8FA}
+  @media print{.scenario-wrap{overflow:visible}table.scenario{min-width:0}}
 </style>
 </head>
 <body>
@@ -278,6 +292,27 @@
     <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
     <a href="#" id="ctaLink" data-cta="kmong-foodcost">배달매장 순수익·원가 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
   </div>
+
+  <!-- ==SCENARIO-176-START== -->
+  <section class="scenario-sec" aria-labelledby="scenarios-h">
+    <h2 id="scenarios-h">배달 한 건 남는 돈은? 소·중·대 주문금액 실전 예시</h2>
+    <p class="hint">이 계산기 실제 출력 예시 — 시장 평균이나 추정치가 아니라 위 계산기에 아래 예시 숫자를 그대로 입력했을 때 화면에 나오는 결과입니다. 같은 숫자를 넣으면 같은 값이 나옵니다.</p>
+    <div class="scenario-wrap">
+      <table class="scenario">
+        <caption>이 계산기 실제 출력 예시 — 소·중·대 배달 주문금액 시나리오</caption>
+        <thead>
+          <tr><th>시나리오</th><th>예시 상황</th><th>실매출(주문가)</th><th>중개이용료(×1.1)</th><th>결제수수료</th><th>플랫폼 배달비(×1.1)</th><th>입금예정액</th><th>식자재+포장</th><th>주문 순수익</th><th>순수익률</th><th>실효 수수료율</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>소</b></td><td>주문 9,000원 · 식자재 2,700원(30%) · 포장 400원 · 배민배달 6.8%</td><td>9,000원</td><td>673원</td><td>297원</td><td>3,190원</td><td>4,840원</td><td>3,100원</td><td>1,740원</td><td>19.3%</td><td>46.2%</td></tr>
+          <tr><td><b>중</b></td><td>주문 15,000원 · 식자재 4,500원(30%) · 포장 500원 · 배민배달 6.8%</td><td>15,000원</td><td>1,122원</td><td>495원</td><td>3,190원</td><td>10,193원</td><td>5,000원</td><td>5,193원</td><td>34.6%</td><td>32.0%</td></tr>
+          <tr><td><b>대</b></td><td>주문 28,000원 · 식자재 9,800원(35%) · 포장 600원 · 배민배달 6.8%</td><td>28,000원</td><td>2,094원</td><td>924원</td><td>3,190원</td><td>21,792원</td><td>10,400원</td><td>11,392원</td><td>40.7%</td><td>22.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">이 계산기 실제 출력 예시. 중개이용료 = 실매출 × 중개율 × 1.1(부가세 별도), 결제수수료 = 실매출 × 결제수수료율 3.3%, 플랫폼 배달비 = 가게부담 배달비 × 1.1, 입금예정액 = 실매출 − 앱수수료(중개이용료 + 결제수수료) − 플랫폼 배달비, 주문 순수익 = 입금예정액 − 별도 배달비 − 식자재 원가 − 포장비, 실효 수수료율 = (앱수수료 + 플랫폼 배달비) ÷ 실매출입니다. 세 시나리오 모두 배민배달 6.8% 구간(가게부담 배달비 2,900원)에 할인 0원 · 별도 배달비 0원을 적용했습니다. 같은 주문 금액이라도 식자재 원가율이 30%에서 35%로 오르면 순수익률이 낮아지고, 소액 주문은 배달비·수수료 고정분 때문에 실효 수수료율이 46.2%까지 올라갑니다. 계산법은 무료 가이드 <a href="guides/delivery-margin-fee-foodcost.html">배달매장 수수료·식자재 원가율 순수익 계산법</a>을 보세요.</p>
+  </section>
+  <!-- ==SCENARIO-176-END== -->
 
   <h2 style="margin-top:26px">자주 묻는 질문</h2>
   <details open><summary>2026년 배달앱 수수료율이 맞나요?</summary>
