@@ -21,7 +21,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"해외구매대행·리셀 관부가세·마진율 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_resell_customs.html","description":"해외구매대행·리셀·중고거래 셀러를 위한 무료 계산기. 해외 매입가(USD·JPY·CNY·EUR)와 환율, 현지배송비·배대지비, 판매가(원), 채널 수수료(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이), 품목별 관세율을 넣으면 면세 기준(USD 150) 판정, 예상 관세·부가세, 총 원가, 순이익·수익률을 계산합니다. 세무·통관 자문이 아닌 참고용 예시입니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Margin Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["해외 매입가(USD·JPY·CNY·EUR)와 환율(예시 기본값) 입력","현지배송비·배대지비·기타비용·해외결제 카드 수수료","USD 환산 물품가와 면세 기준(USD 150) 과세·면세 판정","품목별 관세율 프리셋(신발·의류 13%·화장품 6.5%·전자기기 8%)과 예상 관세·부가세","총 원가(매입원가 + 수수료 + 배송·배대지 + 관부가세) 계산","판매가·채널 수수료 6종(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)별 순이익·수익률","목표 순수익률 달성 여부·권장 판매가·손익분기 판매가","채널별·관세율별·환율 ±5% 민감도 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"면세 기준(USD 150)은 어떻게 판정하나요?","acceptedAnswer":{"@type":"Answer","text":"USD 환산 물품가 = 매입통화가 USD면 매입가 그대로, 아니면 매입원가(원) ÷ USD 환율(원/달러)입니다. 이 값이 면세 기준 USD 150을 넘으면 과세, 150 이하이면 면세(관세·부가세 0원)로 판정합니다. 예시(USD 199.99)는 USD 150을 49.99달러 초과해 과세이고, USD 118.00은 면세입니다. 실제 면세 한도는 통관 규정·물품·국가(미국발 200달러 등)에 따라 다를 수 있습니다."}},{"@type":"Question","name":"예상 관세와 부가세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"과세일 때 예상 관세 = ROUND((매입원가 + 현지배송비) × 관세율), 예상 부가세 = ROUND((매입원가 + 현지배송비 + 관세) × 10%)입니다. 관세율은 품목별 예시값(신발·의류 13%, 화장품 6.5%, 전자기기 8%)을 쓰고, 실제 세율은 직접 입력할 수 있습니다. 면세이면 관세·부가세 모두 0원입니다."}},{"@type":"Question","name":"총 원가에는 무엇이 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"총 원가 = 매입원가(원) + 해외결제 카드 수수료(매입원가 × 1.5%) + 현지배송비 + 배대지비 + 기타비용 + 예상 관세 + 예상 부가세입니다. 배대지비·기타비용은 국내에서 드는 비용이라 관세·부가세 계산 기준에는 넣지 않고 총 원가에만 더합니다."}},{"@type":"Question","name":"순이익과 수익률은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"채널 수수료 = ROUND(판매가 × 채널 수수료율), 순이익 = 판매가 − 채널 수수료 − 총 원가입니다. 수익률(순수익률) = 순이익 ÷ 판매가이고, 원가 대비 수익률 = 순이익 ÷ 총 원가입니다. 목표 순수익률을 넣으면 달성 여부와 목표 달성 권장 판매가(총 원가 ÷ (1 − 채널 수수료율 − 목표 순수익률), 1,000원 올림)를 보여 줍니다."}},{"@type":"Question","name":"채널 수수료율(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)은 예시인가요?","acceptedAnswer":{"@type":"Answer","text":"스마트스토어 5.0%, 크림(KREAM) 6.5%, 번개장터 4.0%, 중고나라 2.0%, 당근마켓 0%, 이베이 12.0%는 C18 해외구매대행·리셀 장부의 예시값입니다. 실제 요율은 상품·계약·결제수단·프로모션에 따라 다르므로 채널 수수료율 칸에 실제 정산 요율을 직접 넣으세요."}},{"@type":"Question","name":"품목별 관세율(신발·의류 13%·화장품 6.5%·전자기기 8%)은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"C18 장부에 들어 있는 예시 관세율입니다. 실제 관세율은 HS 코드·원산지·품목·용도·FTA 적용 여부에 따라 달라지므로, 신고 전에는 관세청(125) 또는 관세사가 확인한 세율을 직접 입력해야 합니다. 이 계산기는 통관 신고서가 아닌 계획용 근사치입니다."}},{"@type":"Question","name":"환율은 어떤 값을 넣나요?","acceptedAnswer":{"@type":"Answer","text":"예시 기본값은 USD 1,385원, JPY 9.20원, CNY 193원, EUR 1,500원(1통화 단위)입니다. 실제 카드 결제 환율·수수료·전신환 환율은 그날그날 다르므로 결제한 카드 명세서의 환율을 넣으면 더 정확합니다. 통화를 바꾸면 예시 환율이 자동으로 들어가고, USD 환율 칸은 USD 환산 물품가(면세 판정)에 쓰입니다."}},{"@type":"Question","name":"배대지비와 현지배송비는 관세 계산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"C18 장부 규칙처럼 현지배송비(국제배송비)는 예상 관세·부가세 계산 기준에 포함하고, 배대지비와 기타비용은 국내 비용으로 보고 총 원가에만 더합니다. 실제 과세가격 산정은 통관 방식·운임·보험료에 따라 달라질 수 있으므로 실제 고지서를 확인하세요."}},{"@type":"Question","name":"이 계산 결과로 세금 신고나 통관을 해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 계산기는 예시 관세율·예시 환율·예시 수수료율을 쓴 참고용 어림값이며 세무·통관 자문이 아닙니다. 실제 관세·부가세는 관세청(125) 또는 관세사에게, 부가세·종합소득세 신고는 국세청(126) 또는 세무사에게 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 매입가·환율·판매가 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"면세 기준(USD 150)은 어떻게 판정하나요?","acceptedAnswer":{"@type":"Answer","text":"USD 환산 물품가 = 매입통화가 USD면 매입가 그대로, 아니면 매입원가(원) ÷ USD 환율(원/달러)입니다. 이 값이 면세 기준 USD 150을 넘으면 과세, 150 이하이면 면세(관세·부가세 0원)로 판정합니다. 예시(USD 199.99)는 USD 150을 49.99달러 초과해 과세이고, USD 118.00은 면세입니다. 실제 면세 한도는 통관 규정·물품·국가(미국발 200달러 등)에 따라 다를 수 있습니다."}},{"@type":"Question","name":"예상 관세와 부가세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"과세일 때 예상 관세 = ROUND((매입원가 + 현지배송비) × 관세율), 예상 부가세 = ROUND((매입원가 + 현지배송비 + 관세) × 10%)입니다. 관세율은 품목별 예시값(신발·의류 13%, 화장품 6.5%, 전자기기 8%)을 쓰고, 실제 세율은 직접 입력할 수 있습니다. 면세이면 관세·부가세 모두 0원입니다."}},{"@type":"Question","name":"총 원가에는 무엇이 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"총 원가 = 매입원가(원) + 해외결제 카드 수수료(매입원가 × 1.5%) + 현지배송비 + 배대지비 + 기타비용 + 예상 관세 + 예상 부가세입니다. 배대지비·기타비용은 국내에서 드는 비용이라 관세·부가세 계산 기준에는 넣지 않고 총 원가에만 더합니다."}},{"@type":"Question","name":"순이익과 수익률은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"채널 수수료 = ROUND(판매가 × 채널 수수료율), 순이익 = 판매가 − 채널 수수료 − 총 원가입니다. 수익률(순수익률) = 순이익 ÷ 판매가이고, 원가 대비 수익률 = 순이익 ÷ 총 원가입니다. 목표 순수익률을 넣으면 달성 여부와 목표 달성 권장 판매가(총 원가 ÷ (1 − 채널 수수료율 − 목표 순수익률), 1,000원 올림)를 보여 줍니다."}},{"@type":"Question","name":"채널 수수료율(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)은 예시인가요?","acceptedAnswer":{"@type":"Answer","text":"스마트스토어 5.0%, 크림(KREAM) 6.5%, 번개장터 4.0%, 중고나라 2.0%, 당근마켓 0%, 이베이 12.0%는 해외구매대행·리셀 장부의 예시값입니다. 실제 요율은 상품·계약·결제수단·프로모션에 따라 다르므로 채널 수수료율 칸에 실제 정산 요율을 직접 넣으세요."}},{"@type":"Question","name":"품목별 관세율(신발·의류 13%·화장품 6.5%·전자기기 8%)은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"장부에 들어 있는 예시 관세율입니다. 실제 관세율은 HS 코드·원산지·품목·용도·FTA 적용 여부에 따라 달라지므로, 신고 전에는 관세청(125) 또는 관세사가 확인한 세율을 직접 입력해야 합니다. 이 계산기는 통관 신고서가 아닌 계획용 근사치입니다."}},{"@type":"Question","name":"환율은 어떤 값을 넣나요?","acceptedAnswer":{"@type":"Answer","text":"예시 기본값은 USD 1,385원, JPY 9.20원, CNY 193원, EUR 1,500원(1통화 단위)입니다. 실제 카드 결제 환율·수수료·전신환 환율은 그날그날 다르므로 결제한 카드 명세서의 환율을 넣으면 더 정확합니다. 통화를 바꾸면 예시 환율이 자동으로 들어가고, USD 환율 칸은 USD 환산 물품가(면세 판정)에 쓰입니다."}},{"@type":"Question","name":"배대지비와 현지배송비는 관세 계산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"장부 규칙처럼 현지배송비(국제배송비)는 예상 관세·부가세 계산 기준에 포함하고, 배대지비와 기타비용은 국내 비용으로 보고 총 원가에만 더합니다. 실제 과세가격 산정은 통관 방식·운임·보험료에 따라 달라질 수 있으므로 실제 고지서를 확인하세요."}},{"@type":"Question","name":"이 계산 결과로 세금 신고나 통관을 해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 계산기는 예시 관세율·예시 환율·예시 수수료율을 쓴 참고용 어림값이며 세무·통관 자문이 아닙니다. 실제 관세·부가세는 관세청(125) 또는 관세사에게, 부가세·종합소득세 신고는 국세청(126) 또는 세무사에게 확인하세요."}},{"@type":"Question","name":"개인정보를 수집하지 않습니다","acceptedAnswer":{"@type":"Answer","text":"모든 계산은 이 브라우저 안에서만 실행됩니다. 입력한 매입가·환율·판매가 금액은 서버로 전송되지 않고 저장되지 않습니다."}}]}
 </script>
 <style>
   :root{
@@ -211,7 +211,7 @@
       <div>
         <label for="buyPrice">해외 매입가 (외화, 1개)</label>
         <input id="buyPrice" type="number" inputmode="decimal" value="199.99" min="0" step="0.01">
-        <div class="hint">C18 예시 SK-001: 뉴발란스 990v6 · USD 199.99</div>
+        <div class="hint">장부 예시 SK-001: 뉴발란스 990v6 · USD 199.99</div>
       </div>
       <div>
         <label for="exchangeRate">환율 (원 / 1통화)</label>
@@ -233,7 +233,7 @@
           <option value="8">전자기기 — 8%</option>
           <option value="custom">기타 — 직접 입력</option>
         </select>
-        <div class="hint">C18 예시 관세율: 신발·의류 13% · 화장품 6.5% · 전자 8%</div>
+        <div class="hint">장부 예시 관세율: 신발·의류 13% · 화장품 6.5% · 전자 8%</div>
       </div>
       <div>
         <label for="dutyRate">관세율 (%)</label>
@@ -243,24 +243,24 @@
       <div>
         <label for="intlShipping">현지배송비 (국제배송비, 원)</label>
         <input id="intlShipping" type="number" inputmode="numeric" value="28000" min="0" step="1000">
-        <div class="hint">C18 예시 SK-001: 28,000원 (관세·부가세 기준에 포함)</div>
+        <div class="hint">장부 예시 SK-001: 28,000원 (관세·부가세 기준에 포함)</div>
       </div>
     </div>
     <div class="row">
       <div>
         <label for="agentFee">배대지비 (국내 배송·검수, 원)</label>
         <input id="agentFee" type="number" inputmode="numeric" value="3500" min="0" step="500">
-        <div class="hint">C18 예시 SK-001 국내배송비 3,500원</div>
+        <div class="hint">장부 예시 SK-001 국내배송비 3,500원</div>
       </div>
       <div>
         <label for="otherCost">기타비용 (원)</label>
         <input id="otherCost" type="number" inputmode="numeric" value="2000" min="0" step="500">
-        <div class="hint">C18 예시 SK-001 기타비용 2,000원</div>
+        <div class="hint">장부 예시 SK-001 기타비용 2,000원</div>
       </div>
       <div>
         <label for="cardFeeRate">해외결제 카드 수수료율 (%)</label>
         <input id="cardFeeRate" type="number" inputmode="decimal" value="1.5" min="0" max="100" step="0.1">
-        <div class="hint">C18 예시 1.5% (국내 매입이면 0)</div>
+        <div class="hint">장부 예시 1.5% (국내 매입이면 0)</div>
       </div>
       <div>
         <label for="freeLimit">면세 기준 (USD)</label>
@@ -277,7 +277,7 @@
       <div>
         <label for="salesPrice">판매가 (원)</label>
         <input id="salesPrice" type="number" inputmode="numeric" value="539000" min="0" step="1000">
-        <div class="hint">C18 예시 SK-001 권장 판매가 539,000원</div>
+        <div class="hint">장부 예시 SK-001 권장 판매가 539,000원</div>
       </div>
       <div>
         <label for="channel">판매 채널</label>
@@ -290,7 +290,7 @@
           <option value="ebay">이베이 — 12.0%</option>
           <option value="custom">직접 입력</option>
         </select>
-        <div class="hint">C18 예시 채널 수수료율 6종</div>
+        <div class="hint">장부 예시 채널 수수료율 6종</div>
       </div>
       <div>
         <label for="channelFeeRate">채널 수수료율 (%)</label>
@@ -300,7 +300,7 @@
       <div>
         <label for="targetMargin">목표 순수익률 (%)</label>
         <input id="targetMargin" type="number" inputmode="decimal" value="22" min="0" max="100" step="0.5">
-        <div class="hint">C18 예시 SK-001 목표 마진율 22%</div>
+        <div class="hint">장부 예시 SK-001 목표 마진율 22%</div>
       </div>
     </div>
     <div class="quick" aria-label="빠른 선택">
@@ -359,7 +359,7 @@
       </thead>
       <tbody id="dutyRows"></tbody>
     </table>
-    <p class="note">C18 예시 관세율(신발·의류 13% · 화장품 6.5% · 전자기기 8%)과 0%를 적용한 비교입니다. 실제 세율은 HS 코드·원산지·FTA에 따라 다르므로 관세청(125)·관세사 확인 후 직접 입력하세요.</p>
+    <p class="note">장부 예시 관세율(신발·의류 13% · 화장품 6.5% · 전자기기 8%)과 0%를 적용한 비교입니다. 실제 세율은 HS 코드·원산지·FTA에 따라 다르므로 관세청(125)·관세사 확인 후 직접 입력하세요.</p>
   </section>
 
   <!-- 6. 환율 민감도 -->
@@ -419,16 +419,16 @@
     <p><b>채널 수수료 = ROUND(판매가 × 채널 수수료율)</b>, <b>순이익 = 판매가 − 채널 수수료 − 총 원가</b>입니다. <b>수익률(순수익률) = 순이익 ÷ 판매가</b>이고, 원가 대비 수익률 = 순이익 ÷ 총 원가입니다. 목표 순수익률을 넣으면 달성 여부와 목표 달성 권장 판매가(총 원가 ÷ (1 − 채널 수수료율 − 목표 순수익률), 1,000원 올림)를 보여 줍니다.</p>
   </details>
   <details><summary>채널 수수료율(스마트스토어·크림·번개장터·중고나라·당근마켓·이베이)은 예시인가요?</summary>
-    <p>스마트스토어 5.0%, 크림(KREAM) 6.5%, 번개장터 4.0%, 중고나라 2.0%, 당근마켓 0%, 이베이 12.0%는 C18 해외구매대행·리셀 장부의 <b>예시값</b>입니다. 실제 요율은 상품·계약·결제수단·프로모션에 따라 다르므로 채널 수수료율 칸에 실제 정산 요율을 직접 넣으세요.</p>
+    <p>스마트스토어 5.0%, 크림(KREAM) 6.5%, 번개장터 4.0%, 중고나라 2.0%, 당근마켓 0%, 이베이 12.0%는 해외구매대행·리셀 장부의 <b>예시값</b>입니다. 실제 요율은 상품·계약·결제수단·프로모션에 따라 다르므로 채널 수수료율 칸에 실제 정산 요율을 직접 넣으세요.</p>
   </details>
   <details><summary>품목별 관세율(신발·의류 13%·화장품 6.5%·전자기기 8%)은 실제와 같은가요?</summary>
-    <p>C18 장부에 들어 있는 <b>예시 관세율</b>입니다. 실제 관세율은 HS 코드·원산지·품목·용도·FTA 적용 여부에 따라 달라지므로, 신고 전에는 관세청(125) 또는 관세사가 확인한 세율을 직접 입력해야 합니다. 이 계산기는 통관 신고서가 아닌 계획용 근사치입니다.</p>
+    <p>장부에 들어 있는 <b>예시 관세율</b>입니다. 실제 관세율은 HS 코드·원산지·품목·용도·FTA 적용 여부에 따라 달라지므로, 신고 전에는 관세청(125) 또는 관세사가 확인한 세율을 직접 입력해야 합니다. 이 계산기는 통관 신고서가 아닌 계획용 근사치입니다.</p>
   </details>
   <details><summary>환율은 어떤 값을 넣나요?</summary>
     <p>예시 기본값은 <b>USD 1,385원, JPY 9.20원, CNY 193원, EUR 1,500원</b>(1통화 단위)입니다. 실제 카드 결제 환율·수수료·전신환 환율은 그날그날 다르므로 결제한 카드 명세서의 환율을 넣으면 더 정확합니다. 통화를 바꾸면 예시 환율이 자동으로 들어가고, USD 환율 칸은 USD 환산 물품가(면세 판정)에 쓰입니다.</p>
   </details>
   <details><summary>배대지비와 현지배송비는 관세 계산에 들어가나요?</summary>
-    <p>C18 장부 규칙처럼 <b>현지배송비(국제배송비)는 예상 관세·부가세 계산 기준에 포함</b>하고, <b>배대지비와 기타비용은 국내 비용으로 보고 총 원가에만 더합니다</b>. 실제 과세가격 산정은 통관 방식·운임·보험료에 따라 달라질 수 있으므로 실제 고지서를 확인하세요.</p>
+    <p>장부 규칙처럼 <b>현지배송비(국제배송비)는 예상 관세·부가세 계산 기준에 포함</b>하고, <b>배대지비와 기타비용은 국내 비용으로 보고 총 원가에만 더합니다</b>. 실제 과세가격 산정은 통관 방식·운임·보험료에 따라 달라질 수 있으므로 실제 고지서를 확인하세요.</p>
   </details>
   <details><summary>이 계산 결과로 세금 신고나 통관을 해도 되나요?</summary>
     <p>아니요. 이 계산기는 예시 관세율·예시 환율·예시 수수료율을 쓴 참고용 어림값이며 <b>세무·통관 자문이 아닙니다</b>. 실제 관세·부가세는 관세청(125) 또는 관세사에게, 부가세·종합소득세 신고는 국세청(126) 또는 세무사에게 확인하세요.</p>
@@ -445,14 +445,14 @@
 <script>
 /* ==CALC-START: 순수 계산 로직 (DOM 없이 quickjs로 검증) == */
 var RESELL_RULES = { VAT_RATE: 0.10, DEFAULT_USD_RATE: 1385 };
-/* C18 해외구매대행·리셀 장부 예시 환율 (원 / 1통화) */
+/* 해외구매대행·리셀 장부 예시 환율 (원 / 1통화) */
 var RESELL_CURRENCIES = {
   USD: { name: '미국 달러 (USD)', rate: 1385 },
   JPY: { name: '일본 엔 (JPY)', rate: 9.20 },
   CNY: { name: '중국 위안 (CNY)', rate: 193 },
   EUR: { name: '유로 (EUR)', rate: 1500 }
 };
-/* C18 예시 판매채널 6종 수수료율 */
+/* 장부 예시 판매채널 6종 수수료율 */
 var RESELL_CHANNELS = [
   { key: 'smartstore', name: '스마트스토어', rate: 0.050 },
   { key: 'kream', name: '크림(KREAM)', rate: 0.065 },
@@ -461,7 +461,7 @@ var RESELL_CHANNELS = [
   { key: 'danggeun', name: '당근마켓', rate: 0.000 },
   { key: 'ebay', name: '이베이', rate: 0.120 }
 ];
-/* C18 예시 품목별 관세율 (신발·의류 13% · 화장품 6.5% · 전자 8%) */
+/* 장부 예시 품목별 관세율 (신발·의류 13% · 화장품 6.5% · 전자 8%) */
 var RESELL_DUTY_PRESETS = [
   { key: 'shoes', name: '신발·의류', rate: 0.13 },
   { key: 'cosmetic', name: '화장품', rate: 0.065 },
@@ -482,7 +482,7 @@ function resellMerge(a, b) {
   return out;
 }
 
-/* 관부가세·총 원가·순이익·수익률 (C18 상품·판매장부 규칙 재현)
+/* 관부가세·총 원가·순이익·수익률 (상품·판매장부 규칙 재현)
    매입원가(원) = ROUND(매입가(외화) × 환율)
    해외결제 수수료 = ROUND(매입원가 × 카드 수수료율)
    USD 환산 물품가 = USD면 매입가 그대로, 그 외 통화면 매입원가 ÷ USD 환율
