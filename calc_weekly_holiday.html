@@ -101,9 +101,26 @@
   .pill.bad{background:#FBEAE8;color:var(--warn)}
   @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} }
   @media print{ header, .tabs, .ad-slot, .cta, .mini-btn, .quick{display:none} body{background:#fff} .card{break-inside:avoid} [hidden]{display:block !important} }
+  .kb-trust{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;padding:8px 12px;margin:0 0 14px}
+  .kb-rel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+  .kb-rel h2{font-size:15px;margin:0 0 6px}
+  .kb-rel ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+  .kb-rel li{margin:4px 0}
+  .kb-rel a{color:var(--navy);font-weight:600}
+  .kb-relcalc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .kb-relcalc a{font-size:12.5px;font-weight:600;color:var(--navy);text-decoration:none;background:#EEF3F7;border-radius:999px;padding:6px 11px}
+  .kb-share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .kb-sharebtn{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:600;border-radius:8px;padding:7px 11px;cursor:pointer}
+  .kb-sharebtn:active{background:#EEF3F7}
+  .kb-hint{font-size:12px;color:var(--muted);flex:1 1 220px}
+  .kb-soon{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--navy);background:#EEF3F7;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  @media (max-width:640px){ header nav,.hwrap nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;margin-left:0;padding-bottom:2px;scrollbar-width:none} header nav::-webkit-scrollbar,.hwrap nav::-webkit-scrollbar{display:none} header nav a,.hwrap nav a{flex:0 0 auto;white-space:nowrap} }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"주휴수당·4대보험 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_weekly_holiday.html","description":"시급과 주 소정근로시간을 넣으면 주휴수당, 2026년 4대보험 근로자 부담분(국민연금 4.75%·건강보험 3.595%·장기요양·고용보험 0.9%), 실수령액을 계산하고 3.3% 프리랜서와 비교합니다. 무료, 설치 없음.","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["주휴수당·주휴시간","2026년 4대보험 근로자 부담","실수령액","3.3% 프리랜서 비교"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "주휴수당은 누가 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로기준법상 근로자로서 4주 평균 1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 받습니다. 주 15시간 미만은 주휴수당이 없습니다. 주휴시간은 1주 소정근로시간 ÷ 40 × 8(최대 8시간)이고, 주휴수당 = 주휴시간 × 시급입니다."}}, {"@type": "Question", "name": "주 40시간을 넘으면 주휴수당도 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 주휴시간은 소정근로 40시간까지만 비례해 최대 8시간입니다. 40시간을 넘는 시간은 연장근로이므로 통상임금의 50% 이상을 더한 연장근로수당을 따로 계산합니다(이 계산기는 연장·야간·휴일 가산수당을 반영하지 않습니다)."}}, {"@type": "Question", "name": "2026년 4대보험 요율이 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 기준 국민연금 9.5%(근로자 4.75%, 2025년 연금개혁으로 매년 0.5%p 인상), 건강보험 7.19%(근로자 3.595%), 장기요양보험료율 0.9448%(건강보험료 × 0.9448 ÷ 7.19, 근로자 절반), 고용보험 실업급여 1.8%(근로자 0.9%)입니다. 산재보험은 전액 사업주 부담이라 근로자 공제가 없습니다."}}, {"@type": "Question", "name": "알바인데 4대보험을 다 떼나요?", "acceptedAnswer": {"@type": "Answer", "text": "1개월 이상 계속 근로하고 주 15시간 이상이면 원칙적으로 4대보험 가입 대상입니다. 다만 1개월 미만 단기 근로, 주 15시간 미만(고용보험은 3개월 이상 근무 시 가입) 등은 달라질 수 있어 위 체크박스로 직접 바꿀 수 있게 해 두었습니다. 실제 가입 여부는 사업장과 공단(1577-1000, 1355)에 확인하세요."}}, {"@type": "Question", "name": "3.3% 프리랜서가 무조건 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "표에서 보듯 3.3%는 떼는 돈이 적어 당장 월 실수령액이 더 클 수 있습니다. 하지만 주휴수당·퇴직금·실업급여·국민연금 근로자 가입 혜택이 없고, 다음 해 5월 종합소득세 신고에서 소득·경비에 따라 세금을 더 낼 수도 있습니다. 지역가입자 건강보험료·국민연금도 따로 납니다."}}, {"@type": "Question", "name": "계산 결과가 실제 급여명세서와 다른데요?", "acceptedAnswer": {"@type": "Answer", "text": "건강보험은 전년도 보수총액으로 정한 보수월액을 4월부터 다음 해 3월까지 부과하고, 국민연금은 기준소득월액을 7월부터 다음 해 6월까지 적용합니다. 소득세는 간이세액표·부양가족 수에 따라 달라지므로 급여명세서의 소득세를 직접 넣어 주세요. 이 계산기는 계획용 어림값입니다."}}]}
 </script>
 </head>
 <body>
@@ -149,6 +166,7 @@
 <main>
   <h1>주휴수당·4대보험 계산기</h1>
   <p class="lead">시급과 <b>1주 소정근로시간</b>을 넣으면 <b>주휴수당</b>, <b>2026년 4대보험 근로자 부담분</b>, <b>실수령액</b>을 계산하고 같은 금액을 <b>3.3% 프리랜서</b>로 받을 때와 비교합니다. 2026년 기준, 설치 없이 브라우저에서 바로.</p>
+  <p class="kb-trust">2026년 기준 세법·보험료율·요금 · 로그인 없음 · 입력한 숫자는 서버로 전송·저장되지 않습니다(브라우저에서만 계산) · 설치 없음</p>
 
   <!-- 애드센스 슬롯 (승인 후 광고 단위 코드로 교체) -->
   <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
@@ -320,10 +338,10 @@
   <div class="ad-slot" aria-label="광고 영역"><span>AD</span><em>광고 영역 · 애드센스 승인 후 표시됩니다</em></div>
 
   <div class="cta" id="cta">
-    <b>알바생·직원 급여와 세금, 엑셀로 정리한다면</b><br>
-    <span style="font-size:13.5px;color:#5A6B7B">매달 일한 시간과 급여를 한 줄씩 적으면 주휴수당·4대보험 공제·실수령액이 자동으로 맞춰지는 표를 준비 중입니다.</span><br>
-    <!-- 크몽 상품 주소 확정 후 href 교체 -->
-    <a href="#" id="ctaLink" data-cta="kmong-ledger">프리랜서 간편장부 템플릿 보기 →</a>
+    <b>알바생·직원 급여와 세금, 엑셀로 정리한다면 (준비 중)</b><br>
+    <span style="font-size:13.5px;color:#5A6B7B">매달 일한 시간과 급여를 한 줄씩 적으면 주휴수당·4대보험 공제·실수령액이 자동으로 맞춰지는 표를 준비 중입니다. 아직 판매는 열리지 않았습니다.</span><br>
+    <a href="guides/weekly-holiday-pay-4-insurances-guide.html">무료 가이드: 주휴수당·4대보험 계산법 →</a>
+    <br><span class="kb-soon">엑셀 표 출시 예정 — 판매 링크 없음</span>
   </div>
 
   <h2 style="margin-top:26px">자주 묻는 질문</h2>
@@ -334,6 +352,22 @@
   <details><summary>3.3% 프리랜서가 무조건 유리한가요?</summary><p>표에서 보듯 3.3%는 떼는 돈이 적어 당장 월 실수령액이 더 클 수 있습니다. 하지만 주휴수당·퇴직금·실업급여·국민연금 근로자 가입 혜택이 없고, 다음 해 5월 종합소득세 신고에서 소득·경비에 따라 세금을 더 낼 수도 있습니다. 지역가입자 건강보험료·국민연금도 따로 납니다.</p></details>
   <details><summary>계산 결과가 실제 급여명세서와 다른데요?</summary><p>건강보험은 전년도 보수총액으로 정한 보수월액을 4월부터 다음 해 3월까지 부과하고, 국민연금은 기준소득월액을 7월부터 다음 해 6월까지 적용합니다. 소득세는 간이세액표·부양가족 수에 따라 달라지므로 급여명세서의 소득세를 직접 넣어 주세요. 이 계산기는 계획용 어림값입니다.</p></details>
 
+  <section class="kb-rel" aria-label="관련 가이드와 계산기">
+    <h2>같이 보면 좋은 가이드·계산기</h2>
+    <ul>
+      <li><a href="guides/weekly-holiday-pay-4-insurances-guide.html">주휴수당·4대보험 계산법 — 2026 최저시급 10,320원 기준 실수령액과 사업주 부담</a></li>
+    </ul>
+    <div class="kb-relcalc">
+      <a href="calc_33.html">3.3% 원천징수 계산기 →</a>
+      <a href="calc_severance.html">퇴직금·실업급여 계산기 →</a>
+      <a href="calc_year_end.html">연말정산·월세 세액공제 →</a>
+    </div>
+    <div class="kb-share">
+      <button type="button" class="kb-sharebtn" data-share="1">이 계산기 공유하기</button>
+      <button type="button" class="kb-sharebtn" data-copy="1">링크 복사</button>
+      <span class="kb-hint">즐겨찾기(북마크)에 추가해 두면 다음에 바로 열 수 있어요.</span>
+    </div>
+  </section>
 </main>
 <footer>
   <p>이 계산기는 참고용입니다. 세금·보험료·근로 조건 판단은 국세청(126), 고용노동부(1350), 국민건강보험공단(1577-1000), 국민연금공단(1355) 또는 세무·노무 전문가에게 확인하세요.<br>
@@ -588,6 +622,14 @@ function calcWeeklyHoliday(o) {
 
   applyInsDefaults();
   render();
+})();
+</script>
+<script>
+(function(){
+  var u=location.href.split('#')[0];
+  function cp(b){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ var t=b.textContent; b.textContent='복사됨 ✓'; setTimeout(function(){ b.textContent=t; },1600); }); } else { window.prompt('주소를 복사하세요', u); } }
+  var c=document.querySelector('[data-copy]'); if(c) c.addEventListener('click', function(){ cp(c); });
+  var s=document.querySelector('[data-share]'); if(s) s.addEventListener('click', function(){ if(navigator.share){ navigator.share({title:document.title, url:u}).catch(function(){}); } else { cp(s); } });
 })();
 </script>
 </body>
