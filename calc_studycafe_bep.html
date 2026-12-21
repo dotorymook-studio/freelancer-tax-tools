@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스터디카페·독서실 좌석 가동률·정기권·손익분기(BEP) 계산기 (2026)</title>
-<meta name="description" content="스터디카페·독서실·공유오피스 원장님용 무료 계산기. 좌석 수·1일 운영시간·월 운영일수, 월 이용건수·평균 이용시간·객단가, 월 정기권 판매 매수·판매가·예상 이용시간, 결제수수료율, 월 고정비를 넣으면 좌석 가동률, 월 매출·공헌이익·영업이익, 손익분기 월매출·가동률·안전여유율·이용건수를 계산합니다. 설치 없음, 2026년 기준.">
+<title>스터디카페 수익 계산기 (무료) · 2026 가동률·손익분기</title>
+<meta name="description" content="2026년 기준 무료 스터디카페·독서실 손익분기 계산기. 좌석 수·운영시간, 월 이용권·정기권 판매량과 이용시간, 결제수수료율, 월 고정비를 넣으면 좌석 가동률, 월 영업이익, 손익분기 월매출·가동률을 계산합니다.">
 <link rel="canonical" href="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_studycafe_bep.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="프리랜서 계산소">
-<meta property="og:title" content="스터디카페·독서실 좌석 가동률·정기권·손익분기(BEP) 계산기 (2026)">
-<meta property="og:description" content="좌석 수·운영시간·이용건수·정기권 판매·고정비로 좌석 가동률, 월 매출·영업이익, 손익분기 월매출·가동률·안전여유율을 계산합니다.">
+<meta property="og:title" content="스터디카페 수익 계산기 (무료) · 2026 가동률·손익분기">
+<meta property="og:description" content="2026년 기준 무료 스터디카페·독서실 손익분기 계산기. 좌석 수·운영시간, 월 이용권·정기권 판매량과 이용시간, 결제수수료율, 월 고정비를 넣으면 좌석 가동률, 월 영업이익, 손익분기 월매출·가동률을 계산합니다.">
 <meta property="og:url" content="https://dotorymook-studio.github.io/freelancer-tax-tools/calc_studycafe_bep.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://dotorymook-studio.github.io/freelancer-tax-tools/og_image.png">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="스터디카페 수익 계산기 (무료) · 2026 가동률·손익분기">
+<meta name="twitter:description" content="2026년 기준 무료 스터디카페·독서실 손익분기 계산기. 좌석 수·운영시간, 월 이용권·정기권 판매량과 이용시간, 결제수수료율, 월 고정비를 넣으면 좌석 가동률, 월 영업이익, 손익분기 월매출·가동률을 계산합니다.">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"스터디카페·독서실 좌석 가동률·정기권·손익분기(BEP) 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_studycafe_bep.html","description":"스터디카페·독서실·공유오피스 원장님을 위한 무료 계산기. 좌석 수·1일 운영시간·월 운영일수, 월 이용건수·평균 이용시간·객단가, 월 정기권 판매 매수·판매가·예상 이용시간, 결제수수료율, 월 고정비를 넣으면 좌석 가동률, 월 매출·공헌이익·영업이익, 손익분기 월매출·가동률·안전여유율·이용건수를 계산합니다.","applicationCategory":"BusinessApplication","applicationSubCategory":"Study Cafe Occupancy & Break-even Calculator","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["좌석 수·1일 운영시간·월 운영일수 입력 — 1일·월 가용좌석시간", "월 이용건수·평균 이용시간·객단가, 월 정기권 판매 매수·판매가·예상 이용시간 입력 — 좌석 가동률", "월 매출 = 이용권 매출 + 정기권 매출 · 결제수수료 · 공헌이익(공헌이익률)", "월 고정비 입력 — 월 영업이익·영업이익률", "손익분기 월매출·손익분기 가동률·안전여유율·손익분기 월 이용건수", "목표 가동률 달성 여부", "정기권 판매 매수·이용건수 시나리오", "C24 좌석유형 4종·정기권 5종 예시와 프리셋"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
@@ -91,6 +93,18 @@
   footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
   @media (max-width:560px){ .sum-grid{grid-template-columns:1fr} .sum-item .v{font-size:22px} table{font-size:13px} }
   @media print{ header, .ad-slot, .quick{display:none} body{background:#fff} .card{break-inside:avoid} }
+  /* ==SCENARIO-178== */ 소·중·대 실전 예시 표 (Track B 178차)
+  .scenario-sec{margin-top:26px}
+  .scenario-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 0}
+  table.scenario{min-width:760px;margin-top:0;font-size:13px}
+  table.scenario caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 0 8px}
+  table.scenario th{font-size:12px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);white-space:nowrap;text-align:right}
+  table.scenario th:first-child{text-align:left}
+  table.scenario td{white-space:nowrap;vertical-align:top}
+  table.scenario td:first-child{color:var(--navy);font-weight:700}
+  table.scenario td:nth-child(2){white-space:normal;text-align:left;font-size:12.5px;color:var(--muted);min-width:210px}
+  table.scenario thead th{background:#F5F8FA}
+  @media print{.scenario-wrap{overflow:visible}table.scenario{min-width:0}}
 </style>
 </head>
 <body>
@@ -412,6 +426,27 @@
     <!-- 크몽 상품 공개 주소 확정 후 href 교체 -->
     <a href="#" id="ctaLink" data-cta="kmong-studycafe">스터디카페·독서실·공유오피스 좌석·정기권·매출 정산 장부 (크몽 공개 예정 · 12,000원) →</a>
   </div>
+
+  <!-- ==SCENARIO-178-START== -->
+  <section class="scenario-sec" aria-labelledby="scenarios-h">
+    <h2 id="scenarios-h">스터디카페 좌석 가동률·월 영업이익은? 소·중·대 규모 실전 예시</h2>
+    <p class="hint">이 계산기 실제 출력 예시 — 시장 평균이나 추정치가 아니라 위 계산기에 아래 예시 숫자를 그대로 입력했을 때 화면에 나오는 결과입니다. 같은 숫자를 넣으면 같은 값이 나옵니다.</p>
+    <div class="scenario-wrap">
+      <table class="scenario">
+        <caption>이 계산기 실제 출력 예시 — 소·중·대 스터디카페 좌석·이용권 시나리오</caption>
+        <thead>
+          <tr><th>시나리오</th><th>예시 상황</th><th>월 매출</th><th>좌석 가동률(목표)</th><th>월 공헌이익</th><th>월 고정비</th><th>월 영업이익(이익률)</th><th>손익분기 월매출</th><th>손익분기 가동률</th><th>손익분기 월 이용건수</th><th>안전여유율</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>소</b></td><td>소형 독서실 · 12석·12시간 · 이용권 90건(6,000원·4.5h)·정기권 18매(55,000원·30h) · 고정비 140만</td><td>1,530,000원</td><td>21.9% (미달)</td><td>1,504,602원</td><td>1,400,000원</td><td>104,602원 (6.8%)</td><td>1,423,632원</td><td>20.4%</td><td>100.5건</td><td>7.0%</td></tr>
+          <tr><td><b>중</b></td><td>C24 기본 예시 · 22석·14시간 · 이용권 190건(7,446원·5.65h)·정기권 42매(74,984원·40.8h) · 고정비 285.3만</td><td>4,564,068원</td><td>30.2% (달성)</td><td>4,488,304원</td><td>2,853,333원</td><td>1,634,971원 (35.8%)</td><td>2,901,498원</td><td>19.2%</td><td>147.5건</td><td>36.4%</td></tr>
+          <tr><td><b>대</b></td><td>중형 스터디카페 · 45석·16시간 · 이용권 480건(7,000원·5.2h)·정기권 120매(79,000원·42h) · 고정비 950만</td><td>12,840,000원</td><td>34.9% (달성)</td><td>12,626,856원</td><td>9,500,000원</td><td>3,126,856원 (24.4%)</td><td>9,660,362원</td><td>26.2%</td><td>451.4건</td><td>24.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">이 계산기 실제 출력 예시. 가용좌석시간 = 좌석 수 × 1일 운영시간 × 월 운영일수, 이용 좌석시간 = 이용권 건수 × 평균 이용시간 + 정기권 매수 × 1매당 예상 이용시간, 가동률 = 이용 좌석시간 ÷ 월 가용좌석시간입니다. 월 매출 = 이용권 건수 × 객단가 + 정기권 매수 × 판매가, 결제수수료 = 월 매출 × 1.66%, 공헌이익 = 월 매출 − 결제수수료, 월 영업이익 = 공헌이익 − 월 고정비, 손익분기 월매출 = 월 고정비 ÷ 공헌이익률, 손익분기 가동률 = 현재 가동률 × (손익분기 월매출 ÷ 월 매출), 손익분기 월 이용건수 = 손익분기 월매출 ÷ 건당 평균 매출입니다. 소 시나리오는 가동률 21.9%로 목표 25%에 미달하지만 월 영업이익 104,602원(6.8%)로 흑자이고, 중 시나리오는 가동률 30.2%(목표 25% 달성)·월 영업이익 1,634,971원(35.8%), 대 시나리오는 가동률 34.9%(목표 30% 달성)·월 영업이익 3,126,856원(24.4%)입니다. 부가세·소득세·감가상각은 반영하지 않았습니다. 계산법은 무료 가이드 <a href="guides/studycafe-occupancy-and-bep-guide.html">스터디카페 좌석 가동률·정기권·손익분기 계산법</a>을 보세요.</p>
+  </section>
+  <!-- ==SCENARIO-178-END== -->
 
   <h2 style="margin-top:26px">자주 묻는 질문</h2>
   <details open><summary>좌석 가동률은 어떻게 계산하나요?</summary>
