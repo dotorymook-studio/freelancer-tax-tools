@@ -389,7 +389,7 @@ var CREATOR_BRACKETS = [
   [1000000000, 0.42, 35940000],
   [Infinity, 0.45, 65940000]
 ];
-/* C10 크리에이터 수익·세금 장부 '세금정리' 시트와 같은 방식: ROUND(과세표준 × 세율 − 누진공제, 0) */
+/* 크리에이터 수익·세금 장부 '세금정리' 시트와 같은 방식: ROUND(과세표준 × 세율 − 누진공제, 0) */
 function creatorRawTax(base) {
   var b = Math.max(0, Number(base) || 0);
   for (var i = 0; i < CREATOR_BRACKETS.length; i++) {
@@ -405,7 +405,7 @@ function creatorMarginalRate(base) {
   return 0.45;
 }
 
-/* 크리에이터 연간 세금 계산 (C10 장부 기준 재현)
+/* 크리에이터 연간 세금 계산 (장부 기준 재현)
    platformKrw = ROUND(platformUsd × fxRate)
    국내 공급가액 = domesticBilled(세금계산서 발행) + domesticWithheld(3.3% 원천징수)
    총 수입금액 = platformKrw + 국내 공급가액
