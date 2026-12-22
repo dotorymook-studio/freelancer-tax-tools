@@ -6,14 +6,14 @@
 
 - 계산기 허브: https://dotorymook-studio.github.io/freelancer-tax-tools/
 - 가이드 허브: https://dotorymook-studio.github.io/freelancer-tax-tools/guides/
-- 무료 계산기 31종 · 실무 가이드 31편 (계산기와 가이드는 1:1 연결)
+- 무료 계산기 31종 · 실무 가이드 31편 (계산기와 가이드는 1:1 연결) · 판매 상품 실전 가이드 2편(크티(CTEE) 엑셀 장부 2종 직결)
 - 비용: 전부 무료. 로그인·회원가입·결제 없음, 광고 없음, 입력값 서버 전송·저장 없음
 - 개인정보처리방침: https://dotorymook-studio.github.io/freelancer-tax-tools/privacy.html — 로그인·쿠키·분석/추적 스크립트 없음, 계산은 100% 브라우저 안에서 실행되고 입력값은 서버로 전송·저장되지 않습니다
 - 언어·시장: 한국어 (ko-KR) · 대한민국 · 기준연도 2026
 - 발행: 프리랜서 계산소 (LedgerKitDesign)
-- 스튜디오 전체: 무료 계산기 69종(한국어 31 + 영문 38) · 무료 가이드 68편(한국어 31 + 영문 37) — 영문 허브: https://dotorymook-studio.github.io/small-biz-pricing-tools/
+- 스튜디오 전체: 무료 계산기 69종(한국어 31 + 영문 38) · 무료 가이드 70편(한국어 33 = 무료 계산기 연결 31 + 판매 상품 직결 2, 영문 37) — 영문 허브: https://dotorymook-studio.github.io/small-biz-pricing-tools/
 - 선택 유료 상품: 엑셀 장부 템플릿 5종을 크티(CTEE) 스토어(https://ctee.kr/place/ledgerkit)에서 판매 중(12,000~15,000원). 나머지 업종 장부는 출시 준비 중. 무료 계산기 이용에는 필요 없음
-- 사이트맵: https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml (65 URL) · robots.txt 크롤링 허용 · 구조화 데이터: Organization, WebSite, CollectionPage, ItemList, FAQPage, Article
+- 사이트맵: https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml (67 URL) · robots.txt 크롤링 허용 · 구조화 데이터: Organization, WebSite, CollectionPage, ItemList, FAQPage, Article
 
 ## 계산기 (31종)
 
@@ -82,6 +82,13 @@
 29. [이자카야·호프·와인바 안주·주류 원가율·테이블 회전율·손익분기 계산법 — 모둠 사시미 22,000원이면 실효 원가 10,239원·마진율 53.5%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/bar-izakaya-cost-and-turnover-guide.html) — 이자카야·호프·와인바 · 안주·주류 원가율 · 테이블 회전율 · 손익분기: 모둠 사시미 22,000원이면 실효 원가 10,239원(46.5%)·마진율 53.5%. 일 회전율 1.06회면 월 영업이익 1,196,620원(11.1%), 손익분기 일 회전율 0.86. 안주·주류 32종과 잔 마진, 장부 예시 32,414,000원·3,553,042원.
 30. [사진관·스튜디오·셀프사진관 촬영 패키지 원가·시간당 이익·노쇼 계산법 — 커플 스냅 350,000원이면 실효 원가 85,000원·시간당 이익 265,000원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/photo-studio-pricing-and-noshow-guide.html) — 1인 사진관·스튜디오·셀프사진관 · 촬영 패키지 원가 · 시간당 이익 · 노쇼: 커플 스냅 1시간 350,000원 → 실효 원가 85,000원(24.3%)·시간당 이익 265,000원. 월 45건이면 영업이익 8,706,917원, 노쇼율 7.4%면 월 미수 손실 1,006,911원. 촬영메뉴 16종, 장부 예시 실매출 67,204,000원·영업이익 15,534,668원(23.1%).
 31. [심리상담·코칭 회기권 이연선수금·중도환불·수익 계산법 — 개인상담 12회권 714,000원을 5회 쓰면 이연선수금 416,500원·환불 374,850원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/counseling-session-package-refund-guide.html) — 1인 심리상담센터·코칭·컨설팅 · 회기권 이연선수금 · 중도 환불 · 수익: 개인 심리상담 70,000원 → 실효 원가 32,500원(46.4%)·시간당 이익 34,615원. 개인상담 12회권 714,000원을 5회 쓰면 이연선수금 416,500원·환불 374,850원. 월 73회기면 영업이익 932,800원, 장부 예시 실매출 67,926,500원·영업이익 …
+
+## 판매 상품 실전 가이드 (2편) — 크티(CTEE) 판매 장부 직결
+
+무료 계산기 31종과 1:1로 묶이지 않은, 크티(CTEE)에서 판매 중인 엑셀 장부 템플릿 2종의 실전 가이드입니다. 가이드 본문과 상단 버튼에서 판매 중인 장부를 바로 구매할 수 있습니다. 글 자체는 무료로 읽을 수 있고, 엑셀 장부는 선택 상품입니다.
+
+1. [온라인셀러 순수익 정산 가이드 — 스마트스토어·쿠팡·배달앱 수수료·원가 빼고 월 순수익 계산법](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/online-seller-net-margin-settlement-guide.html) — 온라인셀러 · 채널 수수료 · 순수익 정산: 스마트스토어·쿠팡·배달앱 채널 수수료와 원가, 포장·배송비, 취소·반품을 빼고 주문 1건 순수익 14,710원·7월 순수익 143,965원(13.5%)·연간 164,539원(13.8%)을 계산합니다. · 판매 장부: https://ctee.kr/item/store/133910 (크티에서 정산 장부 보기 (12,000원) →)
+2. [프리랜서 견적서·거래명세서·청구서 작성법 — 부가세·입금기한·미수금 연체 관리](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/freelancer-quote-invoice-statement-guide.html) — 프리랜서 · 견적서·거래명세서·청구서 · 미수금: 견적서 공급가액 2,300,000원·부가세 230,000원·합계 2,530,000원, 유효기한·입금기한 14일, 부분입금·연체 판정, 수주율 50%·미수금 4,620,000원을 계산합니다. · 판매 장부: https://ctee.kr/item/store/133962 (크티에서 견적·청구 키트 보기 (15,000원) →)
 
 ## 선택 유료 상품 — 크티(CTEE) 판매 중 (5종)
 
