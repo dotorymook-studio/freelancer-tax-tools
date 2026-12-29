@@ -124,6 +124,14 @@
   table.scenario td:nth-child(2){white-space:normal;text-align:left;font-size:12.5px;color:var(--muted);min-width:210px}
   table.scenario thead th{background:#F5F8FA}
   @media print{.scenario-wrap{overflow:visible}table.scenario{min-width:0}}
+  /* 485차: 상단 결과 박스 바로 아래 1줄 전환 CTA */
+  .top-cta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;background:#E6F4F1;border:1px solid #BFE3DD;border-left:5px solid var(--teal);border-radius:12px;padding:10px 14px;margin:-4px 0 16px;font-size:13.5px;line-height:1.5}
+  .top-cta .tc-txt{flex:1 1 240px;color:var(--ink)}
+  .top-cta .tc-txt b{color:var(--navy)}
+  .top-cta .tc-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .top-cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;font-weight:700;font-size:13px;white-space:nowrap}
+  .top-cta a.tc-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--teal)}
+  @media print{.top-cta{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"부가세·종합소득세·4대보험 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_income.html","description":"프리랜서·1인 사업자용 부가세·종합소득세·건강보험료·국민연금 계산기. 연 매출과 경비를 넣으면 종합소득세, 부가세(일반·간이 비교), 4대보험, 노란우산·연금저축 절세 효과까지 한 번에 계산합니다. (2026년 기준)","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["일반·간이 부가세 비교","종합소득세 5월 정산","건강보험료·국민연금","노란우산·연금저축 절세 효과"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
@@ -212,6 +220,12 @@
     </div>
     <p class="note" id="sumNote">—</p>
   </section>
+
+  <!-- 487차: 상단 결과 박스 바로 아래 1줄 전환 CTA -->
+  <div class="top-cta" id="topCta">
+    <span class="tc-txt"><b>부가세 신고용 거래명세서·청구서를 엑셀로 정리하려면?</b> 견적서·거래명세서·청구서 키트 12,000원</span>
+    <span class="tc-btns"><a href="https://kmong.com/gig/945437" target="_blank" rel="noopener">크몽에서 받기 (12,000원) →</a><a class="tc-ghost" href="https://www.exquest.co.kr/expert-profile/1797895668441" target="_blank" rel="noopener">맞춤 제작 의뢰(전문가 #ZU4X5) →</a></span>
+  </div>
 
   <section class="card">
     <h2>1. 내 조건 입력</h2>
