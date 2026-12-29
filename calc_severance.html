@@ -118,6 +118,14 @@
   table.scenario td:nth-child(2){white-space:normal;text-align:left;font-size:12.5px;color:var(--muted);min-width:210px}
   table.scenario thead th{background:#F5F8FA}
   @media print{.scenario-wrap{overflow:visible}table.scenario{min-width:0}}
+  /* 485차: 상단 결과 박스 바로 아래 1줄 전환 CTA */
+  .top-cta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;background:#E6F4F1;border:1px solid #BFE3DD;border-left:5px solid var(--teal);border-radius:12px;padding:10px 14px;margin:-4px 0 16px;font-size:13.5px;line-height:1.5}
+  .top-cta .tc-txt{flex:1 1 240px;color:var(--ink)}
+  .top-cta .tc-txt b{color:var(--navy)}
+  .top-cta .tc-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .top-cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;font-weight:700;font-size:13px;white-space:nowrap}
+  .top-cta a.tc-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--teal)}
+  @media print{.top-cta{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"퇴직금·실업급여 계산기","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/calc_severance.html","description":"입사일·퇴사일·최근 3개월 급여로 퇴직금(1일 평균임금·통상임금 비교)을 계산하고, 나이·고용보험 가입기간·1일 소정근로시간으로 2026년 실업급여(구직급여) 1일 상한 68,100원·하한 66,048원 적용 예상 수령액과 소정급여일수를 계산합니다. 무료, 설치 없음.","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop and mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["퇴직금 평균임금·통상임금 비교","2026 실업급여 상한·하한","소정급여일수"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"프리랜서 계산소","url":"https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
@@ -206,6 +214,12 @@
     </div>
     <p class="note" id="sumNote">—</p>
   </section>
+
+  <!-- 487차: 상단 결과 박스 바로 아래 1줄 전환 CTA -->
+  <div class="top-cta" id="topCta">
+    <span class="tc-txt"><b>퇴직금·실업급여 생활비를 엑셀 가계부로 관리하려면?</b> 엑셀 가계부·경비장부 5,000원~</span>
+    <span class="tc-btns"><a href="https://kmong.com/gig/946028" target="_blank" rel="noopener">크몽에서 받기 (5,000원~) →</a><a class="tc-ghost" href="https://www.exquest.co.kr/expert-profile/1797895668441" target="_blank" rel="noopener">맞춤 제작 의뢰(전문가 #ZU4X5) →</a></span>
+  </div>
 
   <!-- 1. 근무 정보 -->
   <section class="card">
