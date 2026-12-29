@@ -142,6 +142,12 @@
   .top-cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;font-weight:700;font-size:13px;white-space:nowrap}
   .top-cta a.tc-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--teal)}
   @media print{.top-cta{display:none}}
+  /* 514차: 2027-01-01 1월 대목 핵심 계산기 상호 교차 링크 */
+  .top-xlinks{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:-8px 0 16px;font-size:13px;line-height:1.4}
+  .top-xlinks .xl-lead{font-weight:700;color:var(--navy)}
+  .top-xlinks a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--navy);font-weight:600;text-decoration:none;white-space:nowrap}
+  .top-xlinks a:hover{border-color:var(--teal);color:var(--teal)}
+  @media print{.top-xlinks{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "2027 최저시급 10,700원 · 알바 주휴수당 & 실수령액 계산기", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/calc_min_wage_2027.html", "description": "2027년 최저시급 10,700원(고용노동부 고시 제2026-60호) 기준 알바 주휴수당과 2027년 4대보험(국민연금 5.0%·건강보험 3.595%·장기요양 0.4997%·고용보험 0.9%)·소득세 3% 간이·지방소득세 10%를 빼고 월 실수령액을 계산합니다. 3.3% 프리랜서(사업소득)와 비교와 최저시급 미달 경고까지. (2027년 기준)", "applicationCategory": "FinanceApplication", "operatingSystem": "Web browser (desktop and mobile)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "featureList": ["2027 최저시급 10,700원", "주휴수당 주 15시간·40시간 상한", "2027년 4대보험 국민연금 5.0%·장기요양 0.4997%", "소득세 3% 간이·지방소득세 10%", "3.3% 프리랜서 비교", "최저시급 미달 경고"], "inLanguage": "ko-KR", "publisher": {"@type": "Organization", "name": "프리랜서 계산소", "url": "https://dotorymook-studio.github.io/freelancer-tax-tools/"}}
@@ -236,6 +242,14 @@
     <span class="tc-txt"><b>알바 급여·주휴수당을 엑셀로 정리하려면?</b> 엑셀 가계부·경비장부 5,000원~</span>
     <span class="tc-btns"><a href="https://kmong.com/gig/946028" target="_blank" rel="noopener">크몽에서 받기 (5,000원~) →</a><a class="tc-ghost" href="https://www.exquest.co.kr/expert-profile/1797895668441" target="_blank" rel="noopener">맞춤 제작 의뢰(전문가 #ZU4X5) →</a></span>
   </div>
+
+  <!-- 514차: 2027-01-01 D-2 핵심 계산기 상호 교차 링크 -->
+  <nav class="top-xlinks" aria-label="함께 계산하기">
+    <span class="xl-lead">함께 계산하기:</span>
+    <a href="calc_salary_2027.html">2027 연봉 실수령액</a>
+    <a href="calc_year_end.html">연말정산</a>
+    <a href="calc_vat_filing.html">1월 부가세</a>
+  </nav>
 
   <section class="card">
     <h2>1. 근무 조건 입력</h2>
