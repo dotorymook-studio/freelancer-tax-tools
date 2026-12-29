@@ -1,8 +1,8 @@
 # 프리랜서 계산소 — freelancer-tax-tools
 
-**프리랜서·1인 사업자·소상공인을 위한 무료 한국 세금·수익 계산기 34종과 실무 가이드 35편(+판매 상품 직결 가이드 2편). 설치·로그인·이메일 없이 브라우저에서 바로 계산합니다.**
+**프리랜서·1인 사업자·소상공인을 위한 무료 한국 세금·수익 계산기 34종과 실무 가이드 36편(+판매 상품 직결 가이드 2편). 설치·로그인·이메일 없이 브라우저에서 바로 계산합니다.**
 
-[**라이브 사이트 →**](https://dotorymook-studio.github.io/freelancer-tax-tools/) · [실무 가이드 37편](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/) · [llms.txt](https://dotorymook-studio.github.io/freelancer-tax-tools/llms.txt) · [sitemap.xml](https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml)
+[**라이브 사이트 →**](https://dotorymook-studio.github.io/freelancer-tax-tools/) · [실무 가이드 38편](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/) · [llms.txt](https://dotorymook-studio.github.io/freelancer-tax-tools/llms.txt) · [sitemap.xml](https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml)
 
 ![프리랜서 계산소 — 무료 계산기 34종](og_image.png)
 
@@ -13,7 +13,7 @@
 - **무료 · 가입 없음** — 로그인, 이메일, 결제 없이 바로 계산합니다.
 - **설치 없음 · 브라우저에서만 계산** — 서버와 외부 라이브러리 없이 단일 HTML 파일로 동작하며, 입력한 값은 어디에도 전송되지 않습니다.
 - **2026~2027년 기준** — 최저시급, 4대보험료율, 실업급여 상·하한, 세율 등 공개 기준을 반영합니다 (2027년 최저시급 10,700원·2027년 4대보험 계산기 포함).
-- **계산기 34종 + 실무 가이드 35편(+판매 상품 직결 가이드 2편)** — 계산기마다 같은 주제의 해설 가이드가 있습니다 (sitemap 74 URL).
+- **계산기 34종 + 실무 가이드 36편(+판매 상품 직결 가이드 2편)** — 계산기마다 같은 주제의 해설 가이드가 있습니다 (sitemap 75 URL).
 
 ### 스크린샷
 
@@ -58,10 +58,10 @@
 | 33 | [2027 최저시급 10,700원 · 알바 주휴수당 & 실수령액 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_min_wage_2027.html) | 2027년 최저시급 10,700원(고용노동부 고시 제2026-60호)으로 주휴수당(주 15시간 이상·개근, 40시간 상한)과 2027년 4대보험(국민연금 5.0%·건강보험 3.595%·장기요양 0.4997%·고용보험 0.9%)·소득세 3% 간이·지방소득세 10%를 빼 월 실수령액을 계산하고 3.3% 프리랜서와 비교합니다. |
 | 34 | [2027년 4대보험·연봉 실수령액 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_salary_2027.html) | 2027년 국민연금 5.0%·건강보험 3.595%·장기요양 0.4997%·고용보험 0.9%와 근로소득 간이세액표로 연봉·월급 실수령액을 계산합니다. 비과세 식대 20만 원·부양가족 수·8~20세 자녀 수를 반영하고 2026년 대비 차액과 연봉별 표까지 보여 줍니다. |
 
-## 실무 가이드 37편 (계산기 연결 35편 + 판매 상품 직결 2편)
+## 실무 가이드 38편 (계산기 연결 36편 + 판매 상품 직결 2편)
 
 <details>
-<summary>가이드 37편 전체 보기 (클릭해서 펼치기)</summary>
+<summary>가이드 38편 전체 보기 (클릭해서 펼치기)</summary>
 
 | 가이드 | 파일 |
 |---|---|
@@ -83,6 +83,7 @@
 | [미용실 디자이너 인센티브 정산·재료비 원가 관리법 (계산 예시)](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/hair-salon-designer-incentive-cost.html) | `guides/hair-salon-designer-incentive-cost.html` |
 | [헤어샵 디자이너 인센티브·시술 공헌이익 계산법 — 시술 50,025원·인센티브 30.5%면 시간당 매출 46,535원, 월 영업이익 841,999원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/hairsalon-designer-incentive-guide.html) | `guides/hairsalon-designer-incentive-guide.html` |
 | [프리랜서 건강보험료·국민연금 계산법 2026 — 사업소득 4,200만 원이면 건보·연금 월 617,218원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/health-insurance-national-pension-freelancer-guide.html) | `guides/health-insurance-national-pension-freelancer-guide.html` |
+| [2027년 1월부터 달라지는 것 총정리 — 최저임금·4대보험·부가세·원천징수](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/january-2027-changes-guide.html) | `guides/january-2027-changes-guide.html` |
 | [2027 최저시급 10,700원 — 주휴수당·4대보험·실수령액 계산법](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/minimum-wage-2027-guide.html) | `guides/minimum-wage-2027-guide.html` |
 | [온라인셀러 순수익 정산 가이드 — 스마트스토어·쿠팡·배달앱 수수료·원가 빼고 월 순수익 계산법](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/online-seller-net-margin-settlement-guide.html) | `guides/online-seller-net-margin-settlement-guide.html` |
 | [반려동물 미용·호텔 가동률·손익분기 계산법 — 가동률 33.2%면 월 영업이익 696,963원, 호텔 손익분기 가동률 20.8%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/petgroom-hotel-profit-guide.html) | `guides/petgroom-hotel-profit-guide.html` |
@@ -150,8 +151,8 @@ python3 -m http.server 8000
 |---|---|
 | `index.html` | 계산기 포털(허브) — 34종 카드, FAQ, ItemList |
 | `calc_*.html` | 계산기 34종 (각각 독립된 단일 HTML 파일) |
-| `guides/` | 가이드 허브(`guides/index.html`)와 실무 가이드 37편(계산기 연결 35 + 판매 상품 직결 2) |
-| `sitemap.xml`, `robots.txt` | 검색엔진 수집용 파일 (sitemap 74 URL) |
+| `guides/` | 가이드 허브(`guides/index.html`)와 실무 가이드 38편(계산기 연결 36 + 판매 상품 직결 2) |
+| `sitemap.xml`, `robots.txt` | 검색엔진 수집용 파일 (sitemap 75 URL) |
 | `llms.txt` | AI 비서용 사이트 요약 |
 | `og_image.png` | 소셜 미리보기 이미지 (1200×630) |
 | `screenshot-33-withholding-calculator.png` | 3.3% 원천징수 계산기 라이브 화면 캡처 |
