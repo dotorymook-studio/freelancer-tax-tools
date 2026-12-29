@@ -107,6 +107,20 @@
   table.scenario td:nth-child(2){white-space:normal;text-align:left;font-size:12.5px;color:var(--muted);min-width:210px}
   table.scenario thead th{background:#F5F8FA}
   @media print{.scenario-wrap{overflow:visible}table.scenario{min-width:0}}
+  /* 534차: 상단 결과 박스 바로 아래 1줄 전환 CTA (485차 .top-cta 와 같은 규칙) */
+  .top-cta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;background:#E6F4F1;border:1px solid #BFE3DD;border-left:5px solid var(--teal);border-radius:12px;padding:10px 14px;margin:-4px 0 16px;font-size:13.5px;line-height:1.5}
+  .top-cta .tc-txt{flex:1 1 240px;color:var(--ink)}
+  .top-cta .tc-txt b{color:var(--navy)}
+  .top-cta .tc-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .top-cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;font-weight:700;font-size:13px;white-space:nowrap}
+  .top-cta a.tc-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--teal)}
+  @media print{.top-cta{display:none}}
+  /* 534차: 함께 계산하기 교차 링크 (514차 .top-xlinks 와 같은 규칙) */
+  .top-xlinks{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:-8px 0 16px;font-size:13px;line-height:1.4}
+  .top-xlinks .xl-lead{font-weight:700;color:var(--navy)}
+  .top-xlinks a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--navy);font-weight:600;text-decoration:none;white-space:nowrap}
+  .top-xlinks a:hover{border-color:var(--teal);color:var(--teal)}
+  @media print{.top-xlinks{display:none}}
 </style>
 </head>
 <body>
@@ -208,6 +222,20 @@
     </div>
     <p class="note" id="sumNote">—</p>
   </section>
+
+  <!-- 534차: 상단 결과 박스 바로 아래 1줄 전환 CTA (승인 전 — 무료 가이드·맞춤 제작 의뢰) -->
+  <div class="top-cta" id="topCta">
+    <span class="tc-txt"><b>캠핑장·글램핑 사이트 가동률·성수기 요금을 엑셀로 정리하려면?</b> 캠핑장·글램핑 예약·가동률·성수기 요금·BEP 정산 장부 12,000원 (크몽 심사 중)</span>
+    <span class="tc-btns"><a href="guides/camping-glamping-occupancy-bep-guide.html">무료 가이드로 계산법 보기 →</a><a class="tc-ghost" href="https://www.exquest.co.kr/expert-profile/1797895668441" target="_blank" rel="noopener">맞춤 제작 의뢰(전문가 #ZU4X5) →</a></span>
+  </div>
+
+  <!-- 534차: 함께 계산하기 교차 링크 (형제 계산기 상호 링크 + 1월 대목) -->
+  <nav class="top-xlinks" aria-label="함께 계산하기">
+    <span class="xl-lead">함께 계산하기:</span>
+    <a href="calc_bar_turnover_profit.html">주점 회전율 계산기</a>
+    <a href="calc_vat_filing.html">1월 부가세</a>
+    <a href="calc_min_wage_2027.html">2027 최저임금</a>
+  </nav>
 
   <!-- 1. 사이트·시즌·요금 -->
   <section class="card">
