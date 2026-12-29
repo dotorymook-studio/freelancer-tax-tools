@@ -1,25 +1,25 @@
 # 프리랜서 계산소 — freelancer-tax-tools
 
-**프리랜서·1인 사업자·소상공인을 위한 무료 한국 세금·수익 계산기 31종과 실무 가이드 31편. 설치·로그인·이메일 없이 브라우저에서 바로 계산합니다.**
+**프리랜서·1인 사업자·소상공인을 위한 무료 한국 세금·수익 계산기 34종과 실무 가이드 35편(+판매 상품 직결 가이드 2편). 설치·로그인·이메일 없이 브라우저에서 바로 계산합니다.**
 
-[**라이브 사이트 →**](https://dotorymook-studio.github.io/freelancer-tax-tools/) · [실무 가이드 31편](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/) · [llms.txt](https://dotorymook-studio.github.io/freelancer-tax-tools/llms.txt) · [sitemap.xml](https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml)
+[**라이브 사이트 →**](https://dotorymook-studio.github.io/freelancer-tax-tools/) · [실무 가이드 37편](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/) · [llms.txt](https://dotorymook-studio.github.io/freelancer-tax-tools/llms.txt) · [sitemap.xml](https://dotorymook-studio.github.io/freelancer-tax-tools/sitemap.xml)
 
-![프리랜서 계산소 — 무료 계산기 31종](og_image.png)
+![프리랜서 계산소 — 무료 계산기 34종](og_image.png)
 
 ## 소개
 
-프리랜서, 알바, 1인 사업자, 자영업자, 소규모 임대인, 크리에이터, 온라인 셀러, 공방·무인매장·필라테스·카페·인테리어·미용실·반려동물 미용·배달앱·스터디카페·꽃집·디테일링·캠핑장·주점·사진관·심리상담 사장님을 위한 **무료 돈 계산기 31종**입니다.
+프리랜서, 알바, 1인 사업자, 자영업자, 소규모 임대인, 크리에이터, 온라인 셀러, 공방·무인매장·필라테스·카페·인테리어·미용실·반려동물 미용·배달앱·스터디카페·꽃집·디테일링·캠핑장·주점·사진관·심리상담 사장님을 위한 **무료 돈 계산기 34종**입니다.
 
 - **무료 · 가입 없음** — 로그인, 이메일, 결제 없이 바로 계산합니다.
 - **설치 없음 · 브라우저에서만 계산** — 서버와 외부 라이브러리 없이 단일 HTML 파일로 동작하며, 입력한 값은 어디에도 전송되지 않습니다.
-- **2026년 기준** — 최저시급, 4대보험료율, 실업급여 상·하한, 세율 등 2026년 공개 기준을 반영합니다.
-- **계산기 31종 + 실무 가이드 31편** — 계산기마다 같은 주제의 해설 가이드가 있습니다 (sitemap 64 URL).
+- **2026~2027년 기준** — 최저시급, 4대보험료율, 실업급여 상·하한, 세율 등 공개 기준을 반영합니다 (2027년 최저시급 10,700원·2027년 4대보험 계산기 포함).
+- **계산기 34종 + 실무 가이드 35편(+판매 상품 직결 가이드 2편)** — 계산기마다 같은 주제의 해설 가이드가 있습니다 (sitemap 74 URL).
 
 ### 스크린샷
 
 ![3.3% 원천징수 계산기 — 지급액 1,000,000원이면 원천징수 33,000원, 실수령액 967,000원](screenshot-33-withholding-calculator.png)
 
-## 계산기 31종
+## 계산기 34종
 
 | # | 계산기 | 무엇을 계산하나 |
 |---:|---|---|
@@ -54,11 +54,14 @@
 | 29 | [이자카야·호프·와인바 안주·주류 원가율·회전율 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_bar_turnover_profit.html) | 안주 16종·주류 16종의 실효 원가·원가율·단품 마진·잔 마진과 테이블 수·월 영업일수·객단가·고정비로 일 회전수·월 영업이익을 계산합니다. |
 | 30 | [사진관·스튜디오 촬영 패키지 원가·시간당 이익·노쇼 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_photo_studio_profit.html) | C29 촬영메뉴 16종과 인화·액자·보정 외주·소품·시급·예약 채널 수수료로 실효 원가, 원가율, 건당 이익, 시간당 이익을 계산합니다. |
 | 31 | [심리상담·코칭 회기권 이연선수금·중도환불·수익 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_counseling_session_profit.html) | C30 회기메뉴 12종과 회기 시간·준비·기록 시간·검사·교재 원가로 회기당 이익·시간당 이익·이연선수금·중도 환불액을 계산합니다. |
+| 32 | [2026년 2기 부가세 확정신고 계산기 (2027년 1월 25일 마감)](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_filing.html) | 2026년 7~12월 매출 공급가액·매입세액·카드 매출 발급금액·전자세금계산서 발급 건수·10월 예정고지세액으로 매출세액·매입세액·카드 발행세액공제(1.3%)·전자신고 5,000원·예정고지 차감 후 1월 25일 낼 세액, 간이과세(부가가치율 15~40%·납부의무 면제), 기한 초과 가산세까지 계산합니다. |
+| 33 | [2027 최저시급 10,700원 · 알바 주휴수당 & 실수령액 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_min_wage_2027.html) | 2027년 최저시급 10,700원(고용노동부 고시 제2026-60호)으로 주휴수당(주 15시간 이상·개근, 40시간 상한)과 2027년 4대보험(국민연금 5.0%·건강보험 3.595%·장기요양 0.4997%·고용보험 0.9%)·소득세 3% 간이·지방소득세 10%를 빼 월 실수령액을 계산하고 3.3% 프리랜서와 비교합니다. |
+| 34 | [2027년 4대보험·연봉 실수령액 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_salary_2027.html) | 2027년 국민연금 5.0%·건강보험 3.595%·장기요양 0.4997%·고용보험 0.9%와 근로소득 간이세액표로 연봉·월급 실수령액을 계산합니다. 비과세 식대 20만 원·부양가족 수·8~20세 자녀 수를 반영하고 2026년 대비 차액과 연봉별 표까지 보여 줍니다. |
 
-## 실무 가이드 31편
+## 실무 가이드 37편 (계산기 연결 35편 + 판매 상품 직결 2편)
 
 <details>
-<summary>가이드 31편 전체 보기 (클릭해서 펼치기)</summary>
+<summary>가이드 37편 전체 보기 (클릭해서 펼치기)</summary>
 
 | 가이드 | 파일 |
 |---|---|
@@ -73,34 +76,51 @@
 | [배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-margin-fee-foodcost.html) | `guides/delivery-margin-fee-foodcost.html` |
 | [꽃집·플라워샵 생화 로스율·마진 계산법 — 시그니처 꽃다발 25,000원이면 실효 원가 10,912원·마진율 56.4%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/flowershop-waste-and-margin-guide.html) | `guides/flowershop-waste-and-margin-guide.html` |
 | [프리랜서 3.3% 원천징수 환급 계산법 — 실수령액부터 5월 정산까지](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/freelancer-33-withholding-refund.html) | `guides/freelancer-33-withholding-refund.html` |
+| [프리랜서 견적서·거래명세서·청구서 작성법 — 부가세·입금기한·미수금 연체 관리](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/freelancer-quote-invoice-statement-guide.html) | `guides/freelancer-quote-invoice-statement-guide.html` |
 | [인테리어·리모델링 평당 견적 계산법 — 34평 공급가 37,887,480원·공헌이익 19.1%·평당 1,114,338원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/guide_interior_margin.html) | `guides/guide_interior_margin.html` |
 | [펜션·풀빌라·독채 손익분기 예약률 계산법 — 7실·ADR 213,751원이면 BEP 33.6%, 월 영업이익 5,133,036원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/guide_pension_bep.html) | `guides/guide_pension_bep.html` |
 | [해외구매대행 관부가세·마진 계산법 — USD 199.99면 과세, 총 원가 388,752원·순이익 123,298원(22.9%)](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/guide_resell_customs.html) | `guides/guide_resell_customs.html` |
 | [미용실 디자이너 인센티브 정산·재료비 원가 관리법 (계산 예시)](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/hair-salon-designer-incentive-cost.html) | `guides/hair-salon-designer-incentive-cost.html` |
 | [헤어샵 디자이너 인센티브·시술 공헌이익 계산법 — 시술 50,025원·인센티브 30.5%면 시간당 매출 46,535원, 월 영업이익 841,999원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/hairsalon-designer-incentive-guide.html) | `guides/hairsalon-designer-incentive-guide.html` |
 | [프리랜서 건강보험료·국민연금 계산법 2026 — 사업소득 4,200만 원이면 건보·연금 월 617,218원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/health-insurance-national-pension-freelancer-guide.html) | `guides/health-insurance-national-pension-freelancer-guide.html` |
+| [2027 최저시급 10,700원 — 주휴수당·4대보험·실수령액 계산법](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/minimum-wage-2027-guide.html) | `guides/minimum-wage-2027-guide.html` |
+| [온라인셀러 순수익 정산 가이드 — 스마트스토어·쿠팡·배달앱 수수료·원가 빼고 월 순수익 계산법](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/online-seller-net-margin-settlement-guide.html) | `guides/online-seller-net-margin-settlement-guide.html` |
 | [반려동물 미용·호텔 가동률·손익분기 계산법 — 가동률 33.2%면 월 영업이익 696,963원, 호텔 손익분기 가동률 20.8%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/petgroom-hotel-profit-guide.html) | `guides/petgroom-hotel-profit-guide.html` |
 | [사진관·스튜디오·셀프사진관 촬영 패키지 원가·시간당 이익·노쇼 계산법 — 커플 스냅 350,000원이면 실효 원가 85,000원·시간당 이익 265,000원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/photo-studio-pricing-and-noshow-guide.html) | `guides/photo-studio-pricing-and-noshow-guide.html` |
 | [필라테스·PT 강사 수당과 스튜디오 마진 계산법 — 회원권·출석률·손익분기](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/pilates-pt-instructor-pay-and-margin.html) | `guides/pilates-pt-instructor-pay-and-margin.html` |
 | [부동산 중개보수·공동중개 정산 계산법 — 월세 2,000만+62만이면 중개보수 295,200원·공헌이익 155,866원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/realtor-commission-and-settlement-guide.html) | `guides/realtor-commission-and-settlement-guide.html` |
 | [임대소득 분리과세 vs 종합과세 2026 — 2,000만 원 이하 세금 비교 계산법](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/rental-income-separate-vs-comprehensive-tax.html) | `guides/rental-income-separate-vs-comprehensive-tax.html` |
+| [2027년 4대보험·연봉 실수령액 계산법 — 국민연금 5.0%·장기요양 0.4997%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/salary-take-home-2027-guide.html) | `guides/salary-take-home-2027-guide.html` |
 | [스마트스토어·쿠팡 셀러 ROAS·손익분기 마진 계산법 (광고비 한도 포함)](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/seller-roas-breakeven-margin.html) | `guides/seller-roas-breakeven-margin.html` |
 | [퇴직금·실업급여 2026 계산법 — 퇴직금 1,272만 원과 실업급여 상한 68,100원 기준](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/severance-pay-unemployment-benefit-guide.html) | `guides/severance-pay-unemployment-benefit-guide.html` |
 | [스터디카페·독서실 좌석 가동률·정기권·손익분기(BEP) 계산법 — 22석이면 월 매출 4,564,068원·손익분기 가동률 19.2%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/studycafe-occupancy-and-bep-guide.html) | `guides/studycafe-occupancy-and-bep-guide.html` |
 | [무인매장 투자금 회수 계산법 — 투자금 3,770만 원이면 월 영업이익 200만 원에 18.8개월](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/unmanned-store-roi-payback-guide.html) | `guides/unmanned-store-roi-payback-guide.html` |
 | [개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-expected-tax-checklist.html) | `guides/vat-expected-tax-checklist.html` |
+| [2026년 2기 부가세 확정신고 계산법 — 2027년 1월 25일 마감, 일반과세·간이과세 납부세액](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-final-return-january-guide.html) | `guides/vat-final-return-january-guide.html` |
 | [주휴수당·4대보험 계산법 — 2026 최저시급 10,320원 기준 실수령액과 사업주 부담](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/weekly-holiday-pay-4-insurances-guide.html) | `guides/weekly-holiday-pay-4-insurances-guide.html` |
 | [공방·원데이클래스 수익 계산법 — 수강료 45,000원·4명·월 30회면 월 영업이익 781,600원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/workshop-oneday-class-pricing-and-margin.html) | `guides/workshop-oneday-class-pricing-and-margin.html` |
 | [연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-refund-guide.html) | `guides/year-end-tax-settlement-refund-guide.html` |
+| [2026년 귀속 연말정산 간소화 2027년 1월 15일 개통 — 달라지는 공제 체크리스트](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-2027-guide.html) | `guides/year-end-tax-settlement-2027-guide.html` |
 | [유튜버·크리에이터 애드센스 영세율 부가세 정리 — 협찬·외주 세금 계산법](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/youtuber-adsense-vat-zero-rate.html) | `guides/youtuber-adsense-vat-zero-rate.html` |
 
 </details>
 
-## 계산 기준과 출처 (2026)
+## 선택 유료 상품과 바깥 링크 (2026-12-29 기준)
+
+무료 계산기·가이드 이용에는 결제가 필요 없습니다. 같은 주제의 엑셀 장부 템플릿은 크몽(https://kmong.com)과 크티(CTEE) 스토어(https://ctee.kr/place/ledgerkit)에서 선택 상품으로 판매 중입니다.
+
+- **크몽 LIVE 28종** — 엑셀 장부 템플릿 25종(5,000~15,000원) · 맞춤 제작 의뢰 2종(구글시트·엑셀 자동화 39,000원~ · 웹 데이터 수집·정리 29,000원~) · 숏폼 영상 편집 대행 1종(15,000원~)
+- **상단 1줄 전환 CTA(`#topCta`)** — 계산기 29종(485차 4 + 487차 6 + 490차 5 + 493차 14)의 결과 박스 바로 아래에 크몽 상품과 엑셀퀘스트 전문가 맞춤 제작(#ZU4X5) 링크가 있습니다.
+- **하단 CTA** — 크몽 LIVE 상품이 있는 계산기·가이드가 해당 상품으로, 나머지 계산기(5종)는 무료 가이드와 크티 스토어 안내로 이어집니다.
+- **무료 엑셀 템플릿 2종** — 엑셀퀘스트 무료배포(/store-item/83 카페 · /store-item/84 배달앱, 0원)
+- 상품 가격·판매 상태는 크몽·크티 스토어 사정에 따라 바뀔 수 있습니다.
+
+## 계산 기준과 출처 (2026~2027)
 
 | 항목 | 기준 |
 |---|---|
-| 최저시급 | 2026년 10,320원 |
+| 최저시급 | 2026년 10,320원 · 2027년 10,700원 (고용노동부 고시 제2026-60호, 2027-01-01 시행) |
+| 2027년 4대보험 | 국민연금 5.0% · 건강보험 3.595% · 장기요양 0.4997% · 고용보험 0.9% |
 | 국민연금 | 9.5% (기준소득월액 41만~659만 원) · 근로자 4.75% |
 | 건강보험료 | 7.19% · 근로자 3.595% · 장기요양보험료율 0.9448% (건강보험료 대비) |
 | 고용보험 | 근로자 0.9% |
@@ -128,10 +148,10 @@ python3 -m http.server 8000
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` | 계산기 포털(허브) — 31종 카드, FAQ, ItemList |
-| `calc_*.html` | 계산기 31종 (각각 독립된 단일 HTML 파일) |
-| `guides/` | 가이드 허브(`guides/index.html`)와 실무 가이드 31편 |
-| `sitemap.xml`, `robots.txt` | 검색엔진 수집용 파일 (sitemap 64 URL) |
+| `index.html` | 계산기 포털(허브) — 34종 카드, FAQ, ItemList |
+| `calc_*.html` | 계산기 34종 (각각 독립된 단일 HTML 파일) |
+| `guides/` | 가이드 허브(`guides/index.html`)와 실무 가이드 37편(계산기 연결 35 + 판매 상품 직결 2) |
+| `sitemap.xml`, `robots.txt` | 검색엔진 수집용 파일 (sitemap 74 URL) |
 | `llms.txt` | AI 비서용 사이트 요약 |
 | `og_image.png` | 소셜 미리보기 이미지 (1200×630) |
 | `screenshot-33-withholding-calculator.png` | 3.3% 원천징수 계산기 라이브 화면 캡처 |
