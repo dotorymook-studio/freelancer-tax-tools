@@ -28,7 +28,7 @@
 | 3 | [주휴수당·4대보험 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_weekly_holiday.html) | 시급과 주 소정근로시간으로 주휴수당, 4대보험 근로자 부담분, 실수령액을 계산하고 3.3% 프리랜서와 비교합니다. |
 | 4 | [퇴직금·실업급여 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_severance.html) | 입사일·퇴사일·최근 3개월 급여로 퇴직금을 계산하고, 2026년 구직급여 1일 상한 68,100원·하한 66,048원을 적용한 예상 수령액을 계산합니다. |
 | 5 | [연말정산·월세 세액공제 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_year_end.html) | 연간 총급여, 부양가족 수, 월세액으로 근로소득공제·기본공제·월세 세액공제(17%·15%)를 반영한 예상 환급액 또는 추가 납부액을 계산합니다. |
-| 6 | [프리랜서 건강보험료·국민연금 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_health_pension.html) | 연 매출·경비·재산 부과점수로 2026년 지역가입자 건강보험료(7.19%)·장기요양(0.9448%)·국민연금(9.5%)과 3.3% 차감 후 실질 수령액을 계산합니다. |
+| 6 | [프리랜서 건강보험료·국민연금 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_health_pension.html) | 연 매출·경비·재산 부과점수로 2026년 지역가입자 건강보험료(7.19%)·장기요양(0.9448%)·국민연금(9.5%)과 2.2% 차감 후 실질 수령액을 계산합니다. |
 | 7 | [배달앱 수수료·식자재 원가 순수익 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_delivery_margin.html) | 배달의민족·쿠팡이츠·요기요 등 중개이용료·결제수수료·가게부담 배달비·식자재 원가를 넣어 주문당 실수령액과 순수익률을 계산합니다. |
 | 8 | [뷰티샵·미용실 디자이너 인센티브·재료비 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_beauty_incentive.html) | 시술 매출·할인·카드수수료·재료비·디자이너 인센티브(%)로 디자이너 정산액, 샵 공헌이익, 월 영업이익을 계산합니다. |
 | 9 | [학원·공부방 수강료·수납률·순수익 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_academy_tuition.html) | 원생 수·월 수강료·할인·결제수수료·수납률·임차료·운영비로 월 예상 매출, 수납률 시나리오별 실수령액, 월 영업이익, 손익분기 원생 수를 계산합니다. |
