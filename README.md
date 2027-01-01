@@ -97,7 +97,7 @@
 | [스터디카페·독서실 좌석 가동률·정기권·손익분기(BEP) 계산법 — 22석이면 월 매출 4,564,068원·손익분기 가동률 19.2%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/studycafe-occupancy-and-bep-guide.html) | `guides/studycafe-occupancy-and-bep-guide.html` |
 | [무인매장 투자금 회수 계산법 — 투자금 3,770만 원이면 월 영업이익 200만 원에 18.8개월](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/unmanned-store-roi-payback-guide.html) | `guides/unmanned-store-roi-payback-guide.html` |
 | [개인사업자 부가세 신고 예상세액 계산법 — 일반과세·간이과세 비교 체크리스트](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-expected-tax-checklist.html) | `guides/vat-expected-tax-checklist.html` |
-| [2026년 2기 부가세 확정신고 계산법 — 2027년 1월 25일 마감, 일반과세·간이과세 납부세액](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-final-return-january-guide.html) | `guides/vat-final-return-january-guide.html` |
+| [2027년 1월 부가가치세 확정신고 체크리스트 — 1월 25일 마감·일반·간이·면세·홈택스](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/vat-final-return-january-guide.html) | `guides/vat-final-return-january-guide.html` |
 | [주휴수당·4대보험 계산법 — 2026 최저시급 10,320원 기준 실수령액과 사업주 부담](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/weekly-holiday-pay-4-insurances-guide.html) | `guides/weekly-holiday-pay-4-insurances-guide.html` |
 | [공방·원데이클래스 수익 계산법 — 수강료 45,000원·4명·월 30회면 월 영업이익 781,600원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/workshop-oneday-class-pricing-and-margin.html) | `guides/workshop-oneday-class-pricing-and-margin.html` |
 | [연말정산 환급 계산법 2026 — 월세 세액공제 17%와 인적공제로 환급액 구하기](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/year-end-tax-settlement-refund-guide.html) | `guides/year-end-tax-settlement-refund-guide.html` |
@@ -159,7 +159,7 @@ python3 -m http.server 8000
 
 ## 라이선스와 출처
 
-© 2026 프리랜서 계산소. 계산기는 개인·사업자의 가격·세금·수익 계산에 자유롭게 사용하실 수 있고, 라이브 사이트로의 링크는 환영합니다. 소스 코드, 계산 로직, 가이드 본문과 디자인은 저작권이 있습니다 — 그대로 복제해 재배포하지 말아 주세요. 이 저장소에는 별도의 오픈소스 라이선스가 적용되지 않습니다.
+© 2027 프리랜서 계산소. 계산기는 개인·사업자의 가격·세금·수익 계산에 자유롭게 사용하실 수 있고, 라이브 사이트로의 링크는 환영합니다. 소스 코드, 계산 로직, 가이드 본문과 디자인은 저작권이 있습니다 — 그대로 복제해 재배포하지 말아 주세요. 이 저장소에는 별도의 오픈소스 라이선스가 적용되지 않습니다.
 
 ## 문의·오류 제보
 
