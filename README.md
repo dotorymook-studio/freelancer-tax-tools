@@ -23,7 +23,7 @@
 
 | # | 계산기 | 무엇을 계산하나 |
 |---:|---|---|
-| 1 | [3.3% 원천징수 실수령액 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_33.html) | 지급액을 넣으면 소득세 3%·지방소득세 0.3% 원천징수와 실수령액, 부가세 포함 금액, 연간 종합소득세 참고액을 계산합니다. |
+| 1 | [2.2%·3.3% 원천징수 실수령액 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_33.html) | 지급액을 넣으면 지급일 기준 세율(2027년 지급분 2.2%·2026년 지급분 3.3%)로 원천징수와 실수령액, 부가세 포함 금액, 연간 종합소득세 참고액을 계산합니다. |
 | 2 | [부가세·종합소득세 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_vat_income.html) | 연 매출과 경비를 넣으면 종합소득세, 부가세(일반·간이 비교), 4대보험, 노란우산·연금저축 절세 효과를 한 번에 계산합니다. |
 | 3 | [주휴수당·4대보험 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_weekly_holiday.html) | 시급과 주 소정근로시간으로 주휴수당, 4대보험 근로자 부담분, 실수령액을 계산하고 3.3% 프리랜서와 비교합니다. |
 | 4 | [퇴직금·실업급여 계산기](https://dotorymook-studio.github.io/freelancer-tax-tools/calc_severance.html) | 입사일·퇴사일·최근 3개월 급여로 퇴직금을 계산하고, 2026년 구직급여 1일 상한 68,100원·하한 66,048원을 적용한 예상 수령액을 계산합니다. |
@@ -75,7 +75,7 @@
 | [배달앱 수수료·원가·실수령 순이익 계산법 — 제육덮밥 11,900원이면 공헌이익 3,453원·실효 수수료율 31.4%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-app-fee-and-profit-guide.html) | `guides/delivery-app-fee-and-profit-guide.html` |
 | [배달매장 수수료·식자재 원가율로 주문당 순수익 계산하는 법 (2026)](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/delivery-margin-fee-foodcost.html) | `guides/delivery-margin-fee-foodcost.html` |
 | [꽃집·플라워샵 생화 로스율·마진 계산법 — 시그니처 꽃다발 25,000원이면 실효 원가 10,912원·마진율 56.4%](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/flowershop-waste-and-margin-guide.html) | `guides/flowershop-waste-and-margin-guide.html` |
-| [프리랜서 3.3% 원천징수 환급 계산법 — 실수령액부터 5월 정산까지](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/freelancer-33-withholding-refund.html) | `guides/freelancer-33-withholding-refund.html` |
+| [프리랜서 3.3%·2.2% 원천징수 계산법 — 2027년 세율 인하·실수령액·5월 정산](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/freelancer-33-withholding-refund.html) | `guides/freelancer-33-withholding-refund.html` |
 | [프리랜서 견적서·거래명세서·청구서 작성법 — 부가세·입금기한·미수금 연체 관리](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/freelancer-quote-invoice-statement-guide.html) | `guides/freelancer-quote-invoice-statement-guide.html` |
 | [인테리어·리모델링 평당 견적 계산법 — 34평 공급가 37,887,480원·공헌이익 19.1%·평당 1,114,338원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/guide_interior_margin.html) | `guides/guide_interior_margin.html` |
 | [펜션·풀빌라·독채 손익분기 예약률 계산법 — 7실·ADR 213,751원이면 BEP 33.6%, 월 영업이익 5,133,036원](https://dotorymook-studio.github.io/freelancer-tax-tools/guides/guide_pension_bep.html) | `guides/guide_pension_bep.html` |
@@ -125,7 +125,7 @@
 | 국민연금 | 9.5% (기준소득월액 41만~659만 원) · 근로자 4.75% |
 | 건강보험료 | 7.19% · 근로자 3.595% · 장기요양보험료율 0.9448% (건강보험료 대비) |
 | 고용보험 | 근로자 0.9% |
-| 3.3% 원천징수 | 소득세 3% + 지방소득세 0.3% (인적용역 사업소득) |
+| 원천징수(인적용역) | 2027년 1월 1일 이후 지급분 2.2% (소득세 2% + 지방소득세 0.2%) · 2026년 12월 31일까지 지급분 3.3% (소득세 3% + 지방소득세 0.3%) |
 | 퇴직금 | 1일 평균임금 × 30일 × (재직일수 ÷ 365일), 평균임금·통상임금 중 높은 금액 |
 | 실업급여(구직급여) | 2026년 이직자 1일 상한 68,100원 (기초일액 상한 113,500원의 60%) · 하한 66,048원 (최저시급 10,320원 × 1일 소정시간 × 80%) |
 | 연말정산 | 기본공제 150만 원 · 월세 세액공제 17%·15% (연 1,000만 원 한도) · 2026년 귀속 |
